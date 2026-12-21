@@ -1,0 +1,1486 @@
+{
+  "config": {
+    "steps": 1200,
+    "batch_size": 64,
+    "seq_len": 128,
+    "d_model": 256,
+    "n_layers": 8,
+    "n_heads": 4,
+    "d_ff": 512,
+    "vocab_size": 4096,
+    "max_stories": 6000,
+    "lr": 0.001,
+    "seed": 42,
+    "is_fallback": false,
+    "tokenizer_sha256": "495d87dd17804058",
+    "bundle_sha256": "75e2531061b2157c"
+  },
+  "variants": {
+    "baseline": {
+      "variant": "baseline",
+      "param_count": 6332689,
+      "train_seconds": 138.8459267616272,
+      "history": [
+        {
+          "step": 1.0,
+          "total_loss": 8.375953674316406,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 8.392854690551758,
+          "layer1_loss": 8.369100570678711
+        },
+        {
+          "step": 120.0,
+          "total_loss": 4.097087860107422,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 4.092299938201904,
+          "layer1_loss": 4.179784774780273
+        },
+        {
+          "step": 240.0,
+          "total_loss": 3.075671672821045,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.0690462589263916,
+          "layer1_loss": 3.186612606048584
+        },
+        {
+          "step": 360.0,
+          "total_loss": 2.831483840942383,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.8225440979003906,
+          "layer1_loss": 2.9537341594696045
+        },
+        {
+          "step": 480.0,
+          "total_loss": 2.632324695587158,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.621119499206543,
+          "layer1_loss": 2.791395425796509
+        },
+        {
+          "step": 600.0,
+          "total_loss": 2.523069381713867,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.509854793548584,
+          "layer1_loss": 2.7101149559020996
+        },
+        {
+          "step": 720.0,
+          "total_loss": 2.330244541168213,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.312009811401367,
+          "layer1_loss": 2.5569658279418945
+        },
+        {
+          "step": 840.0,
+          "total_loss": 2.234729766845703,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.2097904682159424,
+          "layer1_loss": 2.4981515407562256
+        },
+        {
+          "step": 960.0,
+          "total_loss": 2.0600571632385254,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.024028778076172,
+          "layer1_loss": 2.384883165359497
+        },
+        {
+          "step": 1080.0,
+          "total_loss": 2.1030149459838867,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.0684006214141846,
+          "layer1_loss": 2.442458152770996
+        },
+        {
+          "step": 1200.0,
+          "total_loss": 2.071532726287842,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.0273823738098145,
+          "layer1_loss": 2.438978672027588
+        }
+      ],
+      "constraint_verification": {
+        "param_count": 6332689,
+        "all_weights_finite": true,
+        "all_acts_finite": true,
+        "min_constrained_weight": -0.2617621123790741,
+        "frac_negative_constrained_weights": 0.4991241693496704,
+        "weight_zero_sparsity": 2.0528405002551153e-06,
+        "min_residual_act": -1.103568196296692,
+        "frac_negative_residual_acts": 0.5064687728881836,
+        "min_mlp_act": 0.0,
+        "frac_negative_mlp_acts": 0.0,
+        "mlp_zero_sparsity": 0.8641262054443359,
+        "mlp_firing_rate": 0.13587379455566406,
+        "final_token_cosine_sim": 0.1605287343263626,
+        "mean_attn_entropy": 2.579662173986435,
+        "residual_rms_by_layer": [
+          0.12271452695131302,
+          0.1377701461315155,
+          0.1477765440940857,
+          0.1557629555463791,
+          0.16016680002212524,
+          0.163329616189003,
+          0.16565874218940735,
+          0.16874456405639648
+        ]
+      },
+      "per_layer_val_ppl": [
+        20.223228543231233,
+        17.341396063159156,
+        16.478992350173385,
+        16.045628557543285,
+        15.890482605453073,
+        15.852078460719458,
+        15.828959624611132,
+        15.816609848419615
+      ],
+      "tier_metrics_by_layer": {
+        "tier1_alphabets": {
+          "exact_match_acc": [
+            0.15,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332
+          ],
+          "micro_exact_match_acc": [
+            0.15,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332,
+            0.18333333333333332
+          ],
+          "first_token_acc": [
+            0.25833333333333336,
+            0.2916666666666667,
+            0.2916666666666667,
+            0.2916666666666667,
+            0.2833333333333333,
+            0.2916666666666667,
+            0.2916666666666667,
+            0.2833333333333333
+          ],
+          "n_samples": 120
+        },
+        "tier2_arithmetic": {
+          "exact_match_acc": [
+            0.053763440860215055,
+            0.021505376344086023,
+            0.053763440860215055,
+            0.043010752688172046,
+            0.010752688172043012,
+            0.03225806451612903,
+            0.043010752688172046,
+            0.07526881720430108
+          ],
+          "micro_exact_match_acc": [
+            0.053763440860215055,
+            0.021505376344086023,
+            0.053763440860215055,
+            0.043010752688172046,
+            0.010752688172043012,
+            0.03225806451612903,
+            0.043010752688172046,
+            0.07526881720430108
+          ],
+          "first_token_acc": [
+            0.06451612903225806,
+            0.021505376344086023,
+            0.053763440860215055,
+            0.043010752688172046,
+            0.010752688172043012,
+            0.03225806451612903,
+            0.043010752688172046,
+            0.07526881720430108
+          ],
+          "n_samples": 93,
+          "per_op_exact_match_acc": {
+            "*": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "+": [
+              0.05,
+              0.025,
+              0.075,
+              0.05,
+              0.0,
+              0.025,
+              0.025,
+              0.075
+            ],
+            "-": [
+              0.075,
+              0.025,
+              0.05,
+              0.05,
+              0.025,
+              0.05,
+              0.075,
+              0.1
+            ]
+          },
+          "per_op_counts": {
+            "*": 13,
+            "+": 40,
+            "-": 40
+          },
+          "macro_op_exact_match_acc": [
+            0.041666666666666664,
+            0.016666666666666666,
+            0.041666666666666664,
+            0.03333333333333333,
+            0.008333333333333333,
+            0.025000000000000005,
+            0.03333333333333333,
+            0.05833333333333333
+          ]
+        },
+        "tier3_facts": {
+          "exact_match_acc": [
+            0.8916666666666667,
+            0.975,
+            0.975,
+            0.9666666666666667,
+            0.975,
+            0.975,
+            0.975,
+            0.975
+          ],
+          "micro_exact_match_acc": [
+            0.8916666666666667,
+            0.975,
+            0.975,
+            0.9666666666666667,
+            0.975,
+            0.975,
+            0.975,
+            0.975
+          ],
+          "first_token_acc": [
+            0.9416666666666667,
+            0.975,
+            0.975,
+            0.9666666666666667,
+            0.975,
+            0.975,
+            0.975,
+            0.975
+          ],
+          "n_samples": 120
+        },
+        "tier4_fact_free_logic": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.12,
+            0.09333333333333334,
+            0.08,
+            0.08,
+            0.1,
+            0.09333333333333334,
+            0.09333333333333334,
+            0.1
+          ],
+          "n_samples": 150
+        }
+      },
+      "neuron_selectivity": {
+        "layer_zero_sparsity": [
+          0.5760718186696371,
+          0.7619450533141693,
+          0.8067750123639902,
+          0.8146935732414325,
+          0.8202566616237164,
+          0.7981844265013933,
+          0.8206529344121615,
+          0.8040509726852179
+        ],
+        "layer_concept_selectivity": [
+          0.497335821390152,
+          0.602787971496582,
+          0.6004542708396912,
+          0.6098166704177856,
+          0.5987865328788757,
+          0.5844807624816895,
+          0.5923658013343811,
+          0.5853356122970581
+        ],
+        "mean_concept_selectivity": 0.5839204303920269
+      },
+      "progressive_generations": {
+        "alphabet": {
+          "prompt": "Alphabet sequence: A B C D ->",
+          "layer_2": "F.",
+          "layer_4": "F.",
+          "layer_6": "F.",
+          "layer_8": "F."
+        },
+        "fact": {
+          "prompt": "Fact: The capital of France is",
+          "layer_2": "Paris.",
+          "layer_4": "Paris.",
+          "layer_6": "Paris.",
+          "layer_8": "Paris."
+        },
+        "logic": {
+          "prompt": "Logic: bex on is heavier than bex an. bex an is heavier than bex or. Heaviest:",
+          "layer_2": "tav or.",
+          "layer_4": "lum or.",
+          "layer_6": "lum or.",
+          "layer_8": "lum or."
+        },
+        "story": {
+          "prompt": "Once upon a time, a little dog",
+          "layer_2": "named Max. Max loved to play with his friends. One day,",
+          "layer_4": "named Max, and a little dog, Max, a little dog named",
+          "layer_6": "named Max. Max loved to play with his friends. One day,",
+          "layer_8": "named Max. Max loved to play with his friends. One day,"
+        }
+      }
+    },
+    "strictly_positive": {
+      "variant": "strictly_positive",
+      "param_count": 6332689,
+      "train_seconds": 140.44748282432556,
+      "history": [
+        {
+          "step": 1.0,
+          "total_loss": 8.321693420410156,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 8.32149600982666,
+          "layer1_loss": 8.322647094726562
+        },
+        {
+          "step": 120.0,
+          "total_loss": 5.997623920440674,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 5.998115539550781,
+          "layer1_loss": 5.996443748474121
+        },
+        {
+          "step": 240.0,
+          "total_loss": 4.537383556365967,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 4.5364532470703125,
+          "layer1_loss": 4.543949127197266
+        },
+        {
+          "step": 360.0,
+          "total_loss": 4.097442626953125,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 4.09696102142334,
+          "layer1_loss": 4.103734970092773
+        },
+        {
+          "step": 480.0,
+          "total_loss": 3.9307336807250977,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.9302515983581543,
+          "layer1_loss": 3.936283588409424
+        },
+        {
+          "step": 600.0,
+          "total_loss": 3.7988758087158203,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.79874849319458,
+          "layer1_loss": 3.800670862197876
+        },
+        {
+          "step": 720.0,
+          "total_loss": 3.737290382385254,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.737208604812622,
+          "layer1_loss": 3.7387704849243164
+        },
+        {
+          "step": 840.0,
+          "total_loss": 3.6756253242492676,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.675412893295288,
+          "layer1_loss": 3.678403854370117
+        },
+        {
+          "step": 960.0,
+          "total_loss": 3.6530046463012695,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.6528782844543457,
+          "layer1_loss": 3.654849052429199
+        },
+        {
+          "step": 1080.0,
+          "total_loss": 3.6960015296936035,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.695833921432495,
+          "layer1_loss": 3.6983084678649902
+        },
+        {
+          "step": 1200.0,
+          "total_loss": 3.6450934410095215,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.644969940185547,
+          "layer1_loss": 3.6470541954040527
+        }
+      ],
+      "constraint_verification": {
+        "param_count": 6332689,
+        "all_weights_finite": true,
+        "all_acts_finite": true,
+        "min_constrained_weight": 0.0,
+        "frac_negative_constrained_weights": 0.0,
+        "weight_zero_sparsity": 0.39604833722114563,
+        "min_residual_act": 0.0,
+        "frac_negative_residual_acts": 0.0,
+        "min_mlp_act": 0.0,
+        "frac_negative_mlp_acts": 0.0,
+        "mlp_zero_sparsity": 0.993746280670166,
+        "mlp_firing_rate": 0.006253719329833984,
+        "final_token_cosine_sim": 0.5005342364311218,
+        "mean_attn_entropy": 1.3859329521656036,
+        "residual_rms_by_layer": [
+          1.595572590827942,
+          1.615692377090454,
+          1.6174362897872925,
+          1.6183924674987793,
+          1.620599389076233,
+          1.620599389076233,
+          1.620599389076233,
+          1.620599389076233
+        ]
+      },
+      "per_layer_val_ppl": [
+        49.40437495548772,
+        49.32569437687719,
+        49.30557205412352,
+        49.298669864688264,
+        49.27986440662045,
+        49.279862859396076,
+        49.279862859396076,
+        49.279862859396076
+      ],
+      "tier_metrics_by_layer": {
+        "tier1_alphabets": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.008333333333333333,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_samples": 120
+        },
+        "tier2_arithmetic": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_samples": 93,
+          "per_op_exact_match_acc": {
+            "*": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "+": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "-": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "per_op_counts": {
+            "*": 13,
+            "+": 40,
+            "-": 40
+          },
+          "macro_op_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "tier3_facts": {
+          "exact_match_acc": [
+            0.016666666666666666,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "micro_exact_match_acc": [
+            0.016666666666666666,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "first_token_acc": [
+            0.075,
+            0.075,
+            0.075,
+            0.075,
+            0.075,
+            0.075,
+            0.075,
+            0.075
+          ],
+          "n_samples": 120
+        },
+        "tier4_fact_free_logic": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.02666666666666667,
+            0.02666666666666667,
+            0.02666666666666667,
+            0.02666666666666667,
+            0.02666666666666667,
+            0.02666666666666667,
+            0.02666666666666667,
+            0.02666666666666667
+          ],
+          "n_samples": 150
+        }
+      },
+      "neuron_selectivity": {
+        "layer_zero_sparsity": [
+          0.9650354043891033,
+          0.9985264229277769,
+          0.9992844257503748,
+          0.9994448019812504,
+          0.998562591150403,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "layer_concept_selectivity": [
+          0.42681369185447693,
+          0.4624227285385132,
+          0.47161611914634705,
+          0.5005091428756714,
+          0.5558586716651917,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_concept_selectivity": 0.302152544260025
+      },
+      "progressive_generations": {
+        "alphabet": {
+          "prompt": "Alphabet sequence: A B C D ->",
+          "layer_2": "dov ir.",
+          "layer_4": "dov ir.",
+          "layer_6": "dov ir.",
+          "layer_8": "dov ir."
+        },
+        "fact": {
+          "prompt": "Fact: The capital of France is",
+          "layer_2": "faster than hav ir.",
+          "layer_4": "faster than hav ir.",
+          "layer_6": "faster than hav ir.",
+          "layer_8": "faster than hav ir."
+        },
+        "logic": {
+          "prompt": "Logic: bex on is heavier than bex an. bex an is heavier than bex or. Heaviest:",
+          "layer_2": "The little girl named Lily.",
+          "layer_4": "The little girl named Lily.",
+          "layer_6": "The little girl named Lily.",
+          "layer_8": "The little girl named Lily."
+        },
+        "story": {
+          "prompt": "Once upon a time, a little dog",
+          "layer_2": ".",
+          "layer_4": ".",
+          "layer_6": ".",
+          "layer_8": "."
+        }
+      }
+    },
+    "semi_nonnegative": {
+      "variant": "semi_nonnegative",
+      "param_count": 6332689,
+      "train_seconds": 144.31420373916626,
+      "history": [
+        {
+          "step": 1.0,
+          "total_loss": 8.397638320922852,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 8.398459434509277,
+          "layer1_loss": 8.403078079223633
+        },
+        {
+          "step": 120.0,
+          "total_loss": 4.235281467437744,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 4.230118751525879,
+          "layer1_loss": 4.395336151123047
+        },
+        {
+          "step": 240.0,
+          "total_loss": 3.099839687347412,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.094364643096924,
+          "layer1_loss": 3.214362859725952
+        },
+        {
+          "step": 360.0,
+          "total_loss": 2.809741973876953,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.7984800338745117,
+          "layer1_loss": 2.9713125228881836
+        },
+        {
+          "step": 480.0,
+          "total_loss": 2.6000723838806152,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.583364486694336,
+          "layer1_loss": 2.796110153198242
+        },
+        {
+          "step": 600.0,
+          "total_loss": 2.4769890308380127,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.459481716156006,
+          "layer1_loss": 2.700225353240967
+        },
+        {
+          "step": 720.0,
+          "total_loss": 2.280546188354492,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.254944324493408,
+          "layer1_loss": 2.5684289932250977
+        },
+        {
+          "step": 840.0,
+          "total_loss": 2.1819939613342285,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 2.1492910385131836,
+          "layer1_loss": 2.5100226402282715
+        },
+        {
+          "step": 960.0,
+          "total_loss": 2.006427049636841,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 1.9593956470489502,
+          "layer1_loss": 2.3938844203948975
+        },
+        {
+          "step": 1080.0,
+          "total_loss": 2.045452833175659,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 1.9993681907653809,
+          "layer1_loss": 2.4520294666290283
+        },
+        {
+          "step": 1200.0,
+          "total_loss": 2.007244110107422,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 1.957169532775879,
+          "layer1_loss": 2.436594009399414
+        }
+      ],
+      "constraint_verification": {
+        "param_count": 6332689,
+        "all_weights_finite": true,
+        "all_acts_finite": true,
+        "min_constrained_weight": 0.0,
+        "frac_negative_constrained_weights": 0.0,
+        "weight_zero_sparsity": 0.07166671752929688,
+        "min_residual_act": -0.3574894070625305,
+        "frac_negative_residual_acts": 0.41152000427246094,
+        "min_mlp_act": 0.0,
+        "frac_negative_mlp_acts": 0.0,
+        "mlp_zero_sparsity": 0.9638729095458984,
+        "mlp_firing_rate": 0.03612709045410156,
+        "final_token_cosine_sim": 0.18288637697696686,
+        "mean_attn_entropy": 2.7105125188827515,
+        "residual_rms_by_layer": [
+          0.07599637657403946,
+          0.07564187794923782,
+          0.07681679725646973,
+          0.07838884741067886,
+          0.07884259521961212,
+          0.07927821576595306,
+          0.07969976216554642,
+          0.07995094358921051
+        ]
+      },
+      "per_layer_val_ppl": [
+        19.78085632936022,
+        16.90462871768981,
+        15.798874931404798,
+        15.356576753935238,
+        15.186606184783525,
+        15.140517090075267,
+        15.12294579101901,
+        15.14244575674506
+      ],
+      "tier_metrics_by_layer": {
+        "tier1_alphabets": {
+          "exact_match_acc": [
+            0.1,
+            0.15,
+            0.11666666666666667,
+            0.11666666666666667,
+            0.10833333333333334,
+            0.10833333333333334,
+            0.10833333333333334,
+            0.10833333333333334
+          ],
+          "micro_exact_match_acc": [
+            0.1,
+            0.15,
+            0.11666666666666667,
+            0.11666666666666667,
+            0.10833333333333334,
+            0.10833333333333334,
+            0.10833333333333334,
+            0.10833333333333334
+          ],
+          "first_token_acc": [
+            0.2,
+            0.25,
+            0.21666666666666667,
+            0.21666666666666667,
+            0.20833333333333334,
+            0.20833333333333334,
+            0.21666666666666667,
+            0.20833333333333334
+          ],
+          "n_samples": 120
+        },
+        "tier2_arithmetic": {
+          "exact_match_acc": [
+            0.010752688172043012,
+            0.021505376344086023,
+            0.021505376344086023,
+            0.043010752688172046,
+            0.03225806451612903,
+            0.021505376344086023,
+            0.03225806451612903,
+            0.021505376344086023
+          ],
+          "micro_exact_match_acc": [
+            0.010752688172043012,
+            0.021505376344086023,
+            0.021505376344086023,
+            0.043010752688172046,
+            0.03225806451612903,
+            0.021505376344086023,
+            0.03225806451612903,
+            0.021505376344086023
+          ],
+          "first_token_acc": [
+            0.021505376344086023,
+            0.053763440860215055,
+            0.021505376344086023,
+            0.07526881720430108,
+            0.053763440860215055,
+            0.043010752688172046,
+            0.03225806451612903,
+            0.043010752688172046
+          ],
+          "n_samples": 93,
+          "per_op_exact_match_acc": {
+            "*": [
+              0.0,
+              0.0,
+              0.07692307692307693,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "+": [
+              0.025,
+              0.025,
+              0.0,
+              0.025,
+              0.0,
+              0.0,
+              0.025,
+              0.0
+            ],
+            "-": [
+              0.0,
+              0.025,
+              0.025,
+              0.075,
+              0.075,
+              0.05,
+              0.05,
+              0.05
+            ]
+          },
+          "per_op_counts": {
+            "*": 13,
+            "+": 40,
+            "-": 40
+          },
+          "macro_op_exact_match_acc": [
+            0.008333333333333333,
+            0.016666666666666666,
+            0.03397435897435897,
+            0.03333333333333333,
+            0.024999999999999998,
+            0.016666666666666666,
+            0.025000000000000005,
+            0.016666666666666666
+          ]
+        },
+        "tier3_facts": {
+          "exact_match_acc": [
+            0.8583333333333333,
+            0.8333333333333334,
+            0.8916666666666667,
+            0.9083333333333333,
+            0.9083333333333333,
+            0.9166666666666666,
+            0.9166666666666666,
+            0.9166666666666666
+          ],
+          "micro_exact_match_acc": [
+            0.8583333333333333,
+            0.8333333333333334,
+            0.8916666666666667,
+            0.9083333333333333,
+            0.9083333333333333,
+            0.9166666666666666,
+            0.9166666666666666,
+            0.9166666666666666
+          ],
+          "first_token_acc": [
+            1.0,
+            0.9833333333333333,
+            0.9666666666666667,
+            0.9833333333333333,
+            0.9833333333333333,
+            0.9833333333333333,
+            0.9833333333333333,
+            0.9833333333333333
+          ],
+          "n_samples": 120
+        },
+        "tier4_fact_free_logic": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.12,
+            0.12666666666666668,
+            0.12,
+            0.14,
+            0.12666666666666668,
+            0.12666666666666668,
+            0.14,
+            0.13333333333333333
+          ],
+          "n_samples": 150
+        }
+      },
+      "neuron_selectivity": {
+        "layer_zero_sparsity": [
+          0.9085344100991884,
+          0.9433345403522253,
+          0.95639160896341,
+          0.9638154245913029,
+          0.9661361984908581,
+          0.9709710497409105,
+          0.9739680296430985,
+          0.9762669429183006
+        ],
+        "layer_concept_selectivity": [
+          0.7089252471923828,
+          0.7589433193206787,
+          0.7677406668663025,
+          0.7879033088684082,
+          0.7978466153144836,
+          0.7921195030212402,
+          0.8038316369056702,
+          0.8230546712875366
+        ],
+        "mean_concept_selectivity": 0.7800456210970879
+      },
+      "progressive_generations": {
+        "alphabet": {
+          "prompt": "Alphabet sequence: A B C D ->",
+          "layer_2": "P.",
+          "layer_4": "F.",
+          "layer_6": "F.",
+          "layer_8": "F."
+        },
+        "fact": {
+          "prompt": "Fact: The capital of France is",
+          "layer_2": "Paris.",
+          "layer_4": "Paris.",
+          "layer_6": "Paris.",
+          "layer_8": "Paris."
+        },
+        "logic": {
+          "prompt": "Logic: bex on is heavier than bex an. bex an is heavier than bex or. Heaviest:",
+          "layer_2": "fip or.",
+          "layer_4": "fip on.",
+          "layer_6": "fip or.",
+          "layer_8": "fip or."
+        },
+        "story": {
+          "prompt": "Once upon a time, a little dog",
+          "layer_2": "named Max. Max was very happy. Max loved to play with his",
+          "layer_4": "named Max. Max was very tired and had a big bone. Max",
+          "layer_6": "named Max. Max was very hungry and wanted to eat some food.",
+          "layer_8": "named Max. Max was very hungry and wanted to eat some food."
+        }
+      }
+    },
+    "completely_positive": {
+      "variant": "completely_positive",
+      "param_count": 6338833,
+      "train_seconds": 159.91481828689575,
+      "history": [
+        {
+          "step": 1.0,
+          "total_loss": 8.3233642578125,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 8.323297500610352,
+          "layer1_loss": 8.323591232299805
+        },
+        {
+          "step": 120.0,
+          "total_loss": 6.26325798034668,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 6.266556739807129,
+          "layer1_loss": 6.238081455230713
+        },
+        {
+          "step": 240.0,
+          "total_loss": 4.616207122802734,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 4.614642143249512,
+          "layer1_loss": 4.650245666503906
+        },
+        {
+          "step": 360.0,
+          "total_loss": 4.111820220947266,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 4.109896659851074,
+          "layer1_loss": 4.154071807861328
+        },
+        {
+          "step": 480.0,
+          "total_loss": 3.9294276237487793,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.9274702072143555,
+          "layer1_loss": 3.971036911010742
+        },
+        {
+          "step": 600.0,
+          "total_loss": 3.7982444763183594,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.797502279281616,
+          "layer1_loss": 3.8264575004577637
+        },
+        {
+          "step": 720.0,
+          "total_loss": 3.7294678688049316,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.728336811065674,
+          "layer1_loss": 3.7608165740966797
+        },
+        {
+          "step": 840.0,
+          "total_loss": 3.67053484916687,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.669736862182617,
+          "layer1_loss": 3.696483612060547
+        },
+        {
+          "step": 960.0,
+          "total_loss": 3.6480765342712402,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.6469666957855225,
+          "layer1_loss": 3.679081439971924
+        },
+        {
+          "step": 1080.0,
+          "total_loss": 3.6883392333984375,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.6872801780700684,
+          "layer1_loss": 3.723641872406006
+        },
+        {
+          "step": 1200.0,
+          "total_loss": 3.6396484375,
+          "final_layer_executed": true,
+          "actual_max_executed_depth": 8,
+          "final_layer_loss": 3.6380605697631836,
+          "layer1_loss": 3.678323268890381
+        }
+      ],
+      "constraint_verification": {
+        "param_count": 6338833,
+        "all_weights_finite": true,
+        "all_acts_finite": true,
+        "min_constrained_weight": 0.0,
+        "frac_negative_constrained_weights": 0.0,
+        "weight_zero_sparsity": 0.5685275197029114,
+        "min_residual_act": 0.0,
+        "frac_negative_residual_acts": 0.0,
+        "min_mlp_act": 0.0,
+        "frac_negative_mlp_acts": 0.0,
+        "mlp_zero_sparsity": 0.9534971117973328,
+        "mlp_firing_rate": 0.046502113342285156,
+        "final_token_cosine_sim": 0.5015074610710144,
+        "mean_attn_entropy": 1.018879547715187,
+        "residual_rms_by_layer": [
+          1.6241018772125244,
+          1.8377712965011597,
+          1.8787806034088135,
+          1.9443745613098145,
+          1.9526822566986084,
+          1.9542419910430908,
+          1.9551830291748047,
+          1.9551830291748047
+        ],
+        "cp_all_factors_nonneg": true,
+        "cp_min_qk_factor": 0.0,
+        "cp_min_vo_factor": 0.0,
+        "cp_min_mlp_factor": 0.0,
+        "cp_active_mlp_worst_sym_err": 0.0,
+        "cp_active_mlp_worst_min_eig": -5.8072277653309357e-08
+      },
+      "per_layer_val_ppl": [
+        51.09806132616814,
+        49.06228344621077,
+        48.944818358294164,
+        48.71856214463484,
+        48.70797233589078,
+        48.70331593473838,
+        48.70313702771294,
+        48.70313702771294
+      ],
+      "tier_metrics_by_layer": {
+        "tier1_alphabets": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.008333333333333333,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_samples": 120
+        },
+        "tier2_arithmetic": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_samples": 93,
+          "per_op_exact_match_acc": {
+            "*": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "+": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "-": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "per_op_counts": {
+            "*": 13,
+            "+": 40,
+            "-": 40
+          },
+          "macro_op_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "tier3_facts": {
+          "exact_match_acc": [
+            0.06666666666666667,
+            0.03333333333333333,
+            0.06666666666666667,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "micro_exact_match_acc": [
+            0.06666666666666667,
+            0.03333333333333333,
+            0.06666666666666667,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333,
+            0.03333333333333333
+          ],
+          "first_token_acc": [
+            0.075,
+            0.075,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667
+          ],
+          "n_samples": 120
+        },
+        "tier4_fact_free_logic": {
+          "exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "micro_exact_match_acc": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_token_acc": [
+            0.0,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02
+          ],
+          "n_samples": 150
+        }
+      },
+      "neuron_selectivity": {
+        "layer_zero_sparsity": [
+          0.8639874116828045,
+          0.934235497067372,
+          0.9858005773276091,
+          0.959072961161534,
+          0.996237133940061,
+          0.9953646883368492,
+          0.9997772114972273,
+          1.0
+        ],
+        "layer_concept_selectivity": [
+          0.5789139270782471,
+          0.6115052700042725,
+          0.6904098391532898,
+          0.6419991850852966,
+          0.6386594772338867,
+          0.6516203284263611,
+          0.3371565043926239,
+          0.0
+        ],
+        "mean_concept_selectivity": 0.5187830664217472
+      },
+      "progressive_generations": {
+        "alphabet": {
+          "prompt": "Alphabet sequence: A B C D ->",
+          "layer_2": "lum in the park.",
+          "layer_4": "lum ir.",
+          "layer_6": "lum ir.",
+          "layer_8": "lum ir."
+        },
+        "fact": {
+          "prompt": "Fact: The capital of France is",
+          "layer_2": "faster than hav en.",
+          "layer_4": "faster than fip ir.",
+          "layer_6": "faster than fip ir.",
+          "layer_8": "faster than fip ir."
+        },
+        "logic": {
+          "prompt": "Logic: bex on is heavier than bex an. bex an is heavier than bex or. Heaviest:",
+          "layer_2": "The little girl named Lily.",
+          "layer_4": "The little girl named Lily.",
+          "layer_6": "The little girl named Lily.",
+          "layer_8": "The little girl named Lily."
+        },
+        "story": {
+          "prompt": "Once upon a time, a little dog",
+          "layer_2": ".",
+          "layer_4": ".",
+          "layer_6": ".",
+          "layer_8": "."
+        }
+      }
+    }
+  }
+}
