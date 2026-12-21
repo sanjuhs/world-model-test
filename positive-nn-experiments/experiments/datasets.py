@@ -22,7 +22,7 @@ import torch
 from torch.utils.data import Dataset
 
 
-CORPUS_GENERATOR_VERSION = "v3"
+CORPUS_GENERATOR_VERSION = "v4"
 
 WORLD_FACTS = [
     ("The capital of France is", "Paris"),
@@ -177,15 +177,81 @@ FALLBACK_STORIES_VAL = [
     "Inside the cozy library corner, Zara opened a picture book about mountain goats climbing steep rocky ledges. She traced the winding paths with her finger until closing time.",
 ]
 
-NONCE_POOL_TRAIN = [
-    "zorx", "blip", "quaz", "velt", "nuro", "drax", "feln", "kopa",
-    "mira", "tuvik", "selo", "bren", "gavo", "lirp", "yeno", "wisp",
-    "coda", "faro", "jexi", "palo", "rona", "vexo", "zima", "keln",
+# Structured 2-token nonce entities (space-separated root + tag):
+# Because ByteLevel BPE splits on whitespace and cannot merge across spaces, EVERY train AND val
+# entity has the EXACT same 2-token structure, EVERY constituent root & tag is seen hundreds of times
+# in training (0 unseen tokens in val!), while the 2-token entity identities are strictly disjoint!
+NONCE_ROOTS = [
+    "bex", "caz", "dov", "fip", "gom", "hav", "jex", "kiv",
+    "lum", "mep", "nov", "pax", "ruv", "sem", "tav", "zop",
 ]
-NONCE_POOL_VAL = [
-    "krin", "mavo", "teld", "pexa", "sorn", "bula", "dexo", "fima",
-    "glor", "havi", "jolt", "kexo", "luma", "nexo", "orva", "quon",
+NONCE_TAGS = [
+    "ar", "el", "in", "or", "um", "an", "et", "il",
+    "on", "us", "al", "en", "ir", "ot", "ul", "as",
 ]
+
+
+def _build_disjoint_nonce_pools() -> Tuple[List[str], List[str]]:
+    """Deterministically partition 256 (root, tag) pairs 80/20 with every root & tag in both splits."""
+    rng = random.Random(2026)
+    train_pool: List[str] = []
+    val_pool: List[str] = []
+    for r in NONCE_ROOTS:
+        tags_shuf = list(NONCE_TAGS)
+        rng.shuffle(tags_shuf)
+        # 13 tags per root in train, 3 tags per root in val -> every root & tag thoroughly trained
+        for t in tags_shuf[:13]:
+            train_pool.append(f"{r} {t}")
+        for t in tags_shuf[13:]:
+            val_pool.append(f"{r} {t}")
+    assert set(train_pool).isdisjoint(set(val_pool))
+    return train_pool, val_pool
+
+
+NONCE_POOL_TRAIN, NONCE_POOL_VAL = _build_disjoint_nonce_pools()
+
+
+def _build_balanced_arithmetic_splits() -> Dict[str, Dict[str, List[Tuple[int, int, int]]]]:
+    """Enumerate canonical operand pairs and split 80/20 stratified by answer value (no mod-5 bias!)."""
+    rng = random.Random(1337)
+    splits: Dict[str, Dict[str, List[Tuple[int, int, int]]]] = {
+        "+": {"train": [], "val": []},
+        "-": {"train": [], "val": []},
+        "*": {"train": [], "val": []},
+    }
+
+    # Build canonical pair buckets grouped by answer so answer distribution is balanced across splits
+    buckets: Dict[Tuple[str, int], List[Tuple[int, int, int]]] = {}
+    for a in range(1, 26):
+        for b in range(a, 21):  # canonical lo <= hi
+            buckets.setdefault(("+", a + b), []).append((a, b, a + b))
+    for a in range(2, 10):
+        for b in range(a, 10):  # canonical lo <= hi
+            buckets.setdefault(("*", a * b), []).append((a, b, a * b))
+    for a in range(1, 26):
+        for b in range(1, min(a, 20) + 1):  # b <= a
+            buckets.setdefault(("-", a - b), []).append((a, b, a - b))
+
+    for (op, _ans), items in sorted(buckets.items()):
+        items_copy = list(items)
+        rng.shuffle(items_copy)
+        # Keep singleton-answer pairs in train so validation never depends on completely unseen answer classes
+        if len(items_copy) <= 1:
+            splits[op]["train"].extend(items_copy)
+        else:
+            n_val = max(1, int(round(len(items_copy) * 0.2)))
+            splits[op]["val"].extend(items_copy[:n_val])
+            splits[op]["train"].extend(items_copy[n_val:])
+
+    # Assert strict canonical-pair disjointness
+    for op in ("+", "-", "*"):
+        tr_keys = {(a, b) for a, b, _ in splits[op]["train"]}
+        va_keys = {(a, b) for a, b, _ in splits[op]["val"]}
+        assert tr_keys.isdisjoint(va_keys), f"Arithmetic canonical overlap for {op}!"
+    return splits
+
+
+_ARITHMETIC_SPLITS = _build_balanced_arithmetic_splits()
 
 
 def generate_tier1_alphabet_examples(rng: random.Random, n: int, split: str) -> List[Tuple[str, str]]:
@@ -209,33 +275,14 @@ def generate_tier1_alphabet_examples(rng: random.Random, n: int, split: str) -> 
 
 
 def generate_tier2_arithmetic_examples(rng: random.Random, n: int, split: str) -> List[Tuple[str, str]]:
-    """Tier 2: Basic arithmetic with commutative-canonicalized disjoint splits between train & val."""
+    """Tier 2: Basic arithmetic sampled from answer-stratified, commutative-canonicalized disjoint splits."""
     out: List[Tuple[str, str]] = []
     for _ in range(n):
         op = rng.choice(["+", "-", "*"])
-        if op == "*":
-            a, b = rng.randint(2, 9), rng.randint(2, 9)
-            lo, hi = min(a, b), max(a, b)
-            while ((lo * 13 + hi) % 5 == 0) != (split == "val"):
-                a, b = rng.randint(2, 9), rng.randint(2, 9)
-                lo, hi = min(a, b), max(a, b)
-            ans = a * b
-        elif op == "+":
-            a, b = rng.randint(1, 25), rng.randint(1, 20)
-            lo, hi = min(a, b), max(a, b)
-            while ((lo * 31 + hi) % 5 == 0) != (split == "val"):
-                a, b = rng.randint(1, 25), rng.randint(1, 20)
-                lo, hi = min(a, b), max(a, b)
-            ans = a + b
-        else:
-            a, b = rng.randint(1, 25), rng.randint(1, 20)
-            if b > a:
-                a, b = b, a
-            while ((a * 7 + b) % 5 == 0) != (split == "val"):
-                a, b = rng.randint(1, 25), rng.randint(1, 20)
-                if b > a:
-                    a, b = b, a
-            ans = a - b
+        a, b, ans = rng.choice(_ARITHMETIC_SPLITS[op][split])
+        # Randomly flip commutative display order within the same split (canonical pair stays strictly isolated)
+        if op in ("+", "*") and rng.random() < 0.5:
+            a, b = b, a
         out.append((f"Math: {a} {op} {b} =", str(ans)))
     return out
 
@@ -339,6 +386,24 @@ def tokenizer_fingerprint(tokenizer) -> str:
     return hashlib.sha256(tokenizer.to_str().encode("utf-8")).hexdigest()[:16]
 
 
+def eval_bundle_fingerprint(bundle: Dict[str, object]) -> str:
+    """Deterministic SHA-256 fingerprint over evaluation & calibration splits + fallback flag."""
+    payload = {
+        "cache_tag": bundle.get("cache_tag"),
+        "is_fallback": bundle.get("is_fallback"),
+        "tokenizer_sha256": bundle.get("tokenizer_sha256"),
+        "val_general_texts": bundle.get("val_general_texts"),
+        "val_domain_drone": bundle.get("val_domain_drone"),
+        "val_domain_culinary": bundle.get("val_domain_culinary"),
+        "val_domain_astronomy": bundle.get("val_domain_astronomy"),
+        "calib_domain_drone": bundle.get("calib_domain_drone"),
+        "calib_domain_other": bundle.get("calib_domain_other"),
+        "probes_val": bundle.get("probes_val"),
+    }
+    encoded = json.dumps(payload, sort_keys=True, allow_nan=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()[:16]
+
+
 class PackedLMDataset(Dataset):
     """Packs tokenized documents into fixed-length causal LM blocks (x, y)."""
 
@@ -395,6 +460,7 @@ def prepare_experiment_corpus(
             tok = Tokenizer.from_file(str(tok_path))
             bundle["tokenizer"] = tok
             bundle["tokenizer_sha256"] = tokenizer_fingerprint(tok)
+            bundle["bundle_sha256"] = eval_bundle_fingerprint(bundle)
             return bundle
 
     rng = random.Random(seed)
@@ -473,9 +539,11 @@ def prepare_experiment_corpus(
         },
     }
 
+    bundle["bundle_sha256"] = eval_bundle_fingerprint(bundle)
+
     if not is_fallback:
         with open(meta_path, "w", encoding="utf-8") as f:
-            json.dump(bundle, f)
+            json.dump(bundle, f, allow_nan=False)
 
     bundle["tokenizer"] = tok
     return bundle

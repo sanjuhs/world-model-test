@@ -10,14 +10,14 @@
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md` |
-| Codex P0/P1/P2 reviews (initial + follow-ups) | Codex (`01a29940-...`) | Done | All 19 initial items + EOS truncation + JSONL trajectories + commutative arithmetic split + doc-level Tuned Lens split + cached teacher-forced Exp 1 scoring fixed |
-| Final `gpt-6.3-astra` max verification | Codex (`01a29940-...`) | Running (async) | Verifying revised source & notebook |
+| `gpt-6.3-astra` max-effort code review | Codex (`01a29940-...`) | Done (all P0/P1/P2 resolved) | Fixed all 6 final P1 findings: matched 2-token nonce logic pools, answer-stratified arithmetic split (`v4`), FP16 `GradScaler` + grad-norm check in Tuned Lens, Qwen multi-EOS & answer-boundary scoring, strict finiteness + `allow_nan=False` JSON, Exp 2 eval bundle snapshot + SHA-256 verification in Exp 3, strict `None`/gap plotting for final-layer drops |
 | Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Done | Full workspace committed & pushed privately |
-| Experiment 1–3 GPU Run | Google Colab (`https://colab.research.google.com`) | **Blocked: Sign-in required** | Browser pane is open at Google Colab; user needs to sign into their Google account so I can upload `positive_nn_colab_experiments.ipynb`, attach an L4/A100/T4 GPU, and run all cells |
+| Existing Cloud Jobs Check | Google Colab + RunPod CLI (`runpodctl`) | Checked (0 active) | `runpodctl` reports 0 running pods (`$0/hr`); Google Colab has 0 active runtimes (`0` compute units spent) |
+| Experiment 1–3 GPU Run | Pending user choice | **Blocked on launch auth** | Option A: Sign in to Google Colab in the open browser pane (`https://colab.research.google.com`). Option B: Explicitly confirm authorization here to launch one paid L4/A100 pod via `runpodctl` (and shut it down upon completion). |
 
-## Exact Blocker & Next Step
-- **Blocker:** Google Colab in the browser pane is currently signed out (`Sign in` button shown). No GPU runtime has been allocated and `0` compute units have been spent yet.
-- **Immediate action once signed in:** Confirm sign-in here and I will resume the open Colab browser tab (`d492abf6-9916-4b40-b092-3ac41554af72`), upload `positive_nn_colab_experiments.ipynb`, select an L4 (or A100/T4) GPU runtime, click **Run all**, and log live outputs, first validation metrics, and checkpoint paths here.
+## Exact Blockers & Guardrails
+- **Google Colab:** Browser pane is open at `https://colab.research.google.com` and requires Google account sign-in before uploading `positive_nn_colab_experiments.ipynb` and attaching a GPU runtime.
+- **RunPod (`runpodctl`):** CLI is installed and authenticated with `0` active pods, but no paid pod has been started pending direct user confirmation in this chat.
 
 ## Metrics & Checkpoints
-*(Pending Colab Google sign-in and GPU execution.)*
+*(Will be populated as soon as the approved GPU run begins.)*

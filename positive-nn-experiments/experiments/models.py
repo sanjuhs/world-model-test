@@ -500,12 +500,30 @@ class ConstrainedEarlyExitTransformer(nn.Module):
             for p in self.parameters():
                 constrained_tensors.append(p.detach().reshape(-1))
 
+        all_params_flat = torch.cat([p.detach().reshape(-1) for p in self.parameters()])
         all_w = torch.cat(constrained_tensors)
         all_h = torch.cat([h.detach().reshape(-1) for h in all_hidden])
         all_a = torch.cat([a.detach().reshape(-1) for a in mlp_acts])
+        all_logits_flat = out["logits"].detach().reshape(-1)
 
-        weights_finite = bool(torch.isfinite(all_w).all().item())
-        acts_finite = bool(torch.isfinite(all_h).all().item() and torch.isfinite(all_a).all().item())
+        # Check finiteness across EVERY parameter (including unconstrained lm_head/attention), acts, and logits!
+        weights_finite = bool(torch.isfinite(all_params_flat).all().item())
+        acts_finite = bool(
+            torch.isfinite(all_h).all().item()
+            and torch.isfinite(all_a).all().item()
+            and torch.isfinite(all_logits_flat).all().item()
+        )
+        nonfinite_param_count = int((~torch.isfinite(all_params_flat)).sum().item())
+        nonfinite_act_count = int(
+            (~torch.isfinite(all_h)).sum().item()
+            + (~torch.isfinite(all_a)).sum().item()
+            + (~torch.isfinite(all_logits_flat)).sum().item()
+        )
+        if not (weights_finite and acts_finite):
+            raise FloatingPointError(
+                f"[{self.cfg.variant}] Non-finite values detected: "
+                f"params={nonfinite_param_count}, acts_or_logits={nonfinite_act_count}"
+            )
 
         # Forward health diagnostics to detect positive averaging collapse
         final_h = all_hidden[-1].detach().float()  # (B, T, d)

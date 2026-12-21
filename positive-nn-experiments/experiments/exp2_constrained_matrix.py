@@ -29,7 +29,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from experiments.datasets import PackedLMDataset, encode_corpus, prepare_experiment_corpus
+from experiments.datasets import NONCE_POOL_VAL, PackedLMDataset, encode_corpus, prepare_experiment_corpus
 from experiments.models import ConstrainedEarlyExitTransformer, ModelConfig, VariantName
 
 
@@ -75,7 +75,13 @@ def evaluate_per_layer_perplexity(
             loss_sums[l_idx] += float(ce_sum.item())
 
     mean_nll = loss_sums / max(1, total_tokens)
-    return [float(math.exp(min(20.0, loss))) for loss in mean_nll]
+    ppls: List[float] = []
+    for l_idx, loss in enumerate(mean_nll):
+        val = float(loss)
+        if not math.isfinite(val):
+            raise FloatingPointError(f"[{model.cfg.variant}] Non-finite validation NLL at layer {l_idx + 1}")
+        ppls.append(float(math.exp(min(20.0, val))))
+    return ppls
 
 
 def _truncate_at_eos(token_ids: List[int], eos_id: int) -> List[int]:
@@ -343,7 +349,10 @@ def train_single_variant(
         scheduler.step()
 
         if step == 1 or step % max(1, steps // 10) == 0 or step == steps:
-            fl_loss = stats["final_layer_loss"] if stats["final_layer_loss"] is not None else stats["last_executed_loss"]
+            # Keep final_layer_loss strictly as depth-L CE (None if depth L did not execute — never substitute shallower CE!)
+            fl_loss = stats["final_layer_loss"]
+            if not math.isfinite(stats["total_loss"]):
+                raise FloatingPointError(f"[{variant}] Non-finite training loss at step {step}")
             history.append({
                 "step": float(step),
                 "total_loss": stats["total_loss"],
@@ -352,10 +361,11 @@ def train_single_variant(
                 "final_layer_loss": fl_loss,
                 "layer1_loss": stats["layer1_loss"],
             })
+            fl_str = f"{fl_loss:.3f}" if fl_loss is not None else "dropped"
             print(
                 f"  [{variant:20s}] step {step:4d}/{steps} | "
                 f"total={stats['total_loss']:.3f} | L1={stats['layer1_loss']:.3f} | "
-                f"L{stats['actual_max_executed_depth']}={fl_loss:.3f}"
+                f"L{cfg.n_layers}={fl_str}"
             )
 
     elapsed = time.time() - t0
@@ -389,10 +399,11 @@ def train_single_variant(
     }
     selectivity = evaluate_neuron_selectivity(model, tokenizer, concept_texts, device)
 
+    n0, n1, n2 = NONCE_POOL_VAL[0], NONCE_POOL_VAL[1], NONCE_POOL_VAL[2]
     gen_prompts = [
         ("alphabet", "Alphabet sequence: A B C D ->"),
         ("fact", "Fact: The capital of France is"),
-        ("logic", "Logic: krin is heavier than mavo. mavo is heavier than teld. Heaviest:"),
+        ("logic", f"Logic: {n0} is heavier than {n1}. {n1} is heavier than {n2}. Heaviest:"),
         ("story", "Once upon a time, a little dog"),
     ]
     prog_gens: Dict[str, Dict[str, str]] = {}
@@ -413,12 +424,28 @@ def train_single_variant(
                 prog_gens[label][f"layer_{ex_l}"] = gen_txt.strip()
 
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    # Persist exact tokenizer used for training alongside checkpoints so Exp 3 works online & offline
+    # Persist exact tokenizer AND evaluation bundle snapshot alongside checkpoints so Exp 3 verifies full parity
     tokenizer.save(str(ckpt_dir / "tokenizer.json"))
+    eval_snapshot = {
+        "cache_tag": bundle["cache_tag"],
+        "is_fallback": bundle["is_fallback"],
+        "tokenizer_sha256": bundle["tokenizer_sha256"],
+        "bundle_sha256": bundle["bundle_sha256"],
+        "val_general_texts": bundle["val_general_texts"],
+        "val_domain_drone": bundle["val_domain_drone"],
+        "val_domain_culinary": bundle["val_domain_culinary"],
+        "val_domain_astronomy": bundle["val_domain_astronomy"],
+        "calib_domain_drone": bundle["calib_domain_drone"],
+        "calib_domain_other": bundle["calib_domain_other"],
+        "probes_val": bundle["probes_val"],
+    }
+    with open(ckpt_dir / "eval_bundle_snapshot.json", "w", encoding="utf-8") as f:
+        json.dump(eval_snapshot, f, allow_nan=False)
     torch.save(
         {
             "config": cfg.to_dict(),
             "tokenizer_sha256": bundle["tokenizer_sha256"],
+            "bundle_sha256": bundle["bundle_sha256"],
             "cache_tag": bundle["cache_tag"],
             "is_fallback": bundle["is_fallback"],
             "state_dict": model.state_dict(),
@@ -457,7 +484,10 @@ def plot_exp2_results(exp2_results: Dict[str, object], out_dir: Path) -> None:
         d = variants_data[v]
         lbl = f"{v} ({d['param_count']/1e6:.2f}M)"
         steps = [h["step"] for h in d["history"]]
-        losses = [h["final_layer_loss"] for h in d["history"]]
+        losses = [
+            float(h["final_layer_loss"]) if h["final_layer_loss"] is not None else float("nan")
+            for h in d["history"]
+        ]
         axes[0].plot(steps, losses, marker="o", label=lbl, color=colors[v], linewidth=2)
         axes[1].plot(layers_x, d["per_layer_val_ppl"], marker="o", label=lbl, color=colors[v], linewidth=2)
         axes[2].plot(
@@ -589,12 +619,13 @@ def run_experiment_2(
             "seed": seed,
             "is_fallback": bundle["is_fallback"],
             "tokenizer_sha256": bundle["tokenizer_sha256"],
+            "bundle_sha256": bundle["bundle_sha256"],
         },
         "variants": variants_out,
     }
 
     with open(out_path / "exp2_matrix_results.json", "w", encoding="utf-8") as f:
-        json.dump(exp2_results, f, indent=2)
+        json.dump(exp2_results, f, indent=2, allow_nan=False)
 
     plot_exp2_results(exp2_results, out_path)
     print(f"\n[Exp 2] Complete! Saved checkpoints, metrics & plots to {out_path}")

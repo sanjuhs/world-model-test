@@ -22,7 +22,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from experiments.datasets import prepare_experiment_corpus
+from experiments.datasets import eval_bundle_fingerprint, prepare_experiment_corpus, tokenizer_fingerprint
 from experiments.exp2_constrained_matrix import VARIANTS, evaluate_probes_by_layer
 from experiments.models import ConstrainedEarlyExitTransformer, ModelConfig
 
@@ -54,6 +54,8 @@ def compute_texts_nll(
             ablation_masks=ablation_masks,
         )["logits"]
         nll = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y.reshape(-1), reduction="sum")
+        if not torch.isfinite(nll):
+            raise FloatingPointError(f"[{model.cfg.variant}] Non-finite NLL during Exp 3 evaluation")
         total_nll += float(nll.item())
         total_tokens += y.numel()
 
@@ -265,22 +267,30 @@ def run_experiment_3(
         max_stories = cfg2.get("max_stories", max_stories)
         seed = cfg2.get("seed", seed)
 
-    bundle = prepare_experiment_corpus(
-        cache_dir=cache_dir,
-        vocab_size=vocab_size,
-        max_stories=max_stories,
-        seed=seed,
-    )
+    # Prefer the exact Exp 2 evaluation bundle snapshot + saved tokenizer to prevent online/offline drift
+    snapshot_path = ckpt_dir / "eval_bundle_snapshot.json"
     saved_tok_path = ckpt_dir / "tokenizer.json"
-    if saved_tok_path.exists():
+    if snapshot_path.exists() and saved_tok_path.exists():
         from tokenizers import Tokenizer
-        from experiments.datasets import tokenizer_fingerprint
 
+        bundle = json.loads(snapshot_path.read_text(encoding="utf-8"))
         tokenizer = Tokenizer.from_file(str(saved_tok_path))
         active_tok_sha = tokenizer_fingerprint(tokenizer)
+        recomputed_bundle_sha = eval_bundle_fingerprint(bundle)
+        if recomputed_bundle_sha != bundle.get("bundle_sha256"):
+            raise ValueError(
+                f"Eval snapshot integrity check failed: {recomputed_bundle_sha} != {bundle.get('bundle_sha256')}"
+            )
     else:
+        bundle = prepare_experiment_corpus(
+            cache_dir=cache_dir,
+            vocab_size=vocab_size,
+            max_stories=max_stories,
+            seed=seed,
+        )
         tokenizer = bundle["tokenizer"]
         active_tok_sha = bundle["tokenizer_sha256"]
+        recomputed_bundle_sha = bundle["bundle_sha256"]
     control_val = bundle["val_domain_culinary"] + bundle["val_domain_astronomy"]
 
     ablation_fracs = [0.0, 0.01, 0.02, 0.05, 0.10, 0.20]
@@ -296,6 +306,19 @@ def run_experiment_3(
         if ckpt_tok_sha is not None and ckpt_tok_sha != active_tok_sha:
             raise ValueError(
                 f"Tokenizer mismatch for {variant}: checkpoint={ckpt_tok_sha} vs active={active_tok_sha}"
+            )
+        ckpt_bundle_sha = ckpt.get("bundle_sha256")
+        if ckpt_bundle_sha is not None and ckpt_bundle_sha != recomputed_bundle_sha:
+            raise ValueError(
+                f"Eval corpus mismatch for {variant}: checkpoint={ckpt_bundle_sha} vs active={recomputed_bundle_sha}"
+            )
+        if ckpt.get("cache_tag") is not None and ckpt.get("cache_tag") != bundle.get("cache_tag"):
+            raise ValueError(
+                f"Cache tag mismatch for {variant}: checkpoint={ckpt.get('cache_tag')} vs active={bundle.get('cache_tag')}"
+            )
+        if ckpt.get("is_fallback") is not None and bool(ckpt.get("is_fallback")) != bool(bundle.get("is_fallback")):
+            raise ValueError(
+                f"Fallback-status mismatch for {variant}: checkpoint={ckpt.get('is_fallback')} vs active={bundle.get('is_fallback')}"
             )
 
         cfg = ModelConfig(**ckpt["config"])
@@ -379,9 +402,15 @@ def run_experiment_3(
             "depth_gating": depth_rows,
         }
 
-    exp3_results = {"variants": variants_out}
+    exp3_results = {
+        "cache_tag": bundle.get("cache_tag"),
+        "is_fallback": bundle.get("is_fallback"),
+        "bundle_sha256": recomputed_bundle_sha,
+        "tokenizer_sha256": active_tok_sha,
+        "variants": variants_out,
+    }
     with open(out_path / "exp3_gating_results.json", "w", encoding="utf-8") as f:
-        json.dump(exp3_results, f, indent=2)
+        json.dump(exp3_results, f, indent=2, allow_nan=False)
 
     plot_exp3_results(exp3_results, out_path)
     report = write_summary_report(out_path)

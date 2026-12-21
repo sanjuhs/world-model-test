@@ -202,26 +202,56 @@ def _normalize_answer_str(text: str) -> str:
     return (m.group(1) if m else cleaned).lower()
 
 
+def _get_eos_token_ids(model, tokenizer) -> set[int]:
+    """Collect all EOS token IDs (e.g., Qwen2.5 uses both <|im_end|> and <|endoftext|>)."""
+    eos_ids: set[int] = set()
+    if tokenizer.eos_token_id is not None:
+        eos_ids.add(int(tokenizer.eos_token_id))
+    gen_cfg = getattr(model, "generation_config", None)
+    if gen_cfg is not None and getattr(gen_cfg, "eos_token_id", None) is not None:
+        raw = gen_cfg.eos_token_id
+        if isinstance(raw, (list, tuple, set)):
+            eos_ids.update(int(x) for x in raw)
+        else:
+            eos_ids.add(int(raw))
+    return eos_ids
+
+
+def _build_boundary_token_mask(tokenizer, vocab_size: int, eos_ids: set[int]) -> torch.Tensor:
+    """Boolean mask over vocabulary identifying valid answer-boundary tokens (EOS, whitespace, punctuation)."""
+    mask = torch.zeros(vocab_size, dtype=torch.bool)
+    for eid in eos_ids:
+        if 0 <= eid < vocab_size:
+            mask[eid] = True
+    # Common boundary tokens (space, period, comma, newline, semicolon, colon, exclamation, question, closing paren)
+    for boundary_str in (" ", ".", ",", "\n", ";", ":", "!", "?", ")", '"', "'", " .", " ,"):
+        for tid in tokenizer.encode(boundary_str, add_special_tokens=False):
+            if 0 <= tid < vocab_size:
+                mask[tid] = True
+    return mask
+
+
 def _candidate_token_seqs(tokenizer, candidates: List[str]) -> List[List[int]]:
-    """Build complete non-whitespace token ID sequences for every valid answer string."""
+    """Build non-overlapping complete token sequences for valid answer strings."""
     seqs: List[List[int]] = []
     seen = set()
     for cand in candidates:
         for variant in (f" {cand}", cand):
             ids = tokenizer.encode(variant, add_special_tokens=False)
-            # Filter out bare whitespace prefixes that would reward predicting only a space
-            if ids and tokenizer.decode([ids[0]]).strip() != "":
+            if not ids:
+                continue
+            if tokenizer.decode([ids[0]]).strip() != "" or len(ids) >= 2:
                 key = tuple(ids)
                 if key not in seen:
                     seen.add(key)
                     seqs.append(ids)
-            elif len(ids) >= 2:
-                # If tokenizer emits separate space token then answer token(s), keep the full sequence
-                key = tuple(ids)
-                if key not in seen:
-                    seen.add(key)
-                    seqs.append(ids)
-    return seqs
+    # Remove any candidate that is a strict prefix of another candidate to prevent overlapping probability mass
+    non_overlapping: List[List[int]] = []
+    for s in seqs:
+        is_prefix = any(other != s and len(other) > len(s) and other[: len(s)] == s for other in seqs)
+        if not is_prefix:
+            non_overlapping.append(s)
+    return non_overlapping or seqs
 
 
 def train_tuned_lens(
@@ -314,25 +344,56 @@ def train_tuned_lens(
     )
     batch_size = min(32 if vram_gb < 20.0 else 64, n_train)
 
+    # GradScaler prevents FP16 gradient underflow on T4 when backpropagating through frozen FP16 lm_head/norm!
+    use_fp16_scaler = (device.type == "cuda" and model_dtype == torch.float16)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_fp16_scaler)
+    nonzero_grad_step1 = 0
+    step1_mean_grad_norm = 0.0
+
     tuned_lens.train()
-    for _ in range(steps):
+    for step_idx in range(steps):
         perm = torch.randperm(n_train)[:batch_size]
         p_target = train_probs[perm].to(device)
         optimizer.zero_grad()
 
-        # Crucial T4 OOM fix: backprop one layer at a time so only ONE (B, V) graph exists in VRAM!
+        # Per-layer backward (independent translators -> no /n_inter shrinkage, only 1 (B,V) graph in VRAM!)
         for l_idx in range(n_inter):
             h_in = train_h[l_idx][perm].to(device)
             h_trans = tuned_lens(h_in, l_idx).to(model_dtype)
             logits_l = _project_intermediate(h_trans, final_norm, lm_head).float()
+            if not torch.isfinite(logits_l).all():
+                raise FloatingPointError(f"Non-finite Tuned Lens logits at step {step_idx}, layer {l_idx}")
             log_p_l = F.log_softmax(logits_l, dim=-1)
             kl = F.kl_div(log_p_l, p_target, reduction="batchmean")
-            (kl / n_inter).backward()
+            if not torch.isfinite(kl):
+                raise FloatingPointError(f"Non-finite Tuned Lens KL at step {step_idx}, layer {l_idx}")
+            scaler.scale(kl).backward()
             del h_in, h_trans, logits_l, log_p_l, kl
 
-        optimizer.step()
+        if step_idx == 0:
+            scaler.unscale_(optimizer)
+            norms = []
+            for l_idx in range(n_inter):
+                layer_norm_sq = sum(
+                    float(p.grad.detach().float().pow(2).sum().item())
+                    for p in tuned_lens.translators[l_idx].parameters()
+                    if p.grad is not None and torch.isfinite(p.grad).all()
+                )
+                gn = float(np.sqrt(layer_norm_sq))
+                norms.append(gn)
+                if gn > 0.0:
+                    nonzero_grad_step1 += 1
+            step1_mean_grad_norm = float(np.mean(norms)) if norms else 0.0
+            if nonzero_grad_step1 == 0:
+                raise RuntimeError(
+                    f"Tuned Lens gradient underflow detected (0/{n_inter} translators received nonzero grad; "
+                    f"dtype={model_dtype}, scaler={use_fp16_scaler})."
+                )
 
-    # Evaluate held-out KL before vs. after Tuned Lens (raw vs. tuned)
+        scaler.step(optimizer)
+        scaler.update()
+
+    # Evaluate held-out KL before vs. after Tuned Lens (disjoint documents)
     tuned_lens.eval()
     raw_val_kls, tuned_val_kls = [], []
     with torch.no_grad():
@@ -345,18 +406,26 @@ def train_tuned_lens(
                 _project_intermediate(tuned_lens(h_v, l_idx).to(model_dtype), final_norm, lm_head).float(),
                 dim=-1,
             )
-            raw_val_kls.append(float(F.kl_div(raw_lp, p_val, reduction="batchmean").item()))
-            tuned_val_kls.append(float(F.kl_div(tuned_lp, p_val, reduction="batchmean").item()))
+            rk = float(F.kl_div(raw_lp, p_val, reduction="batchmean").item())
+            tk = float(F.kl_div(tuned_lp, p_val, reduction="batchmean").item())
+            assert np.isfinite(rk) and np.isfinite(tk), f"Non-finite held-out KL at layer {l_idx}"
+            raw_val_kls.append(rk)
+            tuned_val_kls.append(tk)
 
     calib_stats = {
         "n_train_tokens": float(n_train),
         "n_val_tokens": float(n_val),
+        "use_fp16_grad_scaler": bool(use_fp16_scaler),
+        "step1_nonzero_grad_translators": int(nonzero_grad_step1),
+        "step1_total_translators": int(n_inter),
+        "step1_mean_grad_norm": step1_mean_grad_norm,
         "mean_raw_val_kl": float(np.mean(raw_val_kls)),
         "mean_tuned_val_kl": float(np.mean(tuned_val_kls)),
     }
     print(
-        f"[Exp 1] Tuned Lens held-out KL: raw={calib_stats['mean_raw_val_kl']:.3f} -> "
-        f"tuned={calib_stats['mean_tuned_val_kl']:.3f}"
+        f"[Exp 1] Tuned Lens step-1 nonzero grads: {nonzero_grad_step1}/{n_inter} "
+        f"(mean_norm={step1_mean_grad_norm:.4f}) | held-out KL: "
+        f"raw={calib_stats['mean_raw_val_kl']:.3f} -> tuned={calib_stats['mean_tuned_val_kl']:.3f}"
     )
     return tuned_lens, calib_stats
 
@@ -367,7 +436,7 @@ def _score_complete_answer_at_layer(
     tokenizer,
     prompt_ids: torch.Tensor,
     cand_seqs: List[List[int]],
-    cand_teacher_outs: List[Optional[object]],
+    cand_teacher_outs: List[object],
     layer_idx: int,
     n_layers: int,
     final_norm: nn.Module,
@@ -375,39 +444,62 @@ def _score_complete_answer_at_layer(
     tuned_lens: Optional[TunedLens],
     model_dtype: torch.dtype,
     cached_prompt_logits: torch.Tensor,
+    eos_ids: set[int],
+    boundary_mask: torch.Tensor,
 ) -> Tuple[float, int, str]:
-    """Compute complete multi-token answer probability (reusing precomputed teacher-forced passes)
-    and exact full-answer greedy match at `layer_idx`.
+    """Compute boundary-terminated complete answer probability P(seq, boundary | prompt)
+    and exact full-answer greedy match (stopping strictly before any Qwen EOS ID).
     """
+    if not torch.isfinite(cached_prompt_logits).all():
+        raise FloatingPointError(f"Non-finite prompt logits at layer {layer_idx}")
+
     total_seq_prob = 0.0
     max_cand_len = max(len(s) for s in cand_seqs)
     p_len = prompt_ids.size(1)
 
     for seq, tf_out in zip(cand_seqs, cand_teacher_outs):
-        if len(seq) == 1:
-            probs0 = F.softmax(cached_prompt_logits, dim=-1)
-            total_seq_prob += float(probs0[seq[0]].item())
-        else:
-            log_prob_sum = 0.0
-            for t_off, tok_id in enumerate(seq):
-                pos = p_len - 1 + t_off
-                if layer_idx == n_layers - 1:
-                    l_vec = tf_out.logits[0, pos].float()
-                else:
-                    h_pos = tf_out.hidden_states[layer_idx + 1][0, pos]
-                    if tuned_lens is not None:
-                        h_pos = tuned_lens(h_pos.float().unsqueeze(0), layer_idx).to(model_dtype)[0]
-                    l_vec = _project_intermediate(h_pos.unsqueeze(0), final_norm, lm_head)[0].float()
-                log_prob_sum += float(F.log_softmax(l_vec, dim=-1)[tok_id].item())
-            total_seq_prob += float(np.exp(log_prob_sum))
+        log_prob_sum = 0.0
+        for t_off, tok_id in enumerate(seq):
+            pos = p_len - 1 + t_off
+            if t_off == 0:
+                l_vec = cached_prompt_logits
+            elif layer_idx == n_layers - 1:
+                l_vec = tf_out.logits[0, pos].float()
+            else:
+                h_pos = tf_out.hidden_states[layer_idx + 1][0, pos]
+                if tuned_lens is not None:
+                    h_pos = tuned_lens(h_pos.float().unsqueeze(0), layer_idx).to(model_dtype)[0]
+                l_vec = _project_intermediate(h_pos.unsqueeze(0), final_norm, lm_head)[0].float()
+            if not torch.isfinite(l_vec).all():
+                raise FloatingPointError(f"Non-finite candidate logits at layer {layer_idx}")
+            log_prob_sum += float(F.log_softmax(l_vec, dim=-1)[tok_id].item())
 
+        # Multiply by P(boundary_token | prompt + seq) so prefix continuations like "123" do NOT count for "12"!
+        b_pos = p_len - 1 + len(seq)
+        if layer_idx == n_layers - 1:
+            b_vec = tf_out.logits[0, b_pos].float()
+        else:
+            h_b = tf_out.hidden_states[layer_idx + 1][0, b_pos]
+            if tuned_lens is not None:
+                h_b = tuned_lens(h_b.float().unsqueeze(0), layer_idx).to(model_dtype)[0]
+            b_vec = _project_intermediate(h_b.unsqueeze(0), final_norm, lm_head)[0].float()
+        b_probs = F.softmax(b_vec, dim=-1)
+        p_boundary = float(b_probs[boundary_mask.to(b_probs.device)].sum().item())
+        seq_prob = float(np.exp(log_prob_sum)) * p_boundary
+        if not np.isfinite(seq_prob):
+            raise FloatingPointError(f"Non-finite complete answer prob at layer {layer_idx}")
+        total_seq_prob += seq_prob
+
+    # Greedy completion stopping strictly BEFORE any EOS token (so "<|im_end|>12" yields "" -> 0!)
     first_tok = int(torch.argmax(cached_prompt_logits).item())
-    gen_ids = [first_tok]
-    if max_cand_len > 1 or tokenizer.decode([first_tok]).strip() == "":
+    gen_ids: List[int] = []
+    if first_tok not in eos_ids:
+        gen_ids.append(first_tok)
         cur = torch.cat(
             [prompt_ids, torch.tensor([[first_tok]], dtype=torch.long, device=prompt_ids.device)],
             dim=1,
         )
+        # Always generate at least 1 trailing token after candidate length to verify boundary (e.g. "12" vs "123")
         for _ in range(max_cand_len):
             out = model(input_ids=cur, output_hidden_states=True, use_cache=False)
             if layer_idx == n_layers - 1:
@@ -418,13 +510,15 @@ def _score_complete_answer_at_layer(
                     h_last = tuned_lens(h_last.float().unsqueeze(0), layer_idx).to(model_dtype)[0]
                 l_vec = _project_intermediate(h_last.unsqueeze(0), final_norm, lm_head)[0].float()
             nxt = int(torch.argmax(l_vec).item())
+            if nxt in eos_ids:
+                break
             gen_ids.append(nxt)
             cur = torch.cat([cur, torch.tensor([[nxt]], dtype=torch.long, device=prompt_ids.device)], dim=1)
 
-    decoded = tokenizer.decode(gen_ids, skip_special_tokens=True)
+    decoded = tokenizer.decode(gen_ids, skip_special_tokens=False) if gen_ids else ""
     pred_norm = _normalize_answer_str(decoded)
-    cand_norms = {_normalize_answer_str(tokenizer.decode(s, skip_special_tokens=True)) for s in cand_seqs}
-    exact_match = int(pred_norm in cand_norms)
+    cand_norms = {_normalize_answer_str(tokenizer.decode(s, skip_special_tokens=False)) for s in cand_seqs}
+    exact_match = int(bool(pred_norm) and pred_norm in cand_norms)
     return min(1.0, total_seq_prob), exact_match, decoded.strip()
 
 
@@ -435,10 +529,13 @@ def evaluate_lenses_by_tier(
     tuned_lens: TunedLens,
     device: torch.device,
 ) -> Dict[str, object]:
-    """Compute Logit Lens & Tuned Lens complete-answer probability, exact match, and KL by layer."""
+    """Compute Logit Lens & Tuned Lens boundary-terminated answer probability, exact match, and KL."""
     layers, final_norm, lm_head = _get_transformer_backbone(model)
     n_layers = len(layers)
     model_dtype = next(model.parameters()).dtype
+    eos_ids = _get_eos_token_ids(model, tokenizer)
+    vocab_size = lm_head.weight.size(0)
+    boundary_mask = _build_boundary_token_mask(tokenizer, vocab_size, eos_ids)
 
     results: Dict[str, Dict[str, List[float]]] = {}
     sample_trajectories: Dict[str, Dict[str, object]] = {}
@@ -458,19 +555,18 @@ def evaluate_lenses_by_tier(
             prompt_ids = enc["input_ids"]
             out = model(**enc, output_hidden_states=True, use_cache=False)
 
-            # Precompute teacher-forced forward passes ONCE per multi-token candidate (72x speedup)
-            cand_teacher_outs: List[Optional[object]] = []
+            # Precompute teacher-forced forward passes ONCE per candidate (including final token for boundary prob!)
+            cand_teacher_outs: List[object] = []
             for seq in cand_seqs:
-                if len(seq) == 1:
-                    cand_teacher_outs.append(None)
-                else:
-                    full_ids = torch.cat(
-                        [prompt_ids, torch.tensor([seq[:-1]], dtype=torch.long, device=device)],
-                        dim=1,
-                    )
-                    cand_teacher_outs.append(model(input_ids=full_ids, output_hidden_states=True, use_cache=False))
+                full_ids = torch.cat(
+                    [prompt_ids, torch.tensor([seq], dtype=torch.long, device=device)],
+                    dim=1,
+                )
+                cand_teacher_outs.append(model(input_ids=full_ids, output_hidden_states=True, use_cache=False))
 
             final_logits = out.logits[0, -1].float()
+            if not torch.isfinite(final_logits).all():
+                raise FloatingPointError(f"Non-finite final logits on prompt: {prompt}")
             p_final = F.softmax(final_logits, dim=-1)
 
             traj_raw: List[str] = []
@@ -488,6 +584,8 @@ def evaluate_lenses_by_tier(
 
                 kl_r = float(F.kl_div(F.log_softmax(logits_raw, dim=-1), p_final, reduction="sum").item())
                 kl_t = float(F.kl_div(F.log_softmax(logits_t, dim=-1), p_final, reduction="sum").item())
+                if not (np.isfinite(kl_r) and np.isfinite(kl_t)):
+                    raise FloatingPointError(f"Non-finite KL at layer {l_idx} on prompt: {prompt}")
                 raw_kl[l_idx] += kl_r
                 tuned_kl[l_idx] += kl_t
                 if l_idx == n_layers - 1:
@@ -495,11 +593,11 @@ def evaluate_lenses_by_tier(
 
                 p_r, em_r, dec_r = _score_complete_answer_at_layer(
                     model, tokenizer, prompt_ids, cand_seqs, cand_teacher_outs, l_idx, n_layers,
-                    final_norm, lm_head, None, model_dtype, logits_raw,
+                    final_norm, lm_head, None, model_dtype, logits_raw, eos_ids, boundary_mask,
                 )
                 p_t, em_t, dec_t = _score_complete_answer_at_layer(
                     model, tokenizer, prompt_ids, cand_seqs, cand_teacher_outs, l_idx, n_layers,
-                    final_norm, lm_head, tuned_lens, model_dtype, logits_t,
+                    final_norm, lm_head, tuned_lens, model_dtype, logits_t, eos_ids, boundary_mask,
                 )
                 raw_prob[l_idx] += p_r
                 raw_em[l_idx] += float(em_r)
@@ -564,11 +662,13 @@ def simulated_early_exit_generation(
         n_layers,
     ]))
 
+    eos_ids = _get_eos_token_ids(model, tokenizer)
     generations: Dict[str, Dict[str, str]] = {}
     for label, prompt in SIMULATED_EARLY_EXIT_PROMPTS:
         generations[label] = {"prompt": prompt}
         for depth in exit_depths:
             ids = tokenizer(prompt, return_tensors="pt")["input_ids"].to(device)
+            gen_new: List[int] = []
             for _ in range(max_new_tokens):
                 out = model(input_ids=ids, output_hidden_states=True, use_cache=False)
                 if depth == n_layers:
@@ -577,11 +677,12 @@ def simulated_early_exit_generation(
                     h_d = out.hidden_states[depth][0, -1]
                     h_t = tuned_lens(h_d.float().unsqueeze(0), depth - 1).to(model_dtype)
                     next_logits = _project_intermediate(h_t, final_norm, lm_head)[0]
-                next_tok = torch.argmax(next_logits).view(1, 1)
-                ids = torch.cat([ids, next_tok], dim=1)
-                if next_tok.item() == tokenizer.eos_token_id:
+                next_tok_id = int(torch.argmax(next_logits).item())
+                if next_tok_id in eos_ids:
                     break
-            completion = tokenizer.decode(ids[0], skip_special_tokens=True)[len(prompt) :]
+                gen_new.append(next_tok_id)
+                ids = torch.cat([ids, torch.tensor([[next_tok_id]], dtype=torch.long, device=device)], dim=1)
+            completion = tokenizer.decode(gen_new, skip_special_tokens=True)
             generations[label][f"sim_exit_layer_{depth}"] = completion.strip()
 
     return {
@@ -844,7 +945,7 @@ def run_experiment_1(
     }
 
     with open(out_path / "exp1_real_llm_results.json", "w", encoding="utf-8") as f:
-        json.dump(exp1_results, f, indent=2)
+        json.dump(exp1_results, f, indent=2, allow_nan=False)
 
     plot_exp1_results(exp1_results, out_path)
 
