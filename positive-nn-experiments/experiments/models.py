@@ -504,9 +504,10 @@ class ConstrainedEarlyExitTransformer(nn.Module):
         all_w = torch.cat(constrained_tensors)
         all_h = torch.cat([h.detach().reshape(-1) for h in all_hidden])
         all_a = torch.cat([a.detach().reshape(-1) for a in mlp_acts])
-        all_logits_flat = out["logits"].detach().reshape(-1)
+        all_exit_logits: List[torch.Tensor] = out["all_logits"]  # type: ignore[assignment]
+        all_logits_flat = torch.cat([lg.detach().reshape(-1) for lg in all_exit_logits])
 
-        # Check finiteness across EVERY parameter (including unconstrained lm_head/attention), acts, and logits!
+        # Check finiteness across EVERY parameter, EVERY exit's logits, residual states, and MLP acts!
         weights_finite = bool(torch.isfinite(all_params_flat).all().item())
         acts_finite = bool(
             torch.isfinite(all_h).all().item()
@@ -624,6 +625,8 @@ class ConstrainedEarlyExitTransformer(nn.Module):
                 ablation_masks=ablation_masks,
             )["logits"]
             next_logits = logits[:, -1, :]
+            if not torch.isfinite(next_logits).all():
+                raise FloatingPointError(f"[{self.cfg.variant}] Non-finite logits during generate(exit_layer={exit_layer})")
             if temperature <= 0.0:
                 next_tok = torch.argmax(next_logits, dim=-1, keepdim=True)
             else:

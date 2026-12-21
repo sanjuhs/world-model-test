@@ -143,6 +143,10 @@ def evaluate_probes_by_layer(
             )
             total += 1
 
+        # Also track per-operation accuracy for tier2_arithmetic (equal-operation macro avg alongside micro)
+        op_correct: Dict[str, np.ndarray] = {}
+        op_totals: Dict[str, int] = {}
+
         for seq_len, items in buckets.items():
             x = torch.tensor([it[2] for it in items], dtype=torch.long, device=device)
             targets_first = [it[3] for it in items]
@@ -154,6 +158,8 @@ def evaluate_probes_by_layer(
 
             out = model(x, return_all_exits=True, apply_layer_dropout=False)
             for l_idx, logits in enumerate(out["all_logits"]):
+                if not torch.isfinite(logits).all():
+                    raise FloatingPointError(f"[{model.cfg.variant}] Non-finite probe logits at layer {l_idx + 1}")
                 preds_first = torch.argmax(logits[:, -1, :], dim=-1).tolist()
                 for pf, tf in zip(preds_first, targets_first):
                     if pf == tf:
@@ -175,6 +181,16 @@ def evaluate_probes_by_layer(
                     per_item_correct[i_row].append(is_ok)
                     if is_ok:
                         exact_match_correct[l_idx] += 1.0
+                    if tier_name == "tier2_arithmetic":
+                        prompt_str = items[i_row][1]
+                        op_key = "+" if " + " in prompt_str else ("-" if " - " in prompt_str else "*")
+                        if op_key not in op_correct:
+                            op_correct[op_key] = np.zeros(n_layers, dtype=np.float64)
+                            op_totals[op_key] = 0
+                        if l_idx == 0:
+                            op_totals[op_key] += 1
+                        if is_ok:
+                            op_correct[op_key][l_idx] += 1.0
 
             if predictions_jsonl_path is not None:
                 for i_row, it in enumerate(items):
@@ -189,10 +205,19 @@ def evaluate_probes_by_layer(
                         "correct": per_item_correct[i_row],
                     })
 
-        tier_metrics[tier_name] = {
+        entry: Dict[str, object] = {
             "exact_match_acc": (exact_match_correct / max(1, total)).tolist(),
+            "micro_exact_match_acc": (exact_match_correct / max(1, total)).tolist(),
             "first_token_acc": (first_tok_correct / max(1, total)).tolist(),
+            "n_samples": int(total),
         }
+        if tier_name == "tier2_arithmetic" and op_correct:
+            per_op = {op: (op_correct[op] / max(1, op_totals[op])).tolist() for op in sorted(op_correct.keys())}
+            macro = np.mean([np.array(v) for v in per_op.values()], axis=0).tolist()
+            entry["per_op_exact_match_acc"] = per_op
+            entry["per_op_counts"] = {op: int(op_totals[op]) for op in sorted(op_totals.keys())}
+            entry["macro_op_exact_match_acc"] = macro
+        tier_metrics[tier_name] = entry
 
     if predictions_jsonl_path is not None:
         predictions_jsonl_path.parent.mkdir(parents=True, exist_ok=True)
@@ -342,8 +367,11 @@ def train_single_variant(
         x, y = x.to(device), y.to(device)
         optimizer.zero_grad()
         loss, stats = model.compute_layerskip_loss(x, y, apply_layer_dropout=True)
+        # Guard BEFORE backward & step so non-finite losses/grads never corrupt model parameters!
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"[{variant}] Non-finite training loss before backward at step {step}")
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         model.enforce_constraints()
         scheduler.step()
