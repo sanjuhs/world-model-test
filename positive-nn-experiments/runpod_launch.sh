@@ -51,8 +51,8 @@ echo "[runpod] Checking existing pods via GraphQL ('runpodctl get pod')..."
 EXISTING_PODS="$(runpodctl get pod 2>&1 || true)"
 echo "$EXISTING_PODS"
 
-# Guard against duplicate active pods unless user clears them first
-ACTIVE_COUNT="$(echo "$EXISTING_PODS" | awk 'NR>1 && NF>0 && $1 !~ /^warning:/' | wc -l | tr -d ' ')"
+# Guard against duplicate active pods unless user clears them first (ignore deprecation banner & header row)
+ACTIVE_COUNT="$(echo "$EXISTING_PODS" | awk 'NF>0 && $1 != "ID" && $1 !~ /^warning:/' | wc -l | tr -d ' ')"
 if [[ "$ACTIVE_COUNT" -gt 0 ]]; then
   echo "ERROR: Found $ACTIVE_COUNT existing RunPod pod(s). Stop/remove idle pods first to avoid duplicate billing." >&2
   exit 1
