@@ -94,10 +94,12 @@ def _truncate_at_eos(token_ids: List[int], eos_id: int) -> List[int]:
 
 
 def _extract_bounded_answer(decoded_continuation: str) -> str:
-    """Extract the answer segment up to the first sentence/newline boundary ('.' or '<eos>')."""
+    """Extract the answer segment up to the first sentence/newline boundary, preserving decimal/comma/fraction
+    continuations (so '12.5', '12,000', and '12/5' are NOT truncated to '12', while '12.' becomes '12').
+    """
     text = decoded_continuation.split("<eos>")[0].split("\n")[0].strip()
-    if "." in text:
-        text = text.split(".", 1)[0].strip()
+    # Split ONLY on a period NOT immediately followed by a digit (sentence end vs. decimal point!)
+    text = re.split(r"\.(?!\d)", text, maxsplit=1)[0].strip()
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -547,9 +549,11 @@ def plot_exp2_results(exp2_results: Dict[str, object], out_dir: Path) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), sharey=True)
     for ax, t_key in zip(axes.flat, tier_keys):
         for v in VARIANTS:
-            accs = variants_data[v]["tier_metrics_by_layer"][t_key]["exact_match_acc"]
+            tm = variants_data[v]["tier_metrics_by_layer"][t_key]
+            accs = tm.get("macro_op_exact_match_acc", tm["exact_match_acc"])
             ax.plot(layers_x, accs, marker="o", label=v, color=colors[v], linewidth=2)
-        ax.set_title(f"{t_key.replace('_', ' ').title()} (Full-Answer Exact Match)")
+        subtitle = "Equal-Op Macro Exact Match" if t_key == "tier2_arithmetic" else "Full-Answer Exact Match"
+        ax.set_title(f"{t_key.replace('_', ' ').title()} ({subtitle})")
         ax.set_xlabel("Exit Layer")
         ax.set_ylabel("Exact Match Accuracy")
         ax.set_ylim(-0.03, 1.05)

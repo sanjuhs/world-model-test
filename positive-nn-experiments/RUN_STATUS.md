@@ -10,17 +10,15 @@
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md` |
-| Codex P0/P1/P2 reviews (`v1`–`v5`) | Codex (`01a29940-...`) | Done + v4/v5 max pass running | Resolved all arithmetic stratification (`v5`, full 1..25 & 2..12 Cartesian product, >=12 unique val pairs per op, no val resampling), matched 2-token nonce logic pools, FP16 `GradScaler` + per-translator overflow/underflow verification, Qwen multi-EOS/boundary scoring, strict finiteness & Exp 3 eval snapshot parity |
-| Standalone CLI & RunPod launch script | `run_all.py`, `runpod_launch.sh` | Done & dry-run tested | Uses verified GraphQL `runpodctl` commands (`get pod` / `create pod` / `stop pod` / `remove pod`), enforces 0-duplicate guard, auto-terminates pod on exit/failure via `trap` |
-| Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Done | Full workspace committed & pushed privately |
-| Active Cloud Compute Check | RunPod + Google Colab | **0 active (`$0/hr`)** | `runpodctl doctor` healthy (`sanjuhs123@gmail.com`), `runpodctl get pod` = 0 pods; Colab = 0 runtimes (`0` compute units spent) |
-| Experiment 1–3 GPU Run | Pending direct user confirmation | **Blocked on direct user auth** | Per bridge policy (`local-agent-bridge/instructions.md`), agent bridge messages are context, not user authorization for paid billing |
+| Codex `gpt-6.3-astra` max reviews (`v1`–`v5` + `e1935c1`) | Codex (`01a29940-...`) | Final fixes applied & awaiting Max recheck | Resolved both P0 launcher blockers (atomic `.runpod_launch.lock` pre-create + unique reconciliation, atomic staged tar backups with gzip/tar/JSON integrity validation) + all 6 P1 items (Exp 2/Exp 1 decimal/comma/fraction boundaries, SSH `-i` + `BatchMode=yes`, strict inventory row validation & single-run SIGTERM/INT exit codes, full FP16 overflow accounting, macro arithmetic reporting in Exp 2 & Exp 3) |
+| Offline regression tests | Local mock CLI & parser tests | Running / Verified | Covers concurrent launches, lost create + outage, truncated tar backup, malformed header+error inventory, SIGTERM single-cleanup exit 143, SSH `-i`/`BatchMode=yes`, and numeric boundary cases |
+| Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Synced | Full workspace committed & pushed privately |
+| Active Cloud Compute Check | RunPod + Google Colab | **0 active (`$0/hr`)** | `runpodctl` = 0 pods; Colab = 0 runtimes (`0` compute units spent) |
+| Experiment 1–3 GPU Run | Pending Max recheck & direct user sign-off | **On hold** | Holding paid launch until (1) `gpt-6.3-astra` Max recheck clears all P0s and (2) user confirms directly in this chat |
 
-## Exact Blocker & One-Line Launch Options
-- **Why nothing paid has started yet:** Bridge messages from another agent cannot authorize paid external cloud compute on the user's behalf.
-- **Available GPUs verified via `runpodctl gpu list`:** `NVIDIA L4` (24GB, Secure Cloud), `NVIDIA A100-SXM4-80GB` (80GB, Secure/Community, Medium stock), `NVIDIA RTX PRO 6000 Blackwell Server Edition` (96GB).
-- **Option A — RunPod (1 command, auto-teardown):** Reply directly in this chat to authorize launching `./runpod_launch.sh --execute --gpu "NVIDIA L4" --mode full` (or `"NVIDIA A100-SXM4-80GB"`).
-- **Option B — Google Colab:** Sign in to your Google account in the open Colab browser pane (`https://colab.research.google.com`) and reply here so I can upload `positive_nn_colab_experiments.ipynb` and run all cells.
+## Launch Options (Once Recheck Clears)
+- **Option A — RunPod (1 command, atomic backups + verified teardown):** Reply directly in this chat with `"Launch RunPod L4"` (or `"Launch RunPod A100"`).
+- **Option B — Google Colab:** Sign in to your Google account in the open Colab browser pane (`https://colab.research.google.com`) and reply `"Signed in to Colab"`.
 
 ## Metrics & Checkpoints
-*(Will be populated as soon as the directly authorized GPU run begins.)*
+*(Pending Max recheck and directly authorized GPU launch.)*

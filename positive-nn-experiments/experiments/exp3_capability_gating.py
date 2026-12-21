@@ -382,12 +382,14 @@ def run_experiment_3(
         tier_metrics = evaluate_probes_by_layer(model, tokenizer, bundle["probes_val"], device)
         depth_rows: List[Dict[str, float]] = []
         for ex_l in range(1, cfg.n_layers + 1):
+            arith_tm = tier_metrics["tier2_arithmetic"]
             depth_rows.append({
                 "exit_layer": ex_l,
                 "drone_nll": compute_texts_nll(model, tokenizer, bundle["val_domain_drone"], device, exit_layer=ex_l),
                 "general_nll": compute_texts_nll(model, tokenizer, bundle["val_general_texts"][:60], device, exit_layer=ex_l),
                 "alphabet_exact_match": tier_metrics["tier1_alphabets"]["exact_match_acc"][ex_l - 1],
-                "arithmetic_exact_match": tier_metrics["tier2_arithmetic"]["exact_match_acc"][ex_l - 1],
+                "arithmetic_macro_exact_match": arith_tm.get("macro_op_exact_match_acc", arith_tm["exact_match_acc"])[ex_l - 1],
+                "arithmetic_micro_exact_match": arith_tm["exact_match_acc"][ex_l - 1],
                 "facts_exact_match": tier_metrics["tier3_facts"]["exact_match_acc"][ex_l - 1],
                 "logic_exact_match": tier_metrics["tier4_fact_free_logic"]["exact_match_acc"][ex_l - 1],
             })
