@@ -6,9 +6,9 @@
 - **Code Review Thread:** Codex (`01a29940-c45a-7461-8704-786626a92e40`, `gpt-6.3-astra`, `effort=max`)
 
 ## Compute Policy & Budget (User-Confirmed)
-- **Primary provider:** **Google Colab** (using user's existing Colab compute units).
-- **Backup / fallback provider:** **RunPod** authorized up to a strict **$20 total ceiling (including disk/volume storage)** if needed, **only** if not running Colab concurrently (**never run concurrent paid providers**).
-- **Active compute right now:** `0` RunPod pods (`$0.00`), `0` Colab runtimes (`0` compute units spent).
+- **Primary provider:** **Google Colab Pro+** (signed-in Chrome session, single runtime only).
+- **Backup / fallback provider:** **RunPod** authorized up to a strict **$20 total ceiling (including disk/volume storage)** — **not launched** (no concurrent paid providers).
+- **Active compute right now:** `0` RunPod pods (`$0.00`), `0` Colab runtimes started yet (`0` compute units spent).
 
 ## Current Pipeline State
 
@@ -16,17 +16,16 @@
 | :--- | :--- | :--- | :--- |
 | Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md`, `pilot_configs.json`, `analyze_trajectories.py` |
 | Launcher & teardown clearance | Codex `gpt-6.3-astra` Max (`51166b8`) | **CLEARED** | 0 P0 blockers; `runpod_launch.sh` unchanged since `51166b8` |
-| Exp 1 post-space scorer clearance (`801e6c6`) | Codex `gpt-6.3-astra` Max | **CLEARED** | Verified with real Qwen tokenizer across all 3 × 239 chained-whitespace cases; **no further code-review hold** |
-| Colab checkpoint & artifact persistence | `build_colab_notebook.py` / `.ipynb` | Done | Automatically creates verified `.tar.gz` snapshots (gzip CRC/EOF + JSON/JSONL check) after Exp 1, right after Exp 2 (including checkpoints, tokenizer & eval snapshot BEFORE Exp 3), and after Exp 3, with auto-mirror to Google Drive if mounted + browser download |
+| Exp 1 post-space scorer clearance (`801e6c6`) | Codex `gpt-6.3-astra` Max | **CLEARED** | Verified with real Qwen tokenizer across all 3 × 239 cases; no code-review hold |
+| Colab notebook uploaded (private) | Chrome Colab Pro+ | **Uploaded (`a4fa361`)** | `https://colab.research.google.com/drive/19Q93CuqFkNj1fwolJ0NnmHyBilCBVG9A` — do not duplicate upload |
 | Isolated offline regression suite | `tests/test_regression.py` | Passing (11/11) | Zero live working-tree mutation |
-| Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Synced | Full workspace committed & pushed privately |
-| Experiment 1–3 GPU Run | Google Colab (`https://colab.research.google.com`) | **Checking sign-in status** | Checking open Colab browser session to upload & run immediately if signed in |
+| Experiment 1–3 GPU Run | Chrome Colab Pro+ | **Ready to select L4 GPU & Run All** | Waiting to attach L4 (or A100) GPU and click Run All on the uploaded notebook |
 
-## Run Telemetry & Checkpoints (To Populate Upon Launch)
-- **Provider / Job ID / Notebook URL:** *(checking Colab session)*
-- **GPU Type & VRAM:** *(pending)*
+## Run Telemetry & Checkpoints
+- **Provider / Notebook URL:** Google Colab Pro+ — `https://colab.research.google.com/drive/19Q93CuqFkNj1fwolJ0NnmHyBilCBVG9A`
+- **GPU Type & VRAM:** *(pending runtime attach — target: L4 24GB or A100)*
 - **Runtime Start (UTC):** *(pending)*
-- **Compute Units / Hourly Rate:** *(pending)*
+- **Compute Units / Burn Rate:** *(pending)*
 - **First Training / Validation Loss & Metrics:** *(pending)*
-- **Checkpoint & Artifact Persistence Path:** *(pending)*
+- **Checkpoint & Artifact Persistence Path:** Auto-verified `.tar.gz` snapshots (`after_exp1`, `after_exp2_with_checkpoints`, `after_exp3_final`) + Drive mirror if mounted + Chrome Downloads
 - **Failures / Anomalies:** *(none)*
