@@ -43,16 +43,26 @@ def test_numeric_and_text_boundaries() -> None:
     norm1 = _load_fn("experiments/exp1_real_llm_layers.py", "_normalize_answer_str")
     ext2 = _load_fn("experiments/exp2_constrained_matrix.py", "_extract_bounded_answer")
 
-    # All invalid numeric continuations MUST NOT match "12" (including '12 / 5', '12/ 5', '12-34', '12_34')
-    for bad in ("12.5", "12,000", "12/5", "12/ 5", "12 / 5", "12-34", "12_34", "123", "12a", "  12.5 ", "  12 / 5"):
+    # All invalid numeric continuations MUST NOT match "12" (incl. single/double space & tab before slash)
+    for bad in (
+        "12.5", "12,000", "12/5", "12/ 5", "12 / 5", "12  / 5", "12\t/ 5",
+        "12-34", "12_34", "123", "12a", "  12.5 ", "  12  / 5", "  12\t/ 5",
+    ):
         assert norm1(bad, is_numeric=True) != "12", f"Exp1 falsely matched {bad!r} -> {norm1(bad, True)!r}"
         assert ext2(bad) != "12", f"Exp2 falsely matched {bad!r} -> {ext2(bad)!r}"
 
-    # Verify boundary mask rule aligns with normalization for " /" and "-"
+    # Verify boundary mask restricts single-space conditioning strictly to space_token_id (not all 239 whitespace IDs)
     src = (ROOT / "experiments/exp1_real_llm_layers.py").read_text(encoding="utf-8")
-    assert 'stripped_piece.startswith("/")' in src, "Boundary mask must exclude leading-space slash (' /')"
+    assert 'stripped_piece.startswith("/")' in src
+    assert "tid == space_token_id" in src
+    # Verify greedy lookahead does NOT stop early on trailing double-space or tab before '/'
+    for partial in ("12 ", "12  ", "12\t", "12  /"):
+        assert not re.search(r"^[0-9]+[ \t]+[^/\s]", partial), f"Greedy loop would stop early on {partial!r}"
+    assert re.search(r"^[0-9]+[ \t]+[^/\s]", "12  is") and re.search(r"^[0-9]+[ \t]+[^/\s]", "12\tis")
 
     assert norm1("12 is", is_numeric=True) == "12"
+    assert norm1("12  is", is_numeric=True) == "12"
+    assert norm1("12\tis", is_numeric=True) == "12"
     assert norm1("12.", is_numeric=True) == "12"
     assert norm1("12, ", is_numeric=True) == "12"
     assert norm1("Paris and", is_numeric=False) == "paris"
@@ -60,7 +70,7 @@ def test_numeric_and_text_boundaries() -> None:
     assert ext2("12.") == "12"
     assert ext2("bex ul. next") == "bex ul"
     assert ext2("12.5.") == "12.5"
-    print("[PASS] 1. Unified Exp 1 & Exp 2 numeric/text boundaries (incl. '12 / 5', '12-34', '12_34').")
+    print("[PASS] 1. Unified Exp 1 & Exp 2 numeric/text boundaries (incl. double-space/tab before '/').")
 
 
 def test_v5_dataset_invariants() -> None:
@@ -172,11 +182,15 @@ case "$1 $2" in
         cnt=$((cnt + 1)); echo "$cnt" > "{delay_counter}"
         if [[ "$cnt" -lt 2 ]]; then exit 0; fi
       fi
-      if [[ "$MOCK_MODE" == "contradictory_teardown" ]]; then
-        # Attempt 1: presence confirmed; Attempt 2: two stale empty inventories while remove still fails!
+      if [[ "$MOCK_MODE" == "contradictory_teardown" || "$MOCK_MODE" == rm_neg_* ]]; then
+        # Return 2 stale empty inventories while remove returns a bogus/negative exit-0 response!
         cnt=0; [[ -f "{contradict_counter}" ]] && cnt="$(cat "{contradict_counter}")"
         cnt=$((cnt + 1)); echo "$cnt" > "{contradict_counter}"
-        if [[ "$cnt" -ge 2 ]]; then exit 0; fi
+        if [[ "$MOCK_MODE" == "contradictory_teardown" && "$cnt" -lt 2 ]]; then
+          echo -e "mockpod777\\t$MOCK_POD_NAME\\tNVIDIA L4\\timg\\tRUNNING"
+          exit 0
+        fi
+        exit 0
       fi
       echo -e "mockpod777\\t$MOCK_POD_NAME\\tNVIDIA L4\\timg\\tRUNNING"
     fi
@@ -203,19 +217,40 @@ case "$1 $2" in
     echo '{{"ip":"127.0.0.1","port":"22222","keyPath":"{fake_key}"}}'
     ;;
   "stop pod")
-    if [[ "$MOCK_MODE" == "contradictory_teardown" ]]; then
-      # Reproduce exact runpodctl stopPod.go quirk: prints failure + RUNNING while returning exit 0!
+    if [[ "$MOCK_MODE" == "contradictory_teardown" || "$MOCK_MODE" == rm_neg_* ]]; then
       echo "stop failed; status is RUNNING"
       exit 0
     fi
-    rm -f "{state_file}"
+    echo "pod \"$3\" stopped"
     ;;
   "remove pod")
-    if [[ "$MOCK_MODE" == "contradictory_teardown" ]]; then
-      echo "error: failed to remove pod" >&2
-      exit 1
-    fi
-    rm -f "{state_file}"
+    case "$MOCK_MODE" in
+      contradictory_teardown)
+        echo "error: failed to remove pod" >&2
+        exit 1
+        ;;
+      rm_neg_empty)
+        exit 0
+        ;;
+      rm_neg_wrong_id)
+        echo 'pod "otherpod999" removed'
+        exit 0
+        ;;
+      rm_neg_still_running)
+        echo 'pod "mockpod777" is still RUNNING'
+        exit 0
+        ;;
+      rm_neg_timeout)
+        echo 'request timed out while removing pod'
+        exit 0
+        ;;
+      *)
+        rm -f "{state_file}"
+        echo "warning: 'runpodctl remove pod' is deprecated, use 'runpodctl pod delete' instead"
+        printf 'pod "%s" removed\\n' "$3"
+        exit 0
+        ;;
+    esac
     ;;
 esac
 """)
@@ -300,20 +335,21 @@ exit 0
         _clean_sandbox(sb); state_file.unlink(missing_ok=True)
         print("[PASS] 3. Uncertain create + empty inventory retains lock & exits exactly 98.")
 
-        # 4. Contradictory teardown: `stop` prints "stop failed; status is RUNNING" with exit 0 + `remove` fails +
-        #    confirmed presence then 2 stale empty inventories -> MUST NOT release lock and MUST exit 98!
-        contradict_counter.unlink(missing_ok=True)
-        r_con = subprocess.run(
-            [script, "--execute", "--name", "contra-pod", "--max-ssh-wait", "2"],
-            env=make_env("contra-pod", "contradictory_teardown", "fail"),
-            capture_output=True, text=True,
-        )
-        out_con = r_con.stdout + r_con.stderr
-        assert r_con.returncode == 98, f"Expected exit 98 on contradictory teardown, got {r_con.returncode}:\n{out_con}"
-        assert "Verified pod mockpod777 positively removed" not in out_con, f"Falsely confirmed absence!\n{out_con}"
-        assert lock_dir.exists(), "Released lock despite failed remove + stop-exit-0-RUNNING!"
-        _clean_sandbox(sb); state_file.unlink(missing_ok=True)
-        print("[PASS] 4. stop-exit-0-RUNNING + failed remove + 2 stale empty lists retains lock & exits 98.")
+        # 4. Contradictory & spoofed/ambiguous exit-0 `remove pod` outputs + 2 stale empty lists:
+        #    ALL FIVE negative cases MUST retain lock and exit 98!
+        for neg_mode in ("contradictory_teardown", "rm_neg_empty", "rm_neg_wrong_id", "rm_neg_still_running", "rm_neg_timeout"):
+            contradict_counter.unlink(missing_ok=True)
+            r_con = subprocess.run(
+                [script, "--execute", "--name", f"pod-{neg_mode}", "--max-ssh-wait", "1"],
+                env=make_env(f"pod-{neg_mode}", neg_mode, "fail"),
+                capture_output=True, text=True,
+            )
+            out_con = r_con.stdout + r_con.stderr
+            assert r_con.returncode == 98, f"[{neg_mode}] Expected exit 98, got {r_con.returncode}:\n{out_con}"
+            assert "Verified pod mockpod777 positively removed" not in out_con, f"[{neg_mode}] Falsely confirmed absence!\n{out_con}"
+            assert lock_dir.exists(), f"[{neg_mode}] Released lock!"
+            _clean_sandbox(sb); state_file.unlink(missing_ok=True)
+        print("[PASS] 4. All 5 negative remove-pod cases (failed, empty, wrong ID, still RUNNING, timeout) retain lock & exit 98.")
 
         # 5. Delayed visibility + space-containing pod name reconciled & cleaned up!
         delay_counter.unlink(missing_ok=True)

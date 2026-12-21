@@ -521,8 +521,9 @@ cleanup() {
   fi
 
   # Step 3: Retried, multi-check verified pod teardown:
-  #   - NEVER trusts `stop pod` exit 0 alone (runpodctl stopPod.go can print "stop failed; status is RUNNING" with exit 0!)
-  #   - Requires POSITIVE `remove pod` confirmation (exit 0 + no failure/error prose) ON THE CURRENT ATTEMPT
+  #   - NEVER trusts `stop pod` exit 0 alone or a failure-pattern blacklist!
+  #   - Requires `remove pod` exit 0 AND exact positive acknowledgement line `pod "<POD_ID>" removed`
+  #     (after stripping blank lines and ONLY known `runpodctl` deprecation warnings) ON THE CURRENT ATTEMPT
   #   - Resets confirmation on EVERY attempt and whenever presence is observed (no stale carry-over!)
   #   - Requires TWO consecutive valid `absent` inventories separated by backoff before releasing lock!
   echo "[runpod] Stopping and removing pod $POD_ID (exit_code=$rc)..."
@@ -536,7 +537,23 @@ cleanup() {
     rm_out="$(runpodctl remove pod "$POD_ID" 2>&1)" || rm_rc=$?
     [[ -n "$rm_out" ]] && echo "[runpod] remove output: $rm_out"
 
-    if [[ "$rm_rc" -eq 0 ]] && ! printf '%s\n' "$rm_out" | grep -Eiq '(failed|error:|"error"|status is running|unauthorized|cannot|unable|denied)'; then
+    if [[ "$rm_rc" -eq 0 ]] && python3 - "$POD_ID" "$rm_out" <<'RM_VERIFY_PY'
+import sys
+pod_id = sys.argv[1]
+raw = sys.argv[2]
+expected = f'pod "{pod_id}" removed'
+kept = []
+for ln in raw.splitlines():
+    s = ln.strip()
+    if not s:
+        continue
+    # Exclude ONLY known runpodctl CLI deprecation warning banner
+    if s.startswith("warning: 'runpodctl remove pod' is deprecated"):
+        continue
+    kept.append(s)
+sys.exit(0 if len(kept) == 1 and kept[0] == expected else 1)
+RM_VERIFY_PY
+    then
       rm_confirmed=1
     fi
 

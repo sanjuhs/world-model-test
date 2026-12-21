@@ -276,9 +276,13 @@ def _build_boundary_token_masks(
                 standalone_dot_mask[tid] = True
             elif piece == ",":
                 standalone_comma_mask[tid] = True
-            elif piece.strip() == "" and "\n" not in piece and "\r" not in piece:
-                # Standalone horizontal whitespace (' ', '  ', '\t') needs lookahead against '/' ('12' + ' ' + '/' + ' 5')
+            elif space_token_id is not None and tid == space_token_id:
+                # Condition ONLY the exact single-space token ID using P(slash | prompt+seq+' ');
+                # exclude other multi-space/tab tokens from numeric boundary mass (conservative lower bound)
+                # rather than reusing single-space conditioning across 239 distinct whitespace IDs.
                 standalone_space_mask[tid] = True
+            elif piece.strip() == "" and "\n" not in piece and "\r" not in piece:
+                continue
             elif ch0 == "/" or stripped_piece.startswith("/"):
                 continue
             else:
@@ -838,6 +842,11 @@ def evaluate_lenses_by_tier(
     return {
         "n_layers": n_layers,
         "final_layer_max_kl": max_final_kl,
+        "numeric_boundary_prob_note": (
+            "Approximate lower bound for numeric targets: exact for non-whitespace boundaries plus "
+            "'.', ',', and single-space (' ') lookahead; multi-space/tab tokens excluded from probability "
+            "mass to avoid O(239) extra forward passes. Greedy exact match handles arbitrary multi-space/tab."
+        ),
         "tiers": results,
         "sample_trajectories": sample_trajectories,
     }
