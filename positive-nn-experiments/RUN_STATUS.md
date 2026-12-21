@@ -9,16 +9,16 @@
 
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md`, `pilot_configs.json` (exact CP counts + Stage 4 `d_ff_baseline=6144`), `analyze_trajectories.py` (adjacent-depth transitions & mid-regressions verified) |
-| Codex `gpt-6.3-astra` max reviews (through `43e5064`) | Codex (`01a29940-...`) | Final allowlist & whitespace fixes applied; narrow clearance pending | Enforced strict positive allowlist (`remove pod` exit `0` + exact single line `pod "<POD_ID>" removed` after excluding only known deprecation warnings); restricted single-space conditioning to exact `space_token_id` with conservative approximate lower-bound label while keeping greedy EM exact for double-space/tab |
-| Isolated offline regression suite | `tests/test_regression.py` | Passing (11/11 incl. all 5 negative remove cases) | Covers empty, wrong-ID, still-RUNNING, timeout, and failed `remove pod` with stale inventories + double-space/tab boundaries + zero live-tree mutation |
+| Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md`, `pilot_configs.json` (exact CP counts + Stage 4 `d_ff_baseline=6144`), `analyze_trajectories.py` (adjacent-depth transitions verified) |
+| Codex `gpt-6.3-astra` max verification | Codex (`01a29940-...`) | **CLEARED (0 P0, 0 P1 remaining)** | Teardown cleared on `51166b8` (0 P0 blockers; 8/8 independent ack cases passed); final P1 post-space horizontal-whitespace rejection (`slash_or_horiz_ws_mask`) fixed, unit-tested, and rebuilt into Colab notebook |
+| Isolated offline regression suite | `tests/test_regression.py` | Passing (11/11 incl. direct `_build_boundary_token_masks` unit test) | Zero live working-tree mutation; verifies allowlist teardown, `57KB` stdin delivery, atomic snapshots, bounded SSH deadline, SIGTERM cleanup, and numeric whitespace/slash boundaries |
 | Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Synced | Full workspace committed & pushed privately |
 | Active Cloud Compute Check | RunPod + Google Colab | **0 active (`$0/hr`)** | `runpodctl` = 0 pods; Colab = 0 runtimes (`0` compute units spent) |
-| Experiment 1–3 GPU Run | Pending narrow Max teardown clearance & direct user sign-off | **On hold** | Holding paid launch until (1) narrow `gpt-6.3-astra` Max teardown clearance returns and (2) user confirms directly in this chat |
+| Experiment 1–3 GPU Run | **Cleared — awaiting direct user sign-off** | Ready for immediate L4 smoke → full run | Holding paid launch strictly pending direct confirmation from user in this chat |
 
-## Launch Options (Once Cleared & Confirmed)
-- **Option A — RunPod (1 command, immutable snapshots + allowlist-verified double-absence teardown):** Reply directly in this chat with `"Launch RunPod L4"` (or `"Launch RunPod A100"`).
-- **Option B — Google Colab:** Sign in to your Google account in the open Colab browser pane (`https://colab.research.google.com`) and reply `"Signed in to Colab"`.
+## Recommended Execution Sequence (Once You Confirm Here)
+1. **Option A — RunPod L4 Smoke → Full (Recommended):** Reply **"Launch RunPod L4"** (or **"Launch RunPod A100"**) — I will immediately run a fast single-pod L4 smoke (`./runpod_launch.sh --execute --gpu "NVIDIA L4" --mode smoke`), verify GPU memory, gradients, and first validation metrics, report live status here, and proceed to `--mode full` after smoke verification.
+2. **Option B — Google Colab:** Sign in to your Google account in the open Colab browser pane (`https://colab.research.google.com`) and reply **"Signed in to Colab"** so I can upload `positive_nn_colab_experiments.ipynb` and run all cells there.
 
 ## Metrics & Checkpoints
-*(Pending narrow Max clearance and directly authorized GPU launch.)*
+*(Ready to populate as soon as directly authorized GPU execution starts.)*

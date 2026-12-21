@@ -51,12 +51,45 @@ def test_numeric_and_text_boundaries() -> None:
         assert norm1(bad, is_numeric=True) != "12", f"Exp1 falsely matched {bad!r} -> {norm1(bad, True)!r}"
         assert ext2(bad) != "12", f"Exp2 falsely matched {bad!r} -> {ext2(bad)!r}"
 
-    # Verify boundary mask restricts single-space conditioning strictly to space_token_id (not all 239 whitespace IDs)
+    # Verify boundary mask restricts single-space conditioning strictly to space_token_id AND rejects
+    # all chained horizontal whitespace (' ', '  ', '\t') + '/' in post-space lookahead (simulated stub!)
     src = (ROOT / "experiments/exp1_real_llm_layers.py").read_text(encoding="utf-8")
-    assert 'stripped_piece.startswith("/")' in src
+    assert 'stripped_piece.startswith("/") or is_horiz_ws_only' in src
     assert "tid == space_token_id" in src
+
+    # Execute actual `_build_boundary_token_masks` with a lightweight pure-Python bool-tensor stub
+    class _BoolVec(list):
+        def __setitem__(self, i, v): super().__setitem__(i, bool(v))
+    class _TorchStub:
+        bool = bool
+        Tensor = _BoolVec
+        @staticmethod
+        def zeros(n, dtype=bool): return _BoolVec([False] * n)
+    class _TokStub:
+        _pieces = {0: "<eos>", 1: "12", 2: " ", 3: "  ", 4: "\t", 5: "/", 6: " /", 7: "is", 8: " and", 9: "\n", 10: ".", 11: ","}
+        def get_vocab(self): return {v: k for k, v in self._pieces.items()}
+        def encode(self, s, add_special_tokens=False):
+            return [k for k, v in self._pieces.items() if v == s]
+        def decode(self, ids, skip_special_tokens=False):
+            return "".join(self._pieces[i] for i in ids)
+
+    tree = ast.parse(src)
+    fn_mask = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_build_boundary_token_masks")
+    m_ns = {"torch": _TorchStub, "Dict": dict, "Optional": object}
+    exec(compile(ast.Module(body=[fn_mask], type_ignores=[]), "mask_test", "exec"), m_ns)
+    masks = m_ns["_build_boundary_token_masks"](_TokStub(), 12, {0})
+    # Initial single-space mask has ONLY token 2 (' '), NOT '  ' (3) or '\t' (4)
+    assert masks["standalone_space_mask"][2] is True
+    assert masks["standalone_space_mask"][3] is False and masks["standalone_space_mask"][4] is False
+    assert masks["num_non_punct_mask"][3] is False and masks["num_non_punct_mask"][4] is False
+    # Post-space rejection mask rejects ' ' (2), '  ' (3), '\t' (4), '/' (5), and ' /' (6), while allowing 'is' (7), ' and' (8), '\n' (9)
+    for rej_id in (2, 3, 4, 5, 6):
+        assert masks["slash_or_horiz_ws_mask"][rej_id] is True, f"Post-space mask failed to reject token {rej_id}"
+    for ok_id in (7, 8, 9, 10):
+        assert masks["slash_or_horiz_ws_mask"][ok_id] is False, f"Post-space mask falsely rejected token {ok_id}"
+
     # Verify greedy lookahead does NOT stop early on trailing double-space or tab before '/'
-    for partial in ("12 ", "12  ", "12\t", "12  /"):
+    for partial in ("12 ", "12  ", "12\t", "12 \t", "12  /"):
         assert not re.search(r"^[0-9]+[ \t]+[^/\s]", partial), f"Greedy loop would stop early on {partial!r}"
     assert re.search(r"^[0-9]+[ \t]+[^/\s]", "12  is") and re.search(r"^[0-9]+[ \t]+[^/\s]", "12\tis")
 

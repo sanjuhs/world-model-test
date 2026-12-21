@@ -240,7 +240,7 @@ def _build_boundary_token_masks(
     text_mask = torch.zeros(vocab_size, dtype=torch.bool)
     num_non_punct_mask = torch.zeros(vocab_size, dtype=torch.bool)
     digit_prefix_mask = torch.zeros(vocab_size, dtype=torch.bool)
-    slash_prefix_mask = torch.zeros(vocab_size, dtype=torch.bool)
+    slash_or_horiz_ws_mask = torch.zeros(vocab_size, dtype=torch.bool)
     standalone_dot_mask = torch.zeros(vocab_size, dtype=torch.bool)
     standalone_comma_mask = torch.zeros(vocab_size, dtype=torch.bool)
     standalone_space_mask = torch.zeros(vocab_size, dtype=torch.bool)
@@ -266,10 +266,13 @@ def _build_boundary_token_masks(
             continue
         ch0 = piece[0]
         stripped_piece = piece.lstrip()
+        is_horiz_ws_only = (piece.strip() == "" and "\n" not in piece and "\r" not in piece)
         if ch0.isdigit():
             digit_prefix_mask[tid] = True
-        if stripped_piece.startswith("/"):
-            slash_prefix_mask[tid] = True
+        if stripped_piece.startswith("/") or is_horiz_ws_only:
+            # Post-space rejection mask: reject '/' AND any chained horizontal whitespace (' ', '  ', '\t')
+            # so split '12' + ' ' + ' ' + '/' and '12' + ' ' + '\t' + '/' never overcount the lower bound!
+            slash_or_horiz_ws_mask[tid] = True
         if not (ch0.isalnum() or ch0 in ("_", "-")):
             text_mask[tid] = True
             if piece == ".":
@@ -277,11 +280,8 @@ def _build_boundary_token_masks(
             elif piece == ",":
                 standalone_comma_mask[tid] = True
             elif space_token_id is not None and tid == space_token_id:
-                # Condition ONLY the exact single-space token ID using P(slash | prompt+seq+' ');
-                # exclude other multi-space/tab tokens from numeric boundary mass (conservative lower bound)
-                # rather than reusing single-space conditioning across 239 distinct whitespace IDs.
                 standalone_space_mask[tid] = True
-            elif piece.strip() == "" and "\n" not in piece and "\r" not in piece:
+            elif is_horiz_ws_only:
                 continue
             elif ch0 == "/" or stripped_piece.startswith("/"):
                 continue
@@ -294,7 +294,7 @@ def _build_boundary_token_masks(
         "text_boundary_mask": text_mask,
         "num_non_punct_mask": num_non_punct_mask,
         "digit_prefix_mask": digit_prefix_mask,
-        "slash_prefix_mask": slash_prefix_mask,
+        "slash_or_horiz_ws_mask": slash_or_horiz_ws_mask,
         "standalone_dot_mask": standalone_dot_mask,
         "standalone_comma_mask": standalone_comma_mask,
         "standalone_space_mask": standalone_space_mask,
@@ -581,7 +581,7 @@ def _score_complete_answer_at_layer(
         raise FloatingPointError(f"Non-finite prompt logits at layer {layer_idx}")
 
     digit_prefix_mask: torch.Tensor = masks["digit_prefix_mask"]  # type: ignore[assignment]
-    slash_prefix_mask: torch.Tensor = masks["slash_prefix_mask"]  # type: ignore[assignment]
+    slash_or_horiz_ws_mask: torch.Tensor = masks["slash_or_horiz_ws_mask"]  # type: ignore[assignment]
     standalone_dot_mask: torch.Tensor = masks["standalone_dot_mask"]  # type: ignore[assignment]
     standalone_comma_mask: torch.Tensor = masks["standalone_comma_mask"]  # type: ignore[assignment]
     standalone_space_mask: torch.Tensor = masks["standalone_space_mask"]  # type: ignore[assignment]
@@ -647,7 +647,9 @@ def _score_complete_answer_at_layer(
             if space_out is not None and standalone_space_mask.any():
                 p_space = float(b_probs[standalone_space_mask.to(b_probs.device)].sum().item())
                 if p_space > 0.0:
-                    p_boundary += p_space * _cond_not_in_mask_after(space_out, p_len + len(seq), slash_prefix_mask)
+                    p_boundary += p_space * _cond_not_in_mask_after(
+                        space_out, p_len + len(seq), slash_or_horiz_ws_mask
+                    )
 
         seq_prob = float(np.exp(log_prob_sum)) * p_boundary
         if not np.isfinite(seq_prob):
