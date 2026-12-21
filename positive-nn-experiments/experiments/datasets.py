@@ -22,7 +22,7 @@ import torch
 from torch.utils.data import Dataset
 
 
-CORPUS_GENERATOR_VERSION = "v2"
+CORPUS_GENERATOR_VERSION = "v3"
 
 WORLD_FACTS = [
     ("The capital of France is", "Paris"),
@@ -209,23 +209,33 @@ def generate_tier1_alphabet_examples(rng: random.Random, n: int, split: str) -> 
 
 
 def generate_tier2_arithmetic_examples(rng: random.Random, n: int, split: str) -> List[Tuple[str, str]]:
+    """Tier 2: Basic arithmetic with commutative-canonicalized disjoint splits between train & val."""
     out: List[Tuple[str, str]] = []
     for _ in range(n):
         op = rng.choice(["+", "-", "*"])
         if op == "*":
             a, b = rng.randint(2, 9), rng.randint(2, 9)
-            while ((a + b) % 5 == 0) != (split == "val"):
+            lo, hi = min(a, b), max(a, b)
+            while ((lo * 13 + hi) % 5 == 0) != (split == "val"):
                 a, b = rng.randint(2, 9), rng.randint(2, 9)
+                lo, hi = min(a, b), max(a, b)
             ans = a * b
+        elif op == "+":
+            a, b = rng.randint(1, 25), rng.randint(1, 20)
+            lo, hi = min(a, b), max(a, b)
+            while ((lo * 31 + hi) % 5 == 0) != (split == "val"):
+                a, b = rng.randint(1, 25), rng.randint(1, 20)
+                lo, hi = min(a, b), max(a, b)
+            ans = a + b
         else:
             a, b = rng.randint(1, 25), rng.randint(1, 20)
-            if op == "-" and b > a:
+            if b > a:
                 a, b = b, a
             while ((a * 7 + b) % 5 == 0) != (split == "val"):
                 a, b = rng.randint(1, 25), rng.randint(1, 20)
-                if op == "-" and b > a:
+                if b > a:
                     a, b = b, a
-            ans = a + b if op == "+" else a - b
+            ans = a - b
         out.append((f"Math: {a} {op} {b} =", str(ans)))
     return out
 

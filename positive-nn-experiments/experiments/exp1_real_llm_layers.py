@@ -248,52 +248,58 @@ def train_tuned_lens(
         from datasets import load_dataset
 
         ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="validation")
+        seen_txt = set()
         for row in ds:
             txt = row["text"].strip()
-            if len(txt) > 80 and not txt.startswith("="):
+            if len(txt) > 80 and not txt.startswith("=") and txt not in seen_txt:
+                seen_txt.add(txt)
                 calib_texts.append(txt)
             if len(calib_texts) >= n_calib_texts:
                 break
     except Exception:
         pass
-    if len(calib_texts) < 20:
-        calib_texts = (TUNED_LENS_CALIB_FALLBACK * 8)[:n_calib_texts]
 
-    # Cache frozen intermediate hidden states (layers 0..n_layers-2) & final logits on CPU
-    cached_h: List[List[torch.Tensor]] = [[] for _ in range(n_inter)]
-    cached_final_probs: List[torch.Tensor] = []
+    # Split UNIQUE documents into disjoint train/val sets BEFORE any repetition or token extraction!
+    if len(calib_texts) >= 20:
+        n_val_docs = max(4, int(0.2 * len(calib_texts)))
+        train_docs = calib_texts[:-n_val_docs]
+        val_docs = calib_texts[-n_val_docs:]
+    else:
+        unique_fb = list(dict.fromkeys(TUNED_LENS_CALIB_FALLBACK))
+        n_val_docs = max(2, len(unique_fb) // 5)
+        train_docs = unique_fb[:-n_val_docs]
+        val_docs = unique_fb[-n_val_docs:]
+    assert set(train_docs).isdisjoint(set(val_docs)), "Tuned Lens calibration doc overlap!"
+
+    def _extract_hidden_and_probs(doc_list: List[str]) -> Tuple[List[torch.Tensor], torch.Tensor]:
+        c_h: List[List[torch.Tensor]] = [[] for _ in range(n_inter)]
+        c_p: List[torch.Tensor] = []
+        with torch.no_grad():
+            for i in range(0, len(doc_list), 8):
+                batch_txt = doc_list[i : i + 8]
+                enc = tokenizer(
+                    batch_txt,
+                    return_tensors="pt",
+                    padding=True,
+                    truncation=True,
+                    max_length=max_len,
+                ).to(device)
+                out = model(**enc, output_hidden_states=True, use_cache=False)
+                mask = enc["attention_mask"].bool()
+                final_logits = out.logits.float()[mask]
+                n_tok = final_logits.size(0)
+                step_stride = max(1, n_tok // 64)
+                idx_sel = torch.arange(0, n_tok, step_stride, device=device)
+                c_p.append(F.softmax(final_logits[idx_sel], dim=-1).cpu())
+                for l_idx in range(n_inter):
+                    c_h[l_idx].append(out.hidden_states[l_idx + 1][mask][idx_sel].float().cpu())
+        return [torch.cat(c_h[l_idx], dim=0) for l_idx in range(n_inter)], torch.cat(c_p, dim=0)
 
     model.eval()
-    with torch.no_grad():
-        for i in range(0, len(calib_texts), 8):
-            batch_txt = calib_texts[i : i + 8]
-            enc = tokenizer(
-                batch_txt,
-                return_tensors="pt",
-                padding=True,
-                truncation=True,
-                max_length=max_len,
-            ).to(device)
-            out = model(**enc, output_hidden_states=True, use_cache=False)
-            mask = enc["attention_mask"].bool()
-            final_logits = out.logits.float()[mask]
-            n_tok = final_logits.size(0)
-            step_stride = max(1, n_tok // 64)
-            idx_sel = torch.arange(0, n_tok, step_stride, device=device)
-            cached_final_probs.append(F.softmax(final_logits[idx_sel], dim=-1).cpu())
-            for l_idx in range(n_inter):
-                cached_h[l_idx].append(out.hidden_states[l_idx + 1][mask][idx_sel].float().cpu())
-
-    all_final_probs = torch.cat(cached_final_probs, dim=0)
-    all_layer_h = [torch.cat(cached_h[l_idx], dim=0) for l_idx in range(n_inter)]
-    n_total = all_final_probs.size(0)
-
-    # Hold out 20% of calibration tokens to verify Tuned Lens generalization
-    n_val = max(16, int(0.2 * n_total))
-    n_train = max(16, n_total - n_val)
-    train_probs, val_probs = all_final_probs[:n_train], all_final_probs[n_train:]
-    train_h = [h[:n_train] for h in all_layer_h]
-    val_h = [h[n_train:] for h in all_layer_h]
+    train_h, train_probs = _extract_hidden_and_probs(train_docs)
+    val_h, val_probs = _extract_hidden_and_probs(val_docs)
+    n_train = train_probs.size(0)
+    n_val = val_probs.size(0)
 
     tuned_lens = TunedLens(n_layers=n_layers, d_model=d_model, rank=rank).to(device)
     optimizer = torch.optim.AdamW(tuned_lens.parameters(), lr=lr, weight_decay=1e-2)

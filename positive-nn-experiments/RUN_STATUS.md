@@ -10,10 +10,14 @@
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md` |
-| Initial Codex code review (19 findings) | Codex (`01a29940-...`) | Done | All P0/P1/P2 + EOS truncation & JSONL trajectories applied |
-| Follow-up `gpt-6.3-astra` max verification | Codex (`01a29940-...`) | In progress (async) | Verifying revised source & regenerated Colab `.ipynb` |
+| Codex P0/P1/P2 reviews (initial + follow-ups) | Codex (`01a29940-...`) | Done | All 19 initial items + EOS truncation + JSONL trajectories + commutative arithmetic split + doc-level Tuned Lens split + cached teacher-forced Exp 1 scoring fixed |
+| Final `gpt-6.3-astra` max verification | Codex (`01a29940-...`) | Running (async) | Verifying revised source & notebook |
 | Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Done | Full workspace committed & pushed privately |
-| Experiment 1–3 GPU Run | Google Colab | Launching | Uploading `positive_nn_colab_experiments.ipynb` & starting GPU run |
+| Experiment 1–3 GPU Run | Google Colab (`https://colab.research.google.com`) | **Blocked: Sign-in required** | Browser pane is open at Google Colab; user needs to sign into their Google account so I can upload `positive_nn_colab_experiments.ipynb`, attach an L4/A100/T4 GPU, and run all cells |
+
+## Exact Blocker & Next Step
+- **Blocker:** Google Colab in the browser pane is currently signed out (`Sign in` button shown). No GPU runtime has been allocated and `0` compute units have been spent yet.
+- **Immediate action once signed in:** Confirm sign-in here and I will resume the open Colab browser tab (`d492abf6-9916-4b40-b092-3ac41554af72`), upload `positive_nn_colab_experiments.ipynb`, select an L4 (or A100/T4) GPU runtime, click **Run all**, and log live outputs, first validation metrics, and checkpoint paths here.
 
 ## Metrics & Checkpoints
-*(Will be updated as soon as Google Colab GPU cells report validation metrics and checkpoints.)*
+*(Pending Colab Google sign-in and GPU execution.)*
