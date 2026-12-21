@@ -347,8 +347,12 @@ def train_tuned_lens(
     # GradScaler prevents FP16 gradient underflow on T4 when backpropagating through frozen FP16 lm_head/norm!
     use_fp16_scaler = (device.type == "cuda" and model_dtype == torch.float16)
     scaler = torch.amp.GradScaler("cuda", enabled=use_fp16_scaler)
-    nonzero_grad_step1 = 0
-    step1_mean_grad_norm = 0.0
+    verified_successful_step = False
+    overflow_steps = 0
+    first_valid_nonzero_translators = 0
+    first_valid_zero_indices: List[int] = []
+    first_valid_nonfinite_indices: List[int] = []
+    first_valid_mean_grad_norm = 0.0
 
     tuned_lens.train()
     for step_idx in range(steps):
@@ -370,28 +374,62 @@ def train_tuned_lens(
             scaler.scale(kl).backward()
             del h_in, h_trans, logits_l, log_p_l, kl
 
-        if step_idx == 0:
-            scaler.unscale_(optimizer)
-            norms = []
+        scale_before = scaler.get_scale() if use_fp16_scaler else 1.0
+        scaler.unscale_(optimizer)
+
+        # Inspect every translator's gradient health until first clean (non-overflow) optimizer step
+        if not verified_successful_step:
+            nonfinite_idx: List[int] = []
+            zero_idx: List[int] = []
+            norms: List[float] = []
             for l_idx in range(n_inter):
-                layer_norm_sq = sum(
-                    float(p.grad.detach().float().pow(2).sum().item())
-                    for p in tuned_lens.translators[l_idx].parameters()
-                    if p.grad is not None and torch.isfinite(p.grad).all()
-                )
-                gn = float(np.sqrt(layer_norm_sq))
-                norms.append(gn)
-                if gn > 0.0:
-                    nonzero_grad_step1 += 1
-            step1_mean_grad_norm = float(np.mean(norms)) if norms else 0.0
-            if nonzero_grad_step1 == 0:
-                raise RuntimeError(
-                    f"Tuned Lens gradient underflow detected (0/{n_inter} translators received nonzero grad; "
-                    f"dtype={model_dtype}, scaler={use_fp16_scaler})."
-                )
+                has_nonfinite = False
+                norm_sq = 0.0
+                for p in tuned_lens.translators[l_idx].parameters():
+                    if p.grad is None:
+                        continue
+                    if not torch.isfinite(p.grad).all():
+                        has_nonfinite = True
+                        break
+                    norm_sq += float(p.grad.detach().float().pow(2).sum().item())
+                if has_nonfinite:
+                    nonfinite_idx.append(l_idx)
+                else:
+                    gn = float(np.sqrt(norm_sq))
+                    norms.append(gn)
+                    if gn == 0.0:
+                        zero_idx.append(l_idx)
 
         scaler.step(optimizer)
         scaler.update()
+        scale_after = scaler.get_scale() if use_fp16_scaler else 1.0
+
+        if not verified_successful_step:
+            step_overflowed = use_fp16_scaler and (scale_after < scale_before)
+            if step_overflowed:
+                overflow_steps += 1
+            else:
+                verified_successful_step = True
+                first_valid_nonfinite_indices = nonfinite_idx
+                first_valid_zero_indices = zero_idx
+                first_valid_nonzero_translators = n_inter - len(nonfinite_idx) - len(zero_idx)
+                first_valid_mean_grad_norm = float(np.mean(norms)) if norms else 0.0
+                if nonfinite_idx:
+                    raise FloatingPointError(
+                        f"Non-finite Tuned Lens gradients on non-overflow step {step_idx} "
+                        f"at layers {nonfinite_idx}."
+                    )
+                if zero_idx:
+                    raise RuntimeError(
+                        f"Tuned Lens gradient underflow on step {step_idx}: "
+                        f"{len(zero_idx)}/{n_inter} translators received zero grad "
+                        f"(layers={zero_idx[:10]}, dtype={model_dtype}, scaler={use_fp16_scaler})."
+                    )
+
+    if not verified_successful_step:
+        raise RuntimeError(
+            f"Tuned Lens never completed a non-overflow optimizer step ({overflow_steps}/{steps} overflowed)."
+        )
 
     # Evaluate held-out KL before vs. after Tuned Lens (disjoint documents)
     tuned_lens.eval()
@@ -416,16 +454,19 @@ def train_tuned_lens(
         "n_train_tokens": float(n_train),
         "n_val_tokens": float(n_val),
         "use_fp16_grad_scaler": bool(use_fp16_scaler),
-        "step1_nonzero_grad_translators": int(nonzero_grad_step1),
-        "step1_total_translators": int(n_inter),
-        "step1_mean_grad_norm": step1_mean_grad_norm,
+        "fp16_overflow_steps": int(overflow_steps),
+        "first_valid_step_nonzero_translators": int(first_valid_nonzero_translators),
+        "first_valid_step_total_translators": int(n_inter),
+        "first_valid_step_zero_indices": first_valid_zero_indices,
+        "first_valid_step_nonfinite_indices": first_valid_nonfinite_indices,
+        "first_valid_step_mean_grad_norm": first_valid_mean_grad_norm,
         "mean_raw_val_kl": float(np.mean(raw_val_kls)),
         "mean_tuned_val_kl": float(np.mean(tuned_val_kls)),
     }
     print(
-        f"[Exp 1] Tuned Lens step-1 nonzero grads: {nonzero_grad_step1}/{n_inter} "
-        f"(mean_norm={step1_mean_grad_norm:.4f}) | held-out KL: "
-        f"raw={calib_stats['mean_raw_val_kl']:.3f} -> tuned={calib_stats['mean_tuned_val_kl']:.3f}"
+        f"[Exp 1] Tuned Lens verified grads: {first_valid_nonzero_translators}/{n_inter} "
+        f"(overflow_steps={overflow_steps}, mean_norm={first_valid_mean_grad_norm:.4f}) | "
+        f"held-out KL: raw={calib_stats['mean_raw_val_kl']:.3f} -> tuned={calib_stats['mean_tuned_val_kl']:.3f}"
     )
     return tuned_lens, calib_stats
 

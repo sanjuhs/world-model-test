@@ -10,14 +10,17 @@
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md` |
-| `gpt-6.3-astra` max-effort code review | Codex (`01a29940-...`) | Done (all P0/P1/P2 resolved) | Fixed all 6 final P1 findings: matched 2-token nonce logic pools, answer-stratified arithmetic split (`v4`), FP16 `GradScaler` + grad-norm check in Tuned Lens, Qwen multi-EOS & answer-boundary scoring, strict finiteness + `allow_nan=False` JSON, Exp 2 eval bundle snapshot + SHA-256 verification in Exp 3, strict `None`/gap plotting for final-layer drops |
+| Codex P0/P1/P2 reviews (`v1`–`v5`) | Codex (`01a29940-...`) | Done + v4/v5 max pass running | Resolved all arithmetic stratification (`v5`, full 1..25 & 2..12 Cartesian product, >=12 unique val pairs per op, no val resampling), matched 2-token nonce logic pools, FP16 `GradScaler` + per-translator overflow/underflow verification, Qwen multi-EOS/boundary scoring, strict finiteness & Exp 3 eval snapshot parity |
+| Standalone CLI & RunPod launch script | `run_all.py`, `runpod_launch.sh` | Done & dry-run tested | Uses verified GraphQL `runpodctl` commands (`get pod` / `create pod` / `stop pod` / `remove pod`), enforces 0-duplicate guard, auto-terminates pod on exit/failure via `trap` |
 | Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Done | Full workspace committed & pushed privately |
-| Existing Cloud Jobs Check | Google Colab + RunPod CLI (`runpodctl`) | Checked (0 active) | `runpodctl` reports 0 running pods (`$0/hr`); Google Colab has 0 active runtimes (`0` compute units spent) |
-| Experiment 1–3 GPU Run | Pending user choice | **Blocked on launch auth** | Option A: Sign in to Google Colab in the open browser pane (`https://colab.research.google.com`). Option B: Explicitly confirm authorization here to launch one paid L4/A100 pod via `runpodctl` (and shut it down upon completion). |
+| Active Cloud Compute Check | RunPod + Google Colab | **0 active (`$0/hr`)** | `runpodctl doctor` healthy (`sanjuhs123@gmail.com`), `runpodctl get pod` = 0 pods; Colab = 0 runtimes (`0` compute units spent) |
+| Experiment 1–3 GPU Run | Pending direct user confirmation | **Blocked on direct user auth** | Per bridge policy (`local-agent-bridge/instructions.md`), agent bridge messages are context, not user authorization for paid billing |
 
-## Exact Blockers & Guardrails
-- **Google Colab:** Browser pane is open at `https://colab.research.google.com` and requires Google account sign-in before uploading `positive_nn_colab_experiments.ipynb` and attaching a GPU runtime.
-- **RunPod (`runpodctl`):** CLI is installed and authenticated with `0` active pods, but no paid pod has been started pending direct user confirmation in this chat.
+## Exact Blocker & One-Line Launch Options
+- **Why nothing paid has started yet:** Bridge messages from another agent cannot authorize paid external cloud compute on the user's behalf.
+- **Available GPUs verified via `runpodctl gpu list`:** `NVIDIA L4` (24GB, Secure Cloud), `NVIDIA A100-SXM4-80GB` (80GB, Secure/Community, Medium stock), `NVIDIA RTX PRO 6000 Blackwell Server Edition` (96GB).
+- **Option A — RunPod (1 command, auto-teardown):** Reply directly in this chat to authorize launching `./runpod_launch.sh --execute --gpu "NVIDIA L4" --mode full` (or `"NVIDIA A100-SXM4-80GB"`).
+- **Option B — Google Colab:** Sign in to your Google account in the open Colab browser pane (`https://colab.research.google.com`) and reply here so I can upload `positive_nn_colab_experiments.ipynb` and run all cells.
 
 ## Metrics & Checkpoints
-*(Will be populated as soon as the approved GPU run begins.)*
+*(Will be populated as soon as the directly authorized GPU run begins.)*

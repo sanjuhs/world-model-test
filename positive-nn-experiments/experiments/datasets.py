@@ -22,7 +22,7 @@ import torch
 from torch.utils.data import Dataset
 
 
-CORPUS_GENERATOR_VERSION = "v4"
+CORPUS_GENERATOR_VERSION = "v5"
 
 WORLD_FACTS = [
     ("The capital of France is", "Paris"),
@@ -212,7 +212,9 @@ NONCE_POOL_TRAIN, NONCE_POOL_VAL = _build_disjoint_nonce_pools()
 
 
 def _build_balanced_arithmetic_splits() -> Dict[str, Dict[str, List[Tuple[int, int, int]]]]:
-    """Enumerate canonical operand pairs and split 80/20 stratified by answer value (no mod-5 bias!)."""
+    """Enumerate all unique canonical pairs from the full Cartesian product and split 80/20
+    stratified by answer modulo 5 (ensuring ample unique validation pairs for +, -, and *).
+    """
     rng = random.Random(1337)
     splits: Dict[str, Dict[str, List[Tuple[int, int, int]]]] = {
         "+": {"train": [], "val": []},
@@ -220,38 +222,46 @@ def _build_balanced_arithmetic_splits() -> Dict[str, Dict[str, List[Tuple[int, i
         "*": {"train": [], "val": []},
     }
 
-    # Build canonical pair buckets grouped by answer so answer distribution is balanced across splits
-    buckets: Dict[Tuple[str, int], List[Tuple[int, int, int]]] = {}
-    for a in range(1, 26):
-        for b in range(a, 21):  # canonical lo <= hi
-            buckets.setdefault(("+", a + b), []).append((a, b, a + b))
-    for a in range(2, 10):
-        for b in range(a, 10):  # canonical lo <= hi
-            buckets.setdefault(("*", a * b), []).append((a, b, a * b))
-    for a in range(1, 26):
-        for b in range(1, min(a, 20) + 1):  # b <= a
-            buckets.setdefault(("-", a - b), []).append((a, b, a - b))
+    # Build deduplicated canonical pairs over the FULL Cartesian products (preserving 21..25!)
+    add_pairs = sorted({(min(a, b), max(a, b)) for a in range(1, 26) for b in range(1, 21)})
+    mul_pairs = sorted({(min(a, b), max(a, b)) for a in range(2, 13) for b in range(2, 13)})
+    sub_pairs = sorted({(a, b) for a in range(1, 26) for b in range(1, 21) if b <= a})
 
-    for (op, _ans), items in sorted(buckets.items()):
-        items_copy = list(items)
-        rng.shuffle(items_copy)
-        # Keep singleton-answer pairs in train so validation never depends on completely unseen answer classes
-        if len(items_copy) <= 1:
-            splits[op]["train"].extend(items_copy)
-        else:
-            n_val = max(1, int(round(len(items_copy) * 0.2)))
-            splits[op]["val"].extend(items_copy[:n_val])
-            splits[op]["train"].extend(items_copy[n_val:])
+    op_specs = [
+        ("+", [(a, b, a + b) for a, b in add_pairs]),
+        ("*", [(a, b, a * b) for a, b in mul_pairs]),
+        ("-", [(a, b, a - b) for a, b in sub_pairs]),
+    ]
 
-    # Assert strict canonical-pair disjointness
+    for op, all_items in op_specs:
+        # Stratify by ans % 5 so every residue class is balanced AND multiplication gets >=12 unique val pairs
+        strata: Dict[int, List[Tuple[int, int, int]]] = {}
+        for item in all_items:
+            strata.setdefault(item[2] % 5, []).append(item)
+        for mod_key in sorted(strata.keys()):
+            bucket = list(strata[mod_key])
+            rng.shuffle(bucket)
+            n_val = max(1, int(round(len(bucket) * 0.2)))
+            splits[op]["val"].extend(bucket[:n_val])
+            splits[op]["train"].extend(bucket[n_val:])
+
+    # Assert strict canonical-pair disjointness and healthy unique validation sizes
     for op in ("+", "-", "*"):
         tr_keys = {(a, b) for a, b, _ in splits[op]["train"]}
         va_keys = {(a, b) for a, b, _ in splits[op]["val"]}
         assert tr_keys.isdisjoint(va_keys), f"Arithmetic canonical overlap for {op}!"
+        assert len(va_keys) >= 12, f"Too few unique val pairs for {op}: {len(va_keys)}"
     return splits
 
 
 _ARITHMETIC_SPLITS = _build_balanced_arithmetic_splits()
+
+
+def arithmetic_split_summary() -> Dict[str, Dict[str, int]]:
+    return {
+        op: {"train_unique_pairs": len(v["train"]), "val_unique_pairs": len(v["val"])}
+        for op, v in _ARITHMETIC_SPLITS.items()
+    }
 
 
 def generate_tier1_alphabet_examples(rng: random.Random, n: int, split: str) -> List[Tuple[str, str]]:
@@ -275,12 +285,27 @@ def generate_tier1_alphabet_examples(rng: random.Random, n: int, split: str) -> 
 
 
 def generate_tier2_arithmetic_examples(rng: random.Random, n: int, split: str) -> List[Tuple[str, str]]:
-    """Tier 2: Basic arithmetic sampled from answer-stratified, commutative-canonicalized disjoint splits."""
+    """Tier 2: Basic arithmetic from answer-stratified, commutative-canonicalized disjoint splits.
+
+    For `split == 'val'`, emits each unique held-out canonical pair AT MOST ONCE (no duplicate
+    resampling masquerading as independent samples), balanced evenly across +, -, and *.
+    """
     out: List[Tuple[str, str]] = []
+    if split == "val":
+        per_op_cap = max(1, n // 3)
+        for op in ("+", "-", "*"):
+            pool = list(_ARITHMETIC_SPLITS[op]["val"])
+            rng.shuffle(pool)
+            for a, b, ans in pool[:per_op_cap]:
+                if op in ("+", "*") and rng.random() < 0.5:
+                    a, b = b, a
+                out.append((f"Math: {a} {op} {b} =", str(ans)))
+        rng.shuffle(out)
+        return out
+
     for _ in range(n):
         op = rng.choice(["+", "-", "*"])
         a, b, ans = rng.choice(_ARITHMETIC_SPLITS[op][split])
-        # Randomly flip commutative display order within the same split (canonical pair stays strictly isolated)
         if op in ("+", "*") and rng.random() < 0.5:
             a, b = b, a
         out.append((f"Math: {a} {op} {b} =", str(ans)))
@@ -516,6 +541,7 @@ def prepare_experiment_corpus(
         "max_stories": max_stories,
         "vocab_size": vocab_size,
         "is_fallback": is_fallback,
+        "arithmetic_split_counts": arithmetic_split_summary(),
         "tokenizer_sha256": tok_sha,
         "train_texts": train_texts,
         "val_general_texts": stories_val[:300],
