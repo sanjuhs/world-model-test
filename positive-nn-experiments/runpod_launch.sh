@@ -248,7 +248,7 @@ except subprocess.TimeoutExpired:
         _kill_group(signal.SIGKILL)
         proc.wait()
     sys.exit(124)
-' "$timeout_sec" "${cmd[@]}" &
+' "$timeout_sec" "${cmd[@]}" <&0 &
   ACTIVE_CHILD_PID=$!
   local rc=0
   wait "$ACTIVE_CHILD_PID" || rc=$?
@@ -502,11 +502,11 @@ cleanup() {
     if [[ "$name_state" == "ambiguous" ]]; then
       write_lock_state "AMBIGUOUS_NAME_MATCH"
       echo "CRITICAL CLEANUP FAILURE: Multiple pods matched '$POD_NAME'! Retained lock $LOCK_DIR — inspect via 'runpodctl get pod' and terminate manually." >&2
-      [[ "$rc" -eq 0 ]] && rc=97
+      [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=97
     else
       write_lock_state "UNCERTAIN_CREATE_PENDING_RECONCILE"
       echo "CRITICAL CLEANUP UNVERIFIED: Create call was sent for '$POD_NAME' without a confirmed ID (state=$name_state). Retained lock $LOCK_DIR (blocking future launches until manually reconciled via 'runpodctl get pod')." >&2
-      [[ "$rc" -eq 0 ]] && rc=98
+      [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=98
     fi
     exit "$rc"
   fi
@@ -516,20 +516,44 @@ cleanup() {
     sync_results "pre-teardown-partial" || true
   fi
 
-  # Step 3: Retried, verified pod teardown
+  # Step 3: Retried, multi-check verified pod teardown:
+  #   - Tracks whether stop/remove actually succeeded (prevents trusting contradictory empty inventory!)
+  #   - Requires TWO consecutive confirmed `absent` inventories separated by backoff before releasing lock!
   echo "[runpod] Stopping and removing pod $POD_ID (exit_code=$rc)..."
   local status_str="unknown"
-  local attempt presence_rc
+  local teardown_cmd_ok=0
+  local attempt stop_rc rm_rc p1 p2
   for attempt in 1 2 3; do
-    runpodctl stop pod "$POD_ID" || true
-    runpodctl remove pod "$POD_ID" || true
+    stop_rc=0; rm_rc=0
+    runpodctl stop pod "$POD_ID" || stop_rc=$?
+    runpodctl remove pod "$POD_ID" || rm_rc=$?
+    if [[ "$stop_rc" -eq 0 || "$rm_rc" -eq 0 ]]; then
+      teardown_cmd_ok=1
+    fi
     sleep 2
-    presence_rc=0
-    check_pod_presence "$POD_ID" || presence_rc=$?
-    if [[ "$presence_rc" -eq 1 ]]; then
-      status_str="absent"
-      break
-    elif [[ "$presence_rc" -eq 0 ]]; then
+    p1=0
+    check_pod_presence "$POD_ID" || p1=$?
+    if [[ "$p1" -eq 1 ]]; then
+      # Second confirmation after backoff so transient empty inventory cannot trigger false absence!
+      sleep 2
+      p2=0
+      check_pod_presence "$POD_ID" || p2=$?
+      if [[ "$p2" -eq 1 ]]; then
+        if [[ "$teardown_cmd_ok" -eq 1 ]]; then
+          status_str="absent"
+          break
+        else
+          status_str="contradictory"
+          echo "[runpod] Contradictory state on attempt $attempt/3: stop/remove failed yet inventory looked empty; retrying..." >&2
+        fi
+      elif [[ "$p2" -eq 0 ]]; then
+        status_str="present"
+        echo "[runpod] Pod $POD_ID reappeared on confirmation check (attempt $attempt/3); retrying..." >&2
+      else
+        status_str="unknown"
+        echo "[runpod] Confirmation inventory failed on attempt $attempt/3; retrying..." >&2
+      fi
+    elif [[ "$p1" -eq 0 ]]; then
       status_str="present"
       echo "[runpod] Pod $POD_ID still PRESENT after cleanup attempt $attempt/3; retrying..." >&2
     else
@@ -541,15 +565,19 @@ cleanup() {
 
   if [[ "$status_str" == "absent" ]]; then
     rm -rf "$LOCK_DIR"
-    echo "[runpod] Verified pod $POD_ID is absent from valid active pod inventory; released lock."
+    echo "[runpod] Verified pod $POD_ID is absent across 2 consecutive valid inventories; released lock."
   elif [[ "$status_str" == "present" ]]; then
     write_lock_state "CLEANUP_FAILED_STILL_PRESENT"
     echo "CRITICAL CLEANUP FAILURE: Pod $POD_ID is STILL PRESENT in RunPod! Retained lock $LOCK_DIR — terminate manually via: runpodctl stop pod $POD_ID && runpodctl remove pod $POD_ID" >&2
-    [[ "$rc" -eq 0 ]] && rc=99
+    [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=99
+  elif [[ "$status_str" == "contradictory" ]]; then
+    write_lock_state "CLEANUP_CONTRADICTORY_STOP_REMOVE_FAILED"
+    echo "CRITICAL CLEANUP UNVERIFIED: Both stop and remove failed for pod $POD_ID despite empty inventory! Retained lock $LOCK_DIR — verify manually via: runpodctl get pod" >&2
+    [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=98
   else
     write_lock_state "CLEANUP_UNVERIFIED_OUTAGE"
     echo "CRITICAL CLEANUP UNVERIFIED: Could not verify termination of pod $POD_ID due to RunPod API/network error! Retained lock $LOCK_DIR — reconcile via: runpodctl get pod" >&2
-    [[ "$rc" -eq 0 ]] && rc=98
+    [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=98
   fi
   exit "$rc"
 }
@@ -599,9 +627,14 @@ fi
 write_lock_state "RUNNING"
 echo "[runpod] Launched Pod ID: $POD_ID (lock: $LOCK_DIR)"
 
-echo "[runpod] Waiting up to ${MAX_SSH_WAIT}s for SSH endpoint..."
-ELAPSED=0
-while [[ "$ELAPSED" -lt "$MAX_SSH_WAIT" ]]; do
+echo "[runpod] Waiting up to ${MAX_SSH_WAIT}s (wall-clock deadline) for SSH endpoint..."
+SSH_DEADLINE=$(( $(date +%s) + MAX_SSH_WAIT ))
+while true; do
+  NOW_TS="$(date +%s)"
+  REMAINING=$(( SSH_DEADLINE - NOW_TS ))
+  if [[ "$REMAINING" -le 0 ]]; then
+    break
+  fi
   SSH_INFO="$(runpodctl ssh info "$POD_ID" 2>/dev/null || true)"
   read -r SSH_HOST SSH_PORT INFO_KEY < <(python3 -c 'import sys,json,re
 s=sys.stdin.read()
@@ -617,16 +650,24 @@ except Exception:
   else: print("", "", "")' <<< "$SSH_INFO")
   SSH_KEY="$(resolve_ssh_key "${INFO_KEY:-}")"
   if [[ -n "$SSH_HOST" && -n "$SSH_PORT" ]]; then
-    if run_ssh_interruptible "$SSH_HOST" "$SSH_PORT" "$SSH_KEY" "echo ready" >/dev/null 2>&1; then
+    PROBE_TIMEOUT="$REMAINING"
+    [[ "$PROBE_TIMEOUT" -gt 15 ]] && PROBE_TIMEOUT=15
+    if run_ssh_bounded "$PROBE_TIMEOUT" "$SSH_HOST" "$SSH_PORT" "$SSH_KEY" "echo ready" >/dev/null 2>&1; then
       SSH_READY=1
       break
     fi
   fi
-  sleep 6 &
+  NOW_TS="$(date +%s)"
+  REMAINING=$(( SSH_DEADLINE - NOW_TS ))
+  if [[ "$REMAINING" -le 0 ]]; then
+    break
+  fi
+  SLEEP_STEP=6
+  [[ "$REMAINING" -lt "$SLEEP_STEP" ]] && SLEEP_STEP="$REMAINING"
+  sleep "$SLEEP_STEP" &
   ACTIVE_CHILD_PID=$!
   wait "$ACTIVE_CHILD_PID" || true
   ACTIVE_CHILD_PID=""
-  ELAPSED=$((ELAPSED + 6))
 done
 
 if [[ "$SSH_READY" -ne 1 ]]; then

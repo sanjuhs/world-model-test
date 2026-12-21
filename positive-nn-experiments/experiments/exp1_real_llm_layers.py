@@ -199,13 +199,16 @@ def _project_intermediate(hidden: torch.Tensor, norm: nn.Module, lm_head: nn.Mod
 def _normalize_answer_str(text: str, is_numeric: bool = False) -> str:
     """Normalize leading answer token using the EXACT same continuation rules as boundary scoring:
       - Text answers include '_' and internal '-' (so 'foo_bar' != 'foo').
-      - Numeric answers include decimal/comma/underscore/fraction continuations WITH optional spaces
-        around '/' (so '12.5', '12,000', '12_34', '12/5', '12/ 5', '123', and '12a' all stay != '12',
-        while '12.', '12, ', and '12 is' normalize cleanly to '12').
+      - Numeric answers include decimal/comma/underscore/hyphen/fraction continuations WITH optional spaces
+        around '/' (so '12.5', '12,000', '12_34', '12-34', '12/5', '12/ 5', '12 / 5', '123', and '12a'
+        all stay != '12', while '12.', '12, ', and '12 is' normalize cleanly to '12').
     """
     cleaned = text.strip()
     if is_numeric:
-        m = re.match(r"([0-9]+(?:(?:\s*/\s*|[.,_])[0-9A-Za-z_]+|[A-Za-z_][A-Za-z0-9_]*|/)+|[0-9]+|[A-Za-z0-9_]+)", cleaned)
+        m = re.match(
+            r"([0-9]+(?:(?:\s*/\s*|[.,_-])[0-9A-Za-z_]+|[A-Za-z_][A-Za-z0-9_]*|/)+|[0-9]+|[A-Za-z0-9_]+)",
+            cleaned,
+        )
         return re.sub(r"\s+", "", (m.group(1) if m else cleaned)).lower()
     m = re.match(r"([A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)*)", cleaned)
     return (m.group(1) if m else cleaned).lower()
@@ -268,12 +271,13 @@ def _build_boundary_token_masks(
             digit_prefix_mask[tid] = True
         if not (ch0.isalnum() or ch0 in ("_", "-")):
             text_mask[tid] = True
+            stripped_piece = piece.lstrip()
             if piece == ".":
                 standalone_dot_mask[tid] = True
             elif piece == ",":
                 standalone_comma_mask[tid] = True
-            elif ch0 == "/":
-                # Fractions/ratios ('12/5') are never clean integer boundaries
+            elif ch0 == "/" or stripped_piece.startswith("/"):
+                # Fractions/ratios ('12/5', '12 / 5') are never clean integer boundaries
                 continue
             else:
                 is_num_cont = (ch0 in (".", ",") and len(piece) > 1 and piece[1].isdigit())
