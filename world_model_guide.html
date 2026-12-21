@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal 3D World Model — Visual Architecture & Build Guide</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --card: #162033;
+      --card-border: #26354d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --code-bg: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--card-border);
+      padding: 24px 18px;
+    }
+
+    .brand {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 18px 0;
+      color: #fff;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+
+    nav a:hover {
+      background: rgba(56, 189, 248, 0.1);
+      color: #fff;
+    }
+
+    .stat-box {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 0.82rem;
+    }
+
+    .stat-box strong { color: var(--emerald); display: block; margin-bottom: 6px; }
+    .stat-row { display: flex; justify-content: space-between; margin: 4px 0; color: var(--muted); }
+    .stat-row span:last-child { color: #fff; font-weight: 600; }
+
+    /* Main Content */
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 44px 100px;
+    }
+
+    .hero {
+      padding: 32px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12));
+      border: 1px solid rgba(56,189,248,0.28);
+      margin-bottom: 44px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2.15rem;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .hero p { margin: 0; color: #cbd5e1; font-size: 1.02rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .kpi {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-val { font-size: 1.25rem; font-weight: 700; color: var(--emerald); }
+    .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    section {
+      margin-bottom: 58px;
+      scroll-margin-top: 24px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.6rem;
+      color: #fff;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.12rem;
+      color: var(--cyan);
+    }
+
+    p { color: #cbd5e1; }
+
+    .figure-card {
+      margin: 22px 0;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .figure-card img:hover { transform: scale(1.008); }
+
+    .figure-caption {
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .figure-caption span.hint { color: var(--cyan); font-size: 0.78rem; }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .part-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .part-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(129, 140, 248, 0.16);
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+
+    .tag.green { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+    .tag.amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+
+    .part-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.total-row td {
+      background: rgba(52, 211, 153, 0.08);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--cyan);
+      font-size: 0.92rem;
+    }
+
+    .callout.emerald {
+      background: rgba(52, 211, 153, 0.08);
+      border-left-color: var(--emerald);
+    }
+
+    .callout.amber {
+      background: rgba(251, 191, 36, 0.08);
+      border-left-color: var(--amber);
+    }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: var(--cyan);
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .roadmap-step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+    }
+
+    .roadmap-step h4 { margin: 0 0 4px; color: #fff; font-size: 0.98rem; }
+    .roadmap-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--card-border); }
+      main { padding: 24px 18px 80px; }
+      .kpi-grid, .parts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">World Model Test</div>
+      <div class="sidebar-title">Visual Architecture Guide</div>
+      <nav>
+        <a href="#abstract">Abstract</a>
+        <a href="#in-practice">How It Works in Practice</a>
+        <a href="#efficiency">0. Why It's 100× Smaller</a>
+        <a href="#overview">1. End-to-End Architecture</a>
+        <a href="#stage1">2. Stage 1: Capture &amp; Room Splats</a>
+        <a href="#stage2">3. Stage 2: Audio-to-Motion Brain</a>
+        <a href="#stage3">4. Stage 3: 3D Gaussian Avatar</a>
+        <a href="#stage4">5. Stage 4: Cloud vs. MacBook</a>
+        <a href="#tiny-mode">6. Super-Efficient "Tiny Mode"</a>
+        <a href="#roadmap">7. Step-by-Step Build Plan</a>
+        <a href="#literature">8. Literature Review &amp; Paper Links</a>
+      </nav>
+
+      <div class="stat-box">
+        <strong>Target Specs (Single Room)</strong>
+        <div class="stat-row"><span>Parameters</span><span>~15M – 110M</span></div>
+        <div class="stat-row"><span>Export Bundle</span><span>~100 – 300 MB</span></div>
+        <div class="stat-row"><span>Cloud Training</span><span>5 – 15 GPU hrs</span></div>
+        <div class="stat-row"><span>MacBook Speed</span><span>30 – 60+ FPS</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="hero" id="abstract">
+        <div class="pill">World Model Test · Abstract</div>
+        <h1>Building a Personal 3D World Model That Runs Locally on Your MacBook</h1>
+        <p style="margin-bottom: 14px; font-size: 1.04rem; color: #f1f5f9;">
+          <strong>Tiny Abstract:</strong> We design a compact (~50M parameter, ~150 MB) personal 3D world model of one person inside one room. Instead of re-hallucinating raw pixels like 10B-parameter video models, it stores your room and face as persistent <strong>3D Gaussian Splats</strong> and trains a lightweight causal neural network to predict your facial expressions, lip-sync, head motion, and optional walking trajectory directly from recorded speech or a text script — trained once on a cloud GPU (~5–15 hrs) and rendered locally at <strong>60 FPS on a MacBook</strong>.
+        </p>
+        <p style="font-size: 0.92rem; color: #94a3b8;">
+          Walk through every visual and micro-component below (click any diagram to zoom in), with the full literature review and clickable paper links at the bottom.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-val">~0.05B</div>
+            <div class="kpi-lbl">Parameters (~50M, not 10B+)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">~150 MB</div>
+            <div class="kpi-lbl">Compact Runtime Bundle</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">60+ FPS</div>
+            <div class="kpi-lbl">Real-Time on MacBook</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">$10–$30</div>
+            <div class="kpi-lbl">One-Time Cloud Training</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION: HOW IT WORKS IN PRACTICE -->
+      <section id="in-practice">
+        <div class="step-badge">Concrete Visual Walkthrough</div>
+        <h2>How It Actually Works in Practice (3 Visual Examples)</h2>
+        <p>
+          <strong>Yes — once trained, a simple recorded speech clip of you talking is all you need.</strong> Record a
+          voice memo anywhere (no camera, no lights), drop the audio into your MacBook, and the world model generates a
+          crisp, naturally animated video of you talking inside your room.
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/07_usecase_voicememo_to_video.jpg" alt="How It Works in Practice: Voice Memo to Studio Video" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Visual A: Everyday Use Case — record a casual voice memo (or type a script via voice clone) and generate a full studio video locally on your MacBook.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <img src="assets/08_frame_by_frame_rollout.jpg" alt="Frame-by-Frame Rollout: How Speech Drives Every Frame" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Visual B: Frame-by-Frame Rollout — how each slice of speech updates the ~60 motion numbers (jaw, lips, blinks, head angle) and renders the next 3D Gaussian frame.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <img src="assets/09_room_navigation_and_camera.jpg" alt="Interactive 3D Room World: Free Camera & Movement" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Visual C: Free Virtual Camera &amp; Room World — because both you and the room are true 3D Gaussian Splats, you can orbit/zoom the camera freely and add Phase-2 walking paths.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 0 -->
+      <section id="efficiency">
+        <div class="step-badge">Part 0 · Model Size &amp; Efficiency</div>
+        <h2>Why This Isn't a 10-Billion-Parameter Monster</h2>
+        <p>
+          General video world models (like Sora or Genie) need billions of parameters because they have to memorize
+          <em>the entire universe</em> — every object, every person, every lighting condition — and re-hallucinate every
+          pixel from scratch on every frame.
+        </p>
+        <p>
+          Your micro-world only needs to represent <strong>one person (you)</strong> in <strong>one room</strong>.
+          By storing your room and face geometry explicitly as <strong>3D Gaussian Splats</strong>, the neural network
+          no longer has to invent pixels — it only has to predict <strong>~60 motion numbers per frame</strong>!
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/06_efficiency_comparison.jpg" alt="Efficiency Comparison: General 2D Video World Model vs Single-Room 3DGS World Model" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Figure 0: Why splitting 3D geometry from neural dynamics makes the model ~100× smaller and MacBook-ready.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <h3>Exact Parameter &amp; Memory Budget</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>What It Does</th>
+              <th>Parameters / Size</th>
+              <th>Runs On</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Speech Encoder</strong> (Wav2Vec2 / Distilled)</td>
+              <td>Turns raw voice audio into phoneme/cadence features</td>
+              <td>~10M – 95M (~20–180 MB FP16)</td>
+              <td>MacBook CPU / ANE</td>
+            </tr>
+            <tr>
+              <td><strong>Audio-to-Motion Dynamics Net</strong></td>
+              <td>Predicts next-frame lip, jaw, blink, head &amp; body pose</td>
+              <td>~5M – 15M (~10–30 MB FP16)</td>
+              <td>MacBook GPU / ANE</td>
+            </tr>
+            <tr>
+              <td><strong>Deformation MLP</strong></td>
+              <td>Adds fine non-rigid details (mouth interior, wrinkles, hair)</td>
+              <td>~0.5M – 2M (~2–4 MB FP16)</td>
+              <td>MacBook Metal GPU</td>
+            </tr>
+            <tr>
+              <td><strong>3D Gaussian Avatar</strong> (20k–50k splats)</td>
+              <td>Persistent 3D appearance of your face &amp; upper body</td>
+              <td>~15 – 40 MB</td>
+              <td>MacBook Metal / WebGPU</td>
+            </tr>
+            <tr>
+              <td><strong>Static Room Splat</strong> (100k–200k splats)</td>
+              <td>Persistent 3D geometry &amp; lighting of your room</td>
+              <td>~30 – 60 MB</td>
+              <td>MacBook Metal / WebGPU</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total Runtime System</td>
+              <td>Complete real-time personal world model</td>
+              <td>~15M – 110M params · ~100–300 MB</td>
+              <td>100% Local on MacBook (60 FPS)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 1 -->
+      <section id="overview">
+        <div class="step-badge">Part 1 · Big Picture</div>
+        <h2>End-to-End Architecture Overview</h2>
+        <p>
+          Think of the entire system as four clean modules plugged together like LEGO bricks. Because each module has
+          one clear job, you can upgrade or swap any piece (for example, switching from live microphone input to a
+          text script with voice-cloned TTS) without retraining the whole system.
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/01_system_overview.jpg" alt="Personal 3D World Model End-to-End Architecture" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Figure 1: Complete pipeline from audio/script input to real-time 60 FPS rendering on your MacBook.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="parts-grid">
+          <div class="part-card">
+            <h4>1. Input Layer <span class="tag green">Audio or Script</span></h4>
+            <p>Accepts live microphone audio directly, or converts a typed text script into your cloned voice via TTS. Optional WASD/pose controls steer where you look or walk.</p>
+          </div>
+          <div class="part-card">
+            <h4>2. Frozen Speech Encoder <span class="tag">Pretrained</span></h4>
+            <p>Uses a pretrained English-aware model (<code>Wav2Vec2</code> or <code>HuBERT</code>) to extract rich phonetic and emotional timing features every 20 milliseconds.</p>
+          </div>
+          <div class="part-card">
+            <h4>3. Dynamics Brain <span class="tag amber">Custom Trained</span></h4>
+            <p>The actual "world model" core: a compact causal Transformer trained on your footage to predict how <em>you</em> move your lips, eyes, head, and body in response to speech.</p>
+          </div>
+          <div class="part-card">
+            <h4>4. 3D Gaussian Renderer <span class="tag green">60+ FPS</span></h4>
+            <p>Deforms your 3D Gaussian Avatar inside your static 3D Room Splat and rasterizes crisp video frames directly on Apple Silicon GPUs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="stage1">
+        <div class="step-badge">Part 2 · Stage 1</div>
+        <h2>Single-Room Capture &amp; 3D Gaussian Splat Reconstruction</h2>
+        <p>
+          Everything starts with clean, consistent data shot on your <strong>iPhone Air</strong> (tripod, 4K SDR,
+          locked exposure &amp; focus, indoor artificial light). We split capture into two tracks: the static room and you talking.
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/02_capture_to_splat.jpg" alt="Stage 1: Single-Room Capture to 3D Gaussian Splats" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Figure 2: Capturing the static room splat (top) and tracked talking-head footage (bottom).</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="parts-grid">
+          <div class="part-card">
+            <h4>Structure-from-Motion (COLMAP) <span class="tag">Room Track</span></h4>
+            <p>Takes a 1–2 minute slow walkaround video of your empty room and calculates the exact 3D camera positions and sparse 3D points of walls, desk, and chair.</p>
+          </div>
+          <div class="part-card">
+            <h4>What Is a 3D Gaussian Splat? <span class="tag green">3D Primitives</span></h4>
+            <p>Instead of flat triangles, the room is built from ~150k tiny semi-transparent 3D fuzzy ellipsoids ("splats"). Each splat stores 7 properties: <code>XYZ position</code>, <code>3D scale</code>, <code>rotation</code>, <code>color (SH)</code>, and <code>opacity</code>.</p>
+          </div>
+          <div class="part-card">
+            <h4>Frame &amp; Audio Sync <span class="tag">Avatar Track</span></h4>
+            <p>Splits your talking footage into exact 30 fps frames aligned to the millisecond with 16 kHz mono audio so lip movements match phonemes tightly.</p>
+          </div>
+          <div class="part-card">
+            <h4>3D FLAME Face Tracking <span class="tag amber">Markers</span></h4>
+            <p>Automatically fits a parametric 3D face rig (<strong>FLAME</strong>) to every video frame, extracting your exact ground-truth expression, jaw angle, eye gaze, and 3D head pose — zero manual labeling needed.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="stage2">
+        <div class="step-badge">Part 3 · Stage 2</div>
+        <h2>Inside the Audio-to-Motion Neural Network</h2>
+        <p>
+          This is the heart of how the world model "thinks." Rather than predicting raw pixels, it predicts the next
+          frame's <strong>low-dimensional motion state</strong> $z_{t+1}$ from your past motion history and incoming audio.
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/03_audio_to_motion.jpg" alt="Stage 2: Inside the Audio-to-Motion Neural Network" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Figure 3: Exact layer-by-layer flow inside the ~8M-parameter Causal Dynamics Transformer.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="parts-grid">
+          <div class="part-card">
+            <h4>Frozen Wav2Vec2 / HuBERT <span class="tag">No English Fine-Tune</span></h4>
+            <p>Already pretrained on thousands of hours of English speech. It converts each 20ms audio slice into a 768-dimensional vector encoding phonemes ("p", "o", "th"), pitch, and emphasis.</p>
+          </div>
+          <div class="part-card">
+            <h4>Past Motion History (z<sub>t-k..t</sub>) <span class="tag">Context Window</span></h4>
+            <p>Feeds the last ~1–2 seconds of your predicted head/face states back into the network so motion stays smooth and physically continuous (no jittery jumps).</p>
+          </div>
+          <div class="part-card">
+            <h4>Causal Dynamics Transformer <span class="tag amber">4–6 Layers · ~8M</span></h4>
+            <p>Uses masked self-attention (just like an LLM, but over time steps instead of words) so each frame can only look at past frames and current audio — enabling real-time streaming.</p>
+          </div>
+          <div class="part-card">
+            <h4>Motion Output Head <span class="tag green">~60 Numbers/Frame</span></h4>
+            <p>Outputs <strong>50 FLAME expression blendshapes</strong> (lips, cheeks, brows, blinks), <strong>3 jaw/eye angles</strong>, and <strong>6D head pose</strong> (yaw, pitch, roll, XYZ). For walking, we also add SMPL-X body pose.</p>
+          </div>
+        </div>
+
+        <div class="callout amber">
+          <strong>Preventing Autoregressive Drift:</strong> Because the network feeds its own predictions back in (the autoregressive loop), tiny errors could snowball over a long speech. During training, we add slight random noise to the past motion history ("noise augmentation") so the model learns to constantly self-correct.
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="stage3">
+        <div class="step-badge">Part 4 · Stage 3</div>
+        <h2>The Animatable 3D Gaussian Avatar</h2>
+        <p>
+          Once the Dynamics Brain outputs ~60 motion numbers for the current frame, how do those numbers turn into a
+          sharp, photorealistic video of you? That's the job of the <strong>Animatable 3D Gaussian Avatar</strong>.
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/04_gaussian_avatar.jpg" alt="Stage 3: Animatable 3D Gaussian Avatar" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Figure 4: From FLAME 3D wireframe mesh → anchored Gaussian splats → tiny Deformation MLP → 60+ FPS render.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="parts-grid">
+          <div class="part-card">
+            <h4>1. FLAME 3D Head Mesh <span class="tag">Skeleton</span></h4>
+            <p>A lightweight 3D triangle mesh that bends instantly when given the 50 expression numbers + jaw + head pose. It handles all big, rigid 3D geometry accurately.</p>
+          </div>
+          <div class="part-card">
+            <h4>2. Anchored 3D Gaussians <span class="tag green">Skin &amp; Hair</span></h4>
+            <p>20,000–50,000 tiny 3D Gaussian ellipsoids are literally "glued" to the surface of the FLAME triangles. When your jaw opens or head turns, every Gaussian moves automatically in 3D space.</p>
+          </div>
+          <div class="part-card">
+            <h4>3. Deformation MLP <span class="tag amber">~1M Params</span></h4>
+            <p>A tiny 3–4 layer neural network that tweaks subtle non-rigid offsets that a rigid mesh can't capture: teeth/tongue inside the mouth, smile creases, hair bounce, and shirt collar folds.</p>
+          </div>
+          <div class="part-card">
+            <h4>4. GPU Splat Rasterizer <span class="tag green">Real-Time</span></h4>
+            <p>Projects all 3D Gaussians (both your avatar and your static room) onto the virtual camera plane in one ultra-fast parallel GPU pass — hitting 60–100+ FPS effortlessly.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="stage4">
+        <div class="step-badge">Part 5 · Stage 4</div>
+        <h2>Cloud NVIDIA Training vs. Local MacBook Inference</h2>
+        <p>
+          You get the best of both worlds: rent a cheap cloud NVIDIA GPU for a few hours to do the heavy optimization
+          once, export a compact <strong>~150 MB bundle</strong>, and run everything locally on your MacBook forever.
+        </p>
+
+        <div class="figure-card">
+          <img src="assets/05_macbook_inference.jpg" alt="Stage 4: Cloud Training vs Real-Time MacBook Inference" onclick="openLightbox(this)" />
+          <div class="figure-caption">
+            <span>Figure 5: Heavy training happens once on a cloud GPU; real-time inference runs locally on Apple Silicon.</span>
+            <span class="hint">Click to zoom</span>
+          </div>
+        </div>
+
+        <div class="callout emerald">
+          <strong>Why MacBook Inference Is So Fast:</strong> Apple Silicon has unified memory and fast Metal / WebGPU shaders. A ~10M Dynamics Transformer takes <strong>&lt; 5 ms</strong> per frame, the 1M Deformation MLP takes <strong>&lt; 2 ms</strong>, and splat rasterization takes <strong>~5–10 ms</strong> — leaving plenty of headroom for smooth 60 FPS (16.6 ms budget) with &lt; 30 ms total latency.
+        </div>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="tiny-mode">
+        <div class="step-badge">Part 6 · Ultra-Efficiency</div>
+        <h2>How to Make a "Super-Efficient Tiny Mode" Version</h2>
+        <p>
+          Since this world model only ever needs to render <strong>your face and your one room</strong>, we can apply
+          four aggressive optimizations to push it down to <strong>~20M total parameters and &lt; 80 MB</strong>:
+        </p>
+        <div class="parts-grid">
+          <div class="part-card">
+            <h4>1. Distill the Speech Encoder <span class="tag green">-80% Size</span></h4>
+            <p>Replace full 95M <code>Wav2Vec2-base</code> with a distilled 5M–10M streaming audio encoder (or Mel-spectrogram + tiny ConvNet) trained specifically to match its embeddings on English speech.</p>
+          </div>
+          <div class="part-card">
+            <h4>2. Prune &amp; Compress Splats <span class="tag green">-65% Size</span></h4>
+            <p>Drop low-opacity Gaussians (keeping ~15k–25k crisp splats for your head) and save splat attributes in compressed <code>.SPZ</code> or quantized FP16 format.</p>
+          </div>
+          <div class="part-card">
+            <h4>3. INT8 / FP16 Quantization <span class="tag">CoreML / MLX</span></h4>
+            <p>Export the Dynamics Transformer and Deformation MLP to Apple <code>CoreML</code> or <code>MLX</code> in FP16/INT8 so they run directly on the MacBook's Neural Engine &amp; GPU.</p>
+          </div>
+          <div class="part-card">
+            <h4>4. Bake Static Room Lighting <span class="tag">Zero Overhead</span></h4>
+            <p>Because your room lighting doesn't change, the static room splat needs zero per-frame neural updates — it's just composited in the same rasterizer pass.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7 -->
+      <section id="roadmap">
+        <div class="step-badge">Part 7 · Execution Plan</div>
+        <h2>Step-by-Step Build Roadmap</h2>
+        <p>
+          When you're ready to move from brainstorming to building, here is the exact sequence we'll follow:
+        </p>
+        <div class="roadmap">
+          <div class="roadmap-step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Pilot Capture (iPhone Air, 30–60 mins)</h4>
+              <p>Record a 1-minute empty-room walkaround + 30–60 minutes of chest-up talking in 4K SDR (locked focus/exposure, artificial light). Validate everything before committing to 4–5 hours.</p>
+            </div>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Data Preprocessing Pipeline</h4>
+              <p>Extract synced 30 fps frames + 16 kHz audio, run COLMAP on the room clip, and run FLAME 3D face tracking + frozen Wav2Vec2 feature extraction on the talking footage.</p>
+            </div>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Train Static Room &amp; 3D Gaussian Avatar (Cloud GPU, ~2–3 hrs)</h4>
+              <p>Reconstruct your static room <code>.PLY/.SPZ</code> and train your FLAME-anchored 3D Gaussian Avatar + ~1M Deformation MLP. Verify crisp 3D head rendering from novel angles.</p>
+            </div>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-num">4</div>
+            <div>
+              <h4>Train the Audio-to-Motion Dynamics Brain (Cloud GPU, ~4–10 hrs)</h4>
+              <p>Train the ~8M Causal Dynamics Transformer to predict your personal lip-sync, blinks, and head motion from audio + past pose history (with noise augmentation to prevent drift).</p>
+            </div>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-num">5</div>
+            <div>
+              <h4>Export &amp; Run Real-Time on Your MacBook</h4>
+              <p>Package the ~150 MB bundle (CoreML/MLX + WebGPU/Metal Gaussian renderer) and connect live mic input or a voice-cloned TTS script driver at 60 FPS.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: LITERATURE REVIEW & PAPER LINKS -->
+      <section id="literature">
+        <div class="step-badge">Part 8 · Literature Review &amp; References</div>
+        <h2>Prior Work, Paper Links &amp; NeurIPS Research Angles</h2>
+        <p>
+          Every individual building block has been proven in top venues (NeurIPS, CVPR, ECCV, SIGGRAPH), while a
+          unified, ultra-compact (&lt;100M) personal 3DGS talking + walking room world model remains an exciting open frontier.
+        </p>
+
+        <h3>1. Audio-Driven &amp; Animatable 3D Gaussian Avatars</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Paper / Project</th>
+              <th>Venue</th>
+              <th>Core Contribution</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3D Gaussian Splatting</strong> (Kerbl et al.)</td>
+              <td>SIGGRAPH 2023</td>
+              <td>Foundational real-time explicit 3DGS radiance field rendering.</td>
+              <td><a href="https://arxiv.org/abs/2308.04079" target="_blank" style="color: var(--cyan);">arXiv:2308.04079</a></td>
+            </tr>
+            <tr>
+              <td><strong>GaussianAvatars</strong> (Qian et al.)</td>
+              <td>CVPR 2024</td>
+              <td>Rigs 3D Gaussians directly onto FLAME mesh triangles for steerable heads.</td>
+              <td><a href="https://arxiv.org/abs/2312.16281" target="_blank" style="color: var(--cyan);">arXiv:2312.16281</a></td>
+            </tr>
+            <tr>
+              <td><strong>FlashAvatar</strong> (Xiang et al.)</td>
+              <td>CVPR 2024</td>
+              <td>Ultra-fast (300+ FPS) personal head avatar from short monocular video + tiny MLP.</td>
+              <td><a href="https://arxiv.org/abs/2312.02214" target="_blank" style="color: var(--cyan);">arXiv:2312.02214</a></td>
+            </tr>
+            <tr>
+              <td><strong>TalkingGaussian</strong> (Li et al.)</td>
+              <td>ECCV 2024</td>
+              <td>Dual-branch face + inside-mouth deformable 3DGS for crisp lip-sync.</td>
+              <td><a href="https://arxiv.org/abs/2404.15264" target="_blank" style="color: var(--cyan);">arXiv:2404.15264</a></td>
+            </tr>
+            <tr>
+              <td><strong>GaussianTalker</strong> (Cho et al.)</td>
+              <td>ACM MM 2024</td>
+              <td>Real-time (120+ FPS) audio-driven 3DGS talking head with spatial-audio attention.</td>
+              <td><a href="https://arxiv.org/abs/2404.16012" target="_blank" style="color: var(--cyan);">arXiv:2404.16012</a></td>
+            </tr>
+            <tr>
+              <td><strong>GaussianTalker</strong> (Speaker-Specific)</td>
+              <td>ACM MM 2024</td>
+              <td>Speaker-specific motion translator + learnable FLAME embeddings.</td>
+              <td><a href="https://arxiv.org/abs/2404.14037" target="_blank" style="color: var(--cyan);">arXiv:2404.14037</a></td>
+            </tr>
+            <tr>
+              <td><strong>ExAvatar</strong> (Moon et al.)</td>
+              <td>ECCV 2024</td>
+              <td>Expressive whole-body 3DGS avatar unifying SMPL-X body, hands, and face.</td>
+              <td><a href="https://arxiv.org/abs/2407.21686" target="_blank" style="color: var(--cyan);">arXiv:2407.21686</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>2. Playable Video &amp; 3D Spatial World Models</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Paper / Project</th>
+              <th>Venue / Org</th>
+              <th>Core Contribution</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>World Models</strong> (Ha &amp; Schmidhuber)</td>
+              <td>NeurIPS 2018</td>
+              <td>Classic VAE + RNN latent dynamics blueprint ("learning inside dreams").</td>
+              <td><a href="https://arxiv.org/abs/1803.10122" target="_blank" style="color: var(--cyan);">arXiv:1803.10122</a></td>
+            </tr>
+            <tr>
+              <td><strong>Genie</strong> (Bruce et al.)</td>
+              <td>Google DeepMind (2024)</td>
+              <td>11B-parameter playable world model learning latent actions from unlabeled video.</td>
+              <td><a href="https://arxiv.org/abs/2402.15391" target="_blank" style="color: var(--cyan);">arXiv:2402.15391</a></td>
+            </tr>
+            <tr>
+              <td><strong>DIAMOND</strong> (Alonso et al.)</td>
+              <td>NeurIPS 2024</td>
+              <td>Diffusion world model acting as an interactive neural game engine (Atari / CS:GO).</td>
+              <td><a href="https://arxiv.org/abs/2405.12399" target="_blank" style="color: var(--cyan);">arXiv:2405.12399</a></td>
+            </tr>
+            <tr>
+              <td><strong>Marble &amp; Atlas</strong></td>
+              <td>World Labs (Fei-Fei Li)</td>
+              <td>Spatial-temporal foundation model outputting persistent 3D Gaussian Splat worlds.</td>
+              <td><a href="https://www.worldlabs.ai" target="_blank" style="color: var(--cyan);">worldlabs.ai</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>NeurIPS Publishability Note:</strong> While stitching off-the-shelf models together is an engineering project, pairing this architecture with one sharp scientific novelty — (1) <em>unified multi-scale causal audio + room-navigation dynamics with zero 10-minute drift</em>, (2) <em>extreme &lt;20M on-device world-model distillation</em>, (3) <em>markerless latent actions for 3DGS</em>, or (4) a <em>NeurIPS Datasets &amp; Benchmarks long-horizon personal 4D world suite</em> — is genuinely competitive for NeurIPS, CVPR, or SIGGRAPH. See <code>LITERATURE_REVIEW.md</code> for the full breakdown.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Zoomed Diagram" />
+  </div>
+
+  <script>
+    function openLightbox(el) {
+      document.getElementById('lightbox-img').src = el.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
