@@ -222,22 +222,27 @@ def _build_boundary_token_masks(
     tokenizer,
     vocab_size: int,
     eos_ids: set[int],
-) -> Tuple[torch.Tensor, torch.Tensor]:
-    """Classify every vocab token by its decoded prefix into (text_boundary_mask, numeric_boundary_mask).
-
-    Because BPE tokenizers like Qwen merge leading whitespace with the following word (e.g. ' and', ' is'),
-    any token whose decoded string begins with a non-alphanumeric character (space, punctuation, newline,
-    or EOS) terminates a word boundary cleanly. For numeric answers (e.g. '12'), tokens beginning with
-    a decimal point followed by a digit (e.g. '.5') are excluded from numeric_boundary_mask.
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, Optional[int]]:
+    """Classify every vocab token by its decoded prefix into:
+      - text_boundary_mask      : EOS or starts with non-alnum (e.g., ' and', ' is', '.', ',')
+      - num_non_dot_mask        : numeric boundary tokens excluding standalone '.' and '.digit'
+      - digit_prefix_mask       : tokens starting with an ASCII digit '0'..'9'
+      - standalone_dot_mask     : exact '.' token(s) whose boundary status depends on next token not being a digit
+      - dot_token_id            : canonical single-token ID for '.' (used to condition P(digit | prompt+seq+'.'))
     """
     text_mask = torch.zeros(vocab_size, dtype=torch.bool)
-    num_mask = torch.zeros(vocab_size, dtype=torch.bool)
+    num_non_dot_mask = torch.zeros(vocab_size, dtype=torch.bool)
+    digit_prefix_mask = torch.zeros(vocab_size, dtype=torch.bool)
+    standalone_dot_mask = torch.zeros(vocab_size, dtype=torch.bool)
     tok_vocab = tokenizer.get_vocab()
 
     for eid in eos_ids:
         if 0 <= eid < vocab_size:
             text_mask[eid] = True
-            num_mask[eid] = True
+            num_non_dot_mask[eid] = True
+
+    dot_ids = tokenizer.encode(".", add_special_tokens=False)
+    dot_token_id = dot_ids[0] if len(dot_ids) == 1 else None
 
     for tid in range(min(vocab_size, max(tok_vocab.values()) + 1 if tok_vocab else vocab_size)):
         if text_mask[tid]:
@@ -246,14 +251,18 @@ def _build_boundary_token_masks(
         if not piece:
             continue
         ch0 = piece[0]
+        if ch0.isdigit():
+            digit_prefix_mask[tid] = True
         if not (ch0.isalnum() or ch0 in ("_", "-")):
             text_mask[tid] = True
-            # Reject decimal-digit continuation tokens ('.5') or standalone '.' if followed by digit check
-            is_decimal_cont = (ch0 == "." and len(piece) > 1 and piece[1].isdigit())
-            if not is_decimal_cont:
-                num_mask[tid] = True
+            if piece == ".":
+                standalone_dot_mask[tid] = True
+            else:
+                is_decimal_cont = (ch0 == "." and len(piece) > 1 and piece[1].isdigit())
+                if not is_decimal_cont:
+                    num_non_dot_mask[tid] = True
 
-    return text_mask, num_mask
+    return text_mask, num_non_dot_mask, digit_prefix_mask, standalone_dot_mask, dot_token_id
 
 
 def _candidate_token_seqs(tokenizer, candidates: List[str]) -> List[List[int]]:
@@ -501,6 +510,7 @@ def _score_complete_answer_at_layer(
     prompt_ids: torch.Tensor,
     cand_seqs: List[List[int]],
     cand_teacher_outs: List[object],
+    cand_dot_outs: List[Optional[object]],
     layer_idx: int,
     n_layers: int,
     final_norm: nn.Module,
@@ -510,9 +520,15 @@ def _score_complete_answer_at_layer(
     cached_prompt_logits: torch.Tensor,
     eos_ids: set[int],
     boundary_mask: torch.Tensor,
+    is_numeric_target: bool,
+    digit_prefix_mask: torch.Tensor,
+    standalone_dot_mask: torch.Tensor,
 ) -> Tuple[float, int, str]:
-    """Compute boundary-terminated complete answer probability P(seq, boundary | prompt)
+    """Compute exact boundary-terminated complete answer probability P(seq, boundary | prompt)
     and exact full-answer greedy match (stopping strictly before any Qwen EOS ID).
+
+    For numeric answers, accounts for standalone '.' followed by a separate digit token (e.g. '12' + '.' + '5')
+    via: p_boundary = P(non_dot_boundary) + P('.') * (1 - P(digit | prompt + seq + '.')).
     """
     if not torch.isfinite(cached_prompt_logits).all():
         raise FloatingPointError(f"Non-finite prompt logits at layer {layer_idx}")
@@ -521,7 +537,7 @@ def _score_complete_answer_at_layer(
     max_cand_len = max(len(s) for s in cand_seqs)
     p_len = prompt_ids.size(1)
 
-    for seq, tf_out in zip(cand_seqs, cand_teacher_outs):
+    for seq, tf_out, dot_out in zip(cand_seqs, cand_teacher_outs, cand_dot_outs):
         log_prob_sum = 0.0
         for t_off, tok_id in enumerate(seq):
             pos = p_len - 1 + t_off
@@ -538,7 +554,6 @@ def _score_complete_answer_at_layer(
                 raise FloatingPointError(f"Non-finite candidate logits at layer {layer_idx}")
             log_prob_sum += float(F.log_softmax(l_vec, dim=-1)[tok_id].item())
 
-        # Multiply by P(boundary_token | prompt + seq) so prefix continuations like "123" do NOT count for "12"!
         b_pos = p_len - 1 + len(seq)
         if layer_idx == n_layers - 1:
             b_vec = tf_out.logits[0, b_pos].float()
@@ -550,7 +565,25 @@ def _score_complete_answer_at_layer(
         b_probs = F.softmax(b_vec, dim=-1)
         if not torch.isfinite(b_probs).all():
             raise FloatingPointError(f"Non-finite boundary probs at layer {layer_idx}")
+
         p_boundary = float(b_probs[boundary_mask.to(b_probs.device)].sum().item())
+        if is_numeric_target and dot_out is not None and standalone_dot_mask.any():
+            p_dot = float(b_probs[standalone_dot_mask.to(b_probs.device)].sum().item())
+            if p_dot > 0.0:
+                d_pos = p_len + len(seq)  # position right after '.'
+                if layer_idx == n_layers - 1:
+                    d_vec = dot_out.logits[0, d_pos].float()
+                else:
+                    h_d = dot_out.hidden_states[layer_idx + 1][0, d_pos]
+                    if tuned_lens is not None:
+                        h_d = tuned_lens(h_d.float().unsqueeze(0), layer_idx).to(model_dtype)[0]
+                    d_vec = _project_intermediate(h_d.unsqueeze(0), final_norm, lm_head)[0].float()
+                d_probs = F.softmax(d_vec, dim=-1)
+                if not torch.isfinite(d_probs).all():
+                    raise FloatingPointError(f"Non-finite post-dot probs at layer {layer_idx}")
+                p_digit_after_dot = float(d_probs[digit_prefix_mask.to(d_probs.device)].sum().item())
+                p_boundary += p_dot * max(0.0, 1.0 - p_digit_after_dot)
+
         seq_prob = float(np.exp(log_prob_sum)) * p_boundary
         if not np.isfinite(seq_prob):
             raise FloatingPointError(f"Non-finite complete answer prob at layer {layer_idx}")
@@ -603,7 +636,13 @@ def evaluate_lenses_by_tier(
     model_dtype = next(model.parameters()).dtype
     eos_ids = _get_eos_token_ids(model, tokenizer)
     vocab_size = lm_head.weight.size(0)
-    text_boundary_mask, num_boundary_mask = _build_boundary_token_masks(tokenizer, vocab_size, eos_ids)
+    (
+        text_boundary_mask,
+        num_non_dot_mask,
+        digit_prefix_mask,
+        standalone_dot_mask,
+        dot_token_id,
+    ) = _build_boundary_token_masks(tokenizer, vocab_size, eos_ids)
 
     results: Dict[str, Dict[str, List[float]]] = {}
     sample_trajectories: Dict[str, Dict[str, object]] = {}
@@ -620,19 +659,28 @@ def evaluate_lenses_by_tier(
         for p_idx, (prompt, target_strs) in enumerate(prompts):
             cand_seqs = _candidate_token_seqs(tokenizer, target_strs)
             is_numeric_target = all(t.strip().isdigit() for t in target_strs)
-            active_boundary_mask = num_boundary_mask if is_numeric_target else text_boundary_mask
+            active_boundary_mask = num_non_dot_mask if is_numeric_target else text_boundary_mask
             enc = tokenizer(prompt, return_tensors="pt").to(device)
             prompt_ids = enc["input_ids"]
             out = model(**enc, output_hidden_states=True, use_cache=False)
 
-            # Precompute teacher-forced forward passes ONCE per candidate (including final token for boundary prob!)
+            # Precompute teacher-forced forward passes ONCE per candidate (+ optional '.' pass for numeric targets)
             cand_teacher_outs: List[object] = []
+            cand_dot_outs: List[Optional[object]] = []
             for seq in cand_seqs:
                 full_ids = torch.cat(
                     [prompt_ids, torch.tensor([seq], dtype=torch.long, device=device)],
                     dim=1,
                 )
                 cand_teacher_outs.append(model(input_ids=full_ids, output_hidden_states=True, use_cache=False))
+                if is_numeric_target and dot_token_id is not None:
+                    dot_ids_t = torch.cat(
+                        [full_ids, torch.tensor([[dot_token_id]], dtype=torch.long, device=device)],
+                        dim=1,
+                    )
+                    cand_dot_outs.append(model(input_ids=dot_ids_t, output_hidden_states=True, use_cache=False))
+                else:
+                    cand_dot_outs.append(None)
 
             final_logits = out.logits[0, -1].float()
             if not torch.isfinite(final_logits).all():
@@ -662,12 +710,14 @@ def evaluate_lenses_by_tier(
                     max_final_kl = max(max_final_kl, abs(kl_r), abs(kl_t))
 
                 p_r, em_r, dec_r = _score_complete_answer_at_layer(
-                    model, tokenizer, prompt_ids, cand_seqs, cand_teacher_outs, l_idx, n_layers,
-                    final_norm, lm_head, None, model_dtype, logits_raw, eos_ids, active_boundary_mask,
+                    model, tokenizer, prompt_ids, cand_seqs, cand_teacher_outs, cand_dot_outs,
+                    l_idx, n_layers, final_norm, lm_head, None, model_dtype, logits_raw,
+                    eos_ids, active_boundary_mask, is_numeric_target, digit_prefix_mask, standalone_dot_mask,
                 )
                 p_t, em_t, dec_t = _score_complete_answer_at_layer(
-                    model, tokenizer, prompt_ids, cand_seqs, cand_teacher_outs, l_idx, n_layers,
-                    final_norm, lm_head, tuned_lens, model_dtype, logits_t, eos_ids, active_boundary_mask,
+                    model, tokenizer, prompt_ids, cand_seqs, cand_teacher_outs, cand_dot_outs,
+                    l_idx, n_layers, final_norm, lm_head, tuned_lens, model_dtype, logits_t,
+                    eos_ids, active_boundary_mask, is_numeric_target, digit_prefix_mask, standalone_dot_mask,
                 )
                 raw_prob[l_idx] += p_r
                 raw_em[l_idx] += float(em_r)

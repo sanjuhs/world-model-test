@@ -95,18 +95,46 @@ def main() -> None:
         )
         timings["exp3_seconds"] = round(time.time() - t0, 2)
 
-    timings["total_seconds"] = round(time.time() - t_start, 2)
-    meta = {
+    timings["stage_total_seconds"] = round(time.time() - t_start, 2)
+    exps_sorted = sorted(exps)
+    stage_tag = "_".join(str(e) for e in exps_sorted)
+    stage_meta = {
         "mode": args.mode,
-        "exps": sorted(exps),
+        "exps": exps_sorted,
         "gpu_name": gpu_name,
         "vram_gb": round(vram_gb, 2),
         "compute_capability": list(cc),
         "timings": timings,
     }
-    (out_dir / "run_meta.json").write_text(json.dumps(meta, indent=2, allow_nan=False), encoding="utf-8")
+    # Write stage-specific metadata so sequential stage invocations never clobber prior stages
+    (out_dir / f"run_meta_exp_{stage_tag}.json").write_text(
+        json.dumps(stage_meta, indent=2, allow_nan=False), encoding="utf-8"
+    )
+
+    # Also merge incrementally into cumulative run_meta.json preserving prior stage timings
+    merged_path = out_dir / "run_meta.json"
+    if merged_path.exists():
+        prev = json.loads(merged_path.read_text(encoding="utf-8"))
+    else:
+        prev = {"stages": {}, "timings": {}, "completed_exps": []}
+    prev["mode"] = args.mode
+    prev["gpu_name"] = gpu_name
+    prev["vram_gb"] = round(vram_gb, 2)
+    prev["compute_capability"] = list(cc)
+    prev.setdefault("stages", {})[stage_tag] = stage_meta
+    merged_timings = prev.setdefault("timings", {})
+    for k, v in timings.items():
+        if k != "stage_total_seconds":
+            merged_timings[k] = v
+    merged_timings["cumulative_seconds"] = round(
+        sum(v for k, v in merged_timings.items() if k.endswith("_seconds") and k != "cumulative_seconds"),
+        2,
+    )
+    prev["completed_exps"] = sorted(set(prev.get("completed_exps", [])) | set(exps_sorted))
+    merged_path.write_text(json.dumps(prev, indent=2, allow_nan=False), encoding="utf-8")
+
     print("\n=== ALL REQUESTED EXPERIMENTS FINISHED ===")
-    print(json.dumps(meta, indent=2))
+    print(json.dumps(stage_meta, indent=2))
 
 
 if __name__ == "__main__":

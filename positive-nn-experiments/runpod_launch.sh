@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Hardened one-command RunPod GPU launcher with:
 # - Verified RunPod GraphQL CLI commands (`get pod`, `create pod`, `stop pod`, `remove pod`)
-# - Duplicate-pod guard & pod-ID persistence + name reconciliation (never orphans a paid pod!)
-# - Explicit SSH_READY verification flag (never falsely declares SSH ready on timeout!)
+# - Strict inventory validation (requires exit 0 + valid ID/NAME/GPU header; never treats
+#   network/API failures as "pod absent"!)
+# - Unreconciled-pod startup lock (`active_runpod_pod.txt`) + duplicate-pod guard
+# - Pod-ID persistence + name reconciliation (never orphans a paid pod!)
+# - Explicit SSH_READY verification flag
 # - Stage-by-stage unbuffered execution (`python3 -u`) with incremental result & checkpoint sync
-#   after EVERY stage AND best-effort final backup before teardown
-# - Retried, verified pod teardown that checks `get pod` absence and screams loudly if cleanup fails
+#   after EVERY stage AND best-effort pre-teardown backup
+# - Retried, verified pod teardown that distinguishes absent vs. present vs. unknown/outage
 #
 # Defaults to --dry-run for safety. Pass --execute ONLY after direct user confirmation.
 
@@ -37,7 +40,7 @@ while [[ $# -gt 0 ]]; do
     --name) POD_NAME="$2"; shift 2 ;;
     --max-ssh-wait) MAX_SSH_WAIT="$2"; shift 2 ;;
     -h|--help)
-      sed -n '1,12p' "$0"
+      sed -n '1,14p' "$0"
       exit 0
       ;;
     *) echo "Unknown flag: $1" >&2; exit 2 ;;
@@ -47,8 +50,18 @@ done
 command -v runpodctl >/dev/null 2>&1 || { echo "ERROR: runpodctl not found." >&2; exit 1; }
 command -v ssh >/dev/null 2>&1 || { echo "ERROR: ssh not found." >&2; exit 1; }
 
-list_active_pods() {
-  runpodctl get pod 2>&1 || true
+# Strictly fetch pod inventory; returns non-zero if CLI fails OR lacks valid ID/NAME/GPU header!
+fetch_valid_inventory() {
+  local raw rc=0
+  raw="$(runpodctl get pod 2>&1)" || rc=$?
+  if [[ "$rc" -ne 0 ]]; then
+    return 1
+  fi
+  if ! echo "$raw" | awk '$1 == "ID" && $2 == "NAME" && $3 == "GPU" {ok=1} END {exit(ok ? 0 : 1)}'; then
+    return 1
+  fi
+  printf '%s\n' "$raw"
+  return 0
 }
 
 count_active_pods() {
@@ -58,12 +71,25 @@ count_active_pods() {
 
 find_pod_id_by_name() {
   local target_name="$1"
-  list_active_pods | awk -v name="$target_name" 'NF>=2 && $1 != "ID" && $1 !~ /^warning:/ && $2 == name {print $1; exit}'
+  local inv
+  inv="$(fetch_valid_inventory)" || return 1
+  echo "$inv" | awk -v name="$target_name" 'NF>=2 && $1 != "ID" && $1 !~ /^warning:/ && $2 == name {print $1; exit}'
 }
 
-pod_exists() {
+# Three-state pod status check:
+#   returns 0 -> confirmed PRESENT in valid inventory
+#   returns 1 -> confirmed ABSENT in valid inventory
+#   returns 2 -> UNKNOWN (API/network failure or malformed inventory)
+check_pod_presence() {
   local target_id="$1"
-  list_active_pods | awk -v pid="$target_id" 'NF>=1 && $1 == pid {found=1} END {exit(found ? 0 : 1)}'
+  local inv
+  if ! inv="$(fetch_valid_inventory)"; then
+    return 2
+  fi
+  if echo "$inv" | awk -v pid="$target_id" 'NF>=1 && $1 == pid {found=1} END {exit(found ? 0 : 1)}'; then
+    return 0
+  fi
+  return 1
 }
 
 validate_pod_id() {
@@ -71,8 +97,18 @@ validate_pod_id() {
   [[ "$pid" =~ ^[A-Za-z0-9_-]{6,64}$ ]]
 }
 
+# Startup lock: block any new launch if a previous run left an unreconciled pod ID!
+if [[ -f "$ACTIVE_POD_FILE" ]]; then
+  STALE_ID="$(tr -d '[:space:]' < "$ACTIVE_POD_FILE")"
+  echo "ERROR: Unreconciled pod ID '$STALE_ID' found in $ACTIVE_POD_FILE from a prior run. Verify/terminate it and remove $ACTIVE_POD_FILE before launching again." >&2
+  exit 1
+fi
+
 echo "[runpod] Checking existing pods via GraphQL ('runpodctl get pod')..."
-EXISTING_PODS="$(list_active_pods)"
+if ! EXISTING_PODS="$(fetch_valid_inventory)"; then
+  echo "ERROR: Could not fetch valid RunPod pod inventory (network/API failure or missing header). Refusing to launch." >&2
+  exit 1
+fi
 echo "$EXISTING_PODS"
 
 ACTIVE_COUNT="$(count_active_pods "$EXISTING_PODS")"
@@ -96,7 +132,7 @@ CREATE_CMD=(
 )
 
 if [[ "$EXECUTE" -eq 0 ]]; then
-  echo "[runpod][DRY-RUN] Verified CLI healthy and 0 active pods."
+  echo "[runpod][DRY-RUN] Verified CLI healthy, valid inventory header, and 0 active pods."
   echo "[runpod][DRY-RUN] Would run:"
   printf '  %q' "${CREATE_CMD[@]}"; echo
   echo "[runpod][DRY-RUN] Then sync $SCRIPT_DIR -> /workspace/positive-nn-experiments, execute stages [$EXPS] incrementally via python3 -u run_all.py --mode $MODE, sync results after EVERY stage, and run verified retried teardown on exit/failure."
@@ -144,35 +180,43 @@ cleanup() {
   fi
 
   if [[ -n "$POD_ID" ]]; then
-    # Best-effort backup of any partial results/checkpoints before destroying the pod
     if [[ "$SSH_READY" -eq 1 ]]; then
       sync_results "pre-teardown" || true
     fi
 
     echo "[runpod] Stopping and removing pod $POD_ID (script exit_code=$rc)..."
-    local terminated=0
-    local attempt
+    local status_str="unknown"
+    local attempt presence_rc
     for attempt in 1 2 3; do
       runpodctl stop pod "$POD_ID" || true
       runpodctl remove pod "$POD_ID" || true
       sleep 2
-      if ! pod_exists "$POD_ID"; then
-        terminated=1
+      presence_rc=0
+      check_pod_presence "$POD_ID" || presence_rc=$?
+      if [[ "$presence_rc" -eq 1 ]]; then
+        status_str="absent"
         break
+      elif [[ "$presence_rc" -eq 0 ]]; then
+        status_str="present"
+        echo "[runpod] Pod $POD_ID still PRESENT after cleanup attempt $attempt/3; retrying..." >&2
+      else
+        status_str="unknown"
+        echo "[runpod] Pod $POD_ID cleanup status UNKNOWN (inventory query failed) on attempt $attempt/3; retrying..." >&2
       fi
-      echo "[runpod] Pod $POD_ID still present after cleanup attempt $attempt/3; retrying..." >&2
       sleep 3
     done
 
-    if [[ "$terminated" -eq 1 ]]; then
+    if [[ "$status_str" == "absent" ]]; then
       rm -f "$ACTIVE_POD_FILE"
-      echo "[runpod] Verified pod $POD_ID is absent from active pods."
+      echo "[runpod] Verified pod $POD_ID is absent from valid active pod inventory."
+    elif [[ "$status_str" == "present" ]]; then
+      echo "$POD_ID" > "$ACTIVE_POD_FILE"
+      echo "CRITICAL CLEANUP FAILURE: Pod $POD_ID is STILL PRESENT in RunPod! Retained ID in $ACTIVE_POD_FILE (blocking future launches until reconciled). Terminate manually via: runpodctl stop pod $POD_ID && runpodctl remove pod $POD_ID" >&2
+      if [[ "$rc" -eq 0 ]]; then rc=99; fi
     else
       echo "$POD_ID" > "$ACTIVE_POD_FILE"
-      echo "CRITICAL CLEANUP FAILURE: Pod $POD_ID is STILL PRESENT in RunPod! Saved ID in $ACTIVE_POD_FILE — terminate manually via: runpodctl stop pod $POD_ID && runpodctl remove pod $POD_ID" >&2
-      if [[ "$rc" -eq 0 ]]; then
-        rc=99
-      fi
+      echo "CRITICAL CLEANUP UNVERIFIED: Could not verify termination of pod $POD_ID due to RunPod API/network error! Retained ID in $ACTIVE_POD_FILE (blocking future launches until reconciled). Check RunPod console or run: runpodctl get pod" >&2
+      if [[ "$rc" -eq 0 ]]; then rc=98; fi
     fi
   fi
   exit "$rc"
@@ -247,7 +291,6 @@ nvidia-smi
 pip install -q "transformers>=4.46,<5.0" "datasets>=2.20,<4.0" "tokenizers>=0.20,<1.0" "accelerate>=0.34,<2.0" "matplotlib>=3.8,<4.0"
 SETUP_EOF
 
-# Run experiments stage-by-stage (unbuffered) and sync results/checkpoints after EACH stage!
 IFS=',' read -ra EXP_LIST <<< "$EXPS"
 for EXP_ID in "${EXP_LIST[@]}"; do
   EXP_ID="$(echo "$EXP_ID" | tr -d ' ')"
