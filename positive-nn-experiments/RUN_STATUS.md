@@ -3,7 +3,7 @@
 - **Workspace:** `/Users/sanju/Desktop/coding/Aigen-code-video-and-more/world-model-test`
 - **Experiment Suite:** `positive-nn-experiments/`
 - **Version Control:** Private GitHub repository — https://github.com/sanjuhs/world-model-test (`isPrivate: true`, branch `main`)
-- **Code Review Thread:** Codex (`01a29940-c45a-7461-8704-786626a92e40`, `gpt-6.3-astra`, `effort=max`)
+- **Code Review Threads:** Initial/pre-run clearance `01a29940-c45a-7461-8704-786626a92e40` | Post-run Max review `01a29a63-18d9-79c3-a12b-b9c9f5d473bf` (turn `01a29a63-18f3-7e60-8eef-d44d6501e56a`, `gpt-6.3-astra`, `effort=max`)
 
 ## Compute Policy & Budget (User-Confirmed)
 - **Primary provider:** **Google Colab Pro+** via official `colab` CLI (`sanjuhs123@gmail.com`, single L4 runtime default across all experiments & pilots — no concurrent jobs, no RunPod, no GPU upgrades without estimating memory/time/CU from measured throughput and reporting any bottleneck first).
@@ -22,7 +22,7 @@
 | Smoke Run (`--mode smoke`, Exp 1–3) | Google Colab CLI (`posnn-l4`) | **DONE & VERIFIED OFF-RUNTIME** | Exit `0`, `1288.99s`; SHA-256 `a30af486...` (`86.1 MB`, 26 members, all 4 `.pt`) |
 | Full Run (`--mode full`, Exp 1–3) | Google Colab CLI (`posnn-l4`) | **DONE & VERIFIED OFF-RUNTIME** | Exit `0` across all 3 stages (`1770s` compute total); SHA-256 `b0332ad1...` (`76.2 MB`, 28 members, all 4 `.pt`, `tokenizer.json`, `eval_bundle_snapshot.json`, combined `summary_report.md`) |
 | Runtime Teardown (`posnn-l4`) | Google Colab CLI | **TERMINATED & CONFIRMED** | `No active sessions`, `Active assignments: 0`, `Usage rate: 0.00/hr` |
-| Post-Run Max Review & Stabilization | Codex `gpt-6.3-astra` Max | **SUBMITTED (NO-GO ON SCALE-UP)** | Reviewing full results, dead-ReLU stabilization, logic/copy isolation, Exp 3 domain NLL, and BF16 Exp 2 optimization before any Stage 2 pilot |
+| Post-Run Max Review & Stabilization | Codex `gpt-6.3-astra` Max | **ACTIVE (`01a29a63-18d9-79c3-a12b-b9c9f5d473bf`)** | Reviewing full checkpoints, strict/CP attention+MLP collapse, logic copy-vs-reasoning, Exp 3 domain NLL, and L4 stabilization plan before any edits or scale-up |
 
 ## Run Telemetry & Checkpoints
 - **Provider / Session:** Google Colab Pro+ CLI — session `posnn-l4` (`gpu-l4-s-ut-ass1b0-gernqm2ox6f0`, **TERMINATED**)
@@ -31,7 +31,7 @@
 - **Compute Units / Burn Rate:** Started `957.30 CU` → Ended **`954.42 CU`** (**`2.88 CU` total spent** = `0.30%` of balance; rate `2.73 CU/hr` while active, **`0.00/hr` now**)
 - **Actual Precision Audit (Verified in Code):**
   - **Exp 1 (`Qwen2.5-3B-Instruct`):** `torch.bfloat16` backbone + `float32` low-rank Tuned Lens translators (`0` overflows, `80/80` steps).
-  - **Exp 2 & Exp 3 (6.33M custom Transformers):** **Default `float32` (FP32)** — `exp2_constrained_matrix.py` does **not** use `torch.amp.autocast(dtype=torch.bfloat16)` yet! Enabling L4 BF16 autocast after stabilization is a direct throughput/CU multiplier.
+  - **Exp 2 & Exp 3 (6.33M custom Transformers):** Default **`float32` (FP32, TF32 matmuls allowed on L4)** — `exp2_constrained_matrix.py` does **not** use `torch.amp.autocast(dtype=torch.bfloat16)` yet! Enabling L4 BF16 autocast (after parity validation) is a direct throughput/CU multiplier.
 - **Measured Full-Run Throughput, Peak VRAM & GPU Utilization (L4):**
   - **Full Exp 1 (`80` Tuned Lens steps + 36-layer × 6-tier complete-answer eval + real-3B drone ablation):** `1019.28s`, peak alloc `6.948 GB`, peak reserved `8.453 GB` (`8,906 MiB` nvidia-smi), GPU util `55.0%` mean / `93%` peak (`~0.77 CU`).
   - **Full Exp 2 (`4` variants × `1200` steps × `batch 64` × `seq 128` = `39,321,600` train tokens, FP32):** `618.89s` → **`63,536 tok/s`** incl. eval (**`83.78M tok/CU`**), peak alloc `4.534 GB`, peak reserved `4.814 GB` (`5,186 MiB` nvidia-smi), GPU util `89.1%` mean / `99%` peak (`~0.47 CU`).
@@ -52,10 +52,14 @@
   - Across all 4 small models, baseline held-out `drone_nll` (`8.72–9.09`) and `control_domains_nll` (`7.99–8.38`) sit near/above `log(4096)=8.32` (versus `general_nll 2.51–3.80`), and both targeted and layer-matched random ablations yielded negative `Δdrone_nll` on `baseline` (`-0.077` vs random `-0.349`), `semi_nonnegative` (`-0.145` vs random `-0.057`), and `strictly_positive` (`-0.001` vs random `-0.095`). At 5% ablation, `semi_nonnegative` had `19.5×` lower general-text collateral NLL increase (`+0.0074` vs baseline `+0.1444`). *(Observational finding only — root cause of high domain NLL not yet causally isolated.)*
 
 ## Pilot Go/No-Go Gate Verdict (`pilot_configs.json`) — **NO-GO FOR IMMEDIATE 117M SCALE-UP**
-1. **Collapse Gate:** `baseline` PASS; `semi_nonnegative` SPARSE-HEALTHY (`cos=0.1829`, `fire=3.61%` all layers active); `strictly_positive` & `completely_positive` **FAIL** (deep MLPs `100%` dead ReLU in L6–L8 / L7–L8).
+1. **Collapse Gate (`final_token_cosine_sim < 0.90 AND mlp_firing_rate in [0.05, 0.85]`):** `baseline` PASS (`0.1605`, `13.59%`); `semi_nonnegative` **FAILS written 5% floor** (`0.1829`, `3.61%` — all 8 layers active & beat baseline PPL, so threshold calibration vs. dead-layer check must be explicitly decided); `strictly_positive` & `completely_positive` **HARD FAIL** (deep MLPs `100%` dead in L6–L8 / L7–L8, plus Max checkpoint audit found `strictly_positive` attention `W_v` is exact zero in L2–L8 and `completely_positive` attention updates are negligible in L5–L8).
 2. **Quality Gate (`<= 1.25×` baseline PPL = `<= 19.78`):** `semi_nonnegative` **PASS (`15.14`, `0.957×`)**; `strictly_positive` (`3.12×`) & `completely_positive` (`3.08×`) **FAIL**.
-3. **Early-Exit Gate:** `baseline` (`130→146/483`) & `semi_nonnegative` (`116→125/483`, 25 `R→W` flips) **PARTIAL** (all models `0/150` on novel-nonce logic); `strictly_positive` & `completely_positive` (`8→4/483`) **FAIL**.
+3. **Early-Exit Gate:** `baseline` (`130→146/483`; `58→64/318` unique, `12` unique `R→W` flips) & `semi_nonnegative` (`116→125/483`; `50→54/318` unique, `16` unique `R→W` flips) **PARTIAL** (all models `0/150` on novel-nonce logic; offline audit found `tier1_alphabets` has `20/120` unique prompts and `tier3_facts` has `55/120` unique prompts, and `in_prompt_pair=0/150` across all 4 variants while `semi_nonnegative` matched `root_m=20/150`, `tag_m=39/150` vs `baseline` `15/150`, `34/150`); `strictly_positive` & `completely_positive` (`8→4/483`; `4→2/318` unique) **FAIL**.
 4. **Capability Gating Gate:** Real 3B LLM (Exp 1) **PASS signal** (`3.94×` @ 1%); 6.33M models (Exp 3) **FAIL** (negative targeted/random `Δdrone_nll` alongside `drone_nll > log(V)`).
+
+## Offline Diagnostic & Curriculum Coordination Notes (Zero GPU Cost)
+- **Prioritized next phase (staying on single Colab L4 only, no scale-up):** 6.33M CP/strict stabilization (fixing both attention-vanishing and deep dead-ReLU) + copy-vs-reasoning controls (familiar pairs, novel pairs, direct copy, forced-choice log-likelihood, root/tag partial scoring) with `semi_nonnegative` as reference.
+- **Curriculum coordination (`curriculum/build.py:91–119`):** `curriculum/build.py` caps QA examples to `<=128` tokens (`<=256` LM) and writes per-row `offset` and `tokens` into `{split}_{stage}.jsonl` while concatenating raw `<u2` tokens into `{split}_{stage}.bin` without padding. Any trainer consuming `corpus_v1` **must** pack QA examples via row `offset` + `tokens` (never fixed-stride slicing across `.bin`) and assert intact prompt+answer supervision.
 
 ## Off-Runtime Verified Archives
 - **Smoke Archive:** `positive-nn-experiments/results_colab_smoke_archive/results_colab_smoke.tar.gz` (`86,119,564 B`, SHA-256 `a30af4861b2e53aca97a40ae8f1815f72138b704a46fe6ca6e8f463bbd7f2129`, extracted to `positive-nn-experiments/results_colab_smoke/`)
