@@ -196,12 +196,18 @@ def _project_intermediate(hidden: torch.Tensor, norm: nn.Module, lm_head: nn.Mod
     return lm_head(norm(hidden))
 
 
-def _normalize_answer_str(text: str) -> str:
-    """Normalize leading answer token, preserving decimal/comma/fraction continuations
-    (so '12.5', '12,000', and '12/5' do NOT match '12', while '12.', '12, ', and '12 is' match '12').
+def _normalize_answer_str(text: str, is_numeric: bool = False) -> str:
+    """Normalize leading answer token using the EXACT same continuation rules as boundary scoring:
+      - Text answers include '_' and internal '-' (so 'foo_bar' != 'foo').
+      - Numeric answers include decimal/comma/underscore/fraction continuations WITH optional spaces
+        around '/' (so '12.5', '12,000', '12_34', '12/5', '12/ 5', '123', and '12a' all stay != '12',
+        while '12.', '12, ', and '12 is' normalize cleanly to '12').
     """
     cleaned = text.strip()
-    m = re.match(r"([A-Za-z0-9]+(?:[.,/][0-9]+)*(?:-[A-Za-z0-9]+)*)", cleaned)
+    if is_numeric:
+        m = re.match(r"([0-9]+(?:(?:\s*/\s*|[.,_])[0-9A-Za-z_]+|[A-Za-z_][A-Za-z0-9_]*|/)+|[0-9]+|[A-Za-z0-9_]+)", cleaned)
+        return re.sub(r"\s+", "", (m.group(1) if m else cleaned)).lower()
+    m = re.match(r"([A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)*)", cleaned)
     return (m.group(1) if m else cleaned).lower()
 
 
@@ -636,9 +642,9 @@ def _score_complete_answer_at_layer(
         for _ in range(max_steps):
             decoded_so_far = tokenizer.decode(gen_ids, skip_special_tokens=False)
             stripped = decoded_so_far.lstrip()
-            # Stop early ONLY once we have non-whitespace answer text followed by a definitive boundary
-            # (space/newline/punct NOT ending in '.', ',', '/', '-' which could precede another digit/subword)
-            if stripped and re.search(r"[\s;!?)\"]$", stripped):
+            # Stop early ONLY once non-whitespace answer text is followed by a definitive boundary
+            # (never stop right after '/', '.', ',', '_', '-' or '/ ' which can precede a numeric continuation!)
+            if stripped and re.search(r"[\s;!?)\"]$", stripped) and not re.search(r"[/.,_-]\s*$", stripped):
                 break
             out = model(input_ids=cur, output_hidden_states=True, use_cache=False)
             if layer_idx == n_layers - 1:
@@ -657,8 +663,11 @@ def _score_complete_answer_at_layer(
             cur = torch.cat([cur, torch.tensor([[nxt]], dtype=torch.long, device=prompt_ids.device)], dim=1)
 
     decoded = tokenizer.decode(gen_ids, skip_special_tokens=False) if gen_ids else ""
-    pred_norm = _normalize_answer_str(decoded)
-    cand_norms = {_normalize_answer_str(tokenizer.decode(s, skip_special_tokens=False)) for s in cand_seqs}
+    pred_norm = _normalize_answer_str(decoded, is_numeric=is_numeric_target)
+    cand_norms = {
+        _normalize_answer_str(tokenizer.decode(s, skip_special_tokens=False), is_numeric=is_numeric_target)
+        for s in cand_seqs
+    }
     exact_match = int(bool(pred_norm) and pred_norm in cand_norms)
     return min(1.0, total_seq_prob), exact_match, decoded.strip()
 
