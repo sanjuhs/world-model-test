@@ -78,6 +78,15 @@ def evaluate_per_layer_perplexity(
     return [float(math.exp(min(20.0, loss))) for loss in mean_nll]
 
 
+def _truncate_at_eos(token_ids: List[int], eos_id: int) -> List[int]:
+    """Truncate generated token IDs strictly before the first EOS token."""
+    try:
+        eos_pos = token_ids.index(eos_id)
+        return token_ids[:eos_pos]
+    except ValueError:
+        return token_ids
+
+
 def _extract_bounded_answer(decoded_continuation: str) -> str:
     """Extract the answer segment up to the first sentence/newline boundary ('.' or '<eos>')."""
     text = decoded_continuation.split("<eos>")[0].split("\n")[0].strip()
@@ -92,14 +101,23 @@ def evaluate_probes_by_layer(
     tokenizer,
     probes_val: Dict[str, List[Tuple[str, str]]],
     device: torch.device,
+    predictions_jsonl_path: Path | None = None,
+    variant: str = "",
+    seed: int = 42,
 ) -> Dict[str, Dict[str, List[float]]]:
     """Measure BOTH full-answer exact match (primary) AND first-token accuracy at every exit layer.
 
-    Groups prompts by exact token length for fast padding-free batched greedy decoding.
+    Truncates generated token IDs strictly at first EOS before decoding so post-EOS tokens never
+    corrupt answers. Optionally writes per-prompt trajectories to JSONL to track wrong->right vs
+    right->wrong flips across depth.
     """
     model.eval()
     n_layers = model.cfg.n_layers
+    eos_id = tokenizer.token_to_id("<eos>")
+    if eos_id is None:
+        eos_id = 3
     tier_metrics: Dict[str, Dict[str, List[float]]] = {}
+    jsonl_records: List[Dict[str, object]] = []
 
     for tier_name, pairs in probes_val.items():
         first_tok_correct = np.zeros(n_layers, dtype=np.float64)
@@ -107,23 +125,26 @@ def evaluate_probes_by_layer(
         total = 0
 
         # Bucket by exact prompt token length so batched decoding requires zero padding masks
-        buckets: Dict[int, List[Tuple[List[int], int, str, int]]] = {}
-        for prompt, answer in pairs:
+        buckets: Dict[int, List[Tuple[int, str, List[int], int, str, int]]] = {}
+        for p_idx, (prompt, answer) in enumerate(pairs):
             prompt_ids = tokenizer.encode(prompt).ids[-model.cfg.max_seq_len :]
             ans_ids = tokenizer.encode(" " + answer).ids
             if not prompt_ids or not ans_ids:
                 continue
             expected_clean = re.sub(r"\s+", " ", answer).strip()
             buckets.setdefault(len(prompt_ids), []).append(
-                (prompt_ids, ans_ids[0], expected_clean, len(ans_ids) + 2)
+                (p_idx, prompt, prompt_ids, ans_ids[0], expected_clean, len(ans_ids) + 2)
             )
             total += 1
 
         for seq_len, items in buckets.items():
-            x = torch.tensor([it[0] for it in items], dtype=torch.long, device=device)
-            targets_first = [it[1] for it in items]
-            expected_strs = [it[2] for it in items]
-            max_decode = max(it[3] for it in items)
+            x = torch.tensor([it[2] for it in items], dtype=torch.long, device=device)
+            targets_first = [it[3] for it in items]
+            expected_strs = [it[4] for it in items]
+            max_decode = max(it[5] for it in items)
+
+            per_item_answers: List[List[str]] = [[] for _ in items]
+            per_item_correct: List[List[bool]] = [[] for _ in items]
 
             out = model(x, return_all_exits=True, apply_layer_dropout=False)
             for l_idx, logits in enumerate(out["all_logits"]):
@@ -132,16 +153,46 @@ def evaluate_probes_by_layer(
                     if pf == tf:
                         first_tok_correct[l_idx] += 1.0
 
-                gen = model.generate(x, max_new_tokens=max_decode, exit_layer=l_idx + 1, temperature=0.0)
+                gen = model.generate(
+                    x,
+                    max_new_tokens=max_decode,
+                    exit_layer=l_idx + 1,
+                    temperature=0.0,
+                    eos_token_id=eos_id,
+                )
                 cont_batch = gen[:, seq_len:].tolist()
-                for cont_ids, exp_str in zip(cont_batch, expected_strs):
-                    if _extract_bounded_answer(tokenizer.decode(cont_ids)) == exp_str:
+                for i_row, (cont_ids, exp_str) in enumerate(zip(cont_batch, expected_strs)):
+                    cut_ids = _truncate_at_eos(cont_ids, eos_id)
+                    pred_ans = _extract_bounded_answer(tokenizer.decode(cut_ids))
+                    is_ok = (pred_ans == exp_str)
+                    per_item_answers[i_row].append(pred_ans)
+                    per_item_correct[i_row].append(is_ok)
+                    if is_ok:
                         exact_match_correct[l_idx] += 1.0
+
+            if predictions_jsonl_path is not None:
+                for i_row, it in enumerate(items):
+                    jsonl_records.append({
+                        "prompt_id": f"{tier_name}_{it[0]}",
+                        "tier": tier_name,
+                        "variant": variant or model.cfg.variant,
+                        "seed": seed,
+                        "prompt": it[1],
+                        "expected": it[4],
+                        "answers": per_item_answers[i_row],
+                        "correct": per_item_correct[i_row],
+                    })
 
         tier_metrics[tier_name] = {
             "exact_match_acc": (exact_match_correct / max(1, total)).tolist(),
             "first_token_acc": (first_tok_correct / max(1, total)).tolist(),
         }
+
+    if predictions_jsonl_path is not None:
+        predictions_jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(predictions_jsonl_path, "w", encoding="utf-8") as f:
+            for rec in jsonl_records:
+                f.write(json.dumps(rec) + "\n")
 
     return tier_metrics
 
@@ -292,25 +343,40 @@ def train_single_variant(
         scheduler.step()
 
         if step == 1 or step % max(1, steps // 10) == 0 or step == steps:
+            fl_loss = stats["final_layer_loss"] if stats["final_layer_loss"] is not None else stats["last_executed_loss"]
             history.append({
                 "step": float(step),
                 "total_loss": stats["total_loss"],
-                "final_layer_loss": stats["final_layer_loss"],
+                "final_layer_executed": bool(stats["final_layer_executed"]),
+                "actual_max_executed_depth": int(stats["actual_max_executed_depth"]),
+                "final_layer_loss": fl_loss,
                 "layer1_loss": stats["layer1_loss"],
             })
             print(
                 f"  [{variant:20s}] step {step:4d}/{steps} | "
                 f"total={stats['total_loss']:.3f} | L1={stats['layer1_loss']:.3f} | "
-                f"L{cfg.n_layers}={stats['final_layer_loss']:.3f}"
+                f"L{stats['actual_max_executed_depth']}={fl_loss:.3f}"
             )
 
     elapsed = time.time() - t0
     tokenizer = bundle["tokenizer"]
+    eos_id = tokenizer.token_to_id("<eos>")
+    if eos_id is None:
+        eos_id = 3
 
     sample_x, _ = next(iter(val_loader))
     verify = model.verify_constraints(sample_x[:4].to(device))
     layer_ppl = evaluate_per_layer_perplexity(model, val_loader, device)
-    tier_metrics = evaluate_probes_by_layer(model, tokenizer, bundle["probes_val"], device)
+    pred_jsonl = ckpt_dir.parent / f"exp2_predictions_{variant}.jsonl"
+    tier_metrics = evaluate_probes_by_layer(
+        model,
+        tokenizer,
+        bundle["probes_val"],
+        device,
+        predictions_jsonl_path=pred_jsonl,
+        variant=variant,
+        seed=seed,
+    )
 
     # Strictly calibration-only texts for neuron selectivity (zero val leakage!)
     concept_texts = {
@@ -335,8 +401,15 @@ def train_single_variant(
         ids = torch.tensor([tokenizer.encode(prompt).ids], dtype=torch.long, device=device)
         for ex_l in (2, 4, 6, cfg.n_layers):
             if ex_l <= cfg.n_layers:
-                out_ids = model.generate(ids, max_new_tokens=14, exit_layer=ex_l, temperature=0.0)
-                gen_txt = tokenizer.decode(out_ids[0, ids.size(1) :].tolist())
+                out_ids = model.generate(
+                    ids,
+                    max_new_tokens=14,
+                    exit_layer=ex_l,
+                    temperature=0.0,
+                    eos_token_id=eos_id,
+                )
+                cut_ids = _truncate_at_eos(out_ids[0, ids.size(1) :].tolist(), eos_id)
+                gen_txt = tokenizer.decode(cut_ids)
                 prog_gens[label][f"layer_{ex_l}"] = gen_txt.strip()
 
     ckpt_dir.mkdir(parents=True, exist_ok=True)

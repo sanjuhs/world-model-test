@@ -426,8 +426,9 @@ class ConstrainedEarlyExitTransformer(nn.Module):
         per_layer_losses: List[Optional[float]] = []
         total_loss = torch.zeros((), device=input_ids.device)
         last_ce_val = 0.0
+        final_layer_ce: Optional[float] = None
 
-        for w, logits, ex in zip(raw_weights, all_logits, executed_layers):
+        for l_idx, (w, logits, ex) in enumerate(zip(raw_weights, all_logits, executed_layers)):
             if not ex:
                 per_layer_losses.append(None)
                 continue
@@ -435,6 +436,8 @@ class ConstrainedEarlyExitTransformer(nn.Module):
             total_loss = total_loss + (w / max(1e-8, exec_weight_sum)) * ce
             last_ce_val = float(ce.detach().item())
             per_layer_losses.append(last_ce_val)
+            if l_idx == n_layers - 1:
+                final_layer_ce = last_ce_val
 
         l1_val = 0.0
         if self.cfg.variant == "semi_nonnegative" and self.cfg.l1_mlp_coef > 0:
@@ -445,9 +448,13 @@ class ConstrainedEarlyExitTransformer(nn.Module):
                 total_loss = total_loss + self.cfg.l1_mlp_coef * l1_penalty
                 l1_val = float(l1_penalty.detach().item())
 
+        actual_max_depth = max((i + 1 for i, ex in enumerate(executed_layers) if ex), default=0)
         return total_loss, {
             "total_loss": float(total_loss.detach().item()),
-            "final_layer_loss": last_ce_val,
+            "final_layer_executed": bool(executed_layers[-1]),
+            "actual_max_executed_depth": actual_max_depth,
+            "final_layer_loss": final_layer_ce,
+            "last_executed_loss": last_ce_val,
             "layer1_loss": per_layer_losses[0] if per_layer_losses[0] is not None else last_ce_val,
             "per_layer_losses": per_layer_losses,
             "mlp_l1": l1_val,
@@ -579,11 +586,17 @@ class ConstrainedEarlyExitTransformer(nn.Module):
         exit_layer: Optional[int] = None,
         temperature: float = 0.0,
         ablation_masks: Optional[Dict[int, torch.Tensor]] = None,
+        eos_token_id: Optional[int] = None,
     ) -> torch.Tensor:
-        """Greedy (temperature=0) or sampled generation exiting early at `exit_layer`."""
+        """Greedy (temperature=0) or sampled generation exiting early at `exit_layer`.
+
+        Stops emitting new tokens once every sequence in the batch has generated `eos_token_id`
+        (freezes finished rows on `eos_token_id` so post-EOS tokens never pollute decoding).
+        """
         was_training = self.training
         self.eval()
         idx = input_ids.clone()
+        finished = torch.zeros(idx.size(0), dtype=torch.bool, device=idx.device)
         for _ in range(max_new_tokens):
             ctx = idx[:, -self.cfg.max_seq_len :]
             logits = self.forward(
@@ -598,7 +611,16 @@ class ConstrainedEarlyExitTransformer(nn.Module):
             else:
                 probs = F.softmax(next_logits / temperature, dim=-1)
                 next_tok = torch.multinomial(probs, num_samples=1)
+            if eos_token_id is not None:
+                next_tok = torch.where(
+                    finished.unsqueeze(1),
+                    torch.full_like(next_tok, eos_token_id),
+                    next_tok,
+                )
+                finished = finished | (next_tok.squeeze(1) == eos_token_id)
             idx = torch.cat([idx, next_tok], dim=1)
+            if eos_token_id is not None and finished.all():
+                break
         if was_training:
             self.train()
         return idx
