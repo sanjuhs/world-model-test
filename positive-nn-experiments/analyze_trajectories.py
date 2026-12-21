@@ -41,6 +41,11 @@ def audit_jsonl(path: Path) -> Dict[str, object]:
         wrong_to_right = 0
         right_to_wrong = 0
         ever_correct = 0
+        adj_wrong_to_right = 0
+        adj_right_to_wrong = 0
+        prompts_with_any_mid_regression = 0
+        per_step_w2r = [0 for _ in range(max(0, n_layers - 1))]
+        per_step_r2w = [0 for _ in range(max(0, n_layers - 1))]
         first_correct_hist: Counter[int] = Counter()
         regressions_examples: List[dict] = []
 
@@ -54,6 +59,18 @@ def audit_jsonl(path: Path) -> Dict[str, object]:
                 wrong_to_right += 1
             if any(c[:-1]) and (not c[-1]):
                 right_to_wrong += 1
+
+            had_mid_reg = False
+            for l in range(n_layers - 1):
+                if (not c[l]) and c[l + 1]:
+                    adj_wrong_to_right += 1
+                    per_step_w2r[l] += 1
+                elif c[l] and (not c[l + 1]):
+                    adj_right_to_wrong += 1
+                    per_step_r2w[l] += 1
+                    had_mid_reg = True
+            if had_mid_reg:
+                prompts_with_any_mid_regression += 1
                 if len(regressions_examples) < 3:
                     regressions_examples.append({
                         "prompt_id": it["prompt_id"],
@@ -68,6 +85,18 @@ def audit_jsonl(path: Path) -> Dict[str, object]:
             "ever_correct_frac": round(ever_correct / max(1, n), 4),
             "l1_wrong_to_final_right": wrong_to_right,
             "earlier_right_to_final_wrong_regressions": right_to_wrong,
+            "adjacent_wrong_to_right_transitions": adj_wrong_to_right,
+            "adjacent_right_to_wrong_transitions": adj_right_to_wrong,
+            "prompts_with_any_mid_regression": prompts_with_any_mid_regression,
+            "per_transition_flips": [
+                {
+                    "from_layer": l + 1,
+                    "to_layer": l + 2,
+                    "wrong_to_right": per_step_w2r[l],
+                    "right_to_wrong": per_step_r2w[l],
+                }
+                for l in range(max(0, n_layers - 1))
+            ],
             "first_correct_layer_hist": {str(k): v for k, v in sorted(first_correct_hist.items())},
             "sample_regressions": regressions_examples,
         }

@@ -211,17 +211,10 @@ SSH_OPTS_BASE=(
 
 ACTIVE_CHILD_PID=""
 
-# Managed SSH runner: starts ssh in its own session (`start_new_session=True`) so timeout or
-# SIGINT/SIGTERM kills the ENTIRE child process group immediately (`os.killpg`) without leaving
-# orphaned grandchildren holding stdout/stderr pipes open!
-_run_ssh_managed() {
-  local timeout_sec="$1" host="$2" port="$3" key="$4"
-  shift 4
-  local cmd=(ssh "${SSH_OPTS_BASE[@]}")
-  if [[ -n "$key" ]]; then
-    cmd+=(-i "$key")
-  fi
-  cmd+=(-p "$port" "root@${host}" "$@")
+# Generic bounded command wrapper (used for both SSH and `runpodctl ssh info`!)
+_run_cmd_managed() {
+  local timeout_sec="$1"
+  shift
   python3 -c '
 import os, signal, subprocess, sys
 timeout_val = float(sys.argv[1])
@@ -248,12 +241,23 @@ except subprocess.TimeoutExpired:
         _kill_group(signal.SIGKILL)
         proc.wait()
     sys.exit(124)
-' "$timeout_sec" "${cmd[@]}" <&0 &
+' "$timeout_sec" "$@" <&0 &
   ACTIVE_CHILD_PID=$!
   local rc=0
   wait "$ACTIVE_CHILD_PID" || rc=$?
   ACTIVE_CHILD_PID=""
   return "$rc"
+}
+
+_run_ssh_managed() {
+  local timeout_sec="$1" host="$2" port="$3" key="$4"
+  shift 4
+  local cmd=(ssh "${SSH_OPTS_BASE[@]}")
+  if [[ -n "$key" ]]; then
+    cmd+=(-i "$key")
+  fi
+  cmd+=(-p "$port" "root@${host}" "$@")
+  _run_cmd_managed "$timeout_sec" "${cmd[@]}"
 }
 
 run_ssh_interruptible() {
@@ -517,46 +521,55 @@ cleanup() {
   fi
 
   # Step 3: Retried, multi-check verified pod teardown:
-  #   - Tracks whether stop/remove actually succeeded (prevents trusting contradictory empty inventory!)
-  #   - Requires TWO consecutive confirmed `absent` inventories separated by backoff before releasing lock!
+  #   - NEVER trusts `stop pod` exit 0 alone (runpodctl stopPod.go can print "stop failed; status is RUNNING" with exit 0!)
+  #   - Requires POSITIVE `remove pod` confirmation (exit 0 + no failure/error prose) ON THE CURRENT ATTEMPT
+  #   - Resets confirmation on EVERY attempt and whenever presence is observed (no stale carry-over!)
+  #   - Requires TWO consecutive valid `absent` inventories separated by backoff before releasing lock!
   echo "[runpod] Stopping and removing pod $POD_ID (exit_code=$rc)..."
   local status_str="unknown"
-  local teardown_cmd_ok=0
-  local attempt stop_rc rm_rc p1 p2
+  local attempt stop_out rm_out rm_rc rm_confirmed p1 p2
   for attempt in 1 2 3; do
-    stop_rc=0; rm_rc=0
-    runpodctl stop pod "$POD_ID" || stop_rc=$?
-    runpodctl remove pod "$POD_ID" || rm_rc=$?
-    if [[ "$stop_rc" -eq 0 || "$rm_rc" -eq 0 ]]; then
-      teardown_cmd_ok=1
+    rm_confirmed=0
+    rm_rc=0
+    stop_out="$(runpodctl stop pod "$POD_ID" 2>&1 || true)"
+    [[ -n "$stop_out" ]] && echo "[runpod] stop output: $stop_out"
+    rm_out="$(runpodctl remove pod "$POD_ID" 2>&1)" || rm_rc=$?
+    [[ -n "$rm_out" ]] && echo "[runpod] remove output: $rm_out"
+
+    if [[ "$rm_rc" -eq 0 ]] && ! printf '%s\n' "$rm_out" | grep -Eiq '(failed|error:|"error"|status is running|unauthorized|cannot|unable|denied)'; then
+      rm_confirmed=1
     fi
+
     sleep 2
     p1=0
     check_pod_presence "$POD_ID" || p1=$?
     if [[ "$p1" -eq 1 ]]; then
-      # Second confirmation after backoff so transient empty inventory cannot trigger false absence!
       sleep 2
       p2=0
       check_pod_presence "$POD_ID" || p2=$?
       if [[ "$p2" -eq 1 ]]; then
-        if [[ "$teardown_cmd_ok" -eq 1 ]]; then
+        if [[ "$rm_confirmed" -eq 1 ]]; then
           status_str="absent"
           break
         else
           status_str="contradictory"
-          echo "[runpod] Contradictory state on attempt $attempt/3: stop/remove failed yet inventory looked empty; retrying..." >&2
+          echo "[runpod] Contradictory state on attempt $attempt/3: remove pod was NOT positively confirmed yet inventory looked empty; retrying..." >&2
         fi
       elif [[ "$p2" -eq 0 ]]; then
+        rm_confirmed=0
         status_str="present"
-        echo "[runpod] Pod $POD_ID reappeared on confirmation check (attempt $attempt/3); retrying..." >&2
+        echo "[runpod] Pod $POD_ID reappeared on confirmation check (attempt $attempt/3); resetting removal confirmation and retrying..." >&2
       else
+        rm_confirmed=0
         status_str="unknown"
         echo "[runpod] Confirmation inventory failed on attempt $attempt/3; retrying..." >&2
       fi
     elif [[ "$p1" -eq 0 ]]; then
+      rm_confirmed=0
       status_str="present"
-      echo "[runpod] Pod $POD_ID still PRESENT after cleanup attempt $attempt/3; retrying..." >&2
+      echo "[runpod] Pod $POD_ID still PRESENT after cleanup attempt $attempt/3; resetting removal confirmation and retrying..." >&2
     else
+      rm_confirmed=0
       status_str="unknown"
       echo "[runpod] Pod $POD_ID status UNKNOWN (invalid/unavailable inventory) on attempt $attempt/3; retrying..." >&2
     fi
@@ -565,14 +578,14 @@ cleanup() {
 
   if [[ "$status_str" == "absent" ]]; then
     rm -rf "$LOCK_DIR"
-    echo "[runpod] Verified pod $POD_ID is absent across 2 consecutive valid inventories; released lock."
+    echo "[runpod] Verified pod $POD_ID positively removed & absent across 2 consecutive valid inventories; released lock."
   elif [[ "$status_str" == "present" ]]; then
     write_lock_state "CLEANUP_FAILED_STILL_PRESENT"
     echo "CRITICAL CLEANUP FAILURE: Pod $POD_ID is STILL PRESENT in RunPod! Retained lock $LOCK_DIR — terminate manually via: runpodctl stop pod $POD_ID && runpodctl remove pod $POD_ID" >&2
     [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=99
   elif [[ "$status_str" == "contradictory" ]]; then
-    write_lock_state "CLEANUP_CONTRADICTORY_STOP_REMOVE_FAILED"
-    echo "CRITICAL CLEANUP UNVERIFIED: Both stop and remove failed for pod $POD_ID despite empty inventory! Retained lock $LOCK_DIR — verify manually via: runpodctl get pod" >&2
+    write_lock_state "CLEANUP_CONTRADICTORY_REMOVE_UNCONFIRMED"
+    echo "CRITICAL CLEANUP UNVERIFIED: Removal of pod $POD_ID was NOT positively confirmed despite empty inventory! Retained lock $LOCK_DIR — verify manually via: runpodctl get pod" >&2
     [[ "$SIGNAL_EXIT_CODE" -eq 0 ]] && rc=98
   else
     write_lock_state "CLEANUP_UNVERIFIED_OUTAGE"
@@ -635,7 +648,15 @@ while true; do
   if [[ "$REMAINING" -le 0 ]]; then
     break
   fi
-  SSH_INFO="$(runpodctl ssh info "$POD_ID" 2>/dev/null || true)"
+  INFO_TIMEOUT="$REMAINING"
+  [[ "$INFO_TIMEOUT" -gt 10 ]] && INFO_TIMEOUT=10
+  SSH_INFO="$(_run_cmd_managed "$INFO_TIMEOUT" runpodctl ssh info "$POD_ID" 2>/dev/null || true)"
+  # Recompute wall-clock remaining time AFTER bounded `ssh info` lookup!
+  NOW_TS="$(date +%s)"
+  REMAINING=$(( SSH_DEADLINE - NOW_TS ))
+  if [[ "$REMAINING" -le 0 ]]; then
+    break
+  fi
   read -r SSH_HOST SSH_PORT INFO_KEY < <(python3 -c 'import sys,json,re
 s=sys.stdin.read()
 try:

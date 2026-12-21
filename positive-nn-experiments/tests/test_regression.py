@@ -173,10 +173,10 @@ case "$1 $2" in
         if [[ "$cnt" -lt 2 ]]; then exit 0; fi
       fi
       if [[ "$MOCK_MODE" == "contradictory_teardown" ]]; then
-        # Fail stop/remove, return empty once, then reappear RUNNING!
+        # Attempt 1: presence confirmed; Attempt 2: two stale empty inventories while remove still fails!
         cnt=0; [[ -f "{contradict_counter}" ]] && cnt="$(cat "{contradict_counter}")"
         cnt=$((cnt + 1)); echo "$cnt" > "{contradict_counter}"
-        if [[ "$cnt" -eq 1 ]]; then exit 0; fi
+        if [[ "$cnt" -ge 2 ]]; then exit 0; fi
       fi
       echo -e "mockpod777\\t$MOCK_POD_NAME\\tNVIDIA L4\\timg\\tRUNNING"
     fi
@@ -195,10 +195,24 @@ case "$1 $2" in
     fi
     ;;
   "ssh info")
+    if [[ "$MOCK_MODE" == "slow_ssh_info" ]]; then
+      sleep 3
+      echo '{{"ip":"127.0.0.1","port":"22222","keyPath":"{fake_key}"}}'
+      exit 0
+    fi
     echo '{{"ip":"127.0.0.1","port":"22222","keyPath":"{fake_key}"}}'
     ;;
-  "stop pod"|"remove pod")
+  "stop pod")
     if [[ "$MOCK_MODE" == "contradictory_teardown" ]]; then
+      # Reproduce exact runpodctl stopPod.go quirk: prints failure + RUNNING while returning exit 0!
+      echo "stop failed; status is RUNNING"
+      exit 0
+    fi
+    rm -f "{state_file}"
+    ;;
+  "remove pod")
+    if [[ "$MOCK_MODE" == "contradictory_teardown" ]]; then
+      echo "error: failed to remove pod" >&2
       exit 1
     fi
     rm -f "{state_file}"
@@ -286,7 +300,8 @@ exit 0
         _clean_sandbox(sb); state_file.unlink(missing_ok=True)
         print("[PASS] 3. Uncertain create + empty inventory retains lock & exits exactly 98.")
 
-        # 4. Contradictory teardown (stop/remove fail + transient empty inventory then pod still RUNNING!)
+        # 4. Contradictory teardown: `stop` prints "stop failed; status is RUNNING" with exit 0 + `remove` fails +
+        #    confirmed presence then 2 stale empty inventories -> MUST NOT release lock and MUST exit 98!
         contradict_counter.unlink(missing_ok=True)
         r_con = subprocess.run(
             [script, "--execute", "--name", "contra-pod", "--max-ssh-wait", "2"],
@@ -294,11 +309,11 @@ exit 0
             capture_output=True, text=True,
         )
         out_con = r_con.stdout + r_con.stderr
-        assert r_con.returncode in (98, 99), f"Expected 98/99 on contradictory teardown, got {r_con.returncode}:\n{out_con}"
-        assert "Verified pod mockpod777 is absent" not in out_con, f"Falsely confirmed absence!\n{out_con}"
-        assert lock_dir.exists(), "Released lock despite failed stop/remove!"
+        assert r_con.returncode == 98, f"Expected exit 98 on contradictory teardown, got {r_con.returncode}:\n{out_con}"
+        assert "Verified pod mockpod777 positively removed" not in out_con, f"Falsely confirmed absence!\n{out_con}"
+        assert lock_dir.exists(), "Released lock despite failed remove + stop-exit-0-RUNNING!"
         _clean_sandbox(sb); state_file.unlink(missing_ok=True)
-        print("[PASS] 4. Failed stop/remove + transient empty inventory does NOT release lock.")
+        print("[PASS] 4. stop-exit-0-RUNNING + failed remove + 2 stale empty lists retains lock & exits 98.")
 
         # 5. Delayed visibility + space-containing pod name reconciled & cleaned up!
         delay_counter.unlink(missing_ok=True)
@@ -308,11 +323,23 @@ exit 0
             capture_output=True, text=True,
         )
         out_del = r_del.stdout + r_del.stderr
-        assert "Launched Pod ID: mockpod777" in out_del and "Verified pod mockpod777 is absent" in out_del
+        assert "Launched Pod ID: mockpod777" in out_del and "Verified pod mockpod777 positively removed" in out_del
         assert not lock_dir.exists() and not state_file.exists()
-        print("[PASS] 5. Delayed visibility + spaced pod name reconciled & verified absent twice.")
+        print("[PASS] 5. Delayed visibility + spaced pod name reconciled & verified removed twice.")
 
-        # 6. Wall-clock bounded SSH readiness (hung `echo ready` aborted cleanly within deadline!)
+        # 6. Wall-clock bounded `ssh info` + SSH readiness (3s `ssh info` vs 1s deadline MUST NOT probe ssh!)
+        ssh_args_log.unlink(missing_ok=True)
+        t0 = time.time()
+        r_info = subprocess.run(
+            [script, "--execute", "--name", "slow-info-pod", "--max-ssh-wait", "1"],
+            env=make_env("slow-info-pod", "slow_ssh_info", "ok"),
+            capture_output=True, text=True,
+        )
+        dt_info = time.time() - t0
+        assert r_info.returncode != 0 and dt_info < 12.0, f"slow ssh info bypassed deadline ({dt_info:.1f}s)!"
+        assert not ssh_args_log.exists(), "Invoked ssh even after deadline expired during ssh info!"
+        _clean_sandbox(sb); state_file.unlink(missing_ok=True)
+
         t0 = time.time()
         r_hang = subprocess.run(
             [script, "--execute", "--name", "hang-ready-pod", "--max-ssh-wait", "3"],
@@ -323,7 +350,7 @@ exit 0
         assert r_hang.returncode != 0 and dt_hang < 18.0, f"SSH readiness hung ({dt_hang:.1f}s)!"
         assert "failed SSH readiness check" in (r_hang.stdout + r_hang.stderr)
         _clean_sandbox(sb); state_file.unlink(missing_ok=True)
-        print(f"[PASS] 6. Wall-clock bounded SSH readiness terminated hung probe in {dt_hang:.1f}s.")
+        print(f"[PASS] 6. Wall-clock bounded ssh info ({dt_info:.1f}s, 0 ssh calls) & readiness ({dt_hang:.1f}s) verified.")
 
         # 7. Malformed header+prose inventory rejected + invalid JSON ID rejected + concurrent lock!
         malformed_flag.touch()
