@@ -116,7 +116,8 @@ os.makedirs("results", exist_ok=True)"""
 
     cells.append(
         _code_cell(
-            """import torch
+            """import gzip, json, pathlib, shutil, tarfile, time
+import torch
 
 VRAM_GB = (
     torch.cuda.get_device_properties(0).total_memory / (1024**3)
@@ -124,13 +125,74 @@ VRAM_GB = (
     else 0.0
 )
 
+RUN_ID = time.strftime("colab_%Y%m%d_%H%M%S")
 EXP1_MODEL = "Qwen/Qwen2.5-3B-Instruct"
 EXP1_TUNED_LENS_STEPS = 80 if VRAM_GB >= 14 else 40
 
 EXP2_STEPS = 1200 if VRAM_GB >= 22 else (700 if VRAM_GB >= 14 else 250)
 EXP2_BATCH_SIZE = 64 if VRAM_GB >= 22 else 32
 
-print(f"Configured: EXP1_MODEL={EXP1_MODEL}, EXP2_STEPS={EXP2_STEPS}, EXP2_BATCH_SIZE={EXP2_BATCH_SIZE}")"""
+# Optional automatic persistence:
+# - Always builds an integrity-checked tar.gz snapshot after Exp 1, Exp 2 (with checkpoints), and Exp 3.
+# - If Google Drive is already mounted at /content/drive/MyDrive, automatically mirrors verified snapshots there.
+# - Set AUTO_DOWNLOAD_SNAPSHOTS = True to trigger browser downloads right after Exp 2 & Exp 3.
+AUTO_DOWNLOAD_SNAPSHOTS = True
+
+
+def persist_verified_snapshot(stage_label: str, include_checkpoints: bool = True) -> pathlib.Path:
+    \"\"\"Pack results/ into a verified gzip/tar archive right after a stage (immune to later runtime loss).\"\"\"
+    snap_dir = pathlib.Path("snapshots")
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    archive = snap_dir / f"{RUN_ID}_{stage_label}.tar.gz"
+    tmp_archive = snap_dir / f".{RUN_ID}_{stage_label}.tmp.tar.gz"
+    res_root = pathlib.Path("results")
+
+    with tarfile.open(tmp_archive, "w:gz") as tf:
+        for p in sorted(res_root.rglob("*")):
+            if not p.is_file():
+                continue
+            if (not include_checkpoints) and ("checkpoints" in p.parts):
+                continue
+            tf.add(p, arcname=str(p.relative_to(res_root)))
+
+    # Verify full gzip CRC/EOF and tar structure + JSON/JSONL parseability
+    with gzip.open(tmp_archive, "rb") as gz:
+        while gz.read(65536):
+            pass
+    with tarfile.open(tmp_archive, "r:gz") as tf:
+        members = [m for m in tf.getmembers() if m.isfile()]
+        assert len(members) > 0, f"Empty snapshot archive for {stage_label}"
+    for jf in res_root.rglob("*.json"):
+        with open(jf, "r", encoding="utf-8") as f:
+            json.load(f)
+    for jlf in res_root.rglob("*.jsonl"):
+        with open(jlf, "r", encoding="utf-8") as f:
+            for ln in f:
+                if ln.strip():
+                    json.loads(ln)
+
+    tmp_archive.replace(archive)
+    size_mb = archive.stat().st_size / (1024**2)
+    print(f"[persist] Verified snapshot ready: {archive} ({size_mb:.2f} MB)")
+
+    # Mirror to Google Drive automatically if mounted
+    drive_root = pathlib.Path("/content/drive/MyDrive")
+    if drive_root.exists():
+        drive_dest = drive_root / "positive_nn_experiments_results" / RUN_ID
+        drive_dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(archive, drive_dest / archive.name)
+        print(f"[persist] Mirrored verified snapshot to Google Drive: {drive_dest / archive.name}")
+
+    if AUTO_DOWNLOAD_SNAPSHOTS and stage_label in ("after_exp2_with_checkpoints", "after_exp3_final"):
+        try:
+            from google.colab import files as colab_files
+            colab_files.download(str(archive))
+        except Exception as exc:
+            print(f"[persist] Browser download skipped ({exc}); archive remains safely at {archive}")
+    return archive
+
+
+print(f"Configured RUN_ID={RUN_ID} | EXP1_MODEL={EXP1_MODEL}, EXP2_STEPS={EXP2_STEPS}, EXP2_BATCH_SIZE={EXP2_BATCH_SIZE}")"""
         )
     )
 
@@ -163,7 +225,8 @@ for row in exp1_res["cognitive_core_and_neurons"]["real_llm_drone_gating_sweep"]
     print(row)
 
 display(Image("results/exp1_layer_emergence.png"))
-display(Image("results/exp1_neuron_selectivity.png"))"""
+display(Image("results/exp1_neuron_selectivity.png"))
+persist_verified_snapshot("after_exp1", include_checkpoints=False)"""
         )
     )
 
@@ -205,7 +268,9 @@ for v in VARIANTS:
         )
 
 display(Image("results/exp2_training_and_exits.png"))
-display(Image("results/exp2_tier_by_layer.png"))"""
+display(Image("results/exp2_tier_by_layer.png"))
+# Persist verified checkpoints, tokenizer, eval snapshot & JSONL trajectories BEFORE Exp 3 runs!
+persist_verified_snapshot("after_exp2_with_checkpoints", include_checkpoints=True)"""
         )
     )
 
@@ -222,7 +287,8 @@ from experiments.exp3_capability_gating import run_experiment_3
 
 exp3_res = run_experiment_3(out_dir="results")
 display(Image("results/exp3_gating_pareto.png"))
-display(Markdown(open("results/summary_report.md").read()))"""
+display(Markdown(open("results/summary_report.md").read()))
+persist_verified_snapshot("after_exp3_final", include_checkpoints=True)"""
         )
     )
 

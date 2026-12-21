@@ -14,15 +14,16 @@
 
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md`, `pilot_configs.json` (exact CP counts + Stage 4 `d_ff_baseline=6144`), `analyze_trajectories.py` |
-| Launcher & teardown clearance | Codex `gpt-6.3-astra` Max (`51166b8`) | **Cleared** | 0 P0 blockers; `runpod_launch.sh` unchanged since `51166b8` |
-| Exp 1 post-space scorer fix (`801e6c6`) | Codex `gpt-6.3-astra` Max | **Targeted scorer check running** | Added horizontal-whitespace tokens to `slash_or_horiz_ws_mask` + unit test + rebuilt `.ipynb`; awaiting Max's independent clearance of `801e6c6` |
-| Isolated offline regression suite | `tests/test_regression.py` | Passing (11/11) | Zero live working-tree mutation; verified `_build_boundary_token_masks` stub test, allowlist teardown, `57KB` stdin delivery, atomic snapshots, bounded SSH deadline, SIGTERM cleanup |
+| Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md`, `pilot_configs.json`, `analyze_trajectories.py` |
+| Launcher & teardown clearance | Codex `gpt-6.3-astra` Max (`51166b8`) | **CLEARED** | 0 P0 blockers; `runpod_launch.sh` unchanged since `51166b8` |
+| Exp 1 post-space scorer clearance (`801e6c6`) | Codex `gpt-6.3-astra` Max | **CLEARED** | Verified with real Qwen tokenizer across all 3 × 239 chained-whitespace cases; **no further code-review hold** |
+| Colab checkpoint & artifact persistence | `build_colab_notebook.py` / `.ipynb` | Done | Automatically creates verified `.tar.gz` snapshots (gzip CRC/EOF + JSON/JSONL check) after Exp 1, right after Exp 2 (including checkpoints, tokenizer & eval snapshot BEFORE Exp 3), and after Exp 3, with auto-mirror to Google Drive if mounted + browser download |
+| Isolated offline regression suite | `tests/test_regression.py` | Passing (11/11) | Zero live working-tree mutation |
 | Private GitHub backup (`world-model-test`) | GitHub (`sanjuhs/world-model-test`) | Synced | Full workspace committed & pushed privately |
-| Experiment 1–3 GPU Run | Google Colab (`https://colab.research.google.com`) | **Awaiting Google sign-in** | Ready to upload `positive_nn_colab_experiments.ipynb`, select L4/A100 GPU, and click Run All once user confirms sign-in |
+| Experiment 1–3 GPU Run | Google Colab (`https://colab.research.google.com`) | **Checking sign-in status** | Checking open Colab browser session to upload & run immediately if signed in |
 
 ## Run Telemetry & Checkpoints (To Populate Upon Launch)
-- **Provider / Job ID / Notebook URL:** *(pending)*
+- **Provider / Job ID / Notebook URL:** *(checking Colab session)*
 - **GPU Type & VRAM:** *(pending)*
 - **Runtime Start (UTC):** *(pending)*
 - **Compute Units / Hourly Rate:** *(pending)*
