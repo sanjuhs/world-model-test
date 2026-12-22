@@ -60,6 +60,6 @@ hf download sanjuhs/positive-nn-experiments-checkpoints \
 
 ```bash
 export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-.venv/bin/python -B -m unittest discover -s positive_lab -p 'test_*.py'
-.venv/bin/python -B -m unittest discover -s curriculum -p 'test_*.py'
+.venv/bin/python -B -m unittest discover -s positive_lab -t . -p 'test_*.py'
+.venv/bin/python -B -m unittest discover -s curriculum -t . -p 'test_*.py'
 ```

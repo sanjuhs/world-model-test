@@ -56,8 +56,8 @@ hf download sanjuhs/positive-nn-experiments-checkpoints \
 
 ```bash
 # Verify automated test suites
-.venv/bin/python -B -m unittest discover -s positive_lab -p 'test_*.py'
-.venv/bin/python -B -m unittest discover -s curriculum -p 'test_*.py'
+.venv/bin/python -B -m unittest discover -s positive_lab -t . -p 'test_*.py'
+.venv/bin/python -B -m unittest discover -s curriculum -t . -p 'test_*.py'
 ```
 
 ## Experiment Index
