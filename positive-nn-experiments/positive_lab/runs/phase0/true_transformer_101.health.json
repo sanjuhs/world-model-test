@@ -1,0 +1,171 @@
+{
+  "key": {
+    "kind": "true_transformer",
+    "seed": 101,
+    "checkpoint_sha256": "90b612ee1086cfc6d4e0d0525c0c04a9119d31eec38f110af453244db7a0bb2c",
+    "protocol_sha256": "c611ab00d96425d27c9e15a14967a7274ea76a50088365bf6f9bf48e47a6eb58",
+    "inputs": {
+      "manifest_sha256": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b",
+      "source_sha256": {
+        "phase0_health.py": "b681e23cdb371184df58a41ddfaa3213067d1bf5580a695a0212eac9bf76a190",
+        "loader.py": "b7fe7e50606f56df1163a8962fb0112204d1e8d0b31f8de22d5124ef09692751",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "final_exam.py": "da8c98148905759255d33660e6b9fd9b3b97f0e59af70fabf77f3cbee5a7a8c6",
+        "context_check.py": "b305f64b1bb555bbc8458168034830dae0e80cdd81bcf7ef6b3c3db1ef4c217f",
+        "long_context.py": "3c02fbb78af06d7a9bd5ee6f011a3a347f73fd9690eeb222d6f1dca332b65495"
+      },
+      "torch": "2.8.0",
+      "numpy": "2.2.6",
+      "calibration_batches_per_stage": 8,
+      "batch": 24,
+      "context": 128,
+      "unigram_alpha": 0.5,
+      "bigram_prior_mass": 10.0
+    }
+  },
+  "health": {
+    "targets": 256834,
+    "prose_targets": 102573,
+    "calibration_targets": 39193,
+    "ce": 3.8847649964699933,
+    "prose_ce": 2.8213982627066025,
+    "ppl": 48.65550689996886,
+    "prose_ppl": 16.800325524949866,
+    "bigram_ppl": 69.73098015031802,
+    "bigram_prose_ppl": 42.356121087978025,
+    "vo_ranks": [
+      24.837541059974924,
+      11.698797009451532,
+      12.62054320409143,
+      14.596018074941886,
+      14.26992981262743,
+      14.370011133520082,
+      15.11039092819922,
+      13.270891011423524
+    ],
+    "min_deep_vo_rank": 11.698797009451532,
+    "state_rank": 32.50588049211557,
+    "state_top_energy": 0.14689616343231096,
+    "gain8": 0.17355682762004498,
+    "prose_gain8": 0.014927944061821297,
+    "suffix8": {
+      "metadata": {
+        "length": 8,
+        "seed": 84137,
+        "total": 256834,
+        "eligible": 223034,
+        "matched": 45429,
+        "groups": 14393,
+        "identical_prefix": 6914,
+        "identical_label": 36866
+      },
+      "total": {
+        "n": 45429,
+        "actual": 4.548828712313599,
+        "permuted": 4.722385539933644,
+        "gain": 0.17355682762004498,
+        "high": 17725,
+        "lost": 939,
+        "lost_fraction": 0.05297602256699577
+      },
+      "by_mode": {
+        "lm": {
+          "n": 2236,
+          "actual": 2.365111480370703,
+          "permuted": 2.3800394244325243,
+          "gain": 0.014927944061821297,
+          "high": 941,
+          "lost": 2,
+          "lost_fraction": 0.0021253985122210413
+        },
+        "qa": {
+          "n": 40739,
+          "actual": 4.612918698763146,
+          "permuted": 4.787390571861214,
+          "gain": 0.1744718730980681,
+          "high": 15950,
+          "lost": 871,
+          "lost_fraction": 0.054608150470219434
+        },
+        "writing": {
+          "n": 2454,
+          "actual": 5.474594715841001,
+          "permuted": 5.77749797618597,
+          "gain": 0.3029032603449684,
+          "high": 834,
+          "lost": 66,
+          "lost_fraction": 0.07913669064748201
+        }
+      },
+      "by_lesson": {
+        "1": {
+          "n": 11979,
+          "actual": 4.658759343501252,
+          "permuted": 4.887009862785015,
+          "gain": 0.22825051928376272,
+          "high": 4259,
+          "lost": 234,
+          "lost_fraction": 0.05494247475933318
+        },
+        "2": {
+          "n": 11153,
+          "actual": 4.717913088961605,
+          "permuted": 4.891539331840818,
+          "gain": 0.17362624287921236,
+          "high": 4357,
+          "lost": 266,
+          "lost_fraction": 0.06105118200596741
+        },
+        "3": {
+          "n": 10619,
+          "actual": 4.4293688621615175,
+          "permuted": 4.5958803932493515,
+          "gain": 0.166511531087834,
+          "high": 4461,
+          "lost": 212,
+          "lost_fraction": 0.0475229769110065
+        },
+        "4": {
+          "n": 11678,
+          "actual": 4.383208491814613,
+          "permuted": 4.50700201091011,
+          "gain": 0.1237935190954973,
+          "high": 4648,
+          "lost": 227,
+          "lost_fraction": 0.048838209982788296
+        }
+      },
+      "control": {
+        "n": 45429,
+        "actual": 8.09638558864063,
+        "permuted": 8.09638558864063,
+        "gain": 0.0
+      }
+    },
+    "delta_ce": 1.0428927820699558,
+    "delta_ce_l3": 0.7090545073180952,
+    "gates": {
+      "perplexity": true,
+      "deep_attention": true,
+      "context": true
+    },
+    "inputs": {
+      "manifest_sha256": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b",
+      "source_sha256": {
+        "phase0_health.py": "b681e23cdb371184df58a41ddfaa3213067d1bf5580a695a0212eac9bf76a190",
+        "loader.py": "b7fe7e50606f56df1163a8962fb0112204d1e8d0b31f8de22d5124ef09692751",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "final_exam.py": "da8c98148905759255d33660e6b9fd9b3b97f0e59af70fabf77f3cbee5a7a8c6",
+        "context_check.py": "b305f64b1bb555bbc8458168034830dae0e80cdd81bcf7ef6b3c3db1ef4c217f",
+        "long_context.py": "3c02fbb78af06d7a9bd5ee6f011a3a347f73fd9690eeb222d6f1dca332b65495"
+      },
+      "torch": "2.8.0",
+      "numpy": "2.2.6",
+      "calibration_batches_per_stage": 8,
+      "batch": 24,
+      "context": 128,
+      "unigram_alpha": 0.5,
+      "bigram_prior_mass": 10.0
+    }
+  }
+}

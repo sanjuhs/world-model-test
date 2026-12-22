@@ -1,0 +1,9 @@
+# Balanced speaker diagnostic
+
+After Phase 1.5 missed the screen and Gemini reviewed the failures, test a small synthetic task separately from v2. No test split, pretrained weights or modifications to the original corpora. No seed replications or scaling decisions. Use the original signed ReLU RoPE decoder with the v2 tokenizer at width 64 and compare depths eight and two from scratch at seed 101. Keep the original 8-layer initialization for the shared embedding, first two blocks and readout in both. The shallow model drops the last six blocks. Its parameter count, compute and effective update dynamics differ.
+
+Generate 12,000 distinct training groups. Each contains the two name orders crossed with both food questions. Vary clause order and which food is requested. Withhold entire unordered food pairs for validation. Use 40 single-token names as answer labels. An additional 16 single-token names appear in neutral training prose only to avoid completely untrained embeddings and readout tokens. The two validation slices match on foods, clause order and wording. One uses familiar names, the other uses the 16 names that never appear as QA answers. Token length is controlled. Frequency and use as speakers differ.
+
+Use 48,000 QA records plus 6,000 short neutral prose records, shuffled once. Every training target including EOS contributes ordinary LM loss. Batch 18, 3,000 updates. Use the Phase 1 AdamW recipe, 200-step warmup, cosine schedule and gradient cap 1. Use train-only log-count bias. No tuning, stopping or selection on the validation sets.
+
+At the endpoint require the correct name, punctuation and EOS for every one of the four prompts. Report two-way likelihood choices separately. Compare 600 groups per slice. A descriptive target of 80% complete groups is local to this diagnostic. Even a perfect result here cannot substitute for the original prose and comprehension checks.

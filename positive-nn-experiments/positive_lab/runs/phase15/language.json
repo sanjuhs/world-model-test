@@ -1,0 +1,1998 @@
+{
+  "rows": [
+    {
+      "arm": "baseline",
+      "seed": 101,
+      "kind": "relu_signed",
+      "sha256": "ed0f5a3101529c58e3b2b2fa7692c59624fc5e66375c6a92a07e49a2265c93a1",
+      "initial": "a2e5747b38961f26dc6340b2c335e7a2d5c03e2a5ca8144541fbb4eeb5f5690b",
+      "supervision": null,
+      "language": {
+        "all": {
+          "tokens": 218669,
+          "ce": 3.07886276975715,
+          "ppl": 21.733672147614612,
+          "hits": 99384,
+          "accuracy": 0.4544951502041899
+        },
+        "comprehension": {
+          "tokens": 20185,
+          "ce": 3.0710908202957623,
+          "ppl": 21.565413840546615,
+          "hits": 11128,
+          "accuracy": 0.5513004706465197
+        },
+        "exercises": {
+          "tokens": 81596,
+          "ce": 3.7341691376411084,
+          "ppl": 41.853236833698254,
+          "hits": 37739,
+          "accuracy": 0.4625104171773126
+        },
+        "stories": {
+          "tokens": 60955,
+          "ce": 2.768785302922407,
+          "ppl": 15.939260872328758,
+          "hits": 26877,
+          "accuracy": 0.44093183496021654
+        },
+        "prose": {
+          "tokens": 137073,
+          "ce": 2.6887758934659813,
+          "ppl": 14.713653812431813,
+          "hits": 61645,
+          "accuracy": 0.44972386976282713
+        },
+        "grounded": {
+          "tokens": 18547,
+          "ce": 4.993878186069012,
+          "ppl": 147.50737670210177,
+          "hits": 5518,
+          "accuracy": 0.29751442281770635
+        },
+        "social": {
+          "tokens": 24502,
+          "ce": 1.5531107800757717,
+          "ppl": 4.726149350155867,
+          "hits": 16811,
+          "accuracy": 0.6861072565504857
+        },
+        "math": {
+          "tokens": 18362,
+          "ce": 6.1010520475359575,
+          "ppl": 446.32708047605513,
+          "hits": 4282,
+          "accuracy": 0.23319899793050866
+        },
+        "dialogue": {
+          "tokens": 60952,
+          "ce": 2.5653461943677205,
+          "ppl": 13.005159903532752,
+          "hits": 28232,
+          "accuracy": 0.46318414490090565
+        },
+        "creative": {
+          "tokens": 15166,
+          "ce": 2.8632657699014836,
+          "ppl": 17.518645482932865,
+          "hits": 6536,
+          "accuracy": 0.4309639984175129
+        }
+      },
+      "prose_ppl": 14.713653812431813,
+      "overall_ppl": 21.733672147614612,
+      "answer_ce": 1.1476402066756375,
+      "exact": 77,
+      "families": 0,
+      "v1_pairs": 0,
+      "v1_preferred": 3,
+      "v1_shuffled": {
+        "n": 2909,
+        "both": 10,
+        "full_only": 17,
+        "control_only": 6,
+        "neither": 2876,
+        "full_hits": 27,
+        "control_hits": 16,
+        "full_exact": 0.009281540048126504,
+        "control_exact": 0.005500171880371262,
+        "delta": 0.0037813681677552422,
+        "logp_gain": 0.6115514785205018
+      },
+      "v2_pairs": 1,
+      "choice": 317,
+      "choice_families": 18,
+      "choice_pairs": 20,
+      "pair_choice": {
+        "pairs": 366,
+        "correct": 20,
+        "reversed": 9,
+        "unchanged": 328,
+        "other_change": 9,
+        "tied": 0
+      },
+      "two_way": {
+        "pairs": 294,
+        "correct": 18,
+        "reversed": 9,
+        "unchanged": 267,
+        "other_change": 0,
+        "tied": 0
+      },
+      "binary_choice": {
+        "pairs": 366,
+        "correct": 21,
+        "reversed": 10,
+        "unchanged": 335,
+        "other_change": 0,
+        "tied": 0
+      },
+      "constant_choice": 276,
+      "reversed": 9,
+      "unchanged": 267,
+      "blind_exact": 1,
+      "blind_choice": 306,
+      "repeated_complete": 236,
+      "repeated_known": 68,
+      "censored": 3,
+      "by_source": {
+        "all": {
+          "n": 636,
+          "groups": 306,
+          "correct": 77,
+          "wrong_alternative": 104,
+          "outside": 455,
+          "same_answer_families": 68,
+          "forced_families": 18,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 317,
+          "all_outside_families": 221,
+          "forced_family_rate": 0.058823529411764705,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 236,
+          "censored": 3,
+          "constant_choice": 276,
+          "blind_exact": 1,
+          "blind_choice": 306,
+          "blind_whole": 0,
+          "exact_pairs": 1,
+          "pair_choice": {
+            "pairs": 366,
+            "correct": 20,
+            "reversed": 9,
+            "unchanged": 328,
+            "other_change": 9,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 294,
+            "correct": 18,
+            "reversed": 9,
+            "unchanged": 267,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 366,
+            "correct": 21,
+            "reversed": 10,
+            "unchanged": 335,
+            "other_change": 0,
+            "tied": 0
+          }
+        },
+        "comprehension": {
+          "n": 306,
+          "groups": 153,
+          "correct": 39,
+          "wrong_alternative": 46,
+          "outside": 221,
+          "same_answer_families": 36,
+          "forced_families": 3,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 149,
+          "all_outside_families": 106,
+          "forced_family_rate": 0.0196078431372549,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 115,
+          "censored": 0,
+          "constant_choice": 143,
+          "blind_exact": 0,
+          "blind_choice": 153,
+          "blind_whole": 0,
+          "exact_pairs": 0,
+          "pair_choice": {
+            "pairs": 153,
+            "correct": 3,
+            "reversed": 7,
+            "unchanged": 143,
+            "other_change": 0,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 153,
+            "correct": 3,
+            "reversed": 7,
+            "unchanged": 143,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 153,
+            "correct": 3,
+            "reversed": 7,
+            "unchanged": 143,
+            "other_change": 0,
+            "tied": 0
+          }
+        },
+        "social": {
+          "n": 330,
+          "groups": 153,
+          "correct": 38,
+          "wrong_alternative": 58,
+          "outside": 234,
+          "same_answer_families": 32,
+          "forced_families": 15,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 168,
+          "all_outside_families": 115,
+          "forced_family_rate": 0.09803921568627451,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 121,
+          "censored": 3,
+          "constant_choice": 133,
+          "blind_exact": 1,
+          "blind_choice": 153,
+          "blind_whole": 0,
+          "exact_pairs": 1,
+          "pair_choice": {
+            "pairs": 213,
+            "correct": 17,
+            "reversed": 2,
+            "unchanged": 185,
+            "other_change": 9,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 141,
+            "correct": 15,
+            "reversed": 2,
+            "unchanged": 124,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 213,
+            "correct": 18,
+            "reversed": 3,
+            "unchanged": 192,
+            "other_change": 0,
+            "tied": 0
+          }
+        }
+      },
+      "same_order": {
+        "families": 306,
+        "constant": 276,
+        "eligible": 200,
+        "choice_last": 108,
+        "greedy_last": 29,
+        "choice_reversed": 7,
+        "greedy_reversed": 2,
+        "greedy_unmatched": 147,
+        "choice_first": 78,
+        "greedy_first": 22,
+        "choice_correct": 7
+      },
+      "exact_family_ids": [],
+      "exact_v1_pair_ids": [],
+      "exact_v2_pair_ids": [
+        [
+          "soc-97d8bcd14bd52096730f877c",
+          "soc-6c6edb118da1adab70bc029e"
+        ]
+      ],
+      "samples": [
+        {
+          "prompt": "Once upon a time",
+          "generate": true,
+          "completion": ", there was a little girl named Lily. She had a big, red ball. She loved to play with her ball. One day, she found a big ball. She wanted to play with it. Lily went to the park with her",
+          "generated_ids": [
+            15,
+            423,
+            287,
+            262,
+            408,
+            513,
+            426,
+            460,
+            17,
+            387,
+            389,
+            262,
+            361,
+            15,
+            647,
+            498,
+            17,
+            387,
+            557,
+            271,
+            338,
+            356,
+            364,
+            498,
+            17,
+            457,
+            336,
+            15,
+            409,
+            554,
+            262,
+            361,
+            498,
+            17,
+            387,
+            372,
+            271,
+            338,
+            356,
+            325,
+            17,
+            460,
+            459,
+            271,
+            263,
+            566,
+            356,
+            364
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "Betty hid the sugar in a box. Her brother looked under the bed. Then he",
+          "generate": true,
+          "completion": " saw a big box. He wanted to see what was inside. He tried to open the box, but it was too late. He tried to get the box, but it was too late. He tried to get the box. He tried",
+          "generated_ids": [
+            417,
+            262,
+            361,
+            703,
+            17,
+            351,
+            372,
+            271,
+            701,
+            620,
+            287,
+            938,
+            17,
+            351,
+            769,
+            271,
+            1222,
+            263,
+            703,
+            15,
+            439,
+            325,
+            287,
+            448,
+            3162,
+            17,
+            351,
+            769,
+            271,
+            815,
+            263,
+            703,
+            15,
+            439,
+            325,
+            287,
+            448,
+            3162,
+            17,
+            351,
+            769,
+            271,
+            815,
+            263,
+            703,
+            17,
+            351,
+            769
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "\"Where is my ball?\" asked Tom.",
+          "generate": true,
+          "completion": " He said, \"I will have muffins.\" \"I like cookies,\" Tom said.\nQ: Who asked for peas?\nA: Tom.",
+          "generated_ids": [
+            351,
+            333,
+            15,
+            323,
+            44,
+            889,
+            576,
+            1602,
+            449,
+            323,
+            44,
+            441,
+            1373,
+            972,
+            445,
+            333,
+            17,
+            202,
+            52,
+            29,
+            548,
+            637,
+            352,
+            1715,
+            34,
+            202,
+            36,
+            29,
+            445,
+            17,
+            3
+          ],
+          "ended": true
+        },
+        {
+          "prompt": "The red dog ran into the kitchen.",
+          "generate": true,
+          "completion": " The red goes were put. The spoon was in the basket. The dog was happy. The dog wagged its tail.\nQ: What was in the dog?\nA: The spoon.",
+          "generated_ids": [
+            291,
+            647,
+            543,
+            310,
+            443,
+            614,
+            17,
+            291,
+            1446,
+            287,
+            306,
+            263,
+            1391,
+            17,
+            291,
+            526,
+            287,
+            402,
+            17,
+            291,
+            526,
+            2456,
+            947,
+            1918,
+            17,
+            202,
+            52,
+            29,
+            368,
+            287,
+            306,
+            263,
+            526,
+            34,
+            202,
+            36,
+            29,
+            291,
+            1446,
+            17,
+            3
+          ],
+          "ended": true
+        }
+      ],
+      "repetition": {
+        "repeated": 21,
+        "total": 158,
+        "fraction": 0.13291139240506328
+      },
+      "health": {
+        "rank": 35.693683148017705,
+        "top_energy": 0.14903686135046082,
+        "calibration_targets": 46275,
+        "vo_ranks": [
+          23.884713398335727,
+          15.241655911395652,
+          14.975483276902512,
+          15.08869343998594,
+          18.301827756521924,
+          19.031873074778744,
+          18.447303980756246,
+          18.873347115008563
+        ],
+        "delta_ce": 1.5225245716731597,
+        "delta_ce_l3": 1.1026254978722587
+      },
+      "gate": {
+        "passed": false,
+        "conditions": {
+          "families": false,
+          "v1_pairs": false,
+          "prose": true
+        },
+        "families": {
+          "hits": 0,
+          "n": 306,
+          "zero_probability": 1.0,
+          "ci": [
+            0,
+            0
+          ]
+        },
+        "v1_pairs": {
+          "hits": 0,
+          "n": 139,
+          "zero_probability": 1.0,
+          "ci": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "arm": "answer",
+      "seed": 101,
+      "kind": "relu_signed",
+      "sha256": "7723291b5426be5715bf3d346a18be76f2d8a573012d678242596b5e69f2b070",
+      "initial": "a2e5747b38961f26dc6340b2c335e7a2d5c03e2a5ca8144541fbb4eeb5f5690b",
+      "supervision": {
+        "questions": 33698,
+        "suffix": 124350,
+        "negative_sequences": 0,
+        "extra_positions": 0,
+        "negative_suffix": 0
+      },
+      "language": {
+        "all": {
+          "tokens": 218669,
+          "ce": 3.085031041114662,
+          "ppl": 21.86814564315619,
+          "hits": 98519,
+          "accuracy": 0.45053939973201507
+        },
+        "comprehension": {
+          "tokens": 20185,
+          "ce": 3.1277591166430954,
+          "ppl": 22.822779011012884,
+          "hits": 10955,
+          "accuracy": 0.5427297498142185
+        },
+        "exercises": {
+          "tokens": 81596,
+          "ce": 3.716951162318589,
+          "ppl": 41.13877725894922,
+          "hits": 37087,
+          "accuracy": 0.45451982940340213
+        },
+        "stories": {
+          "tokens": 60955,
+          "ce": 2.7902388934911415,
+          "ppl": 16.284909696064933,
+          "hits": 26672,
+          "accuracy": 0.4375686982199984
+        },
+        "prose": {
+          "tokens": 137073,
+          "ce": 2.7088653906236417,
+          "ppl": 15.012232828180723,
+          "hits": 61432,
+          "accuracy": 0.4481699532365966
+        },
+        "grounded": {
+          "tokens": 18547,
+          "ce": 4.957782925168636,
+          "ppl": 142.27800497640195,
+          "hits": 5186,
+          "accuracy": 0.2796139537391492
+        },
+        "social": {
+          "tokens": 24502,
+          "ce": 1.6124049075819562,
+          "ppl": 5.014857005171483,
+          "hits": 16504,
+          "accuracy": 0.673577667129214
+        },
+        "math": {
+          "tokens": 18362,
+          "ce": 5.919583068970209,
+          "ppl": 372.2564762407521,
+          "hits": 4442,
+          "accuracy": 0.24191264568129833
+        },
+        "dialogue": {
+          "tokens": 60952,
+          "ce": 2.583466497309228,
+          "ppl": 13.242965387668992,
+          "hits": 28192,
+          "accuracy": 0.4625278907993175
+        },
+        "creative": {
+          "tokens": 15166,
+          "ce": 2.885786891217844,
+          "ppl": 17.917661300007975,
+          "hits": 6568,
+          "accuracy": 0.4330739812739022
+        }
+      },
+      "prose_ppl": 15.012232828180723,
+      "overall_ppl": 21.86814564315619,
+      "answer_ce": 1.1375648262326554,
+      "exact": 149,
+      "families": 3,
+      "v1_pairs": 0,
+      "v1_preferred": 5,
+      "v1_shuffled": {
+        "n": 2909,
+        "both": 14,
+        "full_only": 66,
+        "control_only": 12,
+        "neither": 2817,
+        "full_hits": 80,
+        "control_hits": 26,
+        "full_exact": 0.027500859401856308,
+        "control_exact": 0.0089377793056033,
+        "delta": 0.018563080096253008,
+        "logp_gain": 0.7343713798630316
+      },
+      "v2_pairs": 4,
+      "choice": 301,
+      "choice_families": 4,
+      "choice_pairs": 5,
+      "pair_choice": {
+        "pairs": 366,
+        "correct": 5,
+        "reversed": 10,
+        "unchanged": 347,
+        "other_change": 4,
+        "tied": 0
+      },
+      "two_way": {
+        "pairs": 294,
+        "correct": 4,
+        "reversed": 9,
+        "unchanged": 281,
+        "other_change": 0,
+        "tied": 0
+      },
+      "binary_choice": {
+        "pairs": 366,
+        "correct": 5,
+        "reversed": 13,
+        "unchanged": 348,
+        "other_change": 0,
+        "tied": 0
+      },
+      "constant_choice": 291,
+      "reversed": 9,
+      "unchanged": 281,
+      "blind_exact": 9,
+      "blind_choice": 306,
+      "repeated_complete": 250,
+      "repeated_known": 131,
+      "censored": 1,
+      "by_source": {
+        "all": {
+          "n": 636,
+          "groups": 306,
+          "correct": 149,
+          "wrong_alternative": 163,
+          "outside": 324,
+          "same_answer_families": 131,
+          "forced_families": 4,
+          "exact_families": 3,
+          "both_families": 2,
+          "forced_hits": 301,
+          "all_outside_families": 154,
+          "forced_family_rate": 0.013071895424836602,
+          "exact_family_rate": 0.00980392156862745,
+          "repeated_complete": 250,
+          "censored": 1,
+          "constant_choice": 291,
+          "blind_exact": 9,
+          "blind_choice": 306,
+          "blind_whole": 0,
+          "exact_pairs": 4,
+          "pair_choice": {
+            "pairs": 366,
+            "correct": 5,
+            "reversed": 10,
+            "unchanged": 347,
+            "other_change": 4,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 294,
+            "correct": 4,
+            "reversed": 9,
+            "unchanged": 281,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 366,
+            "correct": 5,
+            "reversed": 13,
+            "unchanged": 348,
+            "other_change": 0,
+            "tied": 0
+          }
+        },
+        "comprehension": {
+          "n": 306,
+          "groups": 153,
+          "correct": 66,
+          "wrong_alternative": 66,
+          "outside": 174,
+          "same_answer_families": 63,
+          "forced_families": 0,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 148,
+          "all_outside_families": 84,
+          "forced_family_rate": 0.0,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 128,
+          "censored": 0,
+          "constant_choice": 148,
+          "blind_exact": 0,
+          "blind_choice": 153,
+          "blind_whole": 0,
+          "exact_pairs": 0,
+          "pair_choice": {
+            "pairs": 153,
+            "correct": 0,
+            "reversed": 5,
+            "unchanged": 148,
+            "other_change": 0,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 153,
+            "correct": 0,
+            "reversed": 5,
+            "unchanged": 148,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 153,
+            "correct": 0,
+            "reversed": 5,
+            "unchanged": 148,
+            "other_change": 0,
+            "tied": 0
+          }
+        },
+        "social": {
+          "n": 330,
+          "groups": 153,
+          "correct": 83,
+          "wrong_alternative": 97,
+          "outside": 150,
+          "same_answer_families": 68,
+          "forced_families": 4,
+          "exact_families": 3,
+          "both_families": 2,
+          "forced_hits": 153,
+          "all_outside_families": 70,
+          "forced_family_rate": 0.026143790849673203,
+          "exact_family_rate": 0.0196078431372549,
+          "repeated_complete": 122,
+          "censored": 1,
+          "constant_choice": 143,
+          "blind_exact": 9,
+          "blind_choice": 153,
+          "blind_whole": 0,
+          "exact_pairs": 4,
+          "pair_choice": {
+            "pairs": 213,
+            "correct": 5,
+            "reversed": 5,
+            "unchanged": 199,
+            "other_change": 4,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 141,
+            "correct": 4,
+            "reversed": 4,
+            "unchanged": 133,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 213,
+            "correct": 5,
+            "reversed": 8,
+            "unchanged": 200,
+            "other_change": 0,
+            "tied": 0
+          }
+        }
+      },
+      "same_order": {
+        "families": 306,
+        "constant": 291,
+        "eligible": 200,
+        "choice_last": 107,
+        "greedy_last": 58,
+        "choice_first": 86,
+        "greedy_first": 48,
+        "greedy_unmatched": 94,
+        "choice_reversed": 6,
+        "choice_correct": 1
+      },
+      "exact_family_ids": [
+        "soc-051e7bd95d9289d26844a76e",
+        "soc-1ca6401eff8006bfb6ca8042",
+        "soc-ad0416e4831b147625828358"
+      ],
+      "exact_v1_pair_ids": [],
+      "exact_v2_pair_ids": [
+        [
+          "soc-a409432145ccf53fa36772da",
+          "soc-f6079508671d81c645c554a4"
+        ],
+        [
+          "soc-6c45b04c0eab6f696a1b6082",
+          "soc-2569f51af03d191e832c6ec0"
+        ],
+        [
+          "soc-a873116c24636d98ff4d5f8a",
+          "soc-c8a20ee43a9c5138edd17a23"
+        ],
+        [
+          "soc-97d8bcd14bd52096730f877c",
+          "soc-6c6edb118da1adab70bc029e"
+        ]
+      ],
+      "samples": [
+        {
+          "prompt": "Once upon a time",
+          "generate": true,
+          "completion": ", there was a little girl named Lily. She loved to play with her friends. One day, she went to the park to play. Lily saw a big tree with a big tree. She wanted to play with it. Lily asked her",
+          "generated_ids": [
+            15,
+            423,
+            287,
+            262,
+            408,
+            513,
+            426,
+            460,
+            17,
+            387,
+            557,
+            271,
+            338,
+            356,
+            364,
+            435,
+            17,
+            457,
+            336,
+            15,
+            409,
+            459,
+            271,
+            263,
+            566,
+            271,
+            338,
+            17,
+            460,
+            417,
+            262,
+            361,
+            533,
+            356,
+            262,
+            361,
+            533,
+            17,
+            387,
+            372,
+            271,
+            338,
+            356,
+            325,
+            17,
+            460,
+            637,
+            364
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "Betty hid the sugar in a box. Her brother looked under the bed. Then he",
+          "generate": true,
+          "completion": " saw a big box. He wanted to play with it. He ran to the box and found a big box. He picked it up and started to play with it. He was very happy. He put the box in his box. He",
+          "generated_ids": [
+            417,
+            262,
+            361,
+            703,
+            17,
+            351,
+            372,
+            271,
+            338,
+            356,
+            325,
+            17,
+            351,
+            663,
+            271,
+            263,
+            703,
+            274,
+            554,
+            262,
+            361,
+            703,
+            17,
+            351,
+            1097,
+            325,
+            380,
+            274,
+            604,
+            271,
+            338,
+            356,
+            325,
+            17,
+            351,
+            287,
+            412,
+            402,
+            17,
+            351,
+            614,
+            263,
+            703,
+            306,
+            367,
+            703,
+            17,
+            351
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "\"Where is my ball?\" asked Tom.",
+          "generate": true,
+          "completion": " A bell rang in the distance. The sun came out, my ball is a long. Tom ran past the window. A little dog ran past the window. Tom ran away.",
+          "generated_ids": [
+            347,
+            943,
+            663,
+            74,
+            306,
+            263,
+            3836,
+            17,
+            291,
+            648,
+            616,
+            550,
+            15,
+            754,
+            498,
+            343,
+            262,
+            842,
+            17,
+            445,
+            663,
+            2426,
+            263,
+            2139,
+            17,
+            347,
+            408,
+            526,
+            663,
+            2426,
+            263,
+            2139,
+            17,
+            445,
+            663,
+            688,
+            17,
+            3
+          ],
+          "ended": true
+        },
+        {
+          "prompt": "The red dog ran into the kitchen.",
+          "generate": true,
+          "completion": " Look inside the room. The sun came out from behind a cloud. The sun came out from behind a cloud.\nQ: Where was the cloud?\nA: The basket.",
+          "generated_ids": [
+            359,
+            437,
+            938,
+            263,
+            773,
+            17,
+            291,
+            648,
+            616,
+            550,
+            705,
+            1611,
+            262,
+            2004,
+            17,
+            291,
+            648,
+            616,
+            550,
+            705,
+            1611,
+            262,
+            2004,
+            17,
+            202,
+            52,
+            29,
+            652,
+            287,
+            263,
+            2004,
+            34,
+            202,
+            36,
+            29,
+            291,
+            1391,
+            17,
+            3
+          ],
+          "ended": true
+        }
+      ],
+      "repetition": {
+        "repeated": 22,
+        "total": 163,
+        "fraction": 0.13496932515337423
+      },
+      "health": {
+        "rank": 32.272082668569055,
+        "top_energy": 0.19456321395817477,
+        "calibration_targets": 46275,
+        "vo_ranks": [
+          23.8843665649478,
+          12.507053380836984,
+          15.874908907194257,
+          17.6788401752161,
+          16.67721690542573,
+          18.912830685579745,
+          17.491664811505856,
+          17.090836302040127
+        ],
+        "delta_ce": 1.4893258408838537,
+        "delta_ce_l3": 1.0545863951058507
+      },
+      "gate": {
+        "passed": false,
+        "conditions": {
+          "families": false,
+          "v1_pairs": false,
+          "prose": false
+        },
+        "families": {
+          "hits": 3,
+          "n": 306,
+          "zero_probability": 0.04905551261787417,
+          "ci": [
+            0,
+            7
+          ]
+        },
+        "v1_pairs": {
+          "hits": 0,
+          "n": 139,
+          "zero_probability": 1.0,
+          "ci": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "arm": "contrast",
+      "seed": 101,
+      "kind": "relu_signed",
+      "sha256": "87967512b22b5f2411cb2d245a7278375afaf1425258e306d010eb6d1e269470",
+      "initial": "a2e5747b38961f26dc6340b2c335e7a2d5c03e2a5ca8144541fbb4eeb5f5690b",
+      "supervision": {
+        "questions": 33698,
+        "suffix": 124350,
+        "negative_sequences": 35306,
+        "extra_positions": 1904716,
+        "negative_suffix": 129978
+      },
+      "language": {
+        "all": {
+          "tokens": 218669,
+          "ce": 3.1108176165554604,
+          "ppl": 22.43938371408056,
+          "hits": 97525,
+          "accuracy": 0.4459937165304638
+        },
+        "comprehension": {
+          "tokens": 20185,
+          "ce": 3.191460543465941,
+          "ppl": 24.323927665592834,
+          "hits": 10550,
+          "accuracy": 0.522665345553629
+        },
+        "exercises": {
+          "tokens": 81596,
+          "ce": 3.8080347152291885,
+          "ppl": 45.061792532595994,
+          "hits": 35651,
+          "accuracy": 0.4369209274964459
+        },
+        "stories": {
+          "tokens": 60955,
+          "ce": 2.7764177245097112,
+          "ppl": 16.061381476230668,
+          "hits": 27029,
+          "accuracy": 0.44342547781150027
+        },
+        "prose": {
+          "tokens": 137073,
+          "ce": 2.6957823697644683,
+          "ppl": 14.81710667593664,
+          "hits": 61874,
+          "accuracy": 0.45139451241309375
+        },
+        "grounded": {
+          "tokens": 18547,
+          "ce": 4.868990249555854,
+          "ppl": 130.18939170772524,
+          "hits": 5317,
+          "accuracy": 0.286677090634604
+        },
+        "social": {
+          "tokens": 24502,
+          "ce": 1.8766669297153362,
+          "ppl": 6.53169793207837,
+          "hits": 15956,
+          "accuracy": 0.6512121459472696
+        },
+        "math": {
+          "tokens": 18362,
+          "ce": 5.991368820585081,
+          "ppl": 399.96171122349466,
+          "hits": 3828,
+          "accuracy": 0.20847402243764296
+        },
+        "dialogue": {
+          "tokens": 60952,
+          "ce": 2.575056614337178,
+          "ppl": 13.132060600351753,
+          "hits": 28267,
+          "accuracy": 0.46375836723979524
+        },
+        "creative": {
+          "tokens": 15166,
+          "ce": 2.8568893324644513,
+          "ppl": 17.407294325159814,
+          "hits": 6578,
+          "accuracy": 0.4337333509165238
+        }
+      },
+      "prose_ppl": 14.81710667593664,
+      "overall_ppl": 22.43938371408056,
+      "answer_ce": 1.8204681045050446,
+      "exact": 9,
+      "families": 0,
+      "v1_pairs": 0,
+      "v1_preferred": 0,
+      "v1_shuffled": {
+        "n": 2909,
+        "both": 0,
+        "full_only": 0,
+        "control_only": 0,
+        "neither": 2909,
+        "full_hits": 0,
+        "control_hits": 0,
+        "full_exact": 0.0,
+        "control_exact": 0.0,
+        "delta": 0.0,
+        "logp_gain": 0.34480719231952706
+      },
+      "v2_pairs": 0,
+      "choice": 299,
+      "choice_families": 1,
+      "choice_pairs": 2,
+      "pair_choice": {
+        "pairs": 366,
+        "correct": 2,
+        "reversed": 9,
+        "unchanged": 350,
+        "other_change": 5,
+        "tied": 0
+      },
+      "two_way": {
+        "pairs": 294,
+        "correct": 1,
+        "reversed": 9,
+        "unchanged": 284,
+        "other_change": 0,
+        "tied": 0
+      },
+      "binary_choice": {
+        "pairs": 366,
+        "correct": 2,
+        "reversed": 9,
+        "unchanged": 355,
+        "other_change": 0,
+        "tied": 0
+      },
+      "constant_choice": 294,
+      "reversed": 9,
+      "unchanged": 284,
+      "blind_exact": 5,
+      "blind_choice": 306,
+      "repeated_complete": 260,
+      "repeated_known": 9,
+      "censored": 0,
+      "by_source": {
+        "all": {
+          "n": 636,
+          "groups": 306,
+          "correct": 9,
+          "wrong_alternative": 10,
+          "outside": 617,
+          "same_answer_families": 9,
+          "forced_families": 1,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 299,
+          "all_outside_families": 296,
+          "forced_family_rate": 0.0032679738562091504,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 260,
+          "censored": 0,
+          "constant_choice": 294,
+          "blind_exact": 5,
+          "blind_choice": 306,
+          "blind_whole": 0,
+          "exact_pairs": 0,
+          "pair_choice": {
+            "pairs": 366,
+            "correct": 2,
+            "reversed": 9,
+            "unchanged": 350,
+            "other_change": 5,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 294,
+            "correct": 1,
+            "reversed": 9,
+            "unchanged": 284,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 366,
+            "correct": 2,
+            "reversed": 9,
+            "unchanged": 355,
+            "other_change": 0,
+            "tied": 0
+          }
+        },
+        "comprehension": {
+          "n": 306,
+          "groups": 153,
+          "correct": 4,
+          "wrong_alternative": 4,
+          "outside": 298,
+          "same_answer_families": 4,
+          "forced_families": 1,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 153,
+          "all_outside_families": 149,
+          "forced_family_rate": 0.006535947712418301,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 142,
+          "censored": 0,
+          "constant_choice": 151,
+          "blind_exact": 4,
+          "blind_choice": 153,
+          "blind_whole": 0,
+          "exact_pairs": 0,
+          "pair_choice": {
+            "pairs": 153,
+            "correct": 1,
+            "reversed": 1,
+            "unchanged": 151,
+            "other_change": 0,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 153,
+            "correct": 1,
+            "reversed": 1,
+            "unchanged": 151,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 153,
+            "correct": 1,
+            "reversed": 1,
+            "unchanged": 151,
+            "other_change": 0,
+            "tied": 0
+          }
+        },
+        "social": {
+          "n": 330,
+          "groups": 153,
+          "correct": 5,
+          "wrong_alternative": 6,
+          "outside": 319,
+          "same_answer_families": 5,
+          "forced_families": 0,
+          "exact_families": 0,
+          "both_families": 0,
+          "forced_hits": 146,
+          "all_outside_families": 147,
+          "forced_family_rate": 0.0,
+          "exact_family_rate": 0.0,
+          "repeated_complete": 118,
+          "censored": 0,
+          "constant_choice": 143,
+          "blind_exact": 1,
+          "blind_choice": 153,
+          "blind_whole": 0,
+          "exact_pairs": 0,
+          "pair_choice": {
+            "pairs": 213,
+            "correct": 1,
+            "reversed": 8,
+            "unchanged": 199,
+            "other_change": 5,
+            "tied": 0
+          },
+          "two_way": {
+            "pairs": 141,
+            "correct": 0,
+            "reversed": 8,
+            "unchanged": 133,
+            "other_change": 0,
+            "tied": 0
+          },
+          "binary_choice": {
+            "pairs": 213,
+            "correct": 1,
+            "reversed": 8,
+            "unchanged": 204,
+            "other_change": 0,
+            "tied": 0
+          }
+        }
+      },
+      "same_order": {
+        "families": 306,
+        "constant": 294,
+        "eligible": 200,
+        "choice_last": 91,
+        "greedy_unmatched": 195,
+        "choice_first": 107,
+        "choice_reversed": 1,
+        "greedy_last": 2,
+        "greedy_first": 3,
+        "choice_correct": 1
+      },
+      "exact_family_ids": [],
+      "exact_v1_pair_ids": [],
+      "exact_v2_pair_ids": [],
+      "samples": [
+        {
+          "prompt": "Once upon a time",
+          "generate": true,
+          "completion": ", there was a little girl named Lily. She had a big, soft, soft bed. Lily loved to play with her toys and play with her toys. One day, Lily went to the park with her mom. She saw a big",
+          "generated_ids": [
+            15,
+            423,
+            287,
+            262,
+            408,
+            513,
+            426,
+            460,
+            17,
+            387,
+            389,
+            262,
+            361,
+            15,
+            1204,
+            15,
+            1204,
+            1038,
+            17,
+            460,
+            557,
+            271,
+            338,
+            356,
+            364,
+            771,
+            274,
+            338,
+            356,
+            364,
+            771,
+            17,
+            457,
+            336,
+            15,
+            460,
+            459,
+            271,
+            263,
+            566,
+            356,
+            364,
+            436,
+            17,
+            387,
+            417,
+            262,
+            361
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "Betty hid the sugar in a box. Her brother looked under the bed. Then he",
+          "generate": true,
+          "completion": " saw a big box. He wanted to play with it. He ran to the box and saw a big dog. The dog was sad. The dog said, \"Hi, cat! I am a dog. I am a dog. I",
+          "generated_ids": [
+            417,
+            262,
+            361,
+            703,
+            17,
+            351,
+            372,
+            271,
+            338,
+            356,
+            325,
+            17,
+            351,
+            663,
+            271,
+            263,
+            703,
+            274,
+            417,
+            262,
+            361,
+            526,
+            17,
+            291,
+            526,
+            287,
+            568,
+            17,
+            291,
+            526,
+            333,
+            15,
+            323,
+            1364,
+            15,
+            485,
+            4,
+            350,
+            1101,
+            262,
+            526,
+            17,
+            350,
+            1101,
+            262,
+            526,
+            17,
+            350
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "\"Where is my ball?\" asked Tom.",
+          "generate": true,
+          "completion": " Who is Mia, and Mia. Then it is? It is a long. Mia wants Mia to play a picture. Miaves the ball to Lily. She says, \"I like to play with the ball.\" The sun hat is the",
+          "generated_ids": [
+            548,
+            343,
+            613,
+            15,
+            274,
+            613,
+            17,
+            870,
+            325,
+            343,
+            34,
+            503,
+            343,
+            262,
+            842,
+            17,
+            613,
+            3940,
+            613,
+            271,
+            338,
+            262,
+            1379,
+            17,
+            613,
+            2149,
+            263,
+            498,
+            271,
+            460,
+            17,
+            387,
+            1017,
+            15,
+            323,
+            44,
+            441,
+            271,
+            338,
+            356,
+            263,
+            498,
+            449,
+            291,
+            648,
+            846,
+            343,
+            263
+          ],
+          "ended": false
+        },
+        {
+          "prompt": "The red dog ran into the kitchen.",
+          "generate": true,
+          "completion": " The room was tidy. The room was in the room. The sun came out from behind a cloud.\nQ: What did the cupboard hold?\nA: The leaf.",
+          "generated_ids": [
+            291,
+            773,
+            287,
+            2781,
+            17,
+            291,
+            773,
+            287,
+            306,
+            263,
+            773,
+            17,
+            291,
+            648,
+            616,
+            550,
+            705,
+            1611,
+            262,
+            2004,
+            17,
+            202,
+            52,
+            29,
+            368,
+            403,
+            263,
+            3014,
+            2031,
+            34,
+            202,
+            36,
+            29,
+            291,
+            1790,
+            17,
+            3
+          ],
+          "ended": true
+        }
+      ],
+      "repetition": {
+        "repeated": 9,
+        "total": 172,
+        "fraction": 0.05232558139534884
+      },
+      "health": {
+        "rank": 37.92427648602129,
+        "top_energy": 0.10939050721521114,
+        "calibration_targets": 46275,
+        "vo_ranks": [
+          22.560934888997693,
+          13.754802326703869,
+          14.672935323549654,
+          14.428474331523114,
+          16.719398617873665,
+          17.37958637773513,
+          16.978781792093205,
+          15.849748442558322
+        ],
+        "delta_ce": 1.4595932755470429,
+        "delta_ce_l3": 1.182388227472766
+      },
+      "gate": {
+        "passed": false,
+        "conditions": {
+          "families": false,
+          "v1_pairs": false,
+          "prose": false
+        },
+        "families": {
+          "hits": 0,
+          "n": 306,
+          "zero_probability": 1.0,
+          "ci": [
+            0,
+            0
+          ]
+        },
+        "v1_pairs": {
+          "hits": 0,
+          "n": 139,
+          "zero_probability": 1.0,
+          "ci": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "comparisons": {
+    "answer": {
+      "left": "answer",
+      "right": "baseline",
+      "prose": {
+        "estimate": 0.020089497157660396,
+        "ci": [
+          0.01471832771513598,
+          0.02532190769556061
+        ],
+        "draws": 10000,
+        "documents": 740
+      },
+      "relative_prose_ppl": 0.020292649232825793,
+      "source_ce": {
+        "all": 0.0061682713575121895,
+        "comprehension": 0.05666829634733306,
+        "exercises": -0.01721797532251923,
+        "stories": 0.021453590568734526,
+        "prose": 0.020089497157660396,
+        "grounded": -0.0360952609003764,
+        "social": 0.05929412750618446,
+        "math": -0.18146897856574817,
+        "dialogue": 0.01812030294150757,
+        "creative": 0.022521121316360304
+      },
+      "families": {
+        "n": 306,
+        "gained": 3,
+        "lost": 0,
+        "net": 3,
+        "retained": 0
+      },
+      "v1_pairs": {
+        "n": 139,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "retained": 0
+      },
+      "v2_pairs": {
+        "n": 366,
+        "gained": 3,
+        "lost": 0,
+        "net": 3,
+        "retained": 1
+      },
+      "prompt_transitions": {
+        "correct": {
+          "correct": 47,
+          "wrong_alternative": 17,
+          "outside": 13
+        },
+        "wrong_alternative": {
+          "correct": 22,
+          "wrong_alternative": 67,
+          "outside": 15
+        },
+        "outside": {
+          "correct": 80,
+          "wrong_alternative": 79,
+          "outside": 296
+        }
+      },
+      "two_way_transitions": {
+        "correct": {
+          "correct": 0,
+          "reversed": 1,
+          "unchanged": 17,
+          "other_change": 0,
+          "tied": 0
+        },
+        "reversed": {
+          "correct": 0,
+          "reversed": 0,
+          "unchanged": 9,
+          "other_change": 0,
+          "tied": 0
+        },
+        "unchanged": {
+          "correct": 4,
+          "reversed": 8,
+          "unchanged": 255,
+          "other_change": 0,
+          "tied": 0
+        },
+        "other_change": {
+          "correct": 0,
+          "reversed": 0,
+          "unchanged": 0,
+          "other_change": 0,
+          "tied": 0
+        },
+        "tied": {
+          "correct": 0,
+          "reversed": 0,
+          "unchanged": 0,
+          "other_change": 0,
+          "tied": 0
+        }
+      }
+    },
+    "contrast": {
+      "left": "contrast",
+      "right": "baseline",
+      "prose": {
+        "estimate": 0.007006476298487154,
+        "ci": [
+          0.0017538232251098186,
+          0.012316973869771326
+        ],
+        "draws": 10000,
+        "documents": 740
+      },
+      "relative_prose_ppl": 0.0070310790795836756,
+      "source_ce": {
+        "all": 0.0319548467983104,
+        "comprehension": 0.12036972317017858,
+        "exercises": 0.0738655775880801,
+        "stories": 0.007632421587304261,
+        "prose": 0.007006476298486941,
+        "grounded": -0.12488793651315788,
+        "social": 0.32355614963956447,
+        "math": -0.10968322695087629,
+        "dialogue": 0.00971041996945754,
+        "creative": -0.006376437437032312
+      },
+      "families": {
+        "n": 306,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "retained": 0
+      },
+      "v1_pairs": {
+        "n": 139,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "retained": 0
+      },
+      "v2_pairs": {
+        "n": 366,
+        "gained": 0,
+        "lost": 1,
+        "net": -1,
+        "retained": 0
+      },
+      "prompt_transitions": {
+        "correct": {
+          "correct": 0,
+          "wrong_alternative": 0,
+          "outside": 77
+        },
+        "wrong_alternative": {
+          "correct": 0,
+          "wrong_alternative": 0,
+          "outside": 104
+        },
+        "outside": {
+          "correct": 9,
+          "wrong_alternative": 10,
+          "outside": 436
+        }
+      },
+      "two_way_transitions": {
+        "correct": {
+          "correct": 0,
+          "reversed": 4,
+          "unchanged": 14,
+          "other_change": 0,
+          "tied": 0
+        },
+        "reversed": {
+          "correct": 0,
+          "reversed": 0,
+          "unchanged": 9,
+          "other_change": 0,
+          "tied": 0
+        },
+        "unchanged": {
+          "correct": 1,
+          "reversed": 5,
+          "unchanged": 261,
+          "other_change": 0,
+          "tied": 0
+        },
+        "other_change": {
+          "correct": 0,
+          "reversed": 0,
+          "unchanged": 0,
+          "other_change": 0,
+          "tied": 0
+        },
+        "tied": {
+          "correct": 0,
+          "reversed": 0,
+          "unchanged": 0,
+          "other_change": 0,
+          "tied": 0
+        }
+      }
+    }
+  },
+  "contrast_vs_answer": {
+    "left": "contrast",
+    "right": "answer",
+    "prose": {
+      "estimate": -0.013083020859173242,
+      "ci": [
+        -0.018530846380560153,
+        -0.007471572748048983
+      ],
+      "draws": 10000,
+      "documents": 740
+    },
+    "relative_prose_ppl": -0.012997810151051956,
+    "source_ce": {
+      "all": 0.02578657544079821,
+      "comprehension": 0.06370142682284552,
+      "exercises": 0.09108355291059933,
+      "stories": -0.013821168981430265,
+      "prose": -0.013083020859173455,
+      "grounded": -0.08879267561278148,
+      "social": 0.26426202213338,
+      "math": 0.07178575161487188,
+      "dialogue": -0.008409882972050031,
+      "creative": -0.028897558753392616
+    },
+    "families": {
+      "n": 306,
+      "gained": 0,
+      "lost": 3,
+      "net": -3,
+      "retained": 0
+    },
+    "v1_pairs": {
+      "n": 139,
+      "gained": 0,
+      "lost": 0,
+      "net": 0,
+      "retained": 0
+    },
+    "v2_pairs": {
+      "n": 366,
+      "gained": 0,
+      "lost": 4,
+      "net": -4,
+      "retained": 0
+    },
+    "prompt_transitions": {
+      "correct": {
+        "correct": 2,
+        "wrong_alternative": 0,
+        "outside": 147
+      },
+      "wrong_alternative": {
+        "correct": 0,
+        "wrong_alternative": 3,
+        "outside": 160
+      },
+      "outside": {
+        "correct": 7,
+        "wrong_alternative": 7,
+        "outside": 310
+      }
+    },
+    "two_way_transitions": {
+      "correct": {
+        "correct": 0,
+        "reversed": 2,
+        "unchanged": 2,
+        "other_change": 0,
+        "tied": 0
+      },
+      "reversed": {
+        "correct": 0,
+        "reversed": 0,
+        "unchanged": 9,
+        "other_change": 0,
+        "tied": 0
+      },
+      "unchanged": {
+        "correct": 1,
+        "reversed": 7,
+        "unchanged": 273,
+        "other_change": 0,
+        "tied": 0
+      },
+      "other_change": {
+        "correct": 0,
+        "reversed": 0,
+        "unchanged": 0,
+        "other_change": 0,
+        "tied": 0
+      },
+      "tied": {
+        "correct": 0,
+        "reversed": 0,
+        "unchanged": 0,
+        "other_change": 0,
+        "tied": 0
+      }
+    }
+  },
+  "winner": null,
+  "passed": false,
+  "control_reproduced": true,
+  "source_sha256": "00890c2f6eb521b8f1e1452ef7436d4abf733eb4ed56ca16590c78996697dbfc",
+  "score_sha256": {
+    "baseline.json": "9ee28d8127b5a38c29a82511d00f4ff5f519b634af8bd85c6df6e750cb48d2cf",
+    "answer.json": "f9f3ffe335e34c1d65af004271b6b8e65a1bcc19e1345911057c7debe1b49a89",
+    "contrast.json": "018c0c732ca533eff3c7ab2d6c2cc8d6144c03abc069f7a3076e83679ad5124d"
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "inputs": {
+    "sources": {
+      "positive_lab/standard_v2.py": "c84ee9fedad1b86a3ba289c0c32456509433f14600f918e13aaa772c5d284d1f",
+      "positive_lab/runs/mixed64/schedule.json": "0ea1565924c717e2cc86a703fcaa5a095e65e5724a602f61df32eba234980598",
+      "corpus_v1/data/manifest.json": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b",
+      "curriculum/loader.py": "b7fe7e50606f56df1163a8962fb0112204d1e8d0b31f8de22d5124ef09692751",
+      "positive_lab/controls.py": "75083711bbe6f12c4922b74e589042855c1f2782e0b9bbe29597bcc364617677",
+      "positive_lab/final_exam.py": "da8c98148905759255d33660e6b9fd9b3b97f0e59af70fabf77f3cbee5a7a8c6",
+      "positive_lab/progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "positive_lab/network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "positive_lab/CONTROLS.md": "c2792548c780229b4a15a0909a4053a9d674414eafda6a820f2cc06db47da9fa",
+      "corpus_v1/data/train_1.bin": "007b403623561b827e15ab59e9ee6a870d19edb57630e1fcbbc0b833b7481be3",
+      "corpus_v1/data/train_1.jsonl": "96d1a7f609939399211bbaf42512f9939c5c2007ffe41f7e0c21604ee76f92a0",
+      "corpus_v1/data/train_2.bin": "af2d16eff7669ac21421d00d54e4612347c60059a0dd254a634e7bff4ad2f02b",
+      "corpus_v1/data/train_2.jsonl": "f6ebe20351485161f79fa1cf3975156f55c0d997fb518a1f7d4799b901319b5f",
+      "corpus_v1/data/train_3.bin": "c17ffb7376879f0740161e9311b26abc1902d5b9f06fd8e432e2fb022f59f0c9",
+      "corpus_v1/data/train_3.jsonl": "d6d4be3b717da689134c0e39cf871bd7f7a3f2806e2c188351e1975e4208eda0",
+      "corpus_v1/data/train_4.bin": "04e182895ee3c04312698c5567be9be9dd9b95f6f4f07eb9a6d0d404cb233374",
+      "corpus_v1/data/train_4.jsonl": "88caa5d409d8e237bd80c3e5fb7561f6c794c19334c49c5ce1d764e7964a7374",
+      "corpus_v1/data/val_1.bin": "a60f91e507d475b5a59b3895bf64d9834caa1c3e10fc452d35424faed413e31c",
+      "corpus_v1/data/val_1.jsonl": "78f643f28b1c158ec529f9c19788e33e2307109880f6e445bd9235868f49482f",
+      "corpus_v1/data/val_2.bin": "fc483085a67ae1514cc56b938690be2806149a8c67af89033c43ddc0371a7ca4",
+      "corpus_v1/data/val_2.jsonl": "e7d173105090fd6cbd221830bff9e4e3f542560225594e45401c3c1b13fd99a2",
+      "corpus_v1/data/val_3.bin": "68875f8e4cc54955a7a70ac7ff59070b602afd3b32c417e6ec41881658adebbf",
+      "corpus_v1/data/val_3.jsonl": "1d3a78467d435b6e84d4f1185ca35932209072aa2358da49287d6c57eadbb666",
+      "corpus_v1/data/val_4.bin": "37f1345487a9069520e902723396acfa37f1011f26055d687b6e5506583a1865",
+      "corpus_v1/data/val_4.jsonl": "c9552e4909b7cae676505c35bf3313b1f7f97cf0a07729b9d1b019ec03036d1b"
+    },
+    "shuffle": "63dc7fb428595d3262dae5f851fff71a25ba92942d0d5081639a84efff09f78c",
+    "seed": 101,
+    "torch": "2.8.0",
+    "width": 64,
+    "heads": 2,
+    "ff": 128,
+    "context": 128,
+    "split": "val",
+    "architecture": "standard pre-LayerNorm, causal self-attention, GELU, untied learned embeddings and output",
+    "phase_steps": [
+      1076,
+      1712,
+      2432,
+      2882
+    ],
+    "phase_targets": [
+      1000119,
+      2000356,
+      3000381,
+      4000892
+    ]
+  },
+  "files": {
+    "standard_101_s1.pt": "1347666a52a4893c88d0d464e29e879778ee44c4567efb18359c7471323551ce",
+    "standard_101_s1.json": "1736fa05951248d8d5d600095b6f6f20c9470cbf6b61204195c4746815a764e9",
+    "standard_101_s2.pt": "2efe8f617085cf58549a071a11756466bd0461b16d171304c063bbf450b73e85",
+    "standard_101_s2.json": "7646e1bdfabced650b78f31aa2558c820dee3bf239958764062deaafc71ae417",
+    "standard_101_s3.pt": "b624aef0299f6b71d43b5179b9fdb073a960536b94d15486de5e72ecf7bfe850",
+    "standard_101_s3.json": "0c88e0738c1c2de4f93f37e81f2564d5e9abd6511f0df9cddb3ea15754e2aacb",
+    "standard_101_s4.pt": "d3a4525bd8303eec3f35e0bc0280f6f69b93b207ec3f4ec95d09254ba15461df",
+    "standard_101_s4.json": "285a212b392ad2cb547bfde8ce677967a5fb5e542dae46b8cd1306e0bb1fe1c7"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "depth": 2,
+      "parameters": 599552,
+      "targets": 1000119,
+      "steps": 1076,
+      "elapsed": 36.5030068338383
+    },
+    {
+      "stage": 2,
+      "depth": 4,
+      "parameters": 666496,
+      "targets": 2000356,
+      "steps": 1712,
+      "elapsed": 131.3073795409873
+    },
+    {
+      "stage": 3,
+      "depth": 6,
+      "parameters": 733440,
+      "targets": 3000381,
+      "steps": 2432,
+      "elapsed": 307.84537791693583
+    },
+    {
+      "stage": 4,
+      "depth": 8,
+      "parameters": 800384,
+      "targets": 4000892,
+      "steps": 2882,
+      "elapsed": 445.7441333751194
+    }
+  ],
+  "language": {
+    "stages": {
+      "1": {
+        "all": {
+          "tokens": 64169,
+          "nll": 262723.33161037735,
+          "correct": 27164,
+          "ce": 4.094240702058274,
+          "ppl": 59.993768713767196,
+          "accuracy": 0.4233196714924652
+        },
+        "prose": {
+          "tokens": 25657,
+          "nll": 67575.38035998879,
+          "correct": 12141,
+          "ce": 2.6337989772767196,
+          "ppl": 13.92657628033651,
+          "accuracy": 0.4732041937872705
+        },
+        "exercises": {
+          "tokens": 38512,
+          "nll": 195147.95125038858,
+          "correct": 15023,
+          "ce": 5.067198567988902,
+          "ppl": 158.72903530623773,
+          "accuracy": 0.3900862068965517
+        }
+      },
+      "2": {
+        "all": {
+          "tokens": 64166,
+          "nll": 244708.87914450554,
+          "correct": 28228,
+          "ce": 3.8136844924805278,
+          "ppl": 45.31710216510523,
+          "accuracy": 0.4399214537293894
+        },
+        "prose": {
+          "tokens": 25642,
+          "nll": 75345.17544662167,
+          "correct": 10840,
+          "ce": 2.9383501851112106,
+          "ppl": 18.884664396642158,
+          "accuracy": 0.4227439357304422
+        },
+        "exercises": {
+          "tokens": 38524,
+          "nll": 169363.70369788387,
+          "correct": 17388,
+          "ce": 4.396316677860136,
+          "ppl": 81.15141071570913,
+          "accuracy": 0.4513549994808431
+        }
+      },
+      "3": {
+        "all": {
+          "tokens": 64160,
+          "nll": 240752.30543083514,
+          "correct": 28776,
+          "ce": 3.752373837762393,
+          "ppl": 42.62214005046441,
+          "accuracy": 0.44850374064837906
+        },
+        "prose": {
+          "tokens": 25606,
+          "nll": 77999.96604737363,
+          "correct": 10217,
+          "ce": 3.0461597300388044,
+          "ppl": 21.034411301615584,
+          "accuracy": 0.3990080449894556
+        },
+        "exercises": {
+          "tokens": 38554,
+          "nll": 162752.3393834615,
+          "correct": 18559,
+          "ce": 4.221412548204117,
+          "ppl": 68.12965277078996,
+          "accuracy": 0.4813767702443326
+        }
+      },
+      "4": {
+        "all": {
+          "tokens": 64339,
+          "nll": 251642.0197869246,
+          "correct": 27127,
+          "ce": 3.9111894774075537,
+          "ppl": 49.95834096336951,
+          "accuracy": 0.42162607438723015
+        },
+        "prose": {
+          "tokens": 25668,
+          "nll": 84732.84818965121,
+          "correct": 9476,
+          "ce": 3.301108313450647,
+          "ppl": 27.142704881232792,
+          "accuracy": 0.36917562724014336
+        },
+        "exercises": {
+          "tokens": 38671,
+          "nll": 166909.17159727338,
+          "correct": 17651,
+          "ce": 4.316132802287848,
+          "ppl": 74.89842050782852,
+          "accuracy": 0.4564402265263376
+        }
+      }
+    },
+    "aggregate": {
+      "all": {
+        "tokens": 256834,
+        "nll": 999826.5359726427,
+        "correct": 111295,
+        "ce": 3.8928901001138585,
+        "ppl": 49.052448347829994,
+        "accuracy": 0.43333437161746496
+      },
+      "prose": {
+        "tokens": 102573,
+        "nll": 305653.3700436353,
+        "correct": 42674,
+        "ce": 2.979861854909531,
+        "ppl": 19.685097057404015,
+        "accuracy": 0.41603540892827545
+      },
+      "exercises": {
+        "tokens": 154261,
+        "nll": 694173.1659290073,
+        "correct": 68621,
+        "ce": 4.499991351858262,
+        "ppl": 90.0163528229777,
+        "accuracy": 0.4448369970374884
+      }
+    }
+  }
+}

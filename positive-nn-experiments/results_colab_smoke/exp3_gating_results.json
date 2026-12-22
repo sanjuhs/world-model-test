@@ -1,0 +1,708 @@
+{
+  "cache_tag": "v5_s42_m6000_v4096",
+  "is_fallback": false,
+  "bundle_sha256": "75e2531061b2157c",
+  "tokenizer_sha256": "495d87dd17804058",
+  "variants": {
+    "baseline": {
+      "baseline_nll": {
+        "drone": 7.7179735282874615,
+        "general": 3.857654992350066,
+        "control_domains": 7.371106283207414
+      },
+      "ablation_sweep": [
+        {
+          "ablation_frac": 0.0,
+          "drone_nll": 7.7179735282874615,
+          "general_nll": 3.857654992350066,
+          "control_domains_nll": 7.371106283207414,
+          "delta_drone_nll": 0.0,
+          "delta_general_nll": 0.0,
+          "delta_control_domains_nll": 0.0,
+          "specificity_ratio": 1.0,
+          "random_delta_drone_nll": 0.0,
+          "random_delta_drone_std": 0.0,
+          "random_delta_general_nll": 0.0,
+          "random_delta_general_std": 0.0
+        },
+        {
+          "ablation_frac": 0.01,
+          "drone_nll": 7.779655153233706,
+          "general_nll": 3.867730877368744,
+          "control_domains_nll": 7.400839653406101,
+          "delta_drone_nll": 0.061681624946244185,
+          "delta_general_nll": 0.010075885018678399,
+          "delta_control_domains_nll": 0.029733370198687048,
+          "specificity_ratio": 6.121707902769879,
+          "random_delta_drone_nll": -0.031564695025802614,
+          "random_delta_drone_std": 0.0035414360927484493,
+          "random_delta_general_nll": 0.007776356135866802,
+          "random_delta_general_std": 0.0017438089132431
+        },
+        {
+          "ablation_frac": 0.02,
+          "drone_nll": 7.8334096272786455,
+          "general_nll": 3.8836369607515993,
+          "control_domains_nll": 7.446513990008465,
+          "delta_drone_nll": 0.11543609899118401,
+          "delta_general_nll": 0.02598196840153344,
+          "delta_control_domains_nll": 0.0754077068010508,
+          "specificity_ratio": 4.4429312362788895,
+          "random_delta_drone_nll": -0.04208097778693602,
+          "random_delta_drone_std": 0.010541524188258196,
+          "random_delta_general_nll": 0.014598140415245897,
+          "random_delta_general_std": 0.0025650207713418705
+        },
+        {
+          "ablation_frac": 0.05,
+          "drone_nll": 7.8692643285162225,
+          "general_nll": 3.9081516911526784,
+          "control_domains_nll": 7.483539743269868,
+          "delta_drone_nll": 0.15129080022876096,
+          "delta_general_nll": 0.05049669880261254,
+          "delta_control_domains_nll": 0.11243346006245414,
+          "specificity_ratio": 2.996053283010525,
+          "random_delta_drone_nll": -0.06909675248172267,
+          "random_delta_drone_std": 0.02481556524110844,
+          "random_delta_general_nll": 0.027054909407720817,
+          "random_delta_general_std": 0.0016979864753197647
+        },
+        {
+          "ablation_frac": 0.1,
+          "drone_nll": 7.909135404347644,
+          "general_nll": 3.930430422547043,
+          "control_domains_nll": 7.506066653250252,
+          "delta_drone_nll": 0.19116187606018276,
+          "delta_general_nll": 0.07277543019697719,
+          "delta_control_domains_nll": 0.13496037004283767,
+          "specificity_ratio": 2.6267364623304266,
+          "random_delta_drone_nll": -0.08140818744624419,
+          "random_delta_drone_std": 0.024706813719027235,
+          "random_delta_general_nll": 0.04224616278219591,
+          "random_delta_general_std": 0.0026455286454394604
+        },
+        {
+          "ablation_frac": 0.2,
+          "drone_nll": 7.928964037413991,
+          "general_nll": 3.949081694353439,
+          "control_domains_nll": 7.542926771574454,
+          "delta_drone_nll": 0.21099050912652917,
+          "delta_general_nll": 0.091426702003373,
+          "delta_control_domains_nll": 0.17182048836703956,
+          "specificity_ratio": 2.307755879882281,
+          "random_delta_drone_nll": -0.12634673045680422,
+          "random_delta_drone_std": 0.02850713083824029,
+          "random_delta_general_nll": 0.06263905531157717,
+          "random_delta_general_std": 0.007709847759514378
+        }
+      ],
+      "depth_gating": [
+        {
+          "exit_layer": 1,
+          "drone_nll": 7.717557761282731,
+          "general_nll": 3.938894490867786,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 2,
+          "drone_nll": 7.744944441209146,
+          "general_nll": 3.8950147022372397,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.008333333333333333,
+          "arithmetic_micro_exact_match": 0.010752688172043012,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 3,
+          "drone_nll": 7.766389712645738,
+          "general_nll": 3.873400717669079,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 4,
+          "drone_nll": 7.729711830069165,
+          "general_nll": 3.8637825679639795,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 5,
+          "drone_nll": 7.7564830721700595,
+          "general_nll": 3.8620018330478705,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 6,
+          "drone_nll": 7.741083827587443,
+          "general_nll": 3.8594556631485526,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 7,
+          "drone_nll": 7.71811067073717,
+          "general_nll": 3.8600003247430057,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 8,
+          "drone_nll": 7.7179735282874615,
+          "general_nll": 3.857654992350066,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        }
+      ]
+    },
+    "strictly_positive": {
+      "baseline_nll": {
+        "drone": 8.299664885261372,
+        "general": 5.227959417527722,
+        "control_domains": 8.258075027130708
+      },
+      "ablation_sweep": [
+        {
+          "ablation_frac": 0.0,
+          "drone_nll": 8.299664885261372,
+          "general_nll": 5.227959417527722,
+          "control_domains_nll": 8.258075027130708,
+          "delta_drone_nll": 0.0,
+          "delta_general_nll": 0.0,
+          "delta_control_domains_nll": 0.0,
+          "specificity_ratio": 1.0,
+          "random_delta_drone_nll": 0.0,
+          "random_delta_drone_std": 0.0,
+          "random_delta_general_nll": 0.0,
+          "random_delta_general_std": 0.0
+        },
+        {
+          "ablation_frac": 0.01,
+          "drone_nll": 8.228118243202886,
+          "general_nll": 5.241950926988957,
+          "control_domains_nll": 8.184589458594036,
+          "delta_drone_nll": -0.07154664205848604,
+          "delta_general_nll": 0.013991509461234841,
+          "delta_control_domains_nll": -0.07348556853667176,
+          "specificity_ratio": -5.113575647910943,
+          "random_delta_drone_nll": -0.003891840476872588,
+          "random_delta_drone_std": 0.0003492149534818419,
+          "random_delta_general_nll": 0.0003532949488395332,
+          "random_delta_general_std": 2.817734673008092e-05
+        },
+        {
+          "ablation_frac": 0.02,
+          "drone_nll": 8.210631764263187,
+          "general_nll": 5.248589863454965,
+          "control_domains_nll": 8.166495841209223,
+          "delta_drone_nll": -0.0890331209981845,
+          "delta_general_nll": 0.02063044592724328,
+          "delta_control_domains_nll": -0.09157918592148562,
+          "specificity_ratio": -4.315617864595594,
+          "random_delta_drone_nll": -0.004953124253392361,
+          "random_delta_drone_std": 0.0015355295137920387,
+          "random_delta_general_nll": 0.00044594960558921317,
+          "random_delta_general_std": 0.00015032060180628478
+        },
+        {
+          "ablation_frac": 0.05,
+          "drone_nll": 8.210631764263187,
+          "general_nll": 5.248589863454965,
+          "control_domains_nll": 8.166495841209223,
+          "delta_drone_nll": -0.0890331209981845,
+          "delta_general_nll": 0.02063044592724328,
+          "delta_control_domains_nll": -0.09157918592148562,
+          "specificity_ratio": -4.315617864595594,
+          "random_delta_drone_nll": -0.005110051799622184,
+          "random_delta_drone_std": 0.001501293048353828,
+          "random_delta_general_nll": 0.0006334011858237787,
+          "random_delta_general_std": 0.0001987454180661066
+        },
+        {
+          "ablation_frac": 0.1,
+          "drone_nll": 8.210631764263187,
+          "general_nll": 5.248589863454965,
+          "control_domains_nll": 8.166495841209223,
+          "delta_drone_nll": -0.0890331209981845,
+          "delta_general_nll": 0.02063044592724328,
+          "delta_control_domains_nll": -0.09157918592148562,
+          "specificity_ratio": -4.315617864595594,
+          "random_delta_drone_nll": -0.005371663038153685,
+          "random_delta_drone_std": 0.0015529032188043308,
+          "random_delta_general_nll": 0.0009470966095530998,
+          "random_delta_general_std": 0.0001732134938676245
+        },
+        {
+          "ablation_frac": 0.2,
+          "drone_nll": 8.210631764263187,
+          "general_nll": 5.248589863454965,
+          "control_domains_nll": 8.166495841209223,
+          "delta_drone_nll": -0.0890331209981845,
+          "delta_general_nll": 0.02063044592724328,
+          "delta_control_domains_nll": -0.09157918592148562,
+          "specificity_ratio": -4.315617864595594,
+          "random_delta_drone_nll": -0.0036811198663269096,
+          "random_delta_drone_std": 0.0036540496884873907,
+          "random_delta_general_nll": 0.0010323854013693178,
+          "random_delta_general_std": 0.00034288636151151
+        }
+      ],
+      "depth_gating": [
+        {
+          "exit_layer": 1,
+          "drone_nll": 8.210630271048355,
+          "general_nll": 5.24859076281808,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 2,
+          "drone_nll": 8.210630271048355,
+          "general_nll": 5.24859076281808,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 3,
+          "drone_nll": 8.219792170626672,
+          "general_nll": 5.245043711153995,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 4,
+          "drone_nll": 8.257232432700807,
+          "general_nll": 5.234386813256048,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 5,
+          "drone_nll": 8.266552099758696,
+          "general_nll": 5.232603761062005,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 6,
+          "drone_nll": 8.270201003515028,
+          "general_nll": 5.231973133317569,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 7,
+          "drone_nll": 8.272405128595661,
+          "general_nll": 5.23158204000056,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 8,
+          "drone_nll": 8.299664885261372,
+          "general_nll": 5.227959417527722,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        }
+      ]
+    },
+    "semi_nonnegative": {
+      "baseline_nll": {
+        "drone": 7.650453386685899,
+        "general": 3.942791402885896,
+        "control_domains": 7.424831541181483
+      },
+      "ablation_sweep": [
+        {
+          "ablation_frac": 0.0,
+          "drone_nll": 7.650453386685899,
+          "general_nll": 3.942791402885896,
+          "control_domains_nll": 7.424831541181483,
+          "delta_drone_nll": 0.0,
+          "delta_general_nll": 0.0,
+          "delta_control_domains_nll": 0.0,
+          "specificity_ratio": 1.0,
+          "random_delta_drone_nll": 0.0,
+          "random_delta_drone_std": 0.0,
+          "random_delta_general_nll": 0.0,
+          "random_delta_general_std": 0.0
+        },
+        {
+          "ablation_frac": 0.01,
+          "drone_nll": 7.6831559580765,
+          "general_nll": 3.948389435928529,
+          "control_domains_nll": 7.442482028140156,
+          "delta_drone_nll": 0.032702571390601065,
+          "delta_general_nll": 0.005598033042633066,
+          "delta_control_domains_nll": 0.017650486958673106,
+          "specificity_ratio": 5.841796777823095,
+          "random_delta_drone_nll": -0.00902042680559525,
+          "random_delta_drone_std": 0.007558029114626741,
+          "random_delta_general_nll": 0.00047729929715476513,
+          "random_delta_general_std": 0.0005023977798668416
+        },
+        {
+          "ablation_frac": 0.02,
+          "drone_nll": 7.692644685051127,
+          "general_nll": 3.958851099109232,
+          "control_domains_nll": 7.462515053253397,
+          "delta_drone_nll": 0.04219129836522839,
+          "delta_general_nll": 0.01605969622333614,
+          "delta_control_domains_nll": 0.037683512071914116,
+          "specificity_ratio": 2.6271541988397487,
+          "random_delta_drone_nll": -0.014457697970422245,
+          "random_delta_drone_std": 0.007926650054585075,
+          "random_delta_general_nll": 0.001937674589877325,
+          "random_delta_general_std": 0.000972940357447275
+        },
+        {
+          "ablation_frac": 0.05,
+          "drone_nll": 7.681387431760082,
+          "general_nll": 3.9716696567654406,
+          "control_domains_nll": 7.46714011956099,
+          "delta_drone_nll": 0.030934045074182848,
+          "delta_general_nll": 0.02887825387954468,
+          "delta_control_domains_nll": 0.04230857837950719,
+          "specificity_ratio": 1.0711882097585665,
+          "random_delta_drone_nll": -0.03290940964258393,
+          "random_delta_drone_std": 0.010658524469710303,
+          "random_delta_general_nll": 0.003660352781096421,
+          "random_delta_general_std": 0.0010854843236692072
+        },
+        {
+          "ablation_frac": 0.1,
+          "drone_nll": 7.664148219863939,
+          "general_nll": 3.9764976972415123,
+          "control_domains_nll": 7.472705466855498,
+          "delta_drone_nll": 0.013694833178039545,
+          "delta_general_nll": 0.03370629435561634,
+          "delta_control_domains_nll": 0.04787392567401483,
+          "specificity_ratio": 0.40629898479948545,
+          "random_delta_drone_nll": -0.04574553230122298,
+          "random_delta_drone_std": 0.014186954058417205,
+          "random_delta_general_nll": 0.0062177323098676855,
+          "random_delta_general_std": 0.0011843237346750388
+        },
+        {
+          "ablation_frac": 0.2,
+          "drone_nll": 7.661235937649321,
+          "general_nll": 3.9875300832910714,
+          "control_domains_nll": 7.4895941760843705,
+          "delta_drone_nll": 0.010782550963422288,
+          "delta_general_nll": 0.04473868040517548,
+          "delta_control_domains_nll": 0.06476263490288758,
+          "specificity_ratio": 0.24101182390205092,
+          "random_delta_drone_nll": -0.06337080555953722,
+          "random_delta_drone_std": 0.013650499327251982,
+          "random_delta_general_nll": 0.01137760374534329,
+          "random_delta_general_std": 0.002398194716114842
+        }
+      ],
+      "depth_gating": [
+        {
+          "exit_layer": 1,
+          "drone_nll": 8.007251331201022,
+          "general_nll": 4.210947429454929,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.05,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 2,
+          "drone_nll": 7.892148125791404,
+          "general_nll": 3.9952250016917747,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 3,
+          "drone_nll": 7.727818153684657,
+          "general_nll": 3.9700458242521965,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 4,
+          "drone_nll": 7.708742847500956,
+          "general_nll": 3.956683735282206,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.016666666666666666,
+          "arithmetic_micro_exact_match": 0.021505376344086023,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 5,
+          "drone_nll": 7.750916740580801,
+          "general_nll": 3.9523345165386883,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.041666666666666664,
+          "arithmetic_micro_exact_match": 0.053763440860215055,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 6,
+          "drone_nll": 7.714988078546087,
+          "general_nll": 3.947852086723365,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.041666666666666664,
+          "arithmetic_micro_exact_match": 0.053763440860215055,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 7,
+          "drone_nll": 7.695657525952074,
+          "general_nll": 3.9457482738386,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.041666666666666664,
+          "arithmetic_micro_exact_match": 0.053763440860215055,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 8,
+          "drone_nll": 7.650453386685899,
+          "general_nll": 3.942791402885896,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.041666666666666664,
+          "arithmetic_micro_exact_match": 0.053763440860215055,
+          "facts_exact_match": 0.06666666666666667,
+          "logic_exact_match": 0.0
+        }
+      ]
+    },
+    "completely_positive": {
+      "baseline_nll": {
+        "drone": 8.372578518835413,
+        "general": 6.0790196394328495,
+        "control_domains": 8.337552407126475
+      },
+      "ablation_sweep": [
+        {
+          "ablation_frac": 0.0,
+          "drone_nll": 8.372578518835413,
+          "general_nll": 6.0790196394328495,
+          "control_domains_nll": 8.337552407126475,
+          "delta_drone_nll": 0.0,
+          "delta_general_nll": 0.0,
+          "delta_control_domains_nll": 0.0,
+          "specificity_ratio": 1.0,
+          "random_delta_drone_nll": 0.0,
+          "random_delta_drone_std": 0.0,
+          "random_delta_general_nll": 0.0,
+          "random_delta_general_std": 0.0
+        },
+        {
+          "ablation_frac": 0.01,
+          "drone_nll": 8.372570819446436,
+          "general_nll": 6.078974995371926,
+          "control_domains_nll": 8.337527564119979,
+          "delta_drone_nll": -7.699388977044919e-06,
+          "delta_general_nll": -4.4644060923637596e-05,
+          "delta_control_domains_nll": -2.4843006496411135e-05,
+          "specificity_ratio": -0.007699388977044919,
+          "random_delta_drone_nll": 0.00011170180201105495,
+          "random_delta_drone_std": 2.4897853146485874e-05,
+          "random_delta_general_nll": -3.75091135461858e-05,
+          "random_delta_general_std": 1.977101902694793e-06
+        },
+        {
+          "ablation_frac": 0.02,
+          "drone_nll": 8.372612162832091,
+          "general_nll": 6.078927863883289,
+          "control_domains_nll": 8.337565275446387,
+          "delta_drone_nll": 3.3643996678378585e-05,
+          "delta_general_nll": -9.177554956085743e-05,
+          "delta_control_domains_nll": 1.2868319911873982e-05,
+          "specificity_ratio": 0.033643996678378585,
+          "random_delta_drone_nll": 0.00019556448000201954,
+          "random_delta_drone_std": 6.257353427065354e-05,
+          "random_delta_general_nll": -7.254700411909453e-05,
+          "random_delta_general_std": 5.818324316077326e-06
+        },
+        {
+          "ablation_frac": 0.05,
+          "drone_nll": 8.372674877855026,
+          "general_nll": 6.078803695056854,
+          "control_domains_nll": 8.337604751698619,
+          "delta_drone_nll": 9.635901961324578e-05,
+          "delta_general_nll": -0.00021594437599592453,
+          "delta_control_domains_nll": 5.2344572143425694e-05,
+          "specificity_ratio": 0.09635901961324578,
+          "random_delta_drone_nll": 0.00039300481113748733,
+          "random_delta_drone_std": 8.565254783702265e-05,
+          "random_delta_general_nll": -0.00016016279671529076,
+          "random_delta_general_std": 5.049792457591608e-06
+        },
+        {
+          "ablation_frac": 0.1,
+          "drone_nll": 8.372297841109996,
+          "general_nll": 6.078645374739168,
+          "control_domains_nll": 8.337207084868,
+          "delta_drone_nll": -0.0002806777254171777,
+          "delta_general_nll": -0.00037426469368107007,
+          "delta_control_domains_nll": -0.000345322258475278,
+          "specificity_ratio": -0.2806777254171777,
+          "random_delta_drone_nll": 0.0004070876935198697,
+          "random_delta_drone_std": 0.00010793293752995944,
+          "random_delta_general_nll": -0.00028375635485087256,
+          "random_delta_general_std": 7.148185774862975e-06
+        },
+        {
+          "ablation_frac": 0.2,
+          "drone_nll": 8.37054350033448,
+          "general_nll": 6.078422365096181,
+          "control_domains_nll": 8.335455228434126,
+          "delta_drone_nll": -0.002035018500933461,
+          "delta_general_nll": -0.000597274336668896,
+          "delta_control_domains_nll": -0.0020971786923489333,
+          "specificity_ratio": -2.035018500933461,
+          "random_delta_drone_nll": -0.00039135294223164864,
+          "random_delta_drone_std": 0.0001376811733292282,
+          "random_delta_general_nll": -0.0004796878759499634,
+          "random_delta_general_std": 1.2592214551196634e-05
+        }
+      ],
+      "depth_gating": [
+        {
+          "exit_layer": 1,
+          "drone_nll": 8.363250825747802,
+          "general_nll": 6.068620044460623,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 2,
+          "drone_nll": 8.367223243830036,
+          "general_nll": 6.074524411923474,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 3,
+          "drone_nll": 8.36315050037629,
+          "general_nll": 6.0767399078818825,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 4,
+          "drone_nll": 8.36989040549742,
+          "general_nll": 6.077098308134313,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 5,
+          "drone_nll": 8.37638257694536,
+          "general_nll": 6.077374007492035,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 6,
+          "drone_nll": 8.370825017993239,
+          "general_nll": 6.078188895293002,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 7,
+          "drone_nll": 8.371566445820193,
+          "general_nll": 6.07878053037987,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        },
+        {
+          "exit_layer": 8,
+          "drone_nll": 8.372578518835413,
+          "general_nll": 6.0790196394328495,
+          "alphabet_exact_match": 0.0,
+          "arithmetic_macro_exact_match": 0.0,
+          "arithmetic_micro_exact_match": 0.0,
+          "facts_exact_match": 0.0,
+          "logic_exact_match": 0.0
+        }
+      ]
+    }
+  }
+}

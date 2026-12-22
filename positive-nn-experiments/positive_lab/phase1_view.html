@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 1 · Predicting text and following facts</title>
+<style>
+:root{--paper:#faf9f5;--ink:#142c32;--muted:#445e63;--line:#cbd5d2;--semi:#006c62;--relu:#785198;--gelu:#9b471b}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1060px,92%);margin:auto;padding:36px 0 50px}
+.top,.control,nav,.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top{justify-content:space-between;border-bottom:1px solid;padding-bottom:14px}
+nav a,.brand{font-size:13px;font-weight:650;text-decoration:none;color:var(--ink)}
+a:hover{text-decoration:underline}.brand,.overline{letter-spacing:.13em;text-transform:uppercase}
+.overline{font:650 12px/1.35 system-ui;color:var(--semi)}
+h1,h2,h3,p{margin:0} h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+h1{font-size:clamp(34px,4.5vw,57px);margin:16px 0}
+header{padding:36px 0 28px}header p{font-size:18px;max-width:875px}
+h2{font-size:clamp(27px,3.2vw,38px);margin:8px 0 12px}
+h3{font-size:18px;margin:24px 0 6px}
+section{padding:30px 0 35px;border-top:1px solid var(--ink)}
+p{color:var(--muted);max-width:870px}strong{color:var(--semi)}p+p{margin-top:12px}
+.control{justify-content:space-between;margin:19px 0 10px}
+select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid #8ca5a2;border-radius:5px;padding:8px;max-width:100%}
+label,summary{font-size:14px;font-weight:650}
+summary{cursor:pointer;color:var(--semi);padding:13px 0}
+details{border-top:1px solid var(--line);margin-top:18px}
+.legend,.note{font-size:14px;color:var(--muted)}
+.scroll{width:100%;overflow:auto;margin:12px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tbody tr:hover{background:#eaf1ed}
+.dot,.legend i{width:11px;height:11px;display:inline-block;border-radius:50%;background:currentColor}
+.legend i{margin-right:6px}.relu_signed{color:var(--relu)}.true_transformer{color:var(--gelu)}.semi_nonnegative{color:var(--semi)}
+i.relu_signed{border-radius:0}i.true_transformer{border-radius:1px;transform:rotate(45deg)}
+.plotrow{display:grid;grid-template-columns:50px 1fr 68px 94px 100px;gap:18px;align-items:center;text-align:right;font-size:15px;min-height:45px;border-bottom:1px solid var(--line)}
+.plotrow>span:first-child,.brow>span:first-child{text-align:left}
+.plotrow.axis{min-height:36px;font-size:13px;color:var(--muted)}
+.range{display:flex;justify-content:space-between}.rail{position:relative;height:34px;display:flex;align-items:center}
+.rail:before{content:'';height:1px;width:100%;background:var(--line)}
+.dot{position:absolute;top:calc(50% - 5.5px);margin-left:-5.5px}
+.plotrow:last-child{font-weight:650;border-bottom:1px solid var(--ink)}
+#insight{margin:12px 0;font-weight:600}
+.brow{display:grid;grid-template-columns:190px 1fr 100px;gap:14px;min-height:36px;align-items:center;text-align:right;font-size:14px}
+.bar{display:flex;align-items:center;height:20px;position:relative;background:linear-gradient(transparent 9px,var(--line) 9px 10px,transparent 10px)}
+.bar i{background:#5a7279;height:13px}.bar i.ok{background:var(--semi)}.bar b{position:absolute;background:var(--gelu);height:22px;width:2px}
+#textsamples{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+#textsamples h3{margin:0 0 8px;font-size:15px}
+#textsamples p{font:18px/1.5 Georgia,serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+#textsamples em{color:var(--muted)}#textsamples small{color:var(--muted);display:block;margin-top:12px}
+footer{border-top:1px solid var(--ink);padding-top:18px}
+@media(max-width:650px){main{padding-top:18px}header{padding-top:24px}header p{font-size:16px}.plotrow{grid-template-columns:34px 1fr 44px 54px 56px;gap:6px;font-size:12px}
+.plotrow.axis{font-size:11px}.axis .range{font-size:10px}.brow{grid-template-columns:132px 1fr 64px;font-size:12px;gap:6px}.control,nav,.legend{gap:10px}.legend,.note{font-size:13px}th,td{padding:7px}.scroll{border-right:1px solid var(--line)}#textsamples{grid-template-columns:1fr}.dot{width:8px;height:8px;margin-left:-4px;top:calc(50% - 4px)}}
+@media print{body{background:white}nav,select{display:none}.scroll{overflow:visible}table,th{font-size:10px}tr,.plotrow,.brow{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<div class="top"><span class="brand">Positive Lab &nbsp; / &nbsp; Phase 1</span>
+<nav><a href="#text">Language</a><a href="#facts">Comprehension</a><a href="#units">Features</a><a href="#strict">Strict models</a><a href="#samples">Samples</a></nav></div>
+<header><div class="overline">v2 wave one &nbsp; · &nbsp; 10,000,536 targets per model &nbsp; · &nbsp; Validation</div>
+<h1>Predicting text and following facts</h1><p id="headline"></p>
+</header>
+<section id="text"><div class="overline">01 &nbsp; / &nbsp; Three architectures, three matched seeds</div>
+<h2>What does the nonnegative constraint change?</h2>
+<p>All nine models have 922,688 parameters. Semi uses ReLU with nonnegative MLP output weights. Signed ReLU and the GELU Transformer start with identical weights. Each model trained from scratch on the same examples in the same order.</p>
+<div class="control"><label>Perplexity &nbsp; <select id="metric"><option value="prose">Prose</option><option value="all">Overall</option><option value="stories">Stories</option><option value="dialogue">Dialogue</option><option value="creative">Creative writing</option><option value="exercises">All exercises</option><option value="grounded">Grounded</option><option value="math">Math</option><option value="social">Social</option><option value="comprehension">Comprehension</option></select></label><div class="legend" id="key"></div></div>
+<div id="plot" aria-live="polite"></div>
+<p id="insight"></p><p class="note">Lower is better. Each row uses one scale for the three models. The mean is the geometric mean across seeds. The prose result pools 137,073 validation targets across 740 documents.</p>
+<details><summary>Paired prose differences and uncertainty</summary><div id="diff"></div>
+<p class="note">Negative changes favor the first model. The 95% intervals resample the same validation documents for every model. They hold the trained seeds fixed.</p><p id="conditional" class="note"></p></details>
+</section>
+<section id="facts"><div class="overline">02 &nbsp; / &nbsp; Changed-answer checks</div>
+<h2>Can the model answer both versions?</h2>
+<p>A correct family requires generating every answer exactly when the facts change and the question stays fixed. Choosing the most likely candidate is a separate, easier measurement.</p>
+<p id="repetition"></p>
+<div class="control"><label>Compare &nbsp; <select id="qa"><option value="generated">Free generation</option><option value="forced">Choice among candidates</option><option value="errors">Generation errors</option><option value="before">Earlier v1 training → v2 training</option></select></label></div>
+<div id="qaRows" aria-live="polite"></div><p class="note" id="qaNote"></p>
+<details><summary>What would justify a scaling review?</summary>
+<p>For the same model and seed, we look for more complete v2 families and more both-correct v1 passage pairs than the earlier v1-trained reference. The signal must hold in each seed. Signed ReLU has no such prior reference. This checks transfer across training recipes. It does not authorize a larger run.</p></details>
+</section>
+<section id="units"><div class="overline">03 &nbsp; / &nbsp; Removing four selected units</div>
+<h2>How much do the selected units help?</h2>
+<p>We selected 64 whole words from training prose, then tested different words from each category on validation documents. Interventions propagate through the remaining layers. A positive change means the units helped predict the target.</p>
+<div class="control"><label>Measure &nbsp; <select id="feature"><option value="adjusted_ce">Adjusted token loss</option><option value="raw_ce">Raw token loss</option><option value="adjusted_mass_pp">Adjusted category probability</option><option value="raw_mass_pp">Raw category probability</option><option value="effective">Effective contributors</option><option value="selectivity">Selectivity</option><option value="adjusted_ce_specificity">Loss specificity</option><option value="adjusted_mass_pp_specificity">Probability specificity</option></select></label></div>
+<div id="layers" aria-live="polite"></div><p id="layerNote" class="note"></p>
+<p class="note">Adjusted effects subtract a control intervention matched on training energy. Specificity also subtracts the effect on the other seven categories. Layer 8 is reported separately. Results average three seeds.</p>
+<details><summary>What if the two edits have the same length on every example?</summary>
+<p class="note">Matching average energy during training left differences on unseen words. In a follow-up check we reduced the longer edit at each prediction to the length of the shorter one. The effects in layers 2–7 shrank and stayed positive. This comparison retains little of the original energy, especially for Semi. Its advantage over signed ReLU varies by seed.</p>
+<div id="dose"></div></details>
+</section>
+<section id="strict"><div class="overline">04 &nbsp; / &nbsp; Independent single-seed experiments</div>
+<h2>Does sharing queries and keys transfer?</h2>
+<p>The strict language models trained on the original v1 corpus with 3% smoothing and a learned log-count bias. The second model ties Q/K and keeps the value and output matrices separate.</p>
+<div id="strictRows"></div>
+<h3>Who owns which item?</h3>
+<p>Separate models trained from scratch on a 61-word supervised task. Each scene requires six correct answers in two clause orders. The vertical mark indicates the 361-scene threshold.</p>
+<div id="retrieval" style="margin:18px 0"></div>
+<p class="note">The equal-start and permanently tied models produced identical logits before training. Only permanent sharing forces Q and K to remain equal. The prompt experiment adds a next-token objective to the existing answer objective.</p>
+<details><summary>Answer counts, owner changes and four-owner transfer</summary><div id="details"></div></details>
+</section>
+<section id="samples"><div class="overline">05 &nbsp; / &nbsp; Unfiltered greedy completions</div>
+<h2>Read the same prompt across models</h2>
+<div class="control"><label>Prompt &nbsp; <select id="prompt"><option value="0">Once upon a time</option><option value="1">Betty and the sugar</option><option value="2">Tom’s ball</option><option value="3">The red dog</option></select></label><label>Seed &nbsp; <select id="seed"><option value="101">101</option><option value="202">202</option><option value="303">303</option></select></label></div>
+<div id="textsamples" aria-live="polite"></div><p class="note">The italic text is the prompt. Generation stops at the end marker or after 48 new tokens. These samples carry no weight in the comprehension checks.</p>
+</section>
+<footer><p class="note">Eight layers, width 64, four heads and 128 positions. The test split stayed closed. No width or token expansion was started.</p></footer>
+</main>
+<script>
+(()=>{
+const d=/*DATA*/;
+const el=id=>document.getElementById(id), f=(x,n=2)=>Number(x).toFixed(n), signed=(v,n=2)=>(v>0?'+':'')+f(v,n);
+const L=d.lm,keys=d.order,name=k=>d.names[k],rows=L.rows,lab=r=>name(r.kind)+' '+r.seed;
+const grid=(id,headers,items)=>el(id).innerHTML='<div class="scroll" tabindex="0"><table><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+items.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const order=[...keys].sort((a,b)=>L.means[a].ppl.prose-L.means[b].ppl.prose),top=order[0];
+const passed=keys.filter(k=>L.comprehension[k]?.passed);
+el('headline').textContent=name(top)+' had the lowest mean prose perplexity at '+f(L.means[top].ppl.prose)+'. '+(passed.length?passed.map(name).join(' and ')+' cleared the comprehension screen for review.':'Neither returning model improved both comprehension measures in every seed.')+' Larger runs remain on hold.';
+el('key').innerHTML=keys.map(k=>'<span><i class="'+k+'"></i>'+name(k)+'</span>').join('');
+el('repetition').textContent='Across the nine runs, '+d.repeated+' of '+d.correct+' correct answers ('+f(100*d.repeated/d.correct,1)+'%) came from families where the model repeated one answer for every version. Every run scored zero on the 139 original passage pairs.';
+grid('dose',['Model','Δ loss, nats','Δ mass, pp','Energy retained'],keys.map(k=>{
+ const a=d.features[k].equal_length;
+ return [name(k),signed(a.ce,5),signed(a.mass_pp,3),f(a.fraction_retained*100,1)+'%'];
+}));
+function plot(){
+ const m=el('metric').value,values=rows.map(r=>r.ppl[m]),min=Math.min(...values),max=Math.max(...values),pad=Math.max(.05,.15*(max-min)),lo=Math.floor((min-pad)*10)/10,hi=Math.ceil((max+pad)*10)/10;
+ const pos=x=>100*(x-lo)/(hi-lo);
+ el('plot').innerHTML='<div class="plotrow axis"><span>Seed</span><div class="range"><span>'+f(lo,1)+'</span><span>'+f(hi,1)+'</span></div><span>Semi</span><span>ReLU</span><span>Trans.</span></div>'+[101,202,303,'Mean'].map(seed=>{
+  const pts=keys.map(k=>({k,x:(seed==='Mean'?L.means[k]:rows.find(r=>r.kind===k&&r.seed===seed)).ppl[m]}));
+  return '<div class="plotrow"><span>'+seed+'</span><div class="rail" aria-hidden="true">'+pts.map(({k,x},i)=>'<i class="dot '+k+'" style="left:'+pos(x)+'%;margin-top:'+((i-1)*9)+'px"></i>').join('')+'</div>'+pts.map(({k,x})=>'<span class="'+k+'">'+f(x)+'</span>').join('')+'</div>'
+ }).join('');
+ el('insight').textContent='Semi vs signed ReLU '+signed(100*L.contrasts[0].relative_ppl[m])+'%  ·  Semi vs Transformer '+signed(100*L.contrasts[2].relative_ppl[m])+'%';
+}
+el('metric').onchange=plot;plot();
+grid('diff',['Comparison','101','202','303','Mean ΔCE','95% interval, nats'],L.contrasts.map(r=>[name(r.left)+' minus '+name(r.right),...r.paired_ce.prose.map(x=>signed(x,4)),signed(r.mean_ce.prose,4),r.interval.ci.map(x=>signed(x,4)).join(' to ')]));
+el('conditional').textContent=L.run_init_control?'Semi cleared the condition for an extra seed-101 initialization control. See the accompanying report.':'Semi did not clear the condition for an additional initialization control.';
+function qa(){
+ const mode=el('qa').value;
+ if(mode==='errors'){
+ grid('qaRows',['Model','Correct /636','Wrong alternative','Outside set','Repeated /306','All outside /306'],rows.map(r=>[lab(r),r.exact,r.errors.wrong_alternative,r.errors.outside,r.errors.same_answer_families,r.errors.all_outside_families]));
+ el('qaNote').textContent='Outside means no exact match to a family answer, including punctuation and end marker. Repeated counts families where every passage elicited the same known answer.';return;}
+ if(mode==='before'){
+ grid('qaRows',['Model','v2 exact /636','Families /306','v2 pairs /366','v1 pairs /139'],d.reference.map(b=>{
+ const r=rows.find(x=>x.kind===b.kind&&x.seed===b.seed);
+ return [lab(r),b.exact+' → '+r.exact,b.whole+' → '+r.families,b.swaps.exact_pairs+' → '+r.v2_pairs,b.v1_pairs+' → '+r.v1_pairs]}));
+ el('qaNote').textContent='The earlier models trained on v1 and the new models on v2. Both start from scratch. The number of updates and initial frequency biases also differ.';return;}
+ const exact=mode==='generated';
+ grid('qaRows',['Model',exact?'Generated /636':'Chosen /636','Families /306','Pairs /366',exact?'v1 pairs /139':'Contrast, nats'],rows.map(r=>[lab(r),...(exact?[r.exact,r.families,r.v2_pairs,r.v1_pairs]:[r.choice,r.choice_families,r.v2_choice_pairs,signed(r.contrast,3)])]));
+ el('qaNote').textContent='There are 294 two-answer families and 12 four-answer families. Each four-answer family contributes six unordered pairs. '+(exact?'Each generated answer must include the correct end marker.':'A fixed answer for each family can achieve 306 of 636 individual choices and zero complete families.');
+}
+el('qa').onchange=qa;qa();
+function layers(){
+ const k=el('feature').value,raw=k.startsWith('raw'),effect=k.includes('ce')||k.includes('mass');
+ const show=v=>effect?signed(v,5):f(v,3);
+ grid('layers',['Layer',...keys.map(name)],[2,3,4,5,6,7,'Mean 2–7',8].map(i=>[i,...keys.map(key=>show((typeof i==='string'?d.features[key].v2_l2_7:d.features[key].layers[i-2])[k]))]));
+ el('layerNote').textContent=effect?((k.includes('mass')?'Probability in percentage points, summed over all eight category tokens.':'Loss in nats per target word.')+(raw?' This is the full effect of removing the four selected units.':'')):(k==='effective'?'Effective contributors per token out of 256 units. Lower means more concentrated.':'Relative contribution length on target versus other categories. Higher means more selective.');
+}
+el('feature').onchange=layers;layers();
+grid('strictRows',['Strict LM','v1 overall PPL','v1 prose PPL','v2 prose PPL','L8 rank','Top energy','v2 pairs /366'],d.strict.map(r=>[r.name,f(r.ppl),f(r.prose),f(r.v2_prose),f(r.rank),f(100*r.energy,1)+'%',r.v2_pairs]));
+el('retrieval').innerHTML=d.binding.map(r=>'<div class="brow"><span>'+r.name+'</span><div class="bar"><i class="'+(r.passed?'ok':'')+'" style="width:'+100*r.scenes/450+'%"></i><b style="left:'+100*361/450+'%"></b></div><span>'+r.scenes+' / 450</span></div>').join('');
+grid('details',['Model','Answers /2700','Middle /900','Changed /2700','Both /2700','Four /450'],d.binding.map(r=>[r.name,r.correct,r.middle,r.changed,r.both,r.four]));
+function samples(){
+ el('textsamples').replaceChildren();
+ for(const k of keys){
+ const r=rows.find(v=>v.seed===Number(el('seed').value)&&v.kind===k),x=r.samples[Number(el('prompt').value)];
+ const container=document.createElement('article'),title=document.createElement('h3'),p=document.createElement('p'),lead=document.createElement('em'),status=document.createElement('small');
+ title.textContent=name(k);title.className=k;lead.textContent=x.prompt;p.append(lead,document.createTextNode(x.completion));status.textContent=x.ended?'End marker':'48-token limit';container.append(title,p,status);el('textsamples').append(container);
+ }}
+el('prompt').onchange=el('seed').onchange=samples;samples();
+})();
+</script>
+</html>

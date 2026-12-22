@@ -1,0 +1,136 @@
+<div id="cp-owners">
+<style>
+#cp-owners {display:grid;gap:15px;line-height:1.45}
+#cp-owners .intro {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#cp-owners .scene {font-size:1.17em;line-height:1.65}
+#cp-owners .scene b {font-weight:600}
+#cp-owners .detail {display:grid;gap:6px}
+#cp-owners .pairs {display:flex;flex-wrap:wrap;gap:14px}
+#cp-owners .pairs>div {flex:1;min-width:min(150px,100%)}
+#cp-owners .row {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cp-owners .noun1 {color:var(--viz-series-1)}
+#cp-owners .noun2 {color:var(--viz-series-2)}
+#cp-owners .split {height:17px;border-radius:4px;display:flex;overflow:hidden;background:var(--secondary)}
+#cp-owners .split span:first-child {background:var(--viz-series-1)}
+#cp-owners .split span:nth-child(2) {background:var(--viz-series-2)}
+#cp-owners .win {color:var(--green)}
+#cp-owners .miss {color:var(--red)}
+#cp-owners canvas {width:100%;height:115px;display:block}
+#cp-owners summary {font-weight:500}
+#cp-owners .sceneBox {display:grid;gap:11px}
+</style>
+<div class="intro"><h2>Who kept what?</h2><span class="text-small text-muted">41,720 parameters · seed 17</span></div>
+<div class="viz-controls">
+<label class="form-label">Training run<select data-ref="model" class="form-select"><option value="3">Tied B · fully nonnegative</option><option value="0">C · threshold</option><option value="1">C · fixed length control</option><option value="2">C · two question lengths</option></select></label>
+<label class="form-label">Held-out noun pair<select data-ref="example" class="form-select"></select></label>
+</div>
+<div class="card">
+<div class="sceneBox">
+<div class="scene" data-ref="scene"></div>
+<div class="viz-row">
+<button type="button" data-ref="swap" class="btn">Swap owners</button>
+<button type="button" data-ref="query" class="btn">Ask about the other person</button>
+</div>
+<div class="viz-controls"><label class="form-label">Question wording
+<select data-ref="frame" class="form-select">
+<option value="full">Item kept by …</option>
+<option value="short">Item by …</option>
+<option value="gap">Item by … with original spacing</option>
+<option value="two">by …</option>
+<option value="one">Name only</option>
+</select></label>
+</div>
+<div class="row"><span data-ref="question"></span><span class="text-small text-muted" data-ref="expected"></span></div>
+</div>
+</div>
+<div class="row"><h3>Final attention to the two objects</h3><span class="text-small text-muted">Remaining weight in gray</span></div>
+<div class="pairs" data-ref="heads"></div>
+<label class="form-label">
+<span class="row"><span>Borrow the swapped story’s attention split</span><b class="tabular-nums" data-ref="amount"></b></span>
+<input data-ref="strength" class="form-range" type="range" min="0" max="100" step="5" value="0">
+</label>
+<div class="viz-row">
+<button class="btn" type="button" data-ref="none">Original attention</button>
+<button class="btn" type="button" data-ref="all">Apply full swap</button>
+</div>
+<div aria-live="polite" class="pairs" data-ref="readout"></div>
+<details data-ref="more">
+<summary class="cursor-interaction">Feedforward activations at the query token</summary>
+<div class="pairs">
+<div class="detail"><span data-ref="lab0" class="text-small"></span><canvas data-ref="act0" height="200" width="400" role="img" aria-label="Layer one unit activity"></canvas></div>
+<div class="detail"><span data-ref="lab1" class="text-small"></span><canvas data-ref="act1" height="200" width="400" role="img" aria-label="Layer two unit activity"></canvas></div>
+</div>
+<div class="text-small text-muted" data-ref="legend"></div>
+</details>
+<div class="text-small text-muted">50 possible outputs · probabilities from the saved weights · both final heads edited only at the two noun positions</div>
+</div>
+<script>
+(()=>{
+/*ENGINE*/
+const root=document.getElementById("cp-owners")
+const el=k=>root.querySelector('[data-ref="'+k+'"]')
+const data=/*DATA*/
+const predict=makeEngine(data), word=i=>data.vocab[i]
+const pct=v=>(100*v).toFixed(1)+'%'
+data.cases.forEach((x,i)=>el('example').add(new Option(word(x[3])+' / '+word(x[8]),String(i))))
+let swapped=false, alternate=false
+const options=['model','frame','example','strength']
+function restore(s) {
+  const obj=s?.privateContent
+  if(obj && obj.v===1) {
+    for(const k of options) if(typeof obj[k]==='string') {
+      if(k==='strength' || Array.from(el(k).options).some(o=>o.value===obj[k])) el(k).value=obj[k]
+    }
+    swapped=!!obj.swapped; alternate=!!obj.alternate
+  }
+}
+function paint(save=false) {
+  const original=data.cases[Number(el('example').value)], ids=original.slice(0,10)
+  if(swapped) {ids[0]=original[5];ids[5]=original[0]}
+  const who=alternate ? (original[13]===original[0]?original[5]:original[0]) : original[13]
+  const answer=ids[0]===who ? ids[3] : ids[8]
+  const frame=el('frame').value
+  const query=({full:[48,45,49],short:[48,49],gap:[48,49],two:[49],one:[]})[frame].concat(who)
+  ids.push(...query)
+  const val=Number(el('strength').value), index=Number(el('model').value)
+  const result=predict(index,ids,frame==='gap',val/100)
+  const objA=word(ids[3]), objB=word(ids[8])
+  el('scene').innerHTML=word(ids[0])+' kept the <b class="noun1">'+objA+'</b>. '+word(ids[5])+' kept the <b class="noun2">'+objB+'</b>.'
+  el('query').textContent='Ask about '+word(ids[0]===who ? ids[5] : ids[0])
+  el('question').textContent=query.map(word).join(' ')+' …'
+  el('expected').textContent='Expected '+word(answer)+' · '+ids.length+' tokens'
+  el('amount').textContent=val+'%'
+  el('heads').innerHTML=result[1].weights.map((w,i)=>
+   '<div class="detail"><span class="text-small text-muted">Head '+(i+1)+'</span><div class="split" role="img" aria-label="'+objA+' '+pct(w[3])+', '+objB+' '+pct(w[8])+'"><span style="width:'+100*w[3]+'%"></span><span style="width:'+100*w[8]+'%"></span></div><div class="row text-small tabular-nums"><span class="noun1">'+objA+' '+pct(w[3])+'</span><span class="noun2">'+objB+' '+pct(w[8])+'</span></div></div>').join('')
+  el('readout').innerHTML=result.map((r,i)=>
+   '<div class="detail"><span class="text-small text-muted">Layer '+(i+1)+' prediction</span><div class="row"><h2>'+word(r.top)+'</h2><span class="tabular-nums">'+pct(r.probs[r.top])+'</span></div><span class="text-small '+(r.top===answer?'win">Correct':'miss">Incorrect')+'</span></div>').join('')
+  const peak=Math.max(...result.flatMap(r=>r.features),1e-9)
+  result.forEach((r,i)=>{
+    const cv=el('act'+i), g=cv.getContext('2d')
+    g.clearRect(0,0,400,200)
+    g.fillStyle=getComputedStyle(el('scene').querySelector('.noun1')).color
+    r.features.forEach((v,k)=>{
+      g.globalAlpha=.06+.94*v/peak
+      g.fillRect((k%24)*400/24,Math.floor(k/24)*20,14,17)
+    })
+    const n=r.features.filter(v=>v>1e-6).length
+    el('lab'+i).textContent='Layer '+(i+1)+' · '+n+' / 240 active'
+    cv.setAttribute('aria-label',el('lab'+i).textContent)
+  })
+  el('legend').textContent='Shared activity scale from 0 to '+peak.toFixed(2)+' · stronger color indicates larger values'
+  if(save && window.openai?.setWidgetState){
+    const state={v:1,swapped,alternate}
+    options.forEach(k=>state[k]=el(k).value)
+    window.openai.setWidgetState({modelContent:{training:el('model').selectedOptions[0].text,question:query.map(word).join(' '),prediction:word(result[1].top),expected:word(answer),percentSwapped:val},privateContent:state}).catch(()=>{})
+  }
+}
+for (const k of options) el(k).addEventListener(k==='strength'?'input':'change',()=>paint(true))
+el('swap').onclick=()=>{swapped=!swapped;paint(true)}
+el('query').onclick=()=>{alternate=!alternate;paint(true)}
+el('none').onclick=()=>{el('strength').value='0';paint(true)}
+el('all').onclick=()=>{el('strength').value='100';paint(true)}
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){restore(e.detail.globals.widgetState);paint()}})
+restore(window.openai?.widgetState)
+paint()
+})()
+</script>

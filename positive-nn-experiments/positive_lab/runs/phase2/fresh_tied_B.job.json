@@ -1,0 +1,5 @@
+{
+  "pid": 79043,
+  "started": "2026-12-22T12:44:04.300082",
+  "command": "for n in {1..360}; do if test -f corpus_v2/data/manifest.json && test -s positive_lab/runs/mixed_tied64/tied_B_101_s4.json && test -s positive_lab/runs/mixed_tied64/tied_B_202_s4.json && test -s positive_lab/runs/mixed_tied64/tied_B_303_s4.json; then for seed in 101 202 303; do .venv/bin/python -Bu -m positive_lab.phase2_train fresh tied_B \"$seed\" --threads 2; done; echo \"Complete $(date)\"; exit 0; fi; sleep 5; done; echo 'Timed out waiting for inputs'; exit 1"
+}

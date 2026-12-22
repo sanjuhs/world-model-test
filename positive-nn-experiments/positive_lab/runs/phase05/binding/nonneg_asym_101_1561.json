@@ -1,0 +1,109 @@
+{
+  "spec": {
+    "kind": "nonneg_asym",
+    "seed": 101,
+    "data_seed": 101,
+    "shape": {
+      "dim": 64,
+      "layers": 8,
+      "heads": 4,
+      "length": 128
+    },
+    "vocab": 61,
+    "batch": 64,
+    "examples_per_pass": 99900,
+    "inputs_per_pass": 2097576,
+    "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+    "passes": 2,
+    "steps": 3122,
+    "peak_lr": 0.003,
+    "warmup": 100,
+    "qk_heads": [],
+    "vo_tied": false,
+    "strict": true,
+    "attention_density": 0.05,
+    "parameters": 271038,
+    "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+    "initial_sha256": "13687581227ffaa5106c22f73c3af1630d2e04bb789c13423e6a8af8a99e4259",
+    "sources": {
+      "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+      "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+      "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+      "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+      "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+      "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+    },
+    "torch": "2.8.0",
+    "threads": 1
+  },
+  "examples": 99900,
+  "input_tokens": 2097576,
+  "history": [
+    {
+      "step": 1,
+      "examples_in_interval": 64,
+      "ce": 6.5433173179626465,
+      "lr": 3e-05,
+      "seconds": 0.19287787517532706
+    },
+    {
+      "step": 25,
+      "examples_in_interval": 1536,
+      "ce": 6.232467790444692,
+      "lr": 0.00075,
+      "seconds": 4.656280209077522
+    },
+    {
+      "step": 250,
+      "examples_in_interval": 14400,
+      "ce": 2.8146136787202622,
+      "lr": 0.002986349905310485,
+      "seconds": 36.885625834111124
+    },
+    {
+      "step": 500,
+      "examples_in_interval": 16000,
+      "ce": 1.2622751216888428,
+      "lr": 0.002904129207626778,
+      "seconds": 66.81598420906812
+    },
+    {
+      "step": 750,
+      "examples_in_interval": 16000,
+      "ce": 1.123090137243271,
+      "lr": 0.0027527867404207257,
+      "seconds": 102.93764704209752
+    },
+    {
+      "step": 1000,
+      "examples_in_interval": 16000,
+      "ce": 0.9899527051448822,
+      "lr": 0.002542487465545159,
+      "seconds": 128.8118130841758
+    },
+    {
+      "step": 1250,
+      "examples_in_interval": 16000,
+      "ce": 0.6277149910926819,
+      "lr": 0.002287356196386908,
+      "seconds": 165.55307979206555
+    },
+    {
+      "step": 1500,
+      "examples_in_interval": 16000,
+      "ce": 0.367679956138134,
+      "lr": 0.002004528900571814,
+      "seconds": 188.4401870421134
+    },
+    {
+      "step": 1561,
+      "examples_in_interval": 3900,
+      "ce": 0.3059671175174224,
+      "lr": 0.0019334497099165937,
+      "seconds": 194.71850483398885
+    }
+  ],
+  "sha256": "870cdc5c6ebe5694e82f59b1866b8d6ef76ed3ac7e9cbc8101bb316c503e9d19"
+}

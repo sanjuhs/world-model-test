@@ -1,0 +1,175 @@
+{
+  "kind": "C",
+  "seed": 101,
+  "width": 32,
+  "depth": 2,
+  "stage": 1,
+  "parameters": 279041,
+  "targets": 12027,
+  "start_slice": {
+    "targets": 5138,
+    "prose_targets": 1916,
+    "next_token_accuracy": 0.0,
+    "layers": [
+      {
+        "layer": 1,
+        "units": 160,
+        "silent": 0,
+        "firing_rate": 1.0,
+        "effective": 151.6830240245567,
+        "attention_rms": 0.9999999287249999,
+        "update_rms": 0.6221071941852102
+      },
+      {
+        "layer": 2,
+        "units": 160,
+        "silent": 0,
+        "firing_rate": 1.0,
+        "effective": 150.56003780120875,
+        "attention_rms": 1.0,
+        "update_rms": 0.39106715841636236,
+        "ce": 9.639226346964408,
+        "ppl": 15355.459337714348,
+        "prose_ce": 9.505969467640918,
+        "exercises_ce": 9.71846910946714
+      }
+    ]
+  },
+  "steps": 18,
+  "history": [
+    {
+      "step": 1,
+      "tokens": 74,
+      "loss": 10.063014030456543,
+      "final_ce": 9.760644912719727,
+      "grad": 4.34429407119751,
+      "seconds": 0.4025501669384539,
+      "validation": {
+        "targets": 5138,
+        "prose_targets": 1916,
+        "next_token_accuracy": 0.0,
+        "layers": [
+          {
+            "layer": 1,
+            "units": 160,
+            "silent": 0,
+            "firing_rate": 0.42724065784351883,
+            "effective": 155.88700528994391,
+            "attention_rms": 0.9999999346645835,
+            "update_rms": 0.5227543347395401
+          },
+          {
+            "layer": 2,
+            "units": 160,
+            "silent": 0,
+            "firing_rate": 0.3797817730634488,
+            "effective": 152.8745924694234,
+            "attention_rms": 0.9999999970302084,
+            "update_rms": 0.3138579269419546,
+            "ce": 10.352307941441222,
+            "ppl": 31329.265554926504,
+            "prose_ce": 10.259926176768007,
+            "exercises_ce": 10.407243838745345
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tokens": 12027,
+      "loss": 8.170567512512207,
+      "final_ce": 7.89601469039917,
+      "grad": 2.7278552055358887,
+      "seconds": 0.8003319171257317,
+      "validation": {
+        "targets": 5138,
+        "prose_targets": 1916,
+        "next_token_accuracy": 0.02121448034254574,
+        "layers": [
+          {
+            "layer": 1,
+            "units": 160,
+            "silent": 0,
+            "firing_rate": 0.7587327267419229,
+            "effective": 152.26494961725714,
+            "attention_rms": 0.9999999732718755,
+            "update_rms": 0.5872514502283496
+          },
+          {
+            "layer": 2,
+            "units": 160,
+            "silent": 0,
+            "firing_rate": 0.8032028513040093,
+            "effective": 125.80867280189602,
+            "attention_rms": 1.000000005939583,
+            "update_rms": 0.3154090289901531,
+            "ce": 8.033928847025228,
+            "ppl": 3083.833814940455,
+            "prose_ce": 7.874880095862148,
+            "exercises_ce": 8.128509047903089
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "targets": 12026,
+    "prose_targets": 5211,
+    "next_token_accuracy": 0.023449193414269084,
+    "layers": [
+      {
+        "layer": 1,
+        "units": 160,
+        "silent": 0,
+        "firing_rate": 0.7636459545983703,
+        "effective": 152.11077439843936,
+        "attention_rms": 0.9999999727204416,
+        "update_rms": 0.5881163146999693,
+        "ce": 9.282233901335518,
+        "ppl": 10745.409309117662,
+        "prose_ce": 9.069825413450813,
+        "exercises_ce": 9.444649254287418
+      },
+      {
+        "layer": 2,
+        "units": 160,
+        "silent": 0,
+        "firing_rate": 0.8040298104107767,
+        "effective": 125.73799934141118,
+        "attention_rms": 1.0000000025376332,
+        "update_rms": 0.3137678103694346,
+        "ce": 7.983433406086942,
+        "ppl": 2931.9804819766964,
+        "prose_ce": 7.819207331471286,
+        "exercises_ce": 8.109006711269947
+      }
+    ]
+  },
+  "elapsed": 1.0062195830978453,
+  "settings": {
+    "kinds": [
+      "C",
+      "B",
+      "signed",
+      "A"
+    ],
+    "seeds": [
+      101
+    ],
+    "stages": 4,
+    "limit": 12000,
+    "width": 32,
+    "fixed_depth": 0,
+    "threads": 2,
+    "batch": 24,
+    "lr": 0.003,
+    "final_only": false,
+    "tag": "growth_smoke",
+    "deadline": null
+  },
+  "sha256": {
+    "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+    "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+    "manifest.json": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b"
+  }
+}

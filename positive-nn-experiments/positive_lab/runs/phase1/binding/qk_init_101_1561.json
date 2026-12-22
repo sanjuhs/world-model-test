@@ -1,0 +1,169 @@
+{
+  "spec": {
+    "kind": "qk_init",
+    "parent": "nonneg_asym",
+    "reference_spec": {
+      "kind": "nonneg_asym",
+      "seed": 101,
+      "data_seed": 101,
+      "shape": {
+        "dim": 64,
+        "layers": 8,
+        "heads": 4,
+        "length": 128
+      },
+      "vocab": 61,
+      "batch": 64,
+      "examples_per_pass": 99900,
+      "inputs_per_pass": 2097576,
+      "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+      "passes": 2,
+      "steps": 3122,
+      "peak_lr": 0.003,
+      "warmup": 100,
+      "qk_heads": [],
+      "vo_tied": false,
+      "strict": true,
+      "attention_density": 0.05,
+      "parameters": 271038,
+      "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+      "initial_sha256": "13687581227ffaa5106c22f73c3af1630d2e04bb789c13423e6a8af8a99e4259",
+      "sources": {
+        "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+        "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+      },
+      "torch": "2.8.0",
+      "threads": 1
+    },
+    "reference_sha256": "38df62afae37a3386022d4e893fbdecc5b5468303724e53cb189541e00cadb73",
+    "sources": {
+      "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+      "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+      "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+      "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+      "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+      "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0",
+      "phase1_binding.py": "2a11e94c101aee92146bcc2a285db21849f30267e608062b5eb61d2ad59d9b57",
+      "PROTOCOL.md": "9bd3f0e018fde3a9fe51db95b987633c1daf8787313f3925e60c1d20b7cb50e7"
+    },
+    "initial_sha256": "4fa6f3b18c23df93851781d21638e2b6d4c196a355dcc93f9240394051577026",
+    "answer_weight": 1.0,
+    "prompt_weight": 0.0,
+    "initial_logit_max_error": 0.0,
+    "initial_logit_elements": 3721
+  },
+  "examples": 99900,
+  "input_tokens": 2097576,
+  "prompt_targets": 0,
+  "qk_l2_deltas": [
+    9.330894470214844,
+    8.914837837219238,
+    8.786229133605957,
+    8.179548263549805,
+    7.83513069152832,
+    8.167367935180664,
+    7.792092323303223,
+    7.4132490158081055
+  ],
+  "history": [
+    {
+      "step": 1,
+      "examples": 64,
+      "answer_ce": 6.5648932456970215,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 0.0026900831144303083,
+      "lr": 3e-05,
+      "seconds": 0.07321033393964171
+    },
+    {
+      "step": 25,
+      "examples": 1536,
+      "answer_ce": 6.308664977550507,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 0.2752862870693207,
+      "lr": 0.00075,
+      "seconds": 1.440981333842501
+    },
+    {
+      "step": 250,
+      "examples": 14400,
+      "answer_ce": 2.9815102508332996,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 3.579514741897583,
+      "lr": 0.002986349905310485,
+      "seconds": 14.118674875004217
+    },
+    {
+      "step": 500,
+      "examples": 16000,
+      "answer_ce": 1.2802534048557281,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 5.818965911865234,
+      "lr": 0.002904129207626778,
+      "seconds": 28.263680042000487
+    },
+    {
+      "step": 750,
+      "examples": 16000,
+      "answer_ce": 1.1205424218177795,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 6.3641438484191895,
+      "lr": 0.0027527867404207257,
+      "seconds": 50.25833799992688
+    },
+    {
+      "step": 1000,
+      "examples": 16000,
+      "answer_ce": 1.0676459789276123,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 6.819535732269287,
+      "lr": 0.002542487465545159,
+      "seconds": 72.47335658385418
+    },
+    {
+      "step": 1250,
+      "examples": 16000,
+      "answer_ce": 1.0531422939300537,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 7.134960174560547,
+      "lr": 0.002287356196386908,
+      "seconds": 95.27614916698076
+    },
+    {
+      "step": 1500,
+      "examples": 16000,
+      "answer_ce": 1.0236036682128906,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 7.318920135498047,
+      "lr": 0.002004528900571814,
+      "seconds": 119.84094624989666
+    },
+    {
+      "step": 1561,
+      "examples": 3900,
+      "answer_ce": 1.0220240376545833,
+      "prompt_targets": 0,
+      "prompt_ce": null,
+      "min_qk_l2": 7.4132490158081055,
+      "lr": 0.0019334497099165937,
+      "seconds": 126.1188325418625
+    }
+  ],
+  "sha256": "8bae82f3adae2056a02ced7338d3286aae34312bdfc71d9b8fa7601703b94634"
+}

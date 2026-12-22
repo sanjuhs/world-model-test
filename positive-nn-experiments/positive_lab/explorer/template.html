@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What happens when a word loses eight features?</title>
+<style>
+:root{color-scheme: light dark;--paper:#f7f6f1;--panel:#fffefa;--ink:#172d30;--faint:#57696b;--line:#d6dbd5;--accent:#076b60;--accent-pale:#d8ede4;--cool:#405fa2;--hot:#ad471c;--hot-pale:#fbe6d8;--grid:#e7eae5;--opposite:#fafffa;--tab:#183e3d}
+@media(prefers-color-scheme:dark){
+:root{--paper:#111c1f;--panel:#172529;--ink:#ecf5ee;--faint:#abbdba;--line:#3f5153;--accent:#76d4b9;--accent-pale:#21433c;--cool:#94b4ff;--hot:#ffa979;--hot-pale:#4d3329;--grid:#26383c;--opposite:#122427;--tab:#9de0cb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:30px 36px 56px}
+h1,h2,p{margin:0}h1{font:500 clamp(30px,4.5vw,50px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:19px 0 12px;max-width:970px}
+h2{font-size:17px;font-weight:650;letter-spacing:-.025em}
+p{max-width:78ch}strong,b{font-weight:650}
+small,.minor,caption,footer{color:var(--faint);font-size:13px;line-height:1.5}
+.band,.row,.options,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row,.band{justify-content:space-between}
+.band{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--line);color:var(--faint)}
+.band span:first-child{color:var(--accent)}
+h1+p{color:var(--faint);font-size:16px}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 14px;min-height:40px;max-width:100%;cursor:pointer;font-size:14px}
+select{padding-right:20px}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+button[aria-pressed=true]{background:var(--tab);color:var(--opposite);border-color:transparent}
+.buttons{gap:5px}
+.options{align-items:flex-end;gap:18px;margin:24px 0 18px}
+label,.label{display:grid;gap:6px;font-size:12px;color:var(--faint);font-weight:550}
+label select,.label button:where(:not([aria-pressed=true])){color:var(--ink);font-weight:500}
+section{background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.story{padding:18px 22px}
+#story{font:400 clamp(20px,2.7vw,26px)/1.5 Georgia,serif;margin:5px 0 12px}
+#story mark{background:var(--accent-pale);padding:1px 4px;border-radius:4px;color:var(--ink)}
+#story b{color:var(--accent)}
+#story span{display:inline}
+#swap{display:flex;align-items:center;gap:6px}
+#expected{font-size:14px;color:var(--faint)}
+#expected strong{color:var(--ink)}
+.question{gap:8px;display:flex;align-items:center;flex-wrap:wrap}
+.question .item{font-size:14px;font-weight:600}
+.answerline{margin-top:24px;gap:12px}
+.legend{font-size:12px;color:var(--faint);display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:13px;height:12px;display:inline-block;border-radius:2px}
+.teal{background:var(--accent)}
+.blue{background:var(--cool)}
+.hatch{background:repeating-linear-gradient(-45deg,var(--hot) 0 2px,var(--hot-pale) 2px 4px)}
+.compare{margin:12px 0}
+.trace{display:grid;grid-template-columns:196px minmax(0,1fr) 158px;align-items:center;gap:24px;padding:20px 22px}
+.trace+.trace{border-top:1px solid var(--line)}
+.trace h3{font-size:15px;margin:0 0 6px}
+.pred{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font:500 24px/1.35 Georgia,serif}
+.pred span{color:var(--faint)}
+.pred em{font:400 15px system-ui;color:var(--faint)}
+.pred b{font-weight:500;color:var(--accent)}
+.pred b.changed{color:var(--hot)}
+.result{display:block;font-size:13px;margin-top:3px;color:var(--faint)}
+.trace svg{width:100%;height:100px;display:block;overflow:visible}
+.axis{display:flex;justify-content:space-between;font:11px ui-monospace,Menlo,monospace;color:var(--faint);margin-top:1px}
+.signal{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.amount{font-weight:600;font-size:23px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.signal small{text-align:right}
+#notes{font-size:13px;color:var(--faint)}
+.stats{margin-top:24px;padding:18px 22px}
+#seedlist{display:grid;grid-template-columns:130px repeat(5,minmax(0,1fr));gap:6px;margin:14px 0;align-items:center;font-size:13px}
+#seedlist button{border:0;min-height:32px;padding:5px 0;font-size:13px}
+#seedlist small{font-weight:600}
+#seedlist .entry{text-align:center;overflow-wrap:anywhere;font-size:14px}
+#seedlist .entry.changed{color:var(--hot);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+details{border-bottom:1px solid var(--line);margin-top:10px;padding:6px 0 16px}
+summary{font-size:15px;padding:8px 0;cursor:pointer;font-weight:600}
+details p{font-size:14px;color:var(--faint);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px;text-align:right}
+td,th{padding:7px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--faint);font-weight:600}
+caption{text-align:left;padding:12px 0}
+tbody tr.hit{color:var(--hot);background:var(--hot-pale)}
+td:first-child .fraction{display:block;width:var(--share);height:3px;background:var(--accent)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+pre,code{overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}
+#wordweights{margin-top:6px}
+#wordweights strong{color:var(--ink)}
+#tableselect{margin:6px 0}
+footer{margin-top:20px}
+footer p{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+.trace{grid-template-columns:165px minmax(0,1fr);gap:10px 16px}
+.signal{grid-column:1;grid-row:2;flex-direction:row;align-items:baseline;justify-content:flex-start}
+.signal .amount{font-size:15px}
+.signal small{font-size:12px;text-align:left}
+.plot{grid-column:2;grid-row:1/3}
+#seedlist{grid-template-columns:108px repeat(5,minmax(0,1fr))}}
+@media(max-width:650px){
+main{padding:20px 16px 35px}h1+p{font-size:15px}
+.options{gap:12px}.story,.stats,.trace{padding:15px}
+.trace{grid-template-columns:minmax(0,1fr);gap:11px}
+.plot{grid-column:1;grid-row:2}.signal{grid-row:3}
+.trace svg{height:85px}.trace .left{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline}
+.trace h3{width:100%;margin-bottom:2px}.trace .result{margin-top:0}
+#seedlist{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 3px}
+#seedlist .entry{font-size:12px}
+#seedlist small{grid-column:1/-1;margin-top:4px}
+#seedlist .stub{display:none}
+th,td{padding:6px 3px;font-size:12px}table{table-layout:fixed}
+#story{margin-top:10px}
+button,select{padding:9px 10px;min-height:42px}
+#seedlist button{min-height:38px}
+.options button,.options select{font-size:14px}
+}
+@media(pointer:coarse){button,select,#seedlist button{min-height:44px}select{font-size:16px}}
+@media print{body,section,main{background:white;color:black}main{padding:0}section,.trace{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="band"><span>Positive networks &nbsp;/&nbsp; Retrieval study</span><span>9,052 parameters &nbsp;·&nbsp; Local inference</span></div>
+<h1>Which features carry a word?</h1>
+<p>Two models started with identical weights. One stayed nonnegative. The other could learn negative weights. Silence the same number of features in each and compare their answers.</p>
+</header>
+<div class="options">
+<label>Target noun<select id="noun"></select></label>
+<label>Training seed<select id="seed"></select></label>
+<div class="label"><span>Features silenced</span><div class="buttons" id="size" role="group" aria-label="Features silenced"><button data-val="0">None</button><button data-val="4">4</button><button data-val="8">8</button></div></div>
+<div class="label"><span>Feature selection</span><div class="buttons" id="edit" role="group" aria-label="Feature selection"><button data-val="selected">For this noun</button><button data-val="control">Matched control</button></div></div>
+</div>
+<section class="story">
+<div class="row"><h2>Three people, three objects</h2><button id="swap" aria-pressed="false">⇄ &nbsp; Swap the first two names</button></div>
+<p id="story"></p>
+<div class="row"><div class="question"><span class="item">Item handled by</span><div class="buttons" id="ask" role="group" aria-label="Person to ask about"></div></div><span id="expected"></span></div>
+</section>
+<div class="row answerline"><h2>Prediction before and after</h2><div class="legend"><span><i class="teal"></i>Positive</span><span><i class="blue"></i>Negative</span><span><i class="hatch"></i>Silenced</span></div></div>
+<section class="compare" id="compare" aria-live="polite"></section>
+<p id="notes"></p>
+<section class="stats">
+<div class="row"><h2>Same question across five runs</h2><small>Predictions after the edit</small></div>
+<div id="seedlist"></div>
+<p id="aggregate" class="minor"></p>
+</section>
+<details>
+<summary>How the model selected an item</summary>
+<p>The last word of the question supplies the query. Each earlier word gets an address from its preceding words in the same sentence. The model compares the query to those addresses and assigns attention to each word. The feature edit happens later, so attention stays the same.</p>
+<table><caption>Attention before the final query word</caption><thead><tr><th>Input</th><th>Nonnegative</th><th>Signed</th></tr></thead><tbody id="attention"></tbody></table>
+</details>
+<details>
+<summary>Inspect activations and learned weights</summary>
+<div class="options" id="tableselect"><label>Model<select id="inspect"><option value="projected">Nonnegative</option><option value="free">Signed</option></select></label><label>Weight vector for<select id="word"></select></label></div>
+<p id="wordweights"></p>
+<table><caption>Before and after refer to the current question’s 48 retrieved values. The final three columns are learned weights for the selected word. The edit zeroes retrieved values before normalization and leaves the weights intact.</caption><thead><tr><th>ID</th><th>Before</th><th>After</th><th>Key</th><th>Value</th><th>Output</th></tr></thead><tbody id="values"></tbody></table>
+</details>
+<details>
+<summary>How to read the experiment</summary>
+<p>Each example uses the first held-out story with that noun in the first clause. Cherry is the starting example because it met the study’s criterion across training runs. All 25 target nouns are available. Swapping names keeps the question fixed and generates a counterfactual story. Selecting a different person tests whether the same edit changes an unrelated answer.</p>
+<p>For each noun and model, the selected coordinates had the largest excess mean squared activation on validation prompts for that noun. The control removes different coordinates matched on average activity across validation prompts. The controls can remove much less signal for the target itself. Hatched bars show the values just before removal. The remaining values are normalized before the answer is chosen from 62 words.</p>
+<p>On 450 unedited scenes with six questions each, all ten models answered every question correctly. A noun qualified if removing eight coordinates cut recall by at least 50 percentage points, cost at most five points on other answers and hurt target recall at least 25 points more than the control. Repeatability required four of five seeds. This measures dependence on specific output coordinates. Different nouns can use overlapping sets. It cannot establish that a neuron understands a concept.</p>
+<p>Both models use the same sentence structure and the same training examples within a seed. Each trained on 99,900 prompts from a dense, nonnegative starting point. The optimizer could produce signed weights in the comparison model. These are specialized one-word memories. They do not generate stories.</p>
+<p id="hashes"></p>
+</details>
+<footer>
+<strong>December 22, 2026 · Dense initialization study</strong>
+<p>All predictions run locally from saved weights. The story label is used only to check the answer. No connection or account is needed.</p>
+</footer>
+</main>
+<script id="pack" type="application/json">__BUNDLE__</script>
+<script>
+__ENGINE__
+__UI__
+</script>
+</body>
+</html>

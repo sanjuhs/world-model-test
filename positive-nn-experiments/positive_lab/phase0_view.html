@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 0 • Language and binding</title>
+<style>
+:root{--ink:#202f32;--sub:#536664;--line:#d5dcd7;--paper:#fdfcf8;--ok:#16624f;--bad:#a23e1b}
+*{box-sizing:border-box}
+body{max-width:1120px;padding:35px 34px 70px;margin:auto;background:var(--paper);color:var(--ink);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:baseline;gap:15px;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:11px}
+header strong,.eyebrow{font-size:12px;letter-spacing:1.7px;text-transform:uppercase}
+header span,.muted,small,figcaption{color:var(--sub);font-size:14px}
+h1,h2{font:normal 46px/1.12 Georgia,serif;letter-spacing:-1.3px;margin:22px 0 8px}
+h2{font-size:29px;letter-spacing:-.65px;margin:0 0 6px}
+p{margin:6px 0 16px;max-width:88ch}
+section{border-top:1px solid #adb9b4;padding-top:20px;margin-top:28px}
+.intro{font-size:18px;max-width:80ch;margin-bottom:23px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:15px}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--sub);font-weight:550}
+tbody th{font-weight:550}
+td.ok{color:var(--ok)}
+td.fail{color:var(--bad);font-weight:600}
+.line{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+label,select{font:inherit;font-size:14px}
+select{background:transparent;border:1px solid #aebdb6;padding:5px 7px;color:var(--ink);border-radius:4px}
+.dot{display:inline-block;background:var(--c);border-radius:50%;height:9px;width:9px;margin-right:7px}
+.mini{display:inline-block;height:6px;background:var(--c);margin-right:10px;min-width:0}
+.bar{display:inline-block;text-align:left;width:86px}
+b{font-weight:600}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:15px}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-size:12px;fill:var(--sub)}
+svg .mark{transition:opacity .15s}
+svg .mark:hover{stroke-width:3}
+.eyebrow{color:var(--sub);margin-bottom:5px}
+#legend{gap:6px 22px;font-size:14px}
+#legend button{background:none;border:none;color:var(--ink);font:inherit;padding:0;cursor:pointer}
+#legend button[aria-pressed=false]{opacity:.42;text-decoration:line-through}
+.ticks{font-size:13px}
+summary{cursor:pointer;font-weight:550;color:#375859;margin:14px 0}
+details p,footer{font-size:14px;color:var(--sub)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:760px){body{padding:18px 16px 40px}header{flex-wrap:wrap;gap:4px}h1{font-size:37px}h2{font-size:26px}.charts{grid-template-columns:1fr}.bar{display:none}td,th{padding:7px 9px}}
+@media screen and (max-width:760px){
+ table,tbody{display:block;width:100%}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+ tbody td,tbody th{border:0;text-align:left;padding:0;white-space:normal}
+ tbody th{grid-column:1/-1}td:before{content:attr(data-label);display:block;font-size:12px;color:var(--sub);font-weight:400}
+ #gates td:nth-child(2){grid-column:1/-1;display:flex;gap:8px;align-items:center;color:var(--sub);font-size:13px}
+ #exact tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media print{body{font-size:12px;padding:0}.scroll{overflow:visible}table{font-size:11px}th,td{padding:5px}section,figure,table{break-inside:avoid}h1{font-size:30px}select{appearance:none;border:none}}
+</style>
+<header><strong>Positive language models &nbsp; / &nbsp; Phase 0</strong><span id="meta"></span></header>
+<main>
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+<div class="scroll" id="gates"></div>
+<p class="muted">The first two models have fully nonnegative forward passes. Only those models qualify. Each must pass all four checks independently. The other two models are controls.</p>
+<section>
+<div class="eyebrow">01 &nbsp; Language measurements</div>
+<h2>What does each model learn from context?</h2>
+<p id="baseline"></p>
+<div class="scroll" id="numbers"></div>
+<details><summary>How to read these measurements</summary>
+<p>Perplexity measures next-token prediction error. Lower is better. The screen requires both a win against the bigram and the stricter numerical targets. VO rank is the lowest effective rank of the value and output weight product across layers 2–8. ΔCE measures the loss increase when all seven attention updates are replaced by fixed means from training. Positive values indicate useful variation.</p>
+<p>State rank measures how widely the energy of the final hidden vectors is distributed. Ranks use the entropy of normalized squared singular values without centering. Gain 8 measures the benefit of correct earlier context on 45,429 matched positions with the same last eight tokens. The prose subset has only 2,236 positions and many identical prefixes. Gains and loss changes are in nats per token.</p></details>
+<details id="oldDetail"><summary>Compare with the seven archived checkpoints</summary><div class="scroll" id="old"></div>
+<p>These seed-101 models use the same validation and training-mean replacement protocol. Only the growing C model improves when replacing layers 2–8. With replacement starting at layer 3, four of the five nonnegative models improve. The signed models are controls for the older architectures.</p></details>
+<details id="confDetail"><summary>Can a change in confidence explain the gap?</summary><div class="scroll" id="confidence"></div>
+<p>One temperature per frozen model is selected on 128,931 validation targets and scored on the remaining 127,903. A value above one softens the probabilities. Top predictions stay the same. These subset results have no effect on the gates.</p></details>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; Mixed-length retrieval</div>
+<h2>Can it follow the owner when names change?</h2>
+<p>Each scene needs all three answers in both clause orders. The scene gate requires 361 of 450. Cycling only the names in the facts changes the correct answer to every question.</p>
+<div class="scroll" id="binding"></div>
+<p class="muted">The last two columns show how often the prediction changed and how often both the original and changed answers were correct. These are separate supervised copies of the architectures trained on 99,900 questions.</p>
+<div class="scroll" id="positions"></div><p id="mistakes" class="muted"></p>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; Training and layers</div>
+<h2>Where does the signal change?</h2>
+<p id="slice"></p>
+<div class="line" id="legend"></div>
+<div class="charts">
+<figure><label>Over training &nbsp;<select id="trend"><option value="state_rank">Layer 8 state rank</option><option value="exit_ce">Layer 8 loss</option><option value="state_top_energy">Top direction, %</option></select></label><svg id="time" role="img" viewBox="0 0 475 240"></svg><figcaption>Training targets in millions. Each dot is a measured snapshot.</figcaption></figure>
+<figure><label>Across layers &nbsp;<select id="metric"><option value="vo_rank">VO rank</option><option value="state_rank">State rank</option><option value="attention_mean_energy">Mean update energy, %</option><option value="delta_ce">Single-layer ΔCE</option></select></label><svg id="layer" role="img" viewBox="0 0 475 240"></svg><figcaption>Layer number at the latest measured checkpoint.</figcaption></figure>
+</div>
+<details><summary>Exact layer measurements</summary><div id="exact" class="scroll"></div>
+<p>Mean update energy is the squared norm of the mean attention update divided by the mean squared norm. Near 100% indicates little variation. Single-layer ΔCE replaces only the selected layer with its training mean. Individual changes need not sum to the simultaneous intervention.</p></details>
+</section>
+<section><div class="eyebrow">04 &nbsp; Passage checks</div><h2>Does the passage affect answers?</h2>
+<p>Exact answers on 3,088 questions include punctuation and the end marker. The matched comparison replaces the passage on 2,909 questions while preserving task, lesson and length.</p>
+<div class="scroll" id="qa"></div><p class="muted">Both correct counts equal-length passage pairs that require different answers to the same question. These checks help explain the result and do not change the gates.</p></section>
+</main>
+<footer>Validation only • One initialization per model • v1 vocabulary of 4,096 tokens • No scaling runs are launched by this pilot. Multiple architecture changes and different parameter counts limit causal conclusions. All figures are stored in this file.</footer>
+<script>
+const data=/*DATA*/;
+const $=x=>document.getElementById(x), models=Object.entries(data.models);
+const names=['Asymmetric','Tied CP','Transformer','Semi-nonnegative'], colors=['#b14e24','#06696a','#455593','#765068'];
+const num=(x,n=2)=>x.toFixed(n),pct=(x,n=1)=>num(x*100,n)+'%',sgn=(x,d=3)=>(x>0?'+':'')+num(x,d);
+const dot=i=>'<i class="dot" style="--c:'+colors[i]+'"></i>'+names[i];
+const table=(id,heads,body)=>{ $(id).innerHTML='<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.join('')+'</tbody></table>'; $(id).querySelectorAll('tbody tr').forEach(r=>Array.from(r.cells).forEach((c,i)=>c.dataset.label=id==='exact'?'Layer '+heads[i]:heads[i])); };
+const row=(i,vals)=>'<tr><th>'+dot(i)+'</th>'+vals.map(s=>'<td>'+s+'</td>').join('')+'</tr>';
+const bar=(v,i)=>'<span class="bar"><span class="mini" style="--c:'+colors[i]+';width:'+v*100+'%"></span></span>'+pct(v);
+$('meta').textContent='Seed '+data.seed+'  ·  Width 64  ·  8 layers  ·  4 heads';
+$('title').textContent={pause:'Pause before scaling',replicate:'Replicate the passing model',pending:'Phase 0 is still running'}[data.decision];
+const cp=data.models.nonneg_cp.binding,asym=data.models.nonneg_asym.binding;
+$('intro').textContent=cp&&asym?'The tied model answered '+pct(cp.frames.brief.prompts.rate)+' of individual questions correctly and solved '+cp.frames.brief.scenes.count+' of 450 complete scenes. The asymmetric model solved '+asym.frames.brief.scenes.count+'. The threshold was 361.':'Results appear as each paired comparison finishes.';
+table('gates',['Architecture','Parameters','Language','Deep attention','State & context','Binding'],models.map(([k,r],i)=>{
+ const vals=['perplexity','deep_attention','context','binding'].map(g=>r.gates?r.gates[g]:g==='binding'&&r.binding?r.binding.frames.brief.scenes.rate>.8:null);
+ return '<tr><th>'+dot(i)+'</th><td>'+(r.params?r.params.toLocaleString('en-US'):'—')+'</td>'+vals.map(v=>v===null?'<td>Pending</td>':v?'<td class="ok">Pass</td>':'<td class="fail">Fail</td>').join('')+'</tr>';
+}));
+const scored=models.find(([k,r])=>r.health);
+$('baseline').textContent=scored?'The previous-token predictor scored '+num(scored[1].health.bigram_ppl)+' overall and '+num(scored[1].health.bigram_prose_ppl)+' on prose. The targets below are stricter. Each model saw 10,001,748 training targets and 256,834 validation targets.':'Waiting for final language checkpoints.';
+const metrics=models.map(([k,r],i)=>{const h=r.health;return row(i,h?[num(h.ppl),num(h.prose_ppl),num(h.min_deep_vo_rank),sgn(h.delta_ce,4),num(h.state_rank),sgn(h.gain8,5),sgn(h.prose_gain8,5)]:Array(7).fill('—'))});
+table('numbers',['Model','PPL','Prose PPL','Min VO rank','ΔCE 2–8','State rank','Gain 8','Prose gain'],[...metrics,'<tr class="muted"><th>Required</th><td>&lt; 55</td><td>&lt; 30</td><td>&gt; 5</td><td>&gt; +0.15</td><td>&gt; 10</td><td>≥ +0.020</td><td>&gt; 0</td></tr>']);
+$('oldDetail').hidden=!data.archived.length;
+$('confDetail').hidden=!data.confidence.length;
+const plain=(name,cells)=>'<tr><th>'+name+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+table('old',['Archive','PPL','State rank','ΔCE 2–8','ΔCE 3–8','Gain 8'],data.archived.map(r=>plain(r.group+' / '+r.model,[num(r.ppl),num(r.rank),sgn(r.l2,4),sgn(r.l3,4),sgn(r.gain,5)])));
+table('confidence',['Model','Temperature','Raw PPL','Adjusted PPL','Top 1'],data.confidence.map(r=>plain(r.model==='bigram'?'Previous token':dot(models.findIndex(([k])=>k===r.model)),[num(r.temp,3),num(r.raw),num(r.adjusted),pct(r.accuracy,2)])));
+table('binding',['Model','Single answers','Complete scenes','Answer changed','Both correct'],models.map(([k,r],i)=>{
+ const f=r.binding?.frames.brief,a=r.binding?.actor_intervention;return row(i,f?[bar(f.prompts.rate,i),bar(f.scenes.rate,i),pct(a.changed_answer.rate,2),pct(a.correct_before_and_after.rate,2)]:Array(4).fill('—'))
+}));
+table('positions',['Accuracy by item position','First','Middle','Last','Hits in both orders'],models.map(([k,r],i)=>{
+ const f=r.binding?.frames.brief;return row(i,f?[...f.accuracy_by_target_slot.map(s=>pct(s.rate,2)),pct(f.correct_both_orders.rate,2)]:Array(4).fill('—'))
+}));
+if(cp&&asym){
+ const f=cp.frames.brief, miss=f.errors;
+ const mid=f.accuracy_by_target_slot[1];
+ $('mistakes').textContent='The middle owner accounts for '+(mid.total-mid.count)+' of '+miss.prompt_errors.count+' tied-model mistakes. A single wrong answer cost it '+miss.missed_once.count+' scenes. The asymmetric model recovered all three objects in its top three guesses on '+pct(asym.frames.brief.all_candidates_in_top_three.rate)+' of prompts. Cycling the owners changed only '+asym.actor_intervention.changed_answer.count+' predictions.';
+}
+table('qa',['Model','Full','Blank','Matched','Shuffled','Difference','Both correct'],models.map(([k,r],i)=>{
+ const q=r.qa;return row(i,q?[pct(q.blank.full_exact,2),pct(q.blank.control_exact,2),pct(q.matched.full_exact,2),pct(q.matched.control_exact,2),sgn(100*q.matched.delta,2)+' pp',q.assignments.both_correct+'/'+q.assignments.n]:Array(6).fill('—'))
+}));
+const slice=models[0][1].history.at(-1)?.targets;
+$('slice').textContent='The charts use a fixed slice of '+(slice||0).toLocaleString('en-US')+' validation targets. Full validation determines the gates. Dashed lines mark rank thresholds or zero loss change. Select a model name to hide or restore its line.';
+const visible=names.map(()=>true);
+$('legend').innerHTML=names.map((n,i)=>'<button aria-pressed="true">'+dot(i)+'</button>').join('');
+function plot(id,series,labels,ref){
+ const vals=series.flat().map(p=>p[1]),low=Math.min(0,...vals),high=Math.max(0.01,ref||0,...vals)*1.055;
+ const x=v=>42+(v-labels[0])/(labels.at(-1)-labels[0])*416,y=v=>209-(v-low)/(high-low)*193;
+ const fmt=v=>Math.abs(v)>=10?num(v,1):num(v,2);
+ let chart='';
+ for(let i=0;i<=4;i++){const v=low+(high-low)*i/4;chart+='<path d="M42 '+y(v)+'H458" stroke="#dce1dd"/><text x="35" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>'}
+ labels.forEach(v=>chart+='<text x="'+x(v)+'" y="230" text-anchor="middle">'+v+'</text>');
+ if(ref!==null)chart+='<path d="M42 '+y(ref)+'H458" stroke="#6a7774" stroke-dasharray="4 4"><title>Reference '+ref+'</title></path>';
+ series.forEach((s,i)=>{if(!visible[i]||!s.length)return;
+ chart+='<polyline class="mark" fill="none" stroke="'+colors[i]+'" stroke-width="2.4" points="'+s.map(([a,b])=>x(a)+','+y(b)).join(' ')+'"><title>'+names[i]+'</title></polyline>';
+ s.forEach(([a,b])=>chart+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="3" fill="'+colors[i]+'"><title>'+names[i]+' · '+num(a,2)+' → '+num(b,4)+'</title></circle>')});
+ $(id).innerHTML=chart;
+}
+function draw(){
+ const t=$('trend').value,m=$('metric').value;
+ const series=models.map(([k,r])=>r.history.map(h=>[h.targets_seen/1e6,h.layers.at(-1)[t]*(t==='state_top_energy'?100:1)]));
+ const layers=models.map(([k,r])=>(r.history.at(-1)?.layers||[]).map((l,j)=>[l.layer,m==='delta_ce'?r.effects?.delta_ce[j]:l[m]*(m==='attention_mean_energy'?100:1)]).filter(p=>Number.isFinite(p[1])));
+ plot('time',series,[0,2,4,6,8,10],t==='state_rank'?10:null);
+ plot('layer',layers,[1,2,3,4,5,6,7,8],m==='vo_rank'?5:m==='state_rank'?10:m==='delta_ce'?0:null);
+ table('exact',['Layer',1,2,3,4,5,6,7,8],layers.map((s,i)=>row(i,s.length?s.map(p=>num(p[1],m==='delta_ce'?4:2)):Array(8).fill('—'))));
+}
+$('legend').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{visible[i]=!visible[i];b.setAttribute('aria-pressed',visible[i]);draw()});
+$('trend').onchange=$('metric').onchange=draw;draw();
+</script>
+</html>

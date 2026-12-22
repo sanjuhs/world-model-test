@@ -1,0 +1,4842 @@
+{
+  "meta": {
+    "torch_version": "2.16.0",
+    "numpy_version": "2.5.5",
+    "torch_num_threads": 2,
+    "torch_num_interop_threads": 1,
+    "total_wall_sec": 199.5594007910695,
+    "args": {
+      "steps": 240,
+      "batch_size": 32,
+      "context": 128,
+      "d_model": 48,
+      "n_layers": 2,
+      "n_heads": 4,
+      "d_ff": 96,
+      "lr": 0.004,
+      "homeo_coef": 0.5,
+      "seeds": [
+        42,
+        137
+      ],
+      "variants": [
+        "signed",
+        "A_raw",
+        "A_stab",
+        "B_div",
+        "C_raw",
+        "C_stab"
+      ],
+      "out": "positive-nn-experiments/gemini_stability/results.json"
+    }
+  },
+  "data_audit": {
+    "stage": 1,
+    "vocab_size": 4096,
+    "context_window": 128,
+    "batch_size": 32,
+    "train_slice": {
+      "batches": 240,
+      "examples": 7680,
+      "qa_examples": 5762,
+      "lm_examples": 1918,
+      "split_qa_examples": 0,
+      "split_lm_examples": 0,
+      "supervised_tokens": 300545,
+      "max_seq_len_observed": 88
+    },
+    "val_slice": {
+      "batches": 46,
+      "examples": 1447,
+      "qa_examples": 1045,
+      "lm_examples": 402,
+      "split_qa_examples": 0,
+      "split_lm_examples": 0,
+      "supervised_tokens": 64169,
+      "max_seq_len_observed": 81
+    },
+    "train_val_id_overlap": 0,
+    "train_val_text_overlap": 0,
+    "test_split_accessed": false,
+    "reference_val_baselines": {
+      "uniform_nll": 8.317766166719343,
+      "uniform_ppl": 4096.0,
+      "unigram_nll": 6.290258923494603,
+      "unigram_ppl": 539.2929466230869
+    },
+    "verified_sha256": {
+      "train_1.bin": "007b403623561b827e15ab59e9ee6a870d19edb57630e1fcbbc0b833b7481be3",
+      "train_1.jsonl": "96d1a7f609939399211bbaf42512f9939c5c2007ffe41f7e0c21604ee76f92a0",
+      "val_1.bin": "a60f91e507d475b5a59b3895bf64d9834caa1c3e10fc452d35424faed413e31c",
+      "val_1.jsonl": "78f643f28b1c158ec529f9c19788e33e2307109880f6e445bd9235868f49482f"
+    }
+  },
+  "summary_by_variant": {
+    "signed": {
+      "seeds": [
+        42,
+        137
+      ],
+      "param_count": 436661,
+      "block_param_count": 37252,
+      "val_loss_mean": 4.2685137656292,
+      "val_loss_std": 0.008142782670625959,
+      "val_ppl_mean": 71.41778426824874,
+      "val_qa_loss_mean": 4.802366215111954,
+      "val_lm_loss_mean": 3.467183798924422,
+      "never_fired_frac_mean": 0.0,
+      "unreachable_frac_mean": null,
+      "relative_attn_update_mean": [
+        0.8086542713727004,
+        0.2767928865611181
+      ],
+      "final_token_cosine_sim_mean": 0.19265468654421666,
+      "all_sign_checks_passed": true
+    },
+    "A_raw": {
+      "seeds": [
+        42,
+        137
+      ],
+      "param_count": 436661,
+      "block_param_count": 37252,
+      "val_loss_mean": 4.958232515165033,
+      "val_loss_std": 0.0090994344828208,
+      "val_ppl_mean": 142.34787910380956,
+      "val_qa_loss_mean": 5.101236022454751,
+      "val_lm_loss_mean": 4.74357949027297,
+      "never_fired_frac_mean": 0.7369791666666667,
+      "unreachable_frac_mean": 0.5208333333333334,
+      "relative_attn_update_mean": [
+        0.069541332906198,
+        4.295728784593728e-06
+      ],
+      "final_token_cosine_sim_mean": 0.5092652539343527,
+      "all_sign_checks_passed": true
+    },
+    "A_stab": {
+      "seeds": [
+        42,
+        137
+      ],
+      "param_count": 436669,
+      "block_param_count": 37260,
+      "val_loss_mean": 4.632494955299617,
+      "val_loss_std": 0.004119073594665679,
+      "val_ppl_mean": 102.77102328827466,
+      "val_qa_loss_mean": 5.103225051886222,
+      "val_lm_loss_mean": 3.925913597113178,
+      "never_fired_frac_mean": 0.0078125,
+      "unreachable_frac_mean": 0.0,
+      "relative_attn_update_mean": [
+        0.23277143703978936,
+        0.2019470518036145
+      ],
+      "final_token_cosine_sim_mean": 0.5455627639127256,
+      "all_sign_checks_passed": true
+    },
+    "B_div": {
+      "seeds": [
+        42,
+        137
+      ],
+      "param_count": 436525,
+      "block_param_count": 37116,
+      "val_loss_mean": 4.618620187794207,
+      "val_loss_std": 0.026497202874136594,
+      "val_ppl_mean": 101.3896685199872,
+      "val_qa_loss_mean": 5.084883055550259,
+      "val_lm_loss_mean": 3.918744230956175,
+      "never_fired_frac_mean": 0.0,
+      "unreachable_frac_mean": null,
+      "relative_attn_update_mean": [
+        0.25059853598727744,
+        0.21694446522416258
+      ],
+      "final_token_cosine_sim_mean": 0.5410198889358668,
+      "all_sign_checks_passed": true
+    },
+    "C_raw": {
+      "seeds": [
+        42,
+        137
+      ],
+      "param_count": 436949,
+      "block_param_count": 37540,
+      "val_loss_mean": 5.237622900867729,
+      "val_loss_std": 0.06527640573622007,
+      "val_ppl_mean": 188.6232980543061,
+      "val_qa_loss_mean": 5.2955515155863555,
+      "val_lm_loss_mean": 5.150670077853997,
+      "never_fired_frac_mean": 0.35,
+      "unreachable_frac_mean": 0.19270833333333331,
+      "relative_attn_update_mean": [
+        0.10669344338095654,
+        0.000517386484758061
+      ],
+      "final_token_cosine_sim_mean": 0.5612332362014834,
+      "all_sign_checks_passed": true
+    },
+    "C_stab": {
+      "seeds": [
+        42,
+        137
+      ],
+      "param_count": 437437,
+      "block_param_count": 38028,
+      "val_loss_mean": 4.638291637266863,
+      "val_loss_std": 0.045144288216528494,
+      "val_ppl_mean": 103.47295712117955,
+      "val_qa_loss_mean": 5.113100072086526,
+      "val_lm_loss_mean": 3.925588520735615,
+      "never_fired_frac_mean": 0.0010416666666666667,
+      "unreachable_frac_mean": 0.0,
+      "relative_attn_update_mean": [
+        0.2892323298292652,
+        0.2474138246298901
+      ],
+      "final_token_cosine_sim_mean": 0.4910442774758803,
+      "all_sign_checks_passed": true
+    }
+  },
+  "runs": [
+    {
+      "variant": "signed",
+      "seed": 42,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "signed",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "signed_control",
+        "weights_nonneg": false,
+        "activations_nonneg": false,
+        "cp_factorized": false,
+        "stabilization": "none",
+        "optimizer": "AdamW(weight_decay=0.01)",
+        "mlp_form": "ReLU(u @ W_up^T + b) @ W_down^T",
+        "attn_form": "standard Q/K/V/O causal softmax"
+      },
+      "param_count": 436661,
+      "block_param_count": 37252,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 13.004856082843617,
+      "tokens_per_sec": 23110.213452995275,
+      "train_loss_first": 8.315606117248535,
+      "train_loss_last20_mean": 2.163484036922455,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.32010777935997,
+        "val_ppl": 4105.602483636886,
+        "val_qa_loss": 8.322386096214228,
+        "val_qa_ppl": 4114.967010601317,
+        "val_lm_loss": 8.316688176898605,
+        "val_lm_ppl": 4091.5869327424007,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": -0.0921761691570282,
+          "frac_negative_effective_weights": 0.4997721314430237,
+          "weight_near_zero_frac": 0.000485502474475652,
+          "min_tau": null,
+          "min_residual_act": -0.1786177158355713,
+          "frac_negative_residual_acts": 0.508592220023168,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": -0.05866139382123947,
+          "frac_negative_attn_out": 0.49818042330928225
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.5018561013365748,
+            0.4951349171718431
+          ],
+          "mean_firing_rate": 0.49849550925420893,
+          "hoyer_sparsity_by_layer": [
+            0.47979589619227686,
+            0.4876177245625481
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.4977278809761986,
+            0.43239679738081194
+          ],
+          "mlp_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.13820665171367064,
+            0.1960065044131084
+          ],
+          "relative_block_update": [
+            0.5182493254909866,
+            0.4796371582545077
+          ],
+          "attn_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            0.9620786984663791,
+            0.9410710485559182
+          ],
+          "o_proj_fro_norm": [
+            0.9467503323503195,
+            0.9640490646475386
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.968994407461432,
+            2.968987056638405
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9999422803161703,
+            0.9999413747847498
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07695055961199025,
+            0.0764815137356483
+          ],
+          "final_token_cosine_sim": 0.15710360054814906
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.276656548299826,
+        "val_ppl": 71.99931091172903,
+        "val_qa_loss": 4.817059270861142,
+        "val_qa_ppl": 123.60107851822686,
+        "val_lm_loss": 3.465494399942937,
+        "val_lm_ppl": 31.992272841685697,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": -0.36799895763397217,
+          "frac_negative_effective_weights": 0.4792711138725281,
+          "weight_near_zero_frac": 1.6030742699513212e-05,
+          "min_tau": null,
+          "min_residual_act": -0.7298868894577026,
+          "frac_negative_residual_acts": 0.47550884513290426,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": -0.5937144160270691,
+          "frac_negative_attn_out": 0.5058025487384874
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.2614632195192902,
+            0.2181040819294883
+          ],
+          "mean_firing_rate": 0.23978365072438923,
+          "hoyer_sparsity_by_layer": [
+            0.6773955627197685,
+            0.7106181824768715
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.8648814993071776,
+            0.48480619461616514
+          ],
+          "mlp_scale_by_layer": [
+            0.6464621424674988,
+            0.6683802604675293
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.8109027783342986,
+            0.30518957498875876
+          ],
+          "relative_block_update": [
+            1.3538305171808256,
+            0.6149559564985874
+          ],
+          "attn_scale_by_layer": [
+            0.6705046892166138,
+            0.6146644949913025
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            2.210650744150135,
+            1.5595398367274602
+          ],
+          "o_proj_fro_norm": [
+            2.2186536089082165,
+            1.6733482255797936
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.7083542653332313,
+            2.6585366489518267
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9085013868249371,
+            0.8905429262285527
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.06770492818581282,
+            0.08161136540132953
+          ],
+          "final_token_cosine_sim": 0.19714450885611892
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.32010777935997,
+          "val_ppl": 4105.602483636886,
+          "val_qa_loss": 8.322386096214228,
+          "val_lm_loss": 8.316688176898605,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.13820665171367064,
+            0.1960065044131084
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07695055961199025,
+            0.0764815137356483
+          ],
+          "final_token_cosine_sim": 0.15710360054814906
+        },
+        {
+          "step": 60,
+          "train_loss": 5.754919695854187,
+          "val_loss": 4.781355132007984,
+          "val_ppl": 119.26586157185322,
+          "val_qa_loss": 4.968974200234059,
+          "val_lm_loss": 4.499732708026806,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.6811232376007267,
+            0.21473930870101757
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07517826473990084,
+            0.13410655413273684
+          ],
+          "final_token_cosine_sim": 0.2471221158977369
+        },
+        {
+          "step": 120,
+          "train_loss": 2.8034847557544706,
+          "val_loss": 4.502427618196189,
+          "val_ppl": 90.23592399154323,
+          "val_qa_loss": 4.972373971118935,
+          "val_lm_loss": 3.7970227575564173,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.7563471352973582,
+            0.27559212480813505
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07210254835117352,
+            0.09485101735456956
+          ],
+          "final_token_cosine_sim": 0.23288236293779543
+        },
+        {
+          "step": 180,
+          "train_loss": 2.306492539246877,
+          "val_loss": 4.351170788391785,
+          "val_ppl": 77.56922693262237,
+          "val_qa_loss": 4.88464485821409,
+          "val_lm_loss": 3.5504086255776324,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.8034462096331553,
+            0.29665951050630834
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.06753198513924132,
+            0.08477963521990486
+          ],
+          "final_token_cosine_sim": 0.20519226068616656
+        },
+        {
+          "step": 240,
+          "train_loss": 2.163484036922455,
+          "val_loss": 4.276656548299826,
+          "val_ppl": 71.99931091172903,
+          "val_qa_loss": 4.817059270861142,
+          "val_lm_loss": 3.465494399942937,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.8109027783342986,
+            0.30518957498875876
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.06770492818581282,
+            0.08161136540132953
+          ],
+          "final_token_cosine_sim": 0.19714450885611892
+        }
+      ]
+    },
+    {
+      "variant": "A_raw",
+      "seed": 42,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "A_raw",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "A_nonneg_weights_thresholds",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": false,
+        "stabilization": "none (legacy PGD clamp >= 0, free tau >= 0, AdamW wd=0.01)",
+        "optimizer": "AdamW(weight_decay=0.01) + post-step PGD clamp",
+        "mlp_form": "ReLU(u @ W_up^T - tau) @ W_down^T with W_up, W_down, tau >= 0",
+        "attn_form": "nonnegative Q/K/V/O >= 0 causal softmax"
+      },
+      "param_count": 436661,
+      "block_param_count": 37252,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 12.88784091710113,
+      "tokens_per_sec": 23320.042661389536,
+      "train_loss_first": 8.385247230529785,
+      "train_loss_last20_mean": 3.807960867881775,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.37728731409564,
+        "val_ppl": 4347.2003278812945,
+        "val_qa_loss": 8.365357429494885,
+        "val_qa_ppl": 4295.646854559028,
+        "val_lm_loss": 8.395194374837093,
+        "val_lm_ppl": 4425.747080031432,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.3351043462753296,
+          "min_tau": 0.45229291915893555,
+          "min_residual_act": 0.6300352811813354,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.5729318857192993,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            1,
+            1
+          ],
+          "never_fired_total": 2,
+          "never_fired_frac": 0.010416666666666666,
+          "rarely_fired_lt_1pct": [
+            2,
+            4
+          ],
+          "always_fired_gt_95pct": [
+            68,
+            82
+          ],
+          "firing_rate_by_layer": [
+            0.8643750616860686,
+            0.9216161620096932
+          ],
+          "mean_firing_rate": 0.8929956118478809,
+          "hoyer_sparsity_by_layer": [
+            0.23726216930448502,
+            0.153619684700788
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.13015230281297363,
+            0.11026596920841733
+          ],
+          "mlp_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.4411622886704494,
+            0.3700198907259556
+          ],
+          "relative_block_update": [
+            0.6148434761868133,
+            0.5148493630014184
+          ],
+          "attn_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.6001910134636779,
+            1.6793591588624666
+          ],
+          "o_proj_fro_norm": [
+            1.6837803970774037,
+            1.6471595839337856
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.9587878460450936,
+            2.9657871781692955
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9961723924130245,
+            0.9988052696023727
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07580746153228575,
+            0.07501603034808631
+          ],
+          "final_token_cosine_sim": 0.9062959075221211
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.967331949647853,
+        "val_ppl": 143.64312855492176,
+        "val_qa_loss": 5.1076313362707975,
+        "val_qa_ppl": 165.27840189879035,
+        "val_lm_loss": 4.756737751233521,
+        "val_lm_ppl": 116.36569219191774,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.33363181352615356,
+          "min_tau": 0.5110988616943359,
+          "min_residual_act": 0.0,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.0,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            35,
+            59
+          ],
+          "unreachable_total": 94,
+          "unreachable_frac": 0.4895833333333333,
+          "smallest_positive_gap": 0.0020951401700951555,
+          "never_fired_on_val": [
+            50,
+            89
+          ],
+          "never_fired_total": 139,
+          "never_fired_frac": 0.7239583333333334,
+          "rarely_fired_lt_1pct": [
+            51,
+            89
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.09349384048372267,
+            0.011648277724965846
+          ],
+          "mean_firing_rate": 0.05257105910434426,
+          "hoyer_sparsity_by_layer": [
+            0.8146343375085376,
+            0.9733032921809298
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.20834047593074534,
+            0.45434711465037636
+          ],
+          "relative_mlp_update": [
+            0.14961706391071897,
+            0.014547188786247688
+          ],
+          "mlp_scale_by_layer": [
+            0.9264567494392395,
+            0.6713669896125793
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.004381313550812405,
+            5.7645603567952005e-09
+          ],
+          "relative_block_update": [
+            0.1499303574757086,
+            0.014547188855309019
+          ],
+          "attn_scale_by_layer": [
+            0.5212689638137817,
+            0.5649300217628479
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            0.1588643068837226,
+            0.033870203426054055
+          ],
+          "o_proj_fro_norm": [
+            1.6200673161906973,
+            1.4772884307784995
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            0.4188851610956078,
+            0.435361154038851
+          ],
+          "mean_attn_entropy_normalized": [
+            0.14257423748091935,
+            0.14118402233685345
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.009374571490412618,
+            0.42529316738616746
+          ],
+          "final_token_cosine_sim": 0.506895490078244
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.37728731409564,
+          "val_ppl": 4347.2003278812945,
+          "val_qa_loss": 8.365357429494885,
+          "val_lm_loss": 8.395194374837093,
+          "never_fired_total": 2,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.4411622886704494,
+            0.3700198907259556
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07580746153228575,
+            0.07501603034808631
+          ],
+          "final_token_cosine_sim": 0.9062959075221211
+        },
+        {
+          "step": 60,
+          "train_loss": 6.4948734203974405,
+          "val_loss": 6.16836710452818,
+          "val_ppl": 477.40591532028225,
+          "val_qa_loss": 6.203174185346755,
+          "val_lm_loss": 6.116120330374021,
+          "never_fired_total": 11,
+          "unreachable_total": 1,
+          "relative_attn_update": [
+            2.8256173374305087,
+            0.560662256544548
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0016780413671754174,
+            0.052449929002965065
+          ],
+          "final_token_cosine_sim": 0.9969235837418372
+        },
+        {
+          "step": 120,
+          "train_loss": 5.135055549939474,
+          "val_loss": 5.333553117853344,
+          "val_ppl": 207.17277725584475,
+          "val_qa_loss": 5.351128779856258,
+          "val_lm_loss": 5.307171298052798,
+          "never_fired_total": 138,
+          "unreachable_total": 89,
+          "relative_attn_update": [
+            0.004960262166283919,
+            6.094716279554698e-08
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.008186624801791758,
+            0.4376768793404689
+          ],
+          "final_token_cosine_sim": 0.5501139132665122
+        },
+        {
+          "step": 180,
+          "train_loss": 4.103045539061228,
+          "val_loss": 5.048701114348683,
+          "val_ppl": 155.81994070208245,
+          "val_qa_loss": 5.172825523664905,
+          "val_lm_loss": 4.862386169207599,
+          "never_fired_total": 139,
+          "unreachable_total": 93,
+          "relative_attn_update": [
+            0.0031469742996457287,
+            2.610781799081006e-08
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.009146300308184734,
+            0.4311735341883692
+          ],
+          "final_token_cosine_sim": 0.5154142432486344
+        },
+        {
+          "step": 240,
+          "train_loss": 3.807960867881775,
+          "val_loss": 4.967331949647853,
+          "val_ppl": 143.64312855492176,
+          "val_qa_loss": 5.1076313362707975,
+          "val_lm_loss": 4.756737751233521,
+          "never_fired_total": 139,
+          "unreachable_total": 94,
+          "relative_attn_update": [
+            0.004381313550812405,
+            5.7645603567952005e-09
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.009374571490412618,
+            0.42529316738616746
+          ],
+          "final_token_cosine_sim": 0.506895490078244
+        }
+      ]
+    },
+    {
+      "variant": "A_stab",
+      "seed": 42,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "A_stab",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "A_nonneg_weights_thresholds",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": false,
+        "stabilization": "ONS-Convex: Jacobian-matched softplus positive reparam (wd=0), unit-RMS positive RMSNorm & embeddings, Positive Convex-RMS Residual (1-g)*rms_unit(x) + g*rms_unit(sublayer), row-L2-normalized Q/K/V/O + positive attn temp kappa_h, scale-coupled cosine threshold tau_j = rho_j * sqrt(d) * ||w_j * gamma||_2 (rho in [0.1, 0.88]), homeostatic anti-silence margin (coef=0.5)",
+        "optimizer": "Adam(weight_decay=0.0) on unconstrained smooth logits",
+        "mlp_form": "ReLU(u @ W_up^T - tau) @ W_down^T with W_up, W_down, tau > 0",
+        "attn_form": "row-L2-normalized nonnegative Q/K/V/O > 0 + positive kappa_h"
+      },
+      "param_count": 436669,
+      "block_param_count": 37260,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 16.11303437501192,
+      "tokens_per_sec": 18652.29062417225,
+      "train_loss_first": 8.312826156616211,
+      "train_loss_last20_mean": 2.7333279252052307,
+      "homeo_loss_last20_mean": 0.03373746983706951,
+      "init_eval": {
+        "val_loss": 8.318212591579462,
+        "val_ppl": 4097.828964444267,
+        "val_qa_loss": 8.318474603580844,
+        "val_qa_ppl": 4098.902785483419,
+        "val_lm_loss": 8.3178193862177,
+        "val_lm_ppl": 4096.21799286595,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0008430583984591067,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0,
+          "min_tau": 0.42038774490356445,
+          "min_residual_act": 0.3285268545150757,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.24758663773536682,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            9,
+            64
+          ],
+          "firing_rate_by_layer": [
+            0.551198949908315,
+            0.8940770660287678
+          ],
+          "mean_firing_rate": 0.7226380079685414,
+          "hoyer_sparsity_by_layer": [
+            0.4416035328954832,
+            0.20041093548664057
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.19339385419507205,
+            0.10075609726318786
+          ],
+          "mlp_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.4210040867328644,
+              "mean": 0.47939184308052063,
+              "max": 0.548491358757019
+            },
+            {
+              "min": 0.42038798332214355,
+              "mean": 0.4886571168899536,
+              "max": 0.5479789972305298
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.24686554767476704,
+            0.13025638243845317
+          ],
+          "relative_block_update": [
+            0.41650261175888403,
+            0.21993936274477147
+          ],
+          "attn_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.4999999645579465,
+            1.4999999795760781
+          ],
+          "o_proj_fro_norm": [
+            1.49999996575501,
+            1.4999999728297984
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.8891772838389786,
+            2.9396008091456207
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9663399414437247,
+            0.9880649981267591
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.03315436874108233,
+            0.05259057557569279
+          ],
+          "final_token_cosine_sim": 0.95564712749816,
+          "kappa_by_layer": [
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.628375881704951,
+        "val_ppl": 102.34770427406686,
+        "val_qa_loss": 5.086559645902779,
+        "val_qa_ppl": 161.83214335123557,
+        "val_lm_loss": 3.940626902159681,
+        "val_lm_ppl": 51.45084583875931,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 2.79082641441164e-08,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0008748045074753463,
+          "min_tau": 0.20470260083675385,
+          "min_residual_act": 8.898406667867675e-05,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 2.96095349767711e-05,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            1,
+            0
+          ],
+          "never_fired_total": 1,
+          "never_fired_frac": 0.005208333333333333,
+          "rarely_fired_lt_1pct": [
+            16,
+            34
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.03347897738783525,
+            0.032549465733713576
+          ],
+          "mean_firing_rate": 0.03301422156077441,
+          "hoyer_sparsity_by_layer": [
+            0.9294196367289407,
+            0.9539420299020077
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.2746965045426919,
+            0.03082485312222416
+          ],
+          "relative_mlp_update": [
+            0.183719884368487,
+            0.2744800278201856
+          ],
+          "mlp_scale_by_layer": [
+            0.18139499425888062,
+            0.2613256871700287
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.21749991178512573,
+              "mean": 0.4198044538497925,
+              "max": 0.7640305757522583
+            },
+            {
+              "min": 0.16416937112808228,
+              "mean": 0.41772136092185974,
+              "max": 0.5673515200614929
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.2367577450300688,
+            0.19342263767387743
+          ],
+          "relative_block_update": [
+            0.286818817705821,
+            0.34918488635110495
+          ],
+          "attn_scale_by_layer": [
+            0.2046935111284256,
+            0.1877957284450531
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.4999999774428077,
+            1.4999999894053584
+          ],
+          "o_proj_fro_norm": [
+            1.5000000035817738,
+            1.4999999589467852
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            0.5705646720094885,
+            0.829508611847168
+          ],
+          "mean_attn_entropy_normalized": [
+            0.19663329153952522,
+            0.27777174499236185
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2574514289844247,
+            0.3079491466884483
+          ],
+          "final_token_cosine_sim": 0.5468887541322108,
+          "kappa_by_layer": [
+            [
+              5.257476806640625,
+              5.030045986175537,
+              5.233946800231934,
+              5.184741020202637
+            ],
+            [
+              5.108893394470215,
+              4.208186149597168,
+              5.104851722717285,
+              5.217084884643555
+            ]
+          ]
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.318212591579462,
+          "val_ppl": 4097.828964444267,
+          "val_qa_loss": 8.318474603580844,
+          "val_lm_loss": 8.3178193862177,
+          "never_fired_total": 0,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.24686554767476704,
+            0.13025638243845317
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.03315436874108233,
+            0.05259057557569279
+          ],
+          "final_token_cosine_sim": 0.95564712749816
+        },
+        {
+          "step": 60,
+          "train_loss": 5.846989703178406,
+          "val_loss": 5.15979087798796,
+          "val_ppl": 174.12803779174467,
+          "val_qa_loss": 5.3598768268326875,
+          "val_lm_loss": 4.859455080541951,
+          "never_fired_total": 27,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2300711559062949,
+            0.21087763109008964
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2172073430901795,
+            0.27873614020793386
+          ],
+          "final_token_cosine_sim": 0.5915033156573567
+        },
+        {
+          "step": 120,
+          "train_loss": 3.3351992925008136,
+          "val_loss": 4.789856062610305,
+          "val_ppl": 120.28405404437375,
+          "val_qa_loss": 5.122660007326247,
+          "val_lm_loss": 4.29030649006987,
+          "never_fired_total": 3,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.21320471845678152,
+            0.1975983883683665
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.25843201071796074,
+            0.3393640385849764
+          ],
+          "final_token_cosine_sim": 0.5253541659056605
+        },
+        {
+          "step": 180,
+          "train_loss": 2.9038028875986734,
+          "val_loss": 4.6921069182610085,
+          "val_ppl": 109.0827663348147,
+          "val_qa_loss": 5.132809336669821,
+          "val_lm_loss": 4.030597903692523,
+          "never_fired_total": 1,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2278503856878191,
+            0.1927199181353203
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2588917914891122,
+            0.33153384634711985
+          ],
+          "final_token_cosine_sim": 0.5380283730064661
+        },
+        {
+          "step": 240,
+          "train_loss": 2.7333279252052307,
+          "val_loss": 4.628375881704951,
+          "val_ppl": 102.34770427406686,
+          "val_qa_loss": 5.086559645902779,
+          "val_lm_loss": 3.940626902159681,
+          "never_fired_total": 1,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2367577450300688,
+            0.19342263767387743
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2574514289844247,
+            0.3079491466884483
+          ],
+          "final_token_cosine_sim": 0.5468887541322108
+        }
+      ]
+    },
+    {
+      "variant": "B_div",
+      "seed": 42,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "B_div",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "B_nonneg_group_divisive_competition",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": false,
+        "div_group_size": 4,
+        "stabilization": "ONS-Convex backbone (softplus positive reparam wd=0, unit-RMS positive RMSNorm & embeddings, Positive Convex-RMS Residual, row-L2-normalized Q/K/V/O + positive attn temp kappa_h) + nonnegative group divisive competition (g=4, p=3, zero subtractions/thresholds)",
+        "optimizer": "Adam(weight_decay=0.0) on unconstrained smooth logits",
+        "mlp_form": "h_{k,m} = z_{k,m} * z_{k,m}^3 / (sigma_k + sum_j z_{k,j}^3), out = h @ W_down^T (W_up, W_down, sigma > 0)",
+        "attn_form": "row-L2-normalized nonnegative Q/K/V/O > 0 + positive kappa_h"
+      },
+      "param_count": 436525,
+      "block_param_count": 37116,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 15.47305279201828,
+      "tokens_per_sec": 19423.768795969925,
+      "train_loss_first": 8.312948226928711,
+      "train_loss_last20_mean": 2.727990460395813,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.318242397212341,
+        "val_ppl": 4097.951104650207,
+        "val_qa_loss": 8.31832197923902,
+        "val_qa_ppl": 4098.2772408814635,
+        "val_lm_loss": 8.318122941975508,
+        "val_lm_ppl": 4097.461612167273,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0008430583984591067,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0,
+          "min_tau": null,
+          "min_residual_act": 0.40486541390419006,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0021580252796411514,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.24758663773536682,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            96,
+            96
+          ],
+          "firing_rate_by_layer": [
+            1.0,
+            1.0
+          ],
+          "mean_firing_rate": 1.0,
+          "hoyer_sparsity_by_layer": [
+            0.12857593270157303,
+            0.05448547074848374
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.18615741927107946,
+            0.09833489166021585
+          ],
+          "mlp_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "div_group_winner_share_by_layer": [
+            0.41938579856541364,
+            0.3470671684713058
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.24686554767476704,
+            0.12994448678916193
+          ],
+          "relative_block_update": [
+            0.4149062619304746,
+            0.21986681915885176
+          ],
+          "attn_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.4999999645579465,
+            1.4999999766677934
+          ],
+          "o_proj_fro_norm": [
+            1.49999996575501,
+            1.499999972805637
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.8891772838389786,
+            2.938558980818464
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9663399414437247,
+            0.9875224217742881
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.03315436874108233,
+            0.053592491962275716
+          ],
+          "final_token_cosine_sim": 0.9568047935417296,
+          "kappa_by_layer": [
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.59212298492007,
+        "val_ppl": 98.70375446944527,
+        "val_qa_loss": 5.032567238579858,
+        "val_qa_ppl": 153.3261326263555,
+        "val_lm_loss": 3.9310017362845056,
+        "val_lm_ppl": 50.95799858635265,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 9.957031643637038e-09,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0027993815019726753,
+          "min_tau": null,
+          "min_residual_act": 5.4590720537817106e-05,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 1.7300365250422938e-15,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 1.9104401872027665e-05,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            41,
+            40
+          ],
+          "firing_rate_by_layer": [
+            0.8608479172185947,
+            0.8631809492641827
+          ],
+          "mean_firing_rate": 0.8620144332413886,
+          "hoyer_sparsity_by_layer": [
+            0.6592012555668989,
+            0.6859772587043952
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.1982274134703162,
+            0.1862882276346125
+          ],
+          "mlp_scale_by_layer": [
+            0.2039692997932434,
+            0.20532043278217316
+          ],
+          "div_group_winner_share_by_layer": [
+            0.8260133751732347,
+            0.8437030741460321
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.24027515630941362,
+            0.2078087868274543
+          ],
+          "relative_block_update": [
+            0.30767448932357366,
+            0.2962767311108714
+          ],
+          "attn_scale_by_layer": [
+            0.21319176256656647,
+            0.19232863187789917
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.499999982258679,
+            1.4999999944616664
+          ],
+          "o_proj_fro_norm": [
+            1.49999997172966,
+            1.4999999588408166
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            0.9333407299502671,
+            0.3755029431323464
+          ],
+          "mean_attn_entropy_normalized": [
+            0.31113420943422565,
+            0.1286558055592745
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.12917184409088142,
+            0.5050098572162777
+          ],
+          "final_token_cosine_sim": 0.5265619833879662,
+          "kappa_by_layer": [
+            [
+              5.235935211181641,
+              5.121320724487305,
+              5.354389667510986,
+              5.122344017028809
+            ],
+            [
+              5.098946571350098,
+              4.814213752746582,
+              5.0362067222595215,
+              4.808958530426025
+            ]
+          ]
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.318242397212341,
+          "val_ppl": 4097.951104650207,
+          "val_qa_loss": 8.31832197923902,
+          "val_lm_loss": 8.318122941975508,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.24686554767476704,
+            0.12994448678916193
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.03315436874108233,
+            0.053592491962275716
+          ],
+          "final_token_cosine_sim": 0.9568047935417296
+        },
+        {
+          "step": 60,
+          "train_loss": 5.966420988241832,
+          "val_loss": 5.122870970783692,
+          "val_ppl": 167.81647486745968,
+          "val_qa_loss": 5.321796691412741,
+          "val_lm_loss": 4.82427686863828,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.24735664192266216,
+            0.21642200775271148
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.12499240082560603,
+            0.5677222316608407
+          ],
+          "final_token_cosine_sim": 0.6236878670571834
+        },
+        {
+          "step": 120,
+          "train_loss": 3.2705530722935996,
+          "val_loss": 4.739800081742158,
+          "val_ppl": 114.41132648058242,
+          "val_qa_loss": 5.073314994808842,
+          "val_lm_loss": 4.2391832628750805,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.22286083628626147,
+            0.20212033230453905
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.14198705197014364,
+            0.5203908741289004
+          ],
+          "final_token_cosine_sim": 0.5120278314301782
+        },
+        {
+          "step": 180,
+          "train_loss": 2.8729304591814677,
+          "val_loss": 4.6411205215001115,
+          "val_ppl": 103.66043627875628,
+          "val_qa_loss": 5.0556753053177825,
+          "val_lm_loss": 4.0188602962390565,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.2316743507637719,
+            0.20654585378065057
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.13775978358122812,
+            0.5033726696293248
+          ],
+          "final_token_cosine_sim": 0.5200103378823154
+        },
+        {
+          "step": 240,
+          "train_loss": 2.727990460395813,
+          "val_loss": 4.59212298492007,
+          "val_ppl": 98.70375446944527,
+          "val_qa_loss": 5.032567238579858,
+          "val_lm_loss": 3.9310017362845056,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.24027515630941362,
+            0.2078087868274543
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.12917184409088142,
+            0.5050098572162777
+          ],
+          "final_token_cosine_sim": 0.5265619833879662
+        }
+      ]
+    },
+    {
+      "variant": "C_raw",
+      "seed": 42,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 240,
+        "cp_rank": 96,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "C_raw",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "C_nonneg_cp_factors",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": true,
+        "stabilization": "none (legacy PGD clamp >= 0, free tau >= 0, AdamW wd=0.01)",
+        "optimizer": "AdamW(weight_decay=0.01) + post-step PGD clamp",
+        "mlp_form": "ReLU(u @ B - tau) @ B^T with B, tau >= 0 (active Jacobian B_S B_S^T in CP_d)",
+        "attn_form": "CP QK kernel B_qk B_qk^T and CP VO operator B_vo B_vo^T (B_qk, B_vo >= 0)"
+      },
+      "param_count": 436949,
+      "block_param_count": 37540,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 12.86067658290267,
+      "tokens_per_sec": 23369.299279289287,
+      "train_loss_first": 8.383109092712402,
+      "train_loss_last20_mean": 4.457852101325988,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.375060703200484,
+        "val_ppl": 4337.531572540447,
+        "val_qa_loss": 8.363534772846775,
+        "val_qa_ppl": 4287.824496163937,
+        "val_lm_loss": 8.392361550941263,
+        "val_lm_ppl": 4413.227459259048,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.33570507168769836,
+          "min_tau": 0.3006337285041809,
+          "min_residual_act": 0.533002495765686,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.4423069953918457,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 0.0,
+            "cp_min_vo_factor": 0.0,
+            "cp_min_mlp_factor": 0.0,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -6.255372304185726e-17,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": 0.0024028763162783546,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 0.020439415870945207
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            2,
+            2
+          ],
+          "never_fired_total": 4,
+          "never_fired_frac": 0.008333333333333333,
+          "rarely_fired_lt_1pct": [
+            8,
+            12
+          ],
+          "always_fired_gt_95pct": [
+            110,
+            165
+          ],
+          "firing_rate_by_layer": [
+            0.7215644755775115,
+            0.829079721776351
+          ],
+          "mean_firing_rate": 0.7753220986769312,
+          "hoyer_sparsity_by_layer": [
+            0.3150354657463763,
+            0.24624282027888922
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.1760974123996542,
+            0.171128753036902
+          ],
+          "mlp_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.31516824774092517,
+            0.25490937689938337
+          ],
+          "relative_block_update": [
+            0.532502913000675,
+            0.4634444481291219
+          ],
+          "attn_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.3795975513430234,
+            1.3584717393049874
+          ],
+          "mean_attn_entropy_nats": [
+            2.957246561239657,
+            2.9619401549140614
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9955894309041423,
+            0.9973638280203226
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0700307450494512,
+            0.07187337124108788
+          ],
+          "final_token_cosine_sim": 0.8819663051744947
+        }
+      },
+      "final_eval": {
+        "val_loss": 5.3028993066039485,
+        "val_ppl": 200.91849063879462,
+        "val_qa_loss": 5.340058642499518,
+        "val_qa_ppl": 208.52493835414748,
+        "val_lm_loss": 5.247121836857844,
+        "val_lm_ppl": 190.01857620053156,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.3357073664665222,
+          "min_tau": 0.3645498752593994,
+          "min_residual_act": 0.0,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.0,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 0.0,
+            "cp_min_vo_factor": 0.0,
+            "cp_min_mlp_factor": 0.0,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -1.780408820723066e-15,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": -3.229947168893788e-16,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 2.2118010010073334e-10
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            16,
+            25
+          ],
+          "unreachable_total": 41,
+          "unreachable_frac": 0.08541666666666667,
+          "smallest_positive_gap": 0.00974861770541069,
+          "never_fired_on_val": [
+            26,
+            89
+          ],
+          "never_fired_total": 115,
+          "never_fired_frac": 0.23958333333333334,
+          "rarely_fired_lt_1pct": [
+            30,
+            134
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.387796352859896,
+            0.13544871095596525
+          ],
+          "mean_firing_rate": 0.2616225319079306,
+          "hoyer_sparsity_by_layer": [
+            0.5604406909293085,
+            0.7648042890225416
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            3.116769779798467e-05,
+            0.06398728357929839
+          ],
+          "relative_mlp_update": [
+            0.4079564526408603,
+            0.07155425744664654
+          ],
+          "mlp_scale_by_layer": [
+            0.6208801865577698,
+            0.4798751175403595
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.20392534877498142,
+            0.0008709715248977128
+          ],
+          "relative_block_update": [
+            0.47918267288158806,
+            0.07162843998459897
+          ],
+          "attn_scale_by_layer": [
+            0.6675170660018921,
+            0.538048505783081
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.268562644256097,
+            0.21773625704979674
+          ],
+          "mean_attn_entropy_nats": [
+            0.19778683655422638,
+            1.6021395664477032
+          ],
+          "mean_attn_entropy_normalized": [
+            0.07062195538715141,
+            0.5334343338322354
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.25208242172110035,
+            0.005817215658048986
+          ],
+          "final_token_cosine_sim": 0.5998786261926953
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.375060703200484,
+          "val_ppl": 4337.531572540447,
+          "val_qa_loss": 8.363534772846775,
+          "val_lm_loss": 8.392361550941263,
+          "never_fired_total": 4,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.31516824774092517,
+            0.25490937689938337
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0700307450494512,
+            0.07187337124108788
+          ],
+          "final_token_cosine_sim": 0.8819663051744947
+        },
+        {
+          "step": 60,
+          "train_loss": 6.493424963951111,
+          "val_loss": 6.173109871643872,
+          "val_ppl": 479.6755182410104,
+          "val_qa_loss": 6.207820542085503,
+          "val_lm_loss": 6.121007810254329,
+          "never_fired_total": 59,
+          "unreachable_total": 30,
+          "relative_attn_update": [
+            3.284310897054301,
+            0.20589154512460728
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.022655257846634854,
+            0.07729071511358841
+          ],
+          "final_token_cosine_sim": 0.9995446597285821
+        },
+        {
+          "step": 120,
+          "train_loss": 5.565066520373026,
+          "val_loss": 6.012506993708752,
+          "val_ppl": 408.506159984896,
+          "val_qa_loss": 6.0161989621715914,
+          "val_lm_loss": 6.006965477524104,
+          "never_fired_total": 58,
+          "unreachable_total": 35,
+          "relative_attn_update": [
+            1.9275462716306946,
+            0.1187733088979405
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.25068786169975943,
+            0.055471449289643045
+          ],
+          "final_token_cosine_sim": 0.9146101983893552
+        },
+        {
+          "step": 180,
+          "train_loss": 5.046694707870484,
+          "val_loss": 5.508512669851778,
+          "val_ppl": 246.78380497749274,
+          "val_qa_loss": 5.506625528498017,
+          "val_lm_loss": 5.511345235873129,
+          "never_fired_total": 111,
+          "unreachable_total": 41,
+          "relative_attn_update": [
+            0.255625486502349,
+            0.001966298464784492
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2522650322018015,
+            0.0076693643933490145
+          ],
+          "final_token_cosine_sim": 0.657455136879774
+        },
+        {
+          "step": 240,
+          "train_loss": 4.457852101325988,
+          "val_loss": 5.3028993066039485,
+          "val_ppl": 200.91849063879462,
+          "val_qa_loss": 5.340058642499518,
+          "val_lm_loss": 5.247121836857844,
+          "never_fired_total": 115,
+          "unreachable_total": 41,
+          "relative_attn_update": [
+            0.20392534877498142,
+            0.0008709715248977128
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.25208242172110035,
+            0.005817215658048986
+          ],
+          "final_token_cosine_sim": 0.5998786261926953
+        }
+      ]
+    },
+    {
+      "variant": "C_stab",
+      "seed": 42,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 240,
+        "cp_rank": 96,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "C_stab",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "C_nonneg_cp_factors",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": true,
+        "stabilization": "ONS-Convex-CP: Jacobian-matched softplus positive reparam (wd=0), unit-RMS positive RMSNorm & embeddings, Positive Convex-RMS Residual, col-L2-normalized B_qk + positive attn temp kappa_h, Frobenius-preserved B_vo, col-norm-stabilized B_mlp + scale-coupled cosine threshold tau_j = rho_j * sqrt(d) * ||B_:,j * gamma||_2 (rho in [0.1, 0.88]), homeostatic anti-silence margin (coef=0.5)",
+        "optimizer": "Adam(weight_decay=0.0) on unconstrained smooth logits",
+        "mlp_form": "ReLU(u @ B - tau) @ B^T with B, tau > 0 (active Jacobian B_S B_S^T in CP_d)",
+        "attn_form": "CP QK kernel kappa_h * B_qk B_qk^T and CP VO operator B_vo B_vo^T (B_qk, B_vo, kappa > 0)"
+      },
+      "param_count": 437437,
+      "block_param_count": 38028,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 17.361353874905035,
+      "tokens_per_sec": 17311.149934822923,
+      "train_loss_first": 8.314045906066895,
+      "train_loss_last20_mean": 2.712294268608093,
+      "homeo_loss_last20_mean": 0.02404464324936271,
+      "init_eval": {
+        "val_loss": 8.318994378796129,
+        "val_ppl": 4101.033847349767,
+        "val_qa_loss": 8.319515928768448,
+        "val_qa_ppl": 4103.17329930639,
+        "val_lm_loss": 8.318211484225795,
+        "val_lm_ppl": 4097.82442670085,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0010228455066680908,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0,
+          "min_tau": 0.5681130290031433,
+          "min_residual_act": 0.30101892352104187,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.42866840958595276,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 0.001321893883869052,
+            "cp_min_vo_factor": 0.0013946957187727094,
+            "cp_min_mlp_factor": 0.0010228455066680908,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -3.629799552867352e-17,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": 0.004689398332561838,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 0.04316819160503375
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            7,
+            131
+          ],
+          "firing_rate_by_layer": [
+            0.5280785893499977,
+            0.8314271039494667
+          ],
+          "mean_firing_rate": 0.6797528466497322,
+          "hoyer_sparsity_by_layer": [
+            0.4444043287930834,
+            0.23805774349631217
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.13145936089658924,
+            0.08761167327678097
+          ],
+          "mlp_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.42045092582702637,
+              "mean": 0.4831053912639618,
+              "max": 0.549557089805603
+            },
+            {
+              "min": 0.42083215713500977,
+              "mean": 0.48647478222846985,
+              "max": 0.5499971508979797
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.2461664975200039,
+            0.14618787541745842
+          ],
+          "relative_block_update": [
+            0.36411150949282534,
+            0.2236033345721827
+          ],
+          "attn_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.9398968199408744,
+            1.939897005702422
+          ],
+          "mean_attn_entropy_nats": [
+            2.8919279584824378,
+            2.9286022069061994
+          ],
+          "mean_attn_entropy_normalized": [
+            0.965806354276203,
+            0.983109238483858
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.03231531254658729,
+            0.049737769673721254
+          ],
+          "final_token_cosine_sim": 0.9346561642787171,
+          "kappa_by_layer": [
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.5931473490503345,
+        "val_ppl": 98.8049148587375,
+        "val_qa_loss": 5.0427747020396545,
+        "val_qa_ppl": 154.89921847211878,
+        "val_lm_loss": 3.9182418940402473,
+        "val_lm_ppl": 50.31191330238825,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 2.6495231963963306e-07,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.00017621871666051447,
+          "min_tau": 0.16793711483478546,
+          "min_residual_act": 0.00023238873109221458,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 7.288931556104217e-06,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 5.201638373364403e-07,
+            "cp_min_vo_factor": 6.94377831678139e-07,
+            "cp_min_mlp_factor": 2.6495231963963306e-07,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -5.656665752300923e-17,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": 6.670904295043801e-08,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 0.014605667474025686
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            18,
+            38
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.07309169276961358,
+            0.046045858072693464
+          ],
+          "mean_firing_rate": 0.05956877542115352,
+          "hoyer_sparsity_by_layer": [
+            0.8614727576530112,
+            0.9034923142101954
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0052829247767614,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.19124387357346184,
+            0.19257037675438002
+          ],
+          "mlp_scale_by_layer": [
+            0.244266077876091,
+            0.27890607714653015
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.11854835599660873,
+              "mean": 0.3806230425834656,
+              "max": 0.7375187873840332
+            },
+            {
+              "min": 0.13099351525306702,
+              "mean": 0.40204674005508423,
+              "max": 0.6555503010749817
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.3142587735510926,
+            0.24991735387814193
+          ],
+          "relative_block_update": [
+            0.3305792065369511,
+            0.28902237564091116
+          ],
+          "attn_scale_by_layer": [
+            0.253036230802536,
+            0.21327723562717438
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.939896926508494,
+            1.9398969131589783
+          ],
+          "mean_attn_entropy_nats": [
+            1.368586770034066,
+            2.209833182892657
+          ],
+          "mean_attn_entropy_normalized": [
+            0.4558032642503845,
+            0.7342118276396269
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.004836913520206494,
+            0.01381687704078306
+          ],
+          "final_token_cosine_sim": 0.479744292162333,
+          "kappa_by_layer": [
+            [
+              5.223939418792725,
+              4.968493461608887,
+              4.863028049468994,
+              5.038323879241943
+            ],
+            [
+              4.423341751098633,
+              4.467558860778809,
+              4.289437770843506,
+              4.2181854248046875
+            ]
+          ]
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.318994378796129,
+          "val_ppl": 4101.033847349767,
+          "val_qa_loss": 8.319515928768448,
+          "val_lm_loss": 8.318211484225795,
+          "never_fired_total": 0,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2461664975200039,
+            0.14618787541745842
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.03231531254658729,
+            0.049737769673721254
+          ],
+          "final_token_cosine_sim": 0.9346561642787171
+        },
+        {
+          "step": 60,
+          "train_loss": 5.807881697018941,
+          "val_loss": 5.043306800816009,
+          "val_ppl": 154.9816620888547,
+          "val_qa_loss": 5.2580051826252,
+          "val_lm_loss": 4.721037249482049,
+          "never_fired_total": 57,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.3018565605593681,
+            0.2843388210472663
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.01327196397844613,
+            0.014879337085276561
+          ],
+          "final_token_cosine_sim": 0.5162597098017695
+        },
+        {
+          "step": 120,
+          "train_loss": 3.2333109100659687,
+          "val_loss": 4.749798184210712,
+          "val_ppl": 115.56096014726972,
+          "val_qa_loss": 5.090391449082378,
+          "val_lm_loss": 4.238556544555944,
+          "never_fired_total": 6,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2820161863492152,
+            0.25971122434647526
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.009104674123089955,
+            0.014350217406297413
+          ],
+          "final_token_cosine_sim": 0.47845599316858634
+        },
+        {
+          "step": 180,
+          "train_loss": 2.8641900499661763,
+          "val_loss": 4.6342756754107075,
+          "val_ppl": 102.95331936091581,
+          "val_qa_loss": 5.048778443599965,
+          "val_lm_loss": 4.01209346308695,
+          "never_fired_total": 1,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.3027833345809675,
+            0.2515965055330133
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.005711165311863529,
+            0.01393522757865188
+          ],
+          "final_token_cosine_sim": 0.47640303141838447
+        },
+        {
+          "step": 240,
+          "train_loss": 2.712294268608093,
+          "val_loss": 4.5931473490503345,
+          "val_ppl": 98.8049148587375,
+          "val_qa_loss": 5.0427747020396545,
+          "val_lm_loss": 3.9182418940402473,
+          "never_fired_total": 0,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.3142587735510926,
+            0.24991735387814193
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.004836913520206494,
+            0.01381687704078306
+          ],
+          "final_token_cosine_sim": 0.479744292162333
+        }
+      ]
+    },
+    {
+      "variant": "signed",
+      "seed": 137,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "signed",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "signed_control",
+        "weights_nonneg": false,
+        "activations_nonneg": false,
+        "cp_factorized": false,
+        "stabilization": "none",
+        "optimizer": "AdamW(weight_decay=0.01)",
+        "mlp_form": "ReLU(u @ W_up^T + b) @ W_down^T",
+        "attn_form": "standard Q/K/V/O causal softmax"
+      },
+      "param_count": 436661,
+      "block_param_count": 37252,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 11.929420917062089,
+      "tokens_per_sec": 25193.595069660478,
+      "train_loss_first": 8.329964637756348,
+      "train_loss_last20_mean": 2.1642484962940216,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.336342040890072,
+        "val_ppl": 4172.797866021416,
+        "val_qa_loss": 8.341606915120916,
+        "val_qa_ppl": 4194.825056289196,
+        "val_lm_loss": 8.328439441554083,
+        "val_lm_ppl": 4139.951871681507,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": -0.09181851148605347,
+          "frac_negative_effective_weights": 0.499229371547699,
+          "weight_near_zero_frac": 0.0004900827188976109,
+          "min_tau": null,
+          "min_residual_act": -0.16792039573192596,
+          "frac_negative_residual_acts": 0.524782053379877,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": -0.050920270383358,
+          "frac_negative_attn_out": 0.5074662869402151
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.5003535585718961,
+            0.5105752647955659
+          ],
+          "mean_firing_rate": 0.505464411683731,
+          "hoyer_sparsity_by_layer": [
+            0.48378561250264596,
+            0.4743851314348924
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.4921740186146012,
+            0.4188516192777629
+          ],
+          "mlp_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.1538557918357357,
+            0.1698239401116646
+          ],
+          "relative_block_update": [
+            0.5235989434957544,
+            0.4461198632813952
+          ],
+          "attn_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            0.9540689892233999,
+            0.9820416969033202
+          ],
+          "o_proj_fro_norm": [
+            0.9566954201681704,
+            0.9465177182672685
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.968997113785942,
+            2.9689816735112946
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9999444111547978,
+            0.9999383809195019
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07691836989506808,
+            0.07665813314433148
+          ],
+          "final_token_cosine_sim": 0.09679178913132273
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.260370982958574,
+        "val_ppl": 70.83625762476844,
+        "val_qa_loss": 4.787673159362767,
+        "val_qa_ppl": 120.02177196452452,
+        "val_lm_loss": 3.4688731979059075,
+        "val_lm_ppl": 32.10055109014547,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": -0.42409002780914307,
+          "frac_negative_effective_weights": 0.5255151987075806,
+          "weight_near_zero_frac": 4.58021213489701e-06,
+          "min_tau": null,
+          "min_residual_act": -0.9408979415893555,
+          "frac_negative_residual_acts": 0.4669737658890326,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": -0.49102139472961426,
+          "frac_negative_attn_out": 0.4755745894954469
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.2683585856618201,
+            0.20080860695974692
+          ],
+          "mean_firing_rate": 0.23458359631078352,
+          "hoyer_sparsity_by_layer": [
+            0.6704358931713112,
+            0.7345035350039953
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            7.791924449496168e-05
+          ],
+          "relative_mlp_update": [
+            1.0241531481411152,
+            0.3163644151482637
+          ],
+          "mlp_scale_by_layer": [
+            0.6809966564178467,
+            0.6630297899246216
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.8064057644111022,
+            0.24839619813347744
+          ],
+          "relative_block_update": [
+            1.561633236518605,
+            0.3933784799735879
+          ],
+          "attn_scale_by_layer": [
+            0.6833186149597168,
+            0.6391561031341553
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            2.2728836664658334,
+            1.4893674405351192
+          ],
+          "o_proj_fro_norm": [
+            2.2611773759798117,
+            1.54764557648749
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.7298194145416645,
+            2.801916270747641
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9138605512965461,
+            0.9390941563324915
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07375276468811039,
+            0.08285020614313544
+          ],
+          "final_token_cosine_sim": 0.1881648642323144
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.336342040890072,
+          "val_ppl": 4172.797866021416,
+          "val_qa_loss": 8.341606915120916,
+          "val_lm_loss": 8.328439441554083,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.1538557918357357,
+            0.1698239401116646
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07691836989506808,
+            0.07665813314433148
+          ],
+          "final_token_cosine_sim": 0.09679178913132273
+        },
+        {
+          "step": 60,
+          "train_loss": 5.778397154808045,
+          "val_loss": 4.7746814000797695,
+          "val_ppl": 118.47256325804854,
+          "val_qa_loss": 4.946440184418472,
+          "val_lm_loss": 4.5168657976007704,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.6333888828365161,
+            0.3169313574663303
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07564463159258514,
+            0.10649213934804178
+          ],
+          "final_token_cosine_sim": 0.24365116500327236
+        },
+        {
+          "step": 120,
+          "train_loss": 2.793893345197042,
+          "val_loss": 4.427602323186624,
+          "val_ppl": 83.73041756006305,
+          "val_qa_loss": 4.84390988367744,
+          "val_lm_loss": 3.802710985762901,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.7539300428182438,
+            0.21120716744832982
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0748940339327758,
+            0.08710149191453419
+          ],
+          "final_token_cosine_sim": 0.18588687801822432
+        },
+        {
+          "step": 180,
+          "train_loss": 2.3048199395338695,
+          "val_loss": 4.339869739568318,
+          "val_ppl": 76.69754803185819,
+          "val_qa_loss": 4.858888822618143,
+          "val_lm_loss": 3.560805020144813,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.7918930460887246,
+            0.2400739705238985
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07547554479931345,
+            0.08576689380287941
+          ],
+          "final_token_cosine_sim": 0.19696648613534964
+        },
+        {
+          "step": 240,
+          "train_loss": 2.1642484962940216,
+          "val_loss": 4.260370982958574,
+          "val_ppl": 70.83625762476844,
+          "val_qa_loss": 4.787673159362767,
+          "val_lm_loss": 3.4688731979059075,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.8064057644111022,
+            0.24839619813347744
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.07375276468811039,
+            0.08285020614313544
+          ],
+          "final_token_cosine_sim": 0.1881648642323144
+        }
+      ]
+    },
+    {
+      "variant": "A_raw",
+      "seed": 137,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "A_raw",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "A_nonneg_weights_thresholds",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": false,
+        "stabilization": "none (legacy PGD clamp >= 0, free tau >= 0, AdamW wd=0.01)",
+        "optimizer": "AdamW(weight_decay=0.01) + post-step PGD clamp",
+        "mlp_form": "ReLU(u @ W_up^T - tau) @ W_down^T with W_up, W_down, tau >= 0",
+        "attn_form": "nonnegative Q/K/V/O >= 0 causal softmax"
+      },
+      "param_count": 436661,
+      "block_param_count": 37252,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 11.137885583098978,
+      "tokens_per_sec": 26984.02652439325,
+      "train_loss_first": 8.33411979675293,
+      "train_loss_last20_mean": 3.7753623485565186,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.34302045063621,
+        "val_ppl": 4200.758783265608,
+        "val_qa_loss": 8.321757461997944,
+        "val_qa_ppl": 4112.381014447568,
+        "val_lm_loss": 8.374936978471396,
+        "val_lm_ppl": 4336.994945819407,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.33447226881980896,
+          "min_tau": 0.45175355672836304,
+          "min_residual_act": 0.536310613155365,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.5624964237213135,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            2,
+            0
+          ],
+          "never_fired_total": 2,
+          "never_fired_frac": 0.010416666666666666,
+          "rarely_fired_lt_1pct": [
+            2,
+            2
+          ],
+          "always_fired_gt_95pct": [
+            64,
+            81
+          ],
+          "firing_rate_by_layer": [
+            0.8558097887349552,
+            0.921116991849647
+          ],
+          "mean_firing_rate": 0.8884633902923011,
+          "hoyer_sparsity_by_layer": [
+            0.24278950239281555,
+            0.18011119047939722
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.1148656325171299,
+            0.09584750421439528
+          ],
+          "mlp_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.43356853643706694,
+            0.3671665832011773
+          ],
+          "relative_block_update": [
+            0.5845106697572541,
+            0.4926569192264596
+          ],
+          "attn_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.6418925643972857,
+            1.664934953395564
+          ],
+          "o_proj_fro_norm": [
+            1.608400425193447,
+            1.6146010159706146
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.9581319200257465,
+            2.963946792003102
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9959281083222319,
+            0.9980450012909133
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.08519480648536273,
+            0.08086463126880311
+          ],
+          "final_token_cosine_sim": 0.9007155105996807
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.949133080682212,
+        "val_ppl": 141.05262965269736,
+        "val_qa_loss": 5.094840708638704,
+        "val_qa_ppl": 163.1778497322444,
+        "val_lm_loss": 4.7304212293124195,
+        "val_lm_ppl": 113.3432958131496,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.332548588514328,
+          "min_tau": 0.5223999619483948,
+          "min_residual_act": 0.0,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.0,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            34,
+            72
+          ],
+          "unreachable_total": 106,
+          "unreachable_frac": 0.5520833333333334,
+          "smallest_positive_gap": 0.003818883383113758,
+          "never_fired_on_val": [
+            50,
+            94
+          ],
+          "never_fired_total": 144,
+          "never_fired_frac": 0.75,
+          "rarely_fired_lt_1pct": [
+            50,
+            94
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.1185737726420338,
+            0.00651193852691071
+          ],
+          "mean_firing_rate": 0.06254285558447226,
+          "hoyer_sparsity_by_layer": [
+            0.8138588006077314,
+            0.9942444538042327
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.05223706150945162,
+            0.48233570727298225
+          ],
+          "relative_mlp_update": [
+            0.25647411238455087,
+            0.009735148801137903
+          ],
+          "mlp_scale_by_layer": [
+            0.96440190076828,
+            0.6027799248695374
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.1347013522615836,
+            8.585693008830661e-06
+          ],
+          "relative_block_update": [
+            0.3105514627832508,
+            0.00973596651069768
+          ],
+          "attn_scale_by_layer": [
+            0.5715458393096924,
+            0.5798721313476562
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.4901253858415122,
+            0.24938058661298143
+          ],
+          "o_proj_fro_norm": [
+            1.83286536733876,
+            1.3311702616048238
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            0.3021232947853376,
+            0.00012952326303319715
+          ],
+          "mean_attn_entropy_normalized": [
+            0.0970056309663901,
+            3.805527618782437e-05
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.5508453268474144,
+            0.9999878337366659
+          ],
+          "final_token_cosine_sim": 0.5116350177904615
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.34302045063621,
+          "val_ppl": 4200.758783265608,
+          "val_qa_loss": 8.321757461997944,
+          "val_lm_loss": 8.374936978471396,
+          "never_fired_total": 2,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.43356853643706694,
+            0.3671665832011773
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.08519480648536273,
+            0.08086463126880311
+          ],
+          "final_token_cosine_sim": 0.9007155105996807
+        },
+        {
+          "step": 60,
+          "train_loss": 6.4715563694636025,
+          "val_loss": 6.166137883642705,
+          "val_ppl": 476.34285741867154,
+          "val_qa_loss": 6.202385774429378,
+          "val_lm_loss": 6.111728744188659,
+          "never_fired_total": 7,
+          "unreachable_total": 1,
+          "relative_attn_update": [
+            2.4205904270013106,
+            0.5169367187600925
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2900516585613494,
+            0.08125068940649445
+          ],
+          "final_token_cosine_sim": 0.9968339986610018
+        },
+        {
+          "step": 120,
+          "train_loss": 5.110355989138285,
+          "val_loss": 5.312626264939798,
+          "val_ppl": 202.88235214165223,
+          "val_qa_loss": 5.3426196086837585,
+          "val_lm_loss": 5.267605260987346,
+          "never_fired_total": 144,
+          "unreachable_total": 105,
+          "relative_attn_update": [
+            0.023426211441363184,
+            2.1924650773068187e-06
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.518010384927163,
+            0.9999952386235679
+          ],
+          "final_token_cosine_sim": 0.5511643840431261
+        },
+        {
+          "step": 180,
+          "train_loss": 4.072328110535939,
+          "val_loss": 5.030680923189644,
+          "val_ppl": 153.03718379265416,
+          "val_qa_loss": 5.1597753492291165,
+          "val_lm_loss": 4.836905950488354,
+          "never_fired_total": 144,
+          "unreachable_total": 106,
+          "relative_attn_update": [
+            0.08716854944487266,
+            6.550630797955435e-07
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.5332687583035607,
+            0.9999898122215826
+          ],
+          "final_token_cosine_sim": 0.5187657009591378
+        },
+        {
+          "step": 240,
+          "train_loss": 3.7753623485565186,
+          "val_loss": 4.949133080682212,
+          "val_ppl": 141.05262965269736,
+          "val_qa_loss": 5.094840708638704,
+          "val_lm_loss": 4.7304212293124195,
+          "never_fired_total": 144,
+          "unreachable_total": 106,
+          "relative_attn_update": [
+            0.1347013522615836,
+            8.585693008830661e-06
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.5508453268474144,
+            0.9999878337366659
+          ],
+          "final_token_cosine_sim": 0.5116350177904615
+        }
+      ]
+    },
+    {
+      "variant": "A_stab",
+      "seed": 137,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "A_stab",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "A_nonneg_weights_thresholds",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": false,
+        "stabilization": "ONS-Convex: Jacobian-matched softplus positive reparam (wd=0), unit-RMS positive RMSNorm & embeddings, Positive Convex-RMS Residual (1-g)*rms_unit(x) + g*rms_unit(sublayer), row-L2-normalized Q/K/V/O + positive attn temp kappa_h, scale-coupled cosine threshold tau_j = rho_j * sqrt(d) * ||w_j * gamma||_2 (rho in [0.1, 0.88]), homeostatic anti-silence margin (coef=0.5)",
+        "optimizer": "Adam(weight_decay=0.0) on unconstrained smooth logits",
+        "mlp_form": "ReLU(u @ W_up^T - tau) @ W_down^T with W_up, W_down, tau > 0",
+        "attn_form": "row-L2-normalized nonnegative Q/K/V/O > 0 + positive kappa_h"
+      },
+      "param_count": 436669,
+      "block_param_count": 37260,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 14.468402749858797,
+      "tokens_per_sec": 20772.50717968389,
+      "train_loss_first": 8.350468635559082,
+      "train_loss_last20_mean": 2.687267506122589,
+      "homeo_loss_last20_mean": 0.029228219855576755,
+      "init_eval": {
+        "val_loss": 8.347192181546482,
+        "val_ppl": 4218.319823026161,
+        "val_qa_loss": 8.34816056502326,
+        "val_qa_ppl": 4222.406752780785,
+        "val_lm_loss": 8.345738713180126,
+        "val_lm_ppl": 4212.193082194807,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0008057539816945791,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0,
+          "min_tau": 0.42022716999053955,
+          "min_residual_act": 0.2737540900707245,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.39185255765914917,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            1
+          ],
+          "always_fired_gt_95pct": [
+            3,
+            65
+          ],
+          "firing_rate_by_layer": [
+            0.5779366139932575,
+            0.8763533598778226
+          ],
+          "mean_firing_rate": 0.72714498693554,
+          "hoyer_sparsity_by_layer": [
+            0.4286054244747421,
+            0.2151520448161252
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.1870313953715203,
+            0.10543768255227073
+          ],
+          "mlp_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.42022737860679626,
+              "mean": 0.48280349373817444,
+              "max": 0.5498570799827576
+            },
+            {
+              "min": 0.42169496417045593,
+              "mean": 0.4868638515472412,
+              "max": 0.5493712425231934
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.24403656223967915,
+            0.129716993050778
+          ],
+          "relative_block_update": [
+            0.4103863040369862,
+            0.22176266754973206
+          ],
+          "attn_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.499999971779103,
+            1.4999999556276644
+          ],
+          "o_proj_fro_norm": [
+            1.4999999759059397,
+            1.499999963438093
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.901529572611748,
+            2.9408178097770645
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9759050653159959,
+            0.9896439502285173
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0625130968387715,
+            0.06469589796234568
+          ],
+          "final_token_cosine_sim": 0.9573233000723016,
+          "kappa_by_layer": [
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.636614028894282,
+        "val_ppl": 103.19434230248247,
+        "val_qa_loss": 5.119890457869666,
+        "val_qa_ppl": 167.3170403521674,
+        "val_lm_loss": 3.9112002920666753,
+        "val_lm_ppl": 49.9588812487188,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 3.420277749910383e-08,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.001165642635896802,
+          "min_tau": 0.20276829600334167,
+          "min_residual_act": 0.00010286864562658593,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 4.2349907744210213e-05,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            2
+          ],
+          "never_fired_total": 2,
+          "never_fired_frac": 0.010416666666666666,
+          "rarely_fired_lt_1pct": [
+            4,
+            59
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.0782731277304202,
+            0.01781444960442997
+          ],
+          "mean_firing_rate": 0.048043788667425084,
+          "hoyer_sparsity_by_layer": [
+            0.8848989286715641,
+            0.9810595755539373
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.007043899702348533,
+            0.09167978307282332
+          ],
+          "relative_mlp_update": [
+            0.22502671996555995,
+            0.25736835958590226
+          ],
+          "mlp_scale_by_layer": [
+            0.21736277639865875,
+            0.26508376002311707
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.17860613763332367,
+              "mean": 0.34894677996635437,
+              "max": 0.5878655910491943
+            },
+            {
+              "min": 0.33341023325920105,
+              "mean": 0.45682278275489807,
+              "max": 0.6695229411125183
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.22878512904950993,
+            0.21047146593335153
+          ],
+          "relative_block_update": [
+            0.31208133516492054,
+            0.3455620091202174
+          ],
+          "attn_scale_by_layer": [
+            0.19913755357265472,
+            0.20390500128269196
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.4999999731729723,
+            1.4999999996811963
+          ],
+          "o_proj_fro_norm": [
+            1.4999999947836862,
+            1.4999999805014477
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            1.0324933038812463,
+            0.6051490644244927
+          ],
+          "mean_attn_entropy_normalized": [
+            0.3430497467799264,
+            0.2051803510338335
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.3268696601525978,
+            0.32125474202374926
+          ],
+          "final_token_cosine_sim": 0.5442367736932403,
+          "kappa_by_layer": [
+            [
+              4.945460796356201,
+              5.144704818725586,
+              4.628936290740967,
+              5.127474308013916
+            ],
+            [
+              4.855401992797852,
+              5.155717849731445,
+              5.141690254211426,
+              5.235912322998047
+            ]
+          ]
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.347192181546482,
+          "val_ppl": 4218.319823026161,
+          "val_qa_loss": 8.34816056502326,
+          "val_lm_loss": 8.345738713180126,
+          "never_fired_total": 0,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.24403656223967915,
+            0.129716993050778
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0625130968387715,
+            0.06469589796234568
+          ],
+          "final_token_cosine_sim": 0.9573233000723016
+        },
+        {
+          "step": 60,
+          "train_loss": 5.937977500756582,
+          "val_loss": 5.10821721818679,
+          "val_ppl": 165.37526389764307,
+          "val_qa_loss": 5.297129453144779,
+          "val_lm_loss": 4.824653615675364,
+          "never_fired_total": 38,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.23117051627939372,
+            0.20022952938928174
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.24473268346824795,
+            0.2161590442121234
+          ],
+          "final_token_cosine_sim": 0.6163589623193536
+        },
+        {
+          "step": 120,
+          "train_loss": 3.3000139633814496,
+          "val_loss": 4.7547376802978265,
+          "val_ppl": 116.13318514585315,
+          "val_qa_loss": 5.111977579190516,
+          "val_lm_loss": 4.218508752104079,
+          "never_fired_total": 14,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.21444470171821772,
+            0.20094698902874797
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.37539366580842237,
+            0.29377285279858706
+          ],
+          "final_token_cosine_sim": 0.5235304835753846
+        },
+        {
+          "step": 180,
+          "train_loss": 2.8489948312441506,
+          "val_loss": 4.674427349861791,
+          "val_ppl": 107.17117792661334,
+          "val_qa_loss": 5.127145554051639,
+          "val_lm_loss": 3.994882426834508,
+          "never_fired_total": 6,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.22118514634876663,
+            0.2056372522835144
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.3345938752123921,
+            0.31971697687464756
+          ],
+          "final_token_cosine_sim": 0.5414014307482126
+        },
+        {
+          "step": 240,
+          "train_loss": 2.687267506122589,
+          "val_loss": 4.636614028894282,
+          "val_ppl": 103.19434230248247,
+          "val_qa_loss": 5.119890457869666,
+          "val_lm_loss": 3.9112002920666753,
+          "never_fired_total": 2,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.22878512904950993,
+            0.21047146593335153
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.3268696601525978,
+            0.32125474202374926
+          ],
+          "final_token_cosine_sim": 0.5442367736932403
+        }
+      ]
+    },
+    {
+      "variant": "B_div",
+      "seed": 137,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 96,
+        "cp_rank": 48,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "B_div",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "B_nonneg_group_divisive_competition",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": false,
+        "div_group_size": 4,
+        "stabilization": "ONS-Convex backbone (softplus positive reparam wd=0, unit-RMS positive RMSNorm & embeddings, Positive Convex-RMS Residual, row-L2-normalized Q/K/V/O + positive attn temp kappa_h) + nonnegative group divisive competition (g=4, p=3, zero subtractions/thresholds)",
+        "optimizer": "Adam(weight_decay=0.0) on unconstrained smooth logits",
+        "mlp_form": "h_{k,m} = z_{k,m} * z_{k,m}^3 / (sigma_k + sum_j z_{k,j}^3), out = h @ W_down^T (W_up, W_down, sigma > 0)",
+        "attn_form": "row-L2-normalized nonnegative Q/K/V/O > 0 + positive kappa_h"
+      },
+      "param_count": 436525,
+      "block_param_count": 37116,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 14.127725374884903,
+      "tokens_per_sec": 21273.417484054717,
+      "train_loss_first": 8.350823402404785,
+      "train_loss_last20_mean": 2.6562690138816833,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.347209024734733,
+        "val_ppl": 4218.390873579398,
+        "val_qa_loss": 8.34758513846435,
+        "val_qa_ppl": 4219.977766711282,
+        "val_lm_loss": 8.346644403817672,
+        "val_lm_ppl": 4216.009754134017,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0008057539816945791,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0,
+          "min_tau": null,
+          "min_residual_act": 0.3880147337913513,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.003807289991527796,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.39185255765914917,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            96,
+            96
+          ],
+          "firing_rate_by_layer": [
+            1.0,
+            1.0
+          ],
+          "mean_firing_rate": 1.0,
+          "hoyer_sparsity_by_layer": [
+            0.1167186486450552,
+            0.06609562398876936
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.18111234605405652,
+            0.09614903744035966
+          ],
+          "mlp_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "div_group_winner_share_by_layer": [
+            0.40938148311636496,
+            0.3619745504237514
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.24403656223967915,
+            0.12811645404838298
+          ],
+          "relative_block_update": [
+            0.40933682511711744,
+            0.2156037868787493
+          ],
+          "attn_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.499999971779103,
+            1.4999999547475487
+          ],
+          "o_proj_fro_norm": [
+            1.4999999759059397,
+            1.4999999663723647
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            2.901529572611748,
+            2.942922916454748
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9759050653159959,
+            0.9901879244868391
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0625130968387715,
+            0.06540339497038042
+          ],
+          "final_token_cosine_sim": 0.9582833212329835,
+          "kappa_by_layer": [
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.645117390668343,
+        "val_ppl": 104.07558257052914,
+        "val_qa_loss": 5.137198872520659,
+        "val_qa_ppl": 170.23824081147208,
+        "val_lm_loss": 3.906486725627844,
+        "val_lm_ppl": 49.72395085771429,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 5.499184219104336e-09,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.002570299431681633,
+          "min_tau": null,
+          "min_residual_act": 4.140613236813806e-05,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 4.881559718760255e-15,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 2.515609821784892e-06,
+          "frac_negative_attn_out": 0.0
+        },
+        "mlp_health": {
+          "units_per_layer": 96,
+          "total_units": 192,
+          "unreachable_by_bound": null,
+          "unreachable_total": null,
+          "unreachable_frac": null,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            20,
+            30
+          ],
+          "firing_rate_by_layer": [
+            0.7793015318923467,
+            0.8348902572373991
+          ],
+          "mean_firing_rate": 0.807095894564873,
+          "hoyer_sparsity_by_layer": [
+            0.6858482656327253,
+            0.678144575362193
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.2089388357406077,
+            0.1896495429487891
+          ],
+          "mlp_scale_by_layer": [
+            0.219211146235466,
+            0.20516379177570343
+          ],
+          "div_group_winner_share_by_layer": [
+            0.8632679397975955,
+            0.846263868848869
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.2609219156651413,
+            0.22608014362087087
+          ],
+          "relative_block_update": [
+            0.3436810015721639,
+            0.30749232103521745
+          ],
+          "attn_scale_by_layer": [
+            0.21607817709445953,
+            0.22066545486450195
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [
+            1.49999999986976,
+            1.4999999896705767
+          ],
+          "o_proj_fro_norm": [
+            1.4999999902578152,
+            1.4999999825205061
+          ],
+          "cp_vo_factor_norm": [],
+          "mean_attn_entropy_nats": [
+            0.5764926516937623,
+            0.33637706730371336
+          ],
+          "mean_attn_entropy_normalized": [
+            0.18315147544153149,
+            0.10969774558642613
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.6070783985114311,
+            0.6159129911552748
+          ],
+          "final_token_cosine_sim": 0.5554777944837674,
+          "kappa_by_layer": [
+            [
+              5.002338409423828,
+              5.410589694976807,
+              4.977827072143555,
+              5.099730968475342
+            ],
+            [
+              5.447700023651123,
+              4.605133533477783,
+              5.032089710235596,
+              5.055166244506836
+            ]
+          ]
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.347209024734733,
+          "val_ppl": 4218.390873579398,
+          "val_qa_loss": 8.34758513846435,
+          "val_lm_loss": 8.346644403817672,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.24403656223967915,
+            0.12811645404838298
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0625130968387715,
+            0.06540339497038042
+          ],
+          "final_token_cosine_sim": 0.9582833212329835
+        },
+        {
+          "step": 60,
+          "train_loss": 6.039610807100932,
+          "val_loss": 5.105974966372976,
+          "val_ppl": 165.00486632970495,
+          "val_qa_loss": 5.2888760996597854,
+          "val_lm_loss": 4.831434427179504,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.2585923579678619,
+            0.20747158760243276
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.4034759400923271,
+            0.5334929266805112
+          ],
+          "final_token_cosine_sim": 0.6710969009478502
+        },
+        {
+          "step": 120,
+          "train_loss": 3.2414602557818095,
+          "val_loss": 4.77929484902355,
+          "val_ppl": 119.02039310071977,
+          "val_qa_loss": 5.167136161813708,
+          "val_lm_loss": 4.197132362014539,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.2395531000351518,
+            0.20327988352448947
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.607349249764913,
+            0.5898255162018108
+          ],
+          "final_token_cosine_sim": 0.5377036109824138
+        },
+        {
+          "step": 180,
+          "train_loss": 2.80117267370224,
+          "val_loss": 4.686442699009403,
+          "val_ppl": 108.46664420241697,
+          "val_qa_loss": 5.15699782963853,
+          "val_lm_loss": 3.9801240323250293,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.2529135879728846,
+            0.2182710787964681
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.6047820710621067,
+            0.6077926471744388
+          ],
+          "final_token_cosine_sim": 0.5522457161028795
+        },
+        {
+          "step": 240,
+          "train_loss": 2.6562690138816833,
+          "val_loss": 4.645117390668343,
+          "val_ppl": 104.07558257052914,
+          "val_qa_loss": 5.137198872520659,
+          "val_lm_loss": 3.906486725627844,
+          "never_fired_total": 0,
+          "unreachable_total": null,
+          "relative_attn_update": [
+            0.2609219156651413,
+            0.22608014362087087
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.6070783985114311,
+            0.6159129911552748
+          ],
+          "final_token_cosine_sim": 0.5554777944837674
+        }
+      ]
+    },
+    {
+      "variant": "C_raw",
+      "seed": 137,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 240,
+        "cp_rank": 96,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "C_raw",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "C_nonneg_cp_factors",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": true,
+        "stabilization": "none (legacy PGD clamp >= 0, free tau >= 0, AdamW wd=0.01)",
+        "optimizer": "AdamW(weight_decay=0.01) + post-step PGD clamp",
+        "mlp_form": "ReLU(u @ B - tau) @ B^T with B, tau >= 0 (active Jacobian B_S B_S^T in CP_d)",
+        "attn_form": "CP QK kernel B_qk B_qk^T and CP VO operator B_vo B_vo^T (B_qk, B_vo >= 0)"
+      },
+      "param_count": 436949,
+      "block_param_count": 37540,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 11.407853208016604,
+      "tokens_per_sec": 26345.44769464591,
+      "train_loss_first": 8.335847854614258,
+      "train_loss_last20_mean": 4.226508939266205,
+      "homeo_loss_last20_mean": 0.0,
+      "init_eval": {
+        "val_loss": 8.344814632552323,
+        "val_ppl": 4208.302474061647,
+        "val_qa_loss": 8.32516653507044,
+        "val_qa_ppl": 4126.424345598101,
+        "val_lm_loss": 8.374307286540954,
+        "val_lm_ppl": 4334.264834754322,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.33432963490486145,
+          "min_tau": 0.3003636300563812,
+          "min_residual_act": 0.5113983154296875,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.43231192231178284,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 0.0,
+            "cp_min_vo_factor": 0.0,
+            "cp_min_mlp_factor": 0.0,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -4.490237317994852e-17,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": 0.0021631986697694715,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 0.020435841455385136
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            5,
+            2
+          ],
+          "never_fired_total": 7,
+          "never_fired_frac": 0.014583333333333334,
+          "rarely_fired_lt_1pct": [
+            14,
+            6
+          ],
+          "always_fired_gt_95pct": [
+            104,
+            163
+          ],
+          "firing_rate_by_layer": [
+            0.6983428524677024,
+            0.8492808053733111
+          ],
+          "mean_firing_rate": 0.7738118289205067,
+          "hoyer_sparsity_by_layer": [
+            0.32621760321364934,
+            0.24386065098358187
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.17294804776568143,
+            0.18050945320029552
+          ],
+          "mlp_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.3074761395883196,
+            0.2501584158696523
+          ],
+          "relative_block_update": [
+            0.52012343531611,
+            0.469158521284709
+          ],
+          "attn_scale_by_layer": [
+            0.7071067690849304,
+            0.7071067690849304
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.3485947250654557,
+            1.3402283787139164
+          ],
+          "mean_attn_entropy_nats": [
+            2.9496724682805575,
+            2.963060147832086
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9928545009290369,
+            0.9978340991570598
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.09006246924254073,
+            0.07675965043819641
+          ],
+          "final_token_cosine_sim": 0.8818318680721723
+        }
+      },
+      "final_eval": {
+        "val_loss": 5.172346495131508,
+        "val_ppl": 176.3281054698176,
+        "val_qa_loss": 5.2510443886731935,
+        "val_qa_ppl": 190.765397676951,
+        "val_lm_loss": 5.0542183188501495,
+        "val_lm_ppl": 156.68200709188412,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.3480314612388611,
+          "min_tau": 0.3391039967536926,
+          "min_residual_act": 0.0,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.0,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 0.0,
+            "cp_min_vo_factor": 0.0,
+            "cp_min_mlp_factor": 0.0,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -7.519734164406669e-16,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": -6.002655066058441e-19,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 6.767195924774673e-12
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            30,
+            114
+          ],
+          "unreachable_total": 144,
+          "unreachable_frac": 0.3,
+          "smallest_positive_gap": 0.005899614615703375,
+          "never_fired_on_val": [
+            45,
+            176
+          ],
+          "never_fired_total": 221,
+          "never_fired_frac": 0.46041666666666664,
+          "rarely_fired_lt_1pct": [
+            57,
+            186
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.2598454212054626,
+            0.06160191577449132
+          ],
+          "mean_firing_rate": 0.16072366848997696,
+          "hoyer_sparsity_by_layer": [
+            0.663743117857491,
+            0.8623065749069825
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.055556421324938876
+          ],
+          "relative_mlp_update": [
+            0.6103117775996181,
+            0.03886215763466537
+          ],
+          "mlp_scale_by_layer": [
+            0.6954644322395325,
+            0.5348492860794067
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.00946153798693167,
+            0.00016380144461840927
+          ],
+          "relative_block_update": [
+            0.6113695573722073,
+            0.038889860556108845
+          ],
+          "attn_scale_by_layer": [
+            0.5368008017539978,
+            0.5552532076835632
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            0.6627505525352664,
+            0.11903048877378647
+          ],
+          "mean_attn_entropy_nats": [
+            1.1486446474705407,
+            1.4499891807747964
+          ],
+          "mean_attn_entropy_normalized": [
+            0.3885198139530461,
+            0.4867420783497784
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2638651145613189,
+            0.025052890475137642
+          ],
+          "final_token_cosine_sim": 0.5225878462102714
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.344814632552323,
+          "val_ppl": 4208.302474061647,
+          "val_qa_loss": 8.32516653507044,
+          "val_lm_loss": 8.374307286540954,
+          "never_fired_total": 7,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.3074761395883196,
+            0.2501584158696523
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.09006246924254073,
+            0.07675965043819641
+          ],
+          "final_token_cosine_sim": 0.8818318680721723
+        },
+        {
+          "step": 60,
+          "train_loss": 6.47182997862498,
+          "val_loss": 6.180483185605345,
+          "val_ppl": 483.22538750433733,
+          "val_qa_loss": 6.216998107808727,
+          "val_lm_loss": 6.125672992468856,
+          "never_fired_total": 64,
+          "unreachable_total": 37,
+          "relative_attn_update": [
+            2.6939154685437208,
+            0.20079861723830925
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.0807492464651176,
+            0.07413904014788263
+          ],
+          "final_token_cosine_sim": 0.9994828376427303
+        },
+        {
+          "step": 120,
+          "train_loss": 5.562934931119283,
+          "val_loss": 5.959905237415068,
+          "val_ppl": 387.5733950407691,
+          "val_qa_loss": 5.9316181520431135,
+          "val_lm_loss": 6.002364924967175,
+          "never_fired_total": 105,
+          "unreachable_total": 50,
+          "relative_attn_update": [
+            0.6019924758879405,
+            0.08019303014883757
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2705318376298883,
+            0.06332588254065805
+          ],
+          "final_token_cosine_sim": 0.82833392882067
+        },
+        {
+          "step": 180,
+          "train_loss": 4.815336275100708,
+          "val_loss": 5.319284662223728,
+          "val_ppl": 204.23773076129808,
+          "val_qa_loss": 5.364450983254306,
+          "val_lm_loss": 5.251488342415995,
+          "never_fired_total": 220,
+          "unreachable_total": 144,
+          "relative_attn_update": [
+            0.011866419326337039,
+            0.0005990864191304778
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2702374454693466,
+            0.029159665769639704
+          ],
+          "final_token_cosine_sim": 0.5505951511999946
+        },
+        {
+          "step": 240,
+          "train_loss": 4.226508939266205,
+          "val_loss": 5.172346495131508,
+          "val_ppl": 176.3281054698176,
+          "val_qa_loss": 5.2510443886731935,
+          "val_lm_loss": 5.0542183188501495,
+          "never_fired_total": 221,
+          "unreachable_total": 144,
+          "relative_attn_update": [
+            0.00946153798693167,
+            0.00016380144461840927
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.2638651145613189,
+            0.025052890475137642
+          ],
+          "final_token_cosine_sim": 0.5225878462102714
+        }
+      ]
+    },
+    {
+      "variant": "C_stab",
+      "seed": 137,
+      "config": {
+        "vocab_size": 4096,
+        "max_seq_len": 128,
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_ff": 240,
+        "cp_rank": 96,
+        "div_group_size": 4,
+        "div_power": 3,
+        "variant": "C_stab",
+        "sigma_theta": 0.02,
+        "sigma_scalar": 0.5,
+        "sigma_logit_scale": 0.05,
+        "rho_min": 0.1,
+        "rho_max": 0.88,
+        "homeo_coef": 0.5,
+        "homeo_lo_q": 0.15,
+        "homeo_hi_q": 0.85,
+        "homeo_margin": 0.02
+      },
+      "constraints": {
+        "family": "C_nonneg_cp_factors",
+        "weights_nonneg": true,
+        "activations_nonneg": true,
+        "cp_factorized": true,
+        "stabilization": "ONS-Convex-CP: Jacobian-matched softplus positive reparam (wd=0), unit-RMS positive RMSNorm & embeddings, Positive Convex-RMS Residual, col-L2-normalized B_qk + positive attn temp kappa_h, Frobenius-preserved B_vo, col-norm-stabilized B_mlp + scale-coupled cosine threshold tau_j = rho_j * sqrt(d) * ||B_:,j * gamma||_2 (rho in [0.1, 0.88]), homeostatic anti-silence margin (coef=0.5)",
+        "optimizer": "Adam(weight_decay=0.0) on unconstrained smooth logits",
+        "mlp_form": "ReLU(u @ B - tau) @ B^T with B, tau > 0 (active Jacobian B_S B_S^T in CP_d)",
+        "attn_form": "CP QK kernel kappa_h * B_qk B_qk^T and CP VO operator B_vo B_vo^T (B_qk, B_vo, kappa > 0)"
+      },
+      "param_count": 437437,
+      "block_param_count": 38028,
+      "train_steps": 240,
+      "trained_tokens": 300545,
+      "train_time_sec": 15.869259541854262,
+      "tokens_per_sec": 18938.816849477433,
+      "train_loss_first": 8.349793434143066,
+      "train_loss_last20_mean": 2.7324078917503356,
+      "homeo_loss_last20_mean": 0.024064576532691718,
+      "init_eval": {
+        "val_loss": 8.34703438746708,
+        "val_ppl": 4217.654249646211,
+        "val_qa_loss": 8.347053529416867,
+        "val_qa_ppl": 4217.734984544785,
+        "val_lm_loss": 8.347005566752616,
+        "val_lm_ppl": 4217.53269558902,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 0.0009947654325515032,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.0,
+          "min_tau": 0.5676403641700745,
+          "min_residual_act": 0.30581092834472656,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 0.5140606760978699,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 0.0013885184889659286,
+            "cp_min_vo_factor": 0.0013865671353414655,
+            "cp_min_mlp_factor": 0.0009947654325515032,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -3.2911574478989704e-17,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": 0.005238355856551934,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 0.039306523653393224
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            0
+          ],
+          "never_fired_total": 0,
+          "never_fired_frac": 0.0,
+          "rarely_fired_lt_1pct": [
+            0,
+            0
+          ],
+          "always_fired_gt_95pct": [
+            13,
+            152
+          ],
+          "firing_rate_by_layer": [
+            0.5418486730352662,
+            0.8778702203036773
+          ],
+          "mean_firing_rate": 0.7098594466694718,
+          "hoyer_sparsity_by_layer": [
+            0.4325967431161307,
+            0.2041555075184616
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.0
+          ],
+          "relative_mlp_update": [
+            0.1345154673251255,
+            0.08619382197156013
+          ],
+          "mlp_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.42022737860679626,
+              "mean": 0.48488032817840576,
+              "max": 0.5498570799827576
+            },
+            {
+              "min": 0.42010098695755005,
+              "mean": 0.47798919677734375,
+              "max": 0.5489031076431274
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.24378110238985215,
+            0.1453771359943916
+          ],
+          "relative_block_update": [
+            0.3649968919735583,
+            0.22085963235529263
+          ],
+          "attn_scale_by_layer": [
+            0.30000001192092896,
+            0.30000001192092896
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.939896836152958,
+            1.9398969152988328
+          ],
+          "mean_attn_entropy_nats": [
+            2.9002002936075764,
+            2.939380564522035
+          ],
+          "mean_attn_entropy_normalized": [
+            0.9742872549907322,
+            0.9893567158841325
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.06922780790961751,
+            0.0702507633826214
+          ],
+          "final_token_cosine_sim": 0.9380336552549413,
+          "kappa_by_layer": [
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        }
+      },
+      "final_eval": {
+        "val_loss": 4.6834359254833915,
+        "val_ppl": 108.14099938362158,
+        "val_qa_loss": 5.183425442133397,
+        "val_qa_ppl": 178.29249680610369,
+        "val_lm_loss": 3.9329351474309826,
+        "val_lm_ppl": 51.05661665273589,
+        "val_tokens": 64169,
+        "val_qa_tokens": 38512,
+        "val_lm_tokens": 25657,
+        "sign_checks": {
+          "all_weights_finite": true,
+          "all_acts_finite": true,
+          "all_logits_finite": true,
+          "min_effective_weight": 1.2937356075326534e-07,
+          "frac_negative_effective_weights": 0.0,
+          "weight_near_zero_frac": 0.000231144018471241,
+          "min_tau": 0.20509232580661774,
+          "min_residual_act": 0.00034862570464611053,
+          "frac_negative_residual_acts": 0.0,
+          "min_mlp_act": 0.0,
+          "frac_negative_mlp_acts": 0.0,
+          "min_attn_out": 4.301126682548784e-05,
+          "frac_negative_attn_out": 0.0,
+          "cp_invariants": {
+            "cp_all_factors_nonneg": true,
+            "cp_min_qk_factor": 1.3500541626854101e-06,
+            "cp_min_vo_factor": 1.1220352007512702e-06,
+            "cp_min_mlp_factor": 1.2937356075326534e-07,
+            "cp_qk_worst_sym_err": 0.0,
+            "cp_qk_worst_min_eig": -6.540385608518505e-17,
+            "cp_vo_worst_sym_err": 0.0,
+            "cp_vo_worst_min_eig": 7.862816714505096e-08,
+            "cp_active_mlp_worst_sym_err": 0.0,
+            "cp_active_mlp_worst_min_eig": 0.01848173646345125
+          }
+        },
+        "mlp_health": {
+          "units_per_layer": 240,
+          "total_units": 480,
+          "unreachable_by_bound": [
+            0,
+            0
+          ],
+          "unreachable_total": 0,
+          "unreachable_frac": 0.0,
+          "smallest_positive_gap": null,
+          "never_fired_on_val": [
+            0,
+            1
+          ],
+          "never_fired_total": 1,
+          "never_fired_frac": 0.0020833333333333333,
+          "rarely_fired_lt_1pct": [
+            23,
+            62
+          ],
+          "always_fired_gt_95pct": [
+            0,
+            0
+          ],
+          "firing_rate_by_layer": [
+            0.06774026399040034,
+            0.04032801404624248
+          ],
+          "mean_firing_rate": 0.05403413901832141,
+          "hoyer_sparsity_by_layer": [
+            0.8689880229803368,
+            0.9158058186544605
+          ],
+          "mlp_all_zero_token_frac_by_layer": [
+            0.0,
+            0.010908694229300742
+          ],
+          "relative_mlp_update": [
+            0.1944239603936063,
+            0.20434564898820812
+          ],
+          "mlp_scale_by_layer": [
+            0.27000147104263306,
+            0.2807043790817261
+          ],
+          "rho_by_layer": [
+            {
+              "min": 0.11826302111148834,
+              "mean": 0.38410788774490356,
+              "max": 0.6663017868995667
+            },
+            {
+              "min": 0.13201358914375305,
+              "mean": 0.4213916063308716,
+              "max": 0.8286893963813782
+            }
+          ]
+        },
+        "attn_health": {
+          "relative_attn_update": [
+            0.26420588610743784,
+            0.24491029538163828
+          ],
+          "relative_block_update": [
+            0.2975822194551925,
+            0.2970323451113968
+          ],
+          "attn_scale_by_layer": [
+            0.21466326713562012,
+            0.21843640506267548
+          ],
+          "zero_v_layers": [],
+          "v_proj_fro_norm": [],
+          "o_proj_fro_norm": [],
+          "cp_vo_factor_norm": [
+            1.939896955372269,
+            1.939897074180115
+          ],
+          "mean_attn_entropy_nats": [
+            1.4450879409328776,
+            1.2112663124201961
+          ],
+          "mean_attn_entropy_normalized": [
+            0.49240902339136716,
+            0.4152045549593327
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.035922274243511174,
+            0.006599953252856534
+          ],
+          "final_token_cosine_sim": 0.5023442627894277,
+          "kappa_by_layer": [
+            [
+              4.669687271118164,
+              4.987438201904297,
+              5.26033353805542,
+              4.810861587524414
+            ],
+            [
+              4.9228596687316895,
+              4.514010906219482,
+              5.31179666519165,
+              5.1419148445129395
+            ]
+          ]
+        }
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "val_loss": 8.34703438746708,
+          "val_ppl": 4217.654249646211,
+          "val_qa_loss": 8.347053529416867,
+          "val_lm_loss": 8.347005566752616,
+          "never_fired_total": 0,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.24378110238985215,
+            0.1453771359943916
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.06922780790961751,
+            0.0702507633826214
+          ],
+          "final_token_cosine_sim": 0.9380336552549413
+        },
+        {
+          "step": 60,
+          "train_loss": 5.876230076948802,
+          "val_loss": 5.065432580936789,
+          "val_ppl": 158.44896925439028,
+          "val_qa_loss": 5.295121172725485,
+          "val_lm_loss": 4.720662465028428,
+          "never_fired_total": 59,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2897686222762535,
+            0.2822858637640484
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.04010223686365138,
+            0.016306537916298467
+          ],
+          "final_token_cosine_sim": 0.5151267781616823
+        },
+        {
+          "step": 120,
+          "train_loss": 3.2403546810150146,
+          "val_loss": 4.8036608835165735,
+          "val_ppl": 121.95606824329703,
+          "val_qa_loss": 5.187050504411064,
+          "val_lm_loss": 4.228180346756764,
+          "never_fired_total": 6,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.2586725954532252,
+            0.2544413912848251
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.02193888321504995,
+            0.011217775439286653
+          ],
+          "final_token_cosine_sim": 0.4966438358704963
+        },
+        {
+          "step": 180,
+          "train_loss": 2.8876555363337197,
+          "val_loss": 4.739110228200508,
+          "val_ppl": 114.3324266396014,
+          "val_qa_loss": 5.212734303238682,
+          "val_lm_loss": 4.028185022701072,
+          "never_fired_total": 0,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.25826881674849783,
+            0.24747690788343893
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.024691250632414154,
+            0.008044047724527378
+          ],
+          "final_token_cosine_sim": 0.49386132529627147
+        },
+        {
+          "step": 240,
+          "train_loss": 2.7324078917503356,
+          "val_loss": 4.6834359254833915,
+          "val_ppl": 108.14099938362158,
+          "val_qa_loss": 5.183425442133397,
+          "val_lm_loss": 3.9329351474309826,
+          "never_fired_total": 1,
+          "unreachable_total": 0,
+          "relative_attn_update": [
+            0.26420588610743784,
+            0.24491029538163828
+          ],
+          "mean_attn_on_pos0_bos": [
+            0.035922274243511174,
+            0.006599953252856534
+          ],
+          "final_token_cosine_sim": 0.5023442627894277
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6761 @@
+{
+  "sources": {
+    "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+    "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+    "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+    "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+    "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+    "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+    "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+    "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+    "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+    "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+    "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+    "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+  },
+  "story": "Zara picked up the ball. Ada picked up the banana. Zara held the bell. Ada held the plum.",
+  "questions": [
+    {
+      "question": "item picked up by Zara",
+      "answer": "ball",
+      "novel": true
+    },
+    {
+      "question": "item picked up by Ada",
+      "answer": "banana",
+      "novel": false
+    },
+    {
+      "question": "item held by Zara",
+      "answer": "bell",
+      "novel": false
+    },
+    {
+      "question": "item held by Ada",
+      "answer": "plum",
+      "novel": false
+    }
+  ],
+  "records": [
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.056931972503662
+        },
+        {
+          "step": 200,
+          "loss": 0.0012451141374185681
+        },
+        {
+          "step": 400,
+          "loss": 0.0006350157200358808
+        },
+        {
+          "step": 600,
+          "loss": 0.00039527026819996536
+        },
+        {
+          "step": 800,
+          "loss": 0.000477870722534135
+        },
+        {
+          "step": 1000,
+          "loss": 0.0002315765159437433
+        },
+        {
+          "step": 1080,
+          "loss": 0.00020579992269631475
+        }
+      ],
+      "seconds": 1.598219292005524,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "80169bbafef4f8e17378781a0d9c989ce0aa9c68b8a234c97fab9d609ee2d753",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.994642823585309e-06,
+          "high": 0.9075077772140503
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.994642823585309e-06,
+          "high": 1.2214341163635254
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 12100644.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2214341163635254
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 15053228.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 4.836083889007568
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.30876922607422
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.5688016414642334
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.942907452583313
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.1991097927093506
+        },
+        "exp": {
+          "calls": 25,
+          "low": 21.835182189941406,
+          "high": 12100644.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 210,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 54,
+        "familiar": 2400,
+        "familiar_correct": 156
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 36,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 16,
+        "familiar": 2400,
+        "familiar_correct": 20
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 472,
+        "familiar": 2400,
+        "familiar_correct": 1128
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.1366658210754395
+        },
+        {
+          "step": 200,
+          "loss": 0.001186948036774993
+        },
+        {
+          "step": 400,
+          "loss": 0.000590653158724308
+        },
+        {
+          "step": 600,
+          "loss": 0.0003696096537169069
+        },
+        {
+          "step": 800,
+          "loss": 0.0002784654498100281
+        },
+        {
+          "step": 1000,
+          "loss": 0.00022659350361209363
+        },
+        {
+          "step": 1080,
+          "loss": 0.00020528789900708944
+        }
+      ],
+      "seconds": 1.1802749999333173,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "af7e2f5e9d5fbc5fe276c58cf9cb7130130650fcd2580d0232e146df8061009e",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.996527296607383e-06,
+          "high": 0.9075077772140503
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.996527296607383e-06,
+          "high": 1.267112135887146
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 10979686.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.267112135887146
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 14727048.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 3.7469863891601562
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.211557388305664
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.7694079875946045
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9388043284416199
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.9357134103775024
+        },
+        "exp": {
+          "calls": 25,
+          "low": 26.786731719970703,
+          "high": 10979686.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3196,
+          "scenes": 398,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2396
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 210,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 54,
+        "familiar": 2400,
+        "familiar_correct": 156
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 64,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 30,
+        "familiar": 2400,
+        "familiar_correct": 34
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 458,
+        "familiar": 2400,
+        "familiar_correct": 1142
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.400306224822998
+        },
+        {
+          "step": 200,
+          "loss": 0.7677240967750549
+        },
+        {
+          "step": 400,
+          "loss": 0.8141161799430847
+        },
+        {
+          "step": 600,
+          "loss": 0.8201180100440979
+        },
+        {
+          "step": 800,
+          "loss": 0.7960563898086548
+        },
+        {
+          "step": 1000,
+          "loss": 0.9025129675865173
+        },
+        {
+          "step": 1080,
+          "loss": 0.8473897576332092
+        }
+      ],
+      "seconds": 1.1746571671683341,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "9f3c31ddb9204e1f5e87b100a24d00a28d879408eeb63340ddabde82d9e81011",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "banana",
+        "bell",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.955385394277982e-06,
+          "high": 0.9075077772140503
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.955385394277982e-06,
+          "high": 2.089481830596924
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 24054772.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.089481830596924
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 52939552.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 9.020364761352539
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 34.89130401611328
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 5.906886100769043
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6429840326309204
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 3.003392219543457
+        },
+        "exp": {
+          "calls": 25,
+          "low": 11.212215423583984,
+          "high": 24054772.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 458,
+          "familiar": 2400,
+          "familiar_correct": 1142
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 458,
+          "familiar": 2400,
+          "familiar_correct": 1142
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 430,
+          "familiar": 4000,
+          "familiar_correct": 1970
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 84,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 20,
+        "familiar": 2400,
+        "familiar_correct": 64
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.783309936523438
+        },
+        {
+          "step": 200,
+          "loss": 0.0011998735135421157
+        },
+        {
+          "step": 400,
+          "loss": 0.0005980376154184341
+        },
+        {
+          "step": 600,
+          "loss": 0.00038271851371973753
+        },
+        {
+          "step": 800,
+          "loss": 0.00028720145928673446
+        },
+        {
+          "step": 1000,
+          "loss": 0.000228348741075024
+        },
+        {
+          "step": 1080,
+          "loss": 0.00020351220155134797
+        }
+      ],
+      "seconds": 1.1848399580921978,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "296d3bbff9d68f386f282071266cb3b0f2f46a049b3a2d0fe074755a01415459",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "plum",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.998862879001535e-06,
+          "high": 0.9075077772140503
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.99886015051743e-06,
+          "high": 1.3788384199142456
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 22173400.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.3524576425552368
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 44648344.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.9650256633758545
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.914403915405273
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.772972583770752
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6552804112434387
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.7219250202178955
+        },
+        "exp": {
+          "calls": 25,
+          "low": 20.504486083984375,
+          "high": 22173400.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 236,
+          "familiar": 2400,
+          "familiar_correct": 1364
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 236,
+          "familiar": 2400,
+          "familiar_correct": 1364
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 226,
+          "familiar": 4000,
+          "familiar_correct": 2174
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 84,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 20,
+        "familiar": 2400,
+        "familiar_correct": 64
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 5.876937389373779
+        },
+        {
+          "step": 200,
+          "loss": 7.150039164116606e-05
+        },
+        {
+          "step": 400,
+          "loss": 4.480857387534343e-05
+        },
+        {
+          "step": 600,
+          "loss": 3.276333518442698e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.3558437533210963e-05
+        },
+        {
+          "step": 1000,
+          "loss": 2.0103301721974276e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.79445487447083e-05
+        }
+      ],
+      "seconds": 1.1950024580582976,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "d25f4f3239617eccd2eb4e933ee611a2149508dff2bae99a2362a6c9618a4af8",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 136,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 38,
+        "familiar": 2400,
+        "familiar_correct": 98
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 114,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 34,
+        "familiar": 2400,
+        "familiar_correct": 80
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 442,
+        "familiar": 2400,
+        "familiar_correct": 1158
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 5.8843841552734375
+        },
+        {
+          "step": 200,
+          "loss": 7.068090053508058e-05
+        },
+        {
+          "step": 400,
+          "loss": 4.505630204221234e-05
+        },
+        {
+          "step": 600,
+          "loss": 3.3018510293914005e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.3804299416951835e-05
+        },
+        {
+          "step": 1000,
+          "loss": 2.008467708947137e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.803022860258352e-05
+        }
+      ],
+      "seconds": 1.1834232080727816,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "2ed2f261c0d51c21baea098c9e8f9e2f02a93dbf45c00daa8acc901ed4cf4cc4",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3180,
+          "scenes": 390,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 794,
+          "familiar": 2400,
+          "familiar_correct": 2386
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 136,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 38,
+        "familiar": 2400,
+        "familiar_correct": 98
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 108,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 36,
+        "familiar": 2400,
+        "familiar_correct": 72
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 430,
+        "familiar": 2400,
+        "familiar_correct": 1170
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.107608318328857
+        },
+        {
+          "step": 200,
+          "loss": 0.8049193620681763
+        },
+        {
+          "step": 400,
+          "loss": 0.8912560939788818
+        },
+        {
+          "step": 600,
+          "loss": 0.8149125576019287
+        },
+        {
+          "step": 800,
+          "loss": 0.8435370922088623
+        },
+        {
+          "step": 1000,
+          "loss": 0.9685285687446594
+        },
+        {
+          "step": 1080,
+          "loss": 0.8349400162696838
+        }
+      ],
+      "seconds": 1.187059957999736,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "33f5272d00050c8bbefb6ec5e3b57b8ccd06868f3df758708d3fe42c40576bde",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "banana",
+        "bell",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 416,
+          "familiar": 2400,
+          "familiar_correct": 1184
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 416,
+          "familiar": 2400,
+          "familiar_correct": 1184
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 380,
+          "familiar": 4000,
+          "familiar_correct": 2020
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 70,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 20,
+        "familiar": 2400,
+        "familiar_correct": 50
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 461,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.181019306182861
+        },
+        {
+          "step": 200,
+          "loss": 6.0284270148258656e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.217660196241923e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.3297663574339822e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.7363414372084662e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.4314317013486288e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.320792125625303e-05
+        }
+      ],
+      "seconds": 1.1811268338933587,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "afa7cc0e3acae7124f3d88f729505d3cb698b54af4879da6190b301d5a153119",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "banana",
+        "bell",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 350,
+          "familiar": 2400,
+          "familiar_correct": 1250
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 350,
+          "familiar": 2400,
+          "familiar_correct": 1250
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 376,
+          "familiar": 4000,
+          "familiar_correct": 2024
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 70,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 20,
+        "familiar": 2400,
+        "familiar_correct": 50
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.955409526824951
+        },
+        {
+          "step": 200,
+          "loss": 0.0012854489032179117
+        },
+        {
+          "step": 400,
+          "loss": 0.0006425412721000612
+        },
+        {
+          "step": 600,
+          "loss": 0.0004444922669790685
+        },
+        {
+          "step": 800,
+          "loss": 0.00034202696406282485
+        },
+        {
+          "step": 1000,
+          "loss": 0.00024244603991974145
+        },
+        {
+          "step": 1080,
+          "loss": 0.00021834169456269592
+        }
+      ],
+      "seconds": 1.1830400829203427,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "5545b6a0af02c2ac0089a79a9e77386327d4517749164bb953ca5954fa6d2699",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.986278200813103e-06,
+          "high": 0.865809440612793
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.986278200813103e-06,
+          "high": 1.2804100513458252
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 13438052.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2804100513458252
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 18155200.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 6.094757080078125
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.41360092163086
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.8412301540374756
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9219562411308289
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.4687561988830566
+        },
+        "exp": {
+          "calls": 25,
+          "low": 28.38150405883789,
+          "high": 13438052.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 2,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 2,
+        "familiar": 2400,
+        "familiar_correct": 0
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 134,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 48,
+        "familiar": 2400,
+        "familiar_correct": 86
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 496,
+        "familiar": 2400,
+        "familiar_correct": 1104
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.067434787750244
+        },
+        {
+          "step": 200,
+          "loss": 0.0011999990092590451
+        },
+        {
+          "step": 400,
+          "loss": 0.0006083922926336527
+        },
+        {
+          "step": 600,
+          "loss": 0.00042316640610806644
+        },
+        {
+          "step": 800,
+          "loss": 0.00031815184047445655
+        },
+        {
+          "step": 1000,
+          "loss": 0.00027072260854765773
+        },
+        {
+          "step": 1080,
+          "loss": 0.000225506562856026
+        }
+      ],
+      "seconds": 1.1850487920455635,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "28bffc191286609d03261c0cf2154b7e552592ba5e3d00aa403cdd895a4b3078",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.991015758714639e-06,
+          "high": 0.875860869884491
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.991015758714639e-06,
+          "high": 1.2690212726593018
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 13142192.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2690212726593018
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 18646270.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 3.653167247772217
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.391338348388672
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.8070642948150635
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.916470468044281
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.9113260507583618
+        },
+        "exp": {
+          "calls": 25,
+          "low": 31.55613899230957,
+          "high": 13142192.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3184,
+          "scenes": 392,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 796,
+          "familiar": 2400,
+          "familiar_correct": 2388
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4798,
+          "scenes": 399,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 798,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 2,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 2,
+        "familiar": 2400,
+        "familiar_correct": 0
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 180,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 56,
+        "familiar": 2400,
+        "familiar_correct": 124
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1588,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 450,
+        "familiar": 2400,
+        "familiar_correct": 1138
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.703978061676025
+        },
+        {
+          "step": 200,
+          "loss": 0.789148211479187
+        },
+        {
+          "step": 400,
+          "loss": 0.8901492953300476
+        },
+        {
+          "step": 600,
+          "loss": 0.7823388576507568
+        },
+        {
+          "step": 800,
+          "loss": 0.7586707472801208
+        },
+        {
+          "step": 1000,
+          "loss": 0.8443757891654968
+        },
+        {
+          "step": 1080,
+          "loss": 0.8615517616271973
+        }
+      ],
+      "seconds": 1.1791751249693334,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "6f2326b3b003d5743df41366fbaa8d88fc089de2c6af535d35f999b5ccccfca4",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.889467037282884e-06,
+          "high": 0.8069720268249512
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.889467037282884e-06,
+          "high": 2.044341802597046
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 22579830.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.044341802597046
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 49705840.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 5.3955488204956055
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 34.38155746459961
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 5.863578796386719
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.5910836458206177
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.3228321075439453
+        },
+        "exp": {
+          "calls": 25,
+          "low": 10.980354309082031,
+          "high": 22579830.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 426,
+          "familiar": 2400,
+          "familiar_correct": 1174
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 426,
+          "familiar": 2400,
+          "familiar_correct": 1174
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 412,
+          "familiar": 4000,
+          "familiar_correct": 1988
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 90,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 24,
+        "familiar": 2400,
+        "familiar_correct": 66
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.54806137084961
+        },
+        {
+          "step": 200,
+          "loss": 0.0010717367986217141
+        },
+        {
+          "step": 400,
+          "loss": 0.0005306980456225574
+        },
+        {
+          "step": 600,
+          "loss": 0.00040918326703831553
+        },
+        {
+          "step": 800,
+          "loss": 0.00027608804521150887
+        },
+        {
+          "step": 1000,
+          "loss": 0.00020924091222696006
+        },
+        {
+          "step": 1080,
+          "loss": 0.00020732051052618772
+        }
+      ],
+      "seconds": 1.1865544589236379,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "a211c06ed5f89c4227150495e0791a8176340444f27fe1981fa8c31876b96f3a",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "plum",
+        "ball",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.999269423133228e-06,
+          "high": 0.8968777656555176
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.999265785154421e-06,
+          "high": 1.3719069957733154
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 24243388.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.331565260887146
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 53428792.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 3.3786890506744385
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 17.00365447998047
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.692056655883789
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6529063582420349
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.8381210565567017
+        },
+        "exp": {
+          "calls": 25,
+          "low": 21.114145278930664,
+          "high": 24243388.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 376,
+          "familiar": 2400,
+          "familiar_correct": 1224
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 376,
+          "familiar": 2400,
+          "familiar_correct": 1224
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 374,
+          "familiar": 4000,
+          "familiar_correct": 2026
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 90,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 24,
+        "familiar": 2400,
+        "familiar_correct": 66
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.909041881561279
+        },
+        {
+          "step": 200,
+          "loss": 6.246864359127358e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.171469870721921e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.261967347294558e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.7730337276589125e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.4437237041420303e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.1429120604589116e-05
+        }
+      ],
+      "seconds": 1.1786100829485804,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "4edaa82f2b19574db9345060ba28eb17744c88f9c4d33c3c1d35cb49480c825f",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 90,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 28,
+        "familiar": 2400,
+        "familiar_correct": 62
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 134,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 32,
+        "familiar": 2400,
+        "familiar_correct": 102
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 396,
+        "familiar": 2400,
+        "familiar_correct": 1204
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.992179870605469
+        },
+        {
+          "step": 200,
+          "loss": 6.048119394108653e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.257707430748269e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.2960532078286633e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.7491929611423984e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.488239831815008e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.1734590771084186e-05
+        }
+      ],
+      "seconds": 1.1769098329823464,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "3aec77e11c6fa7a8221f39eefb360f3285eabd671947ad5f5ab4470dd3b8f498",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 90,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 28,
+        "familiar": 2400,
+        "familiar_correct": 62
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 138,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 46,
+        "familiar": 2400,
+        "familiar_correct": 92
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 414,
+        "familiar": 2400,
+        "familiar_correct": 1186
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.547770977020264
+        },
+        {
+          "step": 200,
+          "loss": 0.8448545932769775
+        },
+        {
+          "step": 400,
+          "loss": 0.9481026530265808
+        },
+        {
+          "step": 600,
+          "loss": 0.772849440574646
+        },
+        {
+          "step": 800,
+          "loss": 0.7967397570610046
+        },
+        {
+          "step": 1000,
+          "loss": 0.8812561631202698
+        },
+        {
+          "step": 1080,
+          "loss": 0.8856858015060425
+        }
+      ],
+      "seconds": 1.1780302501283586,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "5115b62a0a081dbba68cd6aeb484f7f9499cf0f5add474a6d9234655f258be39",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "banana",
+        "bell",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 396,
+          "familiar": 2400,
+          "familiar_correct": 1204
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 396,
+          "familiar": 2400,
+          "familiar_correct": 1204
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 388,
+          "familiar": 4000,
+          "familiar_correct": 2012
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 18,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 4,
+        "familiar": 2400,
+        "familiar_correct": 14
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 479,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.528865337371826
+        },
+        {
+          "step": 200,
+          "loss": 5.558866178034805e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.505980930640362e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.5208666556864046e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.0602465156116523e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.561441422381904e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.4100106454861816e-05
+        }
+      ],
+      "seconds": 1.167318542022258,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "819ce022b324595b96a2664bb07837ddd7d2847ac7938e86f07e926a5d1caad6",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 446,
+          "familiar": 2400,
+          "familiar_correct": 1154
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 446,
+          "familiar": 2400,
+          "familiar_correct": 1154
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 398,
+          "familiar": 4000,
+          "familiar_correct": 2002
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 18,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 4,
+        "familiar": 2400,
+        "familiar_correct": 14
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.649569988250732
+        },
+        {
+          "step": 200,
+          "loss": 0.001092942664399743
+        },
+        {
+          "step": 400,
+          "loss": 0.0005563553422689438
+        },
+        {
+          "step": 600,
+          "loss": 0.0003910079540219158
+        },
+        {
+          "step": 800,
+          "loss": 0.0002727271930780262
+        },
+        {
+          "step": 1000,
+          "loss": 0.000230503297643736
+        },
+        {
+          "step": 1080,
+          "loss": 0.00019877460727002472
+        }
+      ],
+      "seconds": 1.1871877501253039,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "7fce171ab8fc9509627969bd893a8956b634fc88d3aca9babef567d8afb8436e",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.99886015051743e-06,
+          "high": 0.883858859539032
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.99886015051743e-06,
+          "high": 1.2178466320037842
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 12179093.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2178466320037842
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 14341494.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 3.8468189239501953
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.315231323242188
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.5330240726470947
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9422621130943298
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.9613308906555176
+        },
+        "exp": {
+          "calls": 25,
+          "low": 27.991031646728516,
+          "high": 12179093.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 136,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 30,
+        "familiar": 2400,
+        "familiar_correct": 106
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 176,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 40,
+        "familiar": 2400,
+        "familiar_correct": 136
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 460,
+        "familiar": 2400,
+        "familiar_correct": 1140
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.769162654876709
+        },
+        {
+          "step": 200,
+          "loss": 0.0010563263203948736
+        },
+        {
+          "step": 400,
+          "loss": 0.000541797315236181
+        },
+        {
+          "step": 600,
+          "loss": 0.00037708692252635956
+        },
+        {
+          "step": 800,
+          "loss": 0.00026950120809488
+        },
+        {
+          "step": 1000,
+          "loss": 0.0002227455988759175
+        },
+        {
+          "step": 1080,
+          "loss": 0.00019043356587644666
+        }
+      ],
+      "seconds": 1.1905752499587834,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "1f1c5770cc8f0a7dc4f8ca0c34c1911d09716653b399e5714bcbdcd1db045e75",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.99857275019167e-06,
+          "high": 0.8824393153190613
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.99857275019167e-06,
+          "high": 1.2876241207122803
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 11130893.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2876241207122803
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 15030401.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 3.892336845397949
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.225234985351562
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.749370574951172
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9338908195495605
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.972900629043579
+        },
+        "exp": {
+          "calls": 25,
+          "low": 30.226112365722656,
+          "high": 11130893.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3194,
+          "scenes": 397,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 798,
+          "familiar": 2400,
+          "familiar_correct": 2396
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 136,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 30,
+        "familiar": 2400,
+        "familiar_correct": 106
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 238,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 60,
+        "familiar": 2400,
+        "familiar_correct": 178
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 434,
+        "familiar": 2400,
+        "familiar_correct": 1166
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.263862609863281
+        },
+        {
+          "step": 200,
+          "loss": 0.8102017045021057
+        },
+        {
+          "step": 400,
+          "loss": 0.7153668999671936
+        },
+        {
+          "step": 600,
+          "loss": 0.8074403405189514
+        },
+        {
+          "step": 800,
+          "loss": 0.9300717711448669
+        },
+        {
+          "step": 1000,
+          "loss": 0.8532892465591431
+        },
+        {
+          "step": 1080,
+          "loss": 0.8049833178520203
+        }
+      ],
+      "seconds": 1.1931330829393119,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "8e5c2763da16ca2fd0cee1a27ba775c67347d3bb5445d6462cd1b56597d6bb93",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "plum",
+        "ball",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.949553714250214e-06,
+          "high": 0.8554007411003113
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.949553714250214e-06,
+          "high": 2.043635368347168
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 23276782.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.043635368347168
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 50800424.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 5.518239974975586
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 34.1800537109375
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 5.846371173858643
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6609442234039307
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.349093437194824
+        },
+        "exp": {
+          "calls": 25,
+          "low": 8.02502727508545,
+          "high": 23276782.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 436,
+          "familiar": 2400,
+          "familiar_correct": 1164
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 436,
+          "familiar": 2400,
+          "familiar_correct": 1164
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 450,
+          "familiar": 4000,
+          "familiar_correct": 1950
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 60,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 12,
+        "familiar": 2400,
+        "familiar_correct": 48
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.884650230407715
+        },
+        {
+          "step": 200,
+          "loss": 0.0010578532237559557
+        },
+        {
+          "step": 400,
+          "loss": 0.0005165114416740835
+        },
+        {
+          "step": 600,
+          "loss": 0.00037340467679314315
+        },
+        {
+          "step": 800,
+          "loss": 0.0002403942635282874
+        },
+        {
+          "step": 1000,
+          "loss": 0.0002044976135948673
+        },
+        {
+          "step": 1080,
+          "loss": 0.00018163629283662885
+        }
+      ],
+      "seconds": 1.1888332921080291,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "3319da21c5885fb97abdca77fa8ae99b08aff0c2d9c3a003fe87c50910502db3",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "plum",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.999266694649123e-06,
+          "high": 0.8554007411003113
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.999263056670316e-06,
+          "high": 1.363850712776184
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 21808368.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.332619071006775
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 46503744.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.7162818908691406
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.897804260253906
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.813197374343872
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.73359215259552
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.6481146812438965
+        },
+        "exp": {
+          "calls": 25,
+          "low": 20.128284454345703,
+          "high": 21808368.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 280,
+          "familiar": 2400,
+          "familiar_correct": 1320
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 280,
+          "familiar": 2400,
+          "familiar_correct": 1320
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 270,
+          "familiar": 4000,
+          "familiar_correct": 2130
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 60,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 12,
+        "familiar": 2400,
+        "familiar_correct": 48
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.643263816833496
+        },
+        {
+          "step": 200,
+          "loss": 5.0176378863397986e-05
+        },
+        {
+          "step": 400,
+          "loss": 2.9479570002877153e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.2090687707532197e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.6014877473935485e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.3096163456793875e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.1978589100181125e-05
+        }
+      ],
+      "seconds": 1.1881134170107543,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "670b1353cbc98cb2b0a5a66da1332c454bdc59583f0efcd8cd7a1e1ba1b32c7e",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 0,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 0
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 120,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 30,
+        "familiar": 2400,
+        "familiar_correct": 90
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 388,
+        "familiar": 2400,
+        "familiar_correct": 1212
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.635467529296875
+        },
+        {
+          "step": 200,
+          "loss": 4.905328023596667e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.0341974706971087e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.1828071112395264e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.6119183783303015e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.3342029888008256e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.1933891983062495e-05
+        }
+      ],
+      "seconds": 1.181414624908939,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "bcae8231c3318102fac7542e843a54da1957a682f073c1450ad015335f2b82ec",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 0,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 0
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 112,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 34,
+        "familiar": 2400,
+        "familiar_correct": 78
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 356,
+        "familiar": 2400,
+        "familiar_correct": 1244
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.2250566482543945
+        },
+        {
+          "step": 200,
+          "loss": 0.8738742470741272
+        },
+        {
+          "step": 400,
+          "loss": 0.8273363709449768
+        },
+        {
+          "step": 600,
+          "loss": 0.7658041715621948
+        },
+        {
+          "step": 800,
+          "loss": 1.010155200958252
+        },
+        {
+          "step": 1000,
+          "loss": 0.8744802474975586
+        },
+        {
+          "step": 1080,
+          "loss": 0.8200368881225586
+        }
+      ],
+      "seconds": 1.183656790992245,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "2792ea16de5917ea8df695e2225db5a69455eb123ff3177e98acc4ed4342071b",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "plum",
+        "ball",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 394,
+          "familiar": 2400,
+          "familiar_correct": 1206
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 394,
+          "familiar": 2400,
+          "familiar_correct": 1206
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 390,
+          "familiar": 4000,
+          "familiar_correct": 2010
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 68,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 16,
+        "familiar": 2400,
+        "familiar_correct": 52
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 491,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.965689182281494
+        },
+        {
+          "step": 200,
+          "loss": 5.932472413405776e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.363121868460439e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.3841505026211962e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.8069331417791545e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.3718275113205891e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.2390231859171763e-05
+        }
+      ],
+      "seconds": 1.1671977499499917,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "6aac1aceeaff740295fb401c8ad8056dec3d46f5949b754a3e7658144b065d4a",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "banana",
+        "bell",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 404,
+          "familiar": 2400,
+          "familiar_correct": 1196
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 404,
+          "familiar": 2400,
+          "familiar_correct": 1196
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 394,
+          "familiar": 4000,
+          "familiar_correct": 2006
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 68,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 16,
+        "familiar": 2400,
+        "familiar_correct": 52
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.451904773712158
+        },
+        {
+          "step": 200,
+          "loss": 0.001305070472881198
+        },
+        {
+          "step": 400,
+          "loss": 0.0007104077958501875
+        },
+        {
+          "step": 600,
+          "loss": 0.0004322481690905988
+        },
+        {
+          "step": 800,
+          "loss": 0.000324285589158535
+        },
+        {
+          "step": 1000,
+          "loss": 0.00027221240452490747
+        },
+        {
+          "step": 1080,
+          "loss": 0.0002519285771995783
+        }
+      ],
+      "seconds": 1.1816997090354562,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "c4b09b384116ce0ed6fe6a60c621ec598745371d73984f47c010b69ab005831b",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.995522304961924e-06,
+          "high": 0.8858414888381958
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.995522304961924e-06,
+          "high": 1.2513599395751953
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 9850259.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2513599395751953
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 13094189.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 7.122137546539307
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.103008270263672
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.6752822399139404
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9347325563430786
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.6687333583831787
+        },
+        "exp": {
+          "calls": 25,
+          "low": 24.46198272705078,
+          "high": 9850259.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 4,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 4
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 86,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 22,
+        "familiar": 2400,
+        "familiar_correct": 64
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 422,
+        "familiar": 2400,
+        "familiar_correct": 1178
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.539220333099365
+        },
+        {
+          "step": 200,
+          "loss": 0.001219482976011932
+        },
+        {
+          "step": 400,
+          "loss": 0.0006767130107618868
+        },
+        {
+          "step": 600,
+          "loss": 0.0004232856445014477
+        },
+        {
+          "step": 800,
+          "loss": 0.0003187987604178488
+        },
+        {
+          "step": 1000,
+          "loss": 0.0002633875410538167
+        },
+        {
+          "step": 1080,
+          "loss": 0.00024344809935428202
+        }
+      ],
+      "seconds": 1.1806962080299854,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "89483d2ca8af80ff27a6264d84c1042870f9d407b5efe97bd12e1bdd477631a5",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.995431355491746e-06,
+          "high": 0.8858414888381958
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.995431355491746e-06,
+          "high": 1.280617356300354
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 9029232.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.280617356300354
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 12561390.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 6.9143524169921875
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.01597785949707
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.7887680530548096
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9203945994377136
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.6295156478881836
+        },
+        "exp": {
+          "calls": 25,
+          "low": 26.190784454345703,
+          "high": 9029232.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3196,
+          "scenes": 398,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 798,
+          "familiar": 2400,
+          "familiar_correct": 2398
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 4,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 4
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 102,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 24,
+        "familiar": 2400,
+        "familiar_correct": 78
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 444,
+        "familiar": 2400,
+        "familiar_correct": 1156
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.7243499755859375
+        },
+        {
+          "step": 200,
+          "loss": 0.9030486345291138
+        },
+        {
+          "step": 400,
+          "loss": 0.8704779148101807
+        },
+        {
+          "step": 600,
+          "loss": 0.820809006690979
+        },
+        {
+          "step": 800,
+          "loss": 0.8245388865470886
+        },
+        {
+          "step": 1000,
+          "loss": 0.821319580078125
+        },
+        {
+          "step": 1080,
+          "loss": 0.9407204985618591
+        }
+      ],
+      "seconds": 1.1768126250244677,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "4653b7ab998a6156c768e4dc8ab7afdcd52f08859cf5cf3fa079a1dd24afa095",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.951088031812105e-06,
+          "high": 0.8858414888381958
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.951088031812105e-06,
+          "high": 2.068301200866699
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 23459254.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.068301200866699
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 50889852.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 4.716257095336914
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 35.05119705200195
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 5.92040491104126
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.5564011931419373
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.17169451713562
+        },
+        "exp": {
+          "calls": 25,
+          "low": 14.491738319396973,
+          "high": 23459254.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 414,
+          "familiar": 2400,
+          "familiar_correct": 1186
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 414,
+          "familiar": 2400,
+          "familiar_correct": 1186
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 412,
+          "familiar": 4000,
+          "familiar_correct": 1988
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 64,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 16,
+        "familiar": 2400,
+        "familiar_correct": 48
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.850152969360352
+        },
+        {
+          "step": 200,
+          "loss": 0.0009640668868087232
+        },
+        {
+          "step": 400,
+          "loss": 0.0005348643171600997
+        },
+        {
+          "step": 600,
+          "loss": 0.000356695702066645
+        },
+        {
+          "step": 800,
+          "loss": 0.0002635814598761499
+        },
+        {
+          "step": 1000,
+          "loss": 0.00019806047203019261
+        },
+        {
+          "step": 1080,
+          "loss": 0.00019431296095717698
+        }
+      ],
+      "seconds": 1.1805660831741989,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "f2cea7261c8ab191a2197f2439e2942cefe022f83b48078a13c39a7f84fa5051",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "plum",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.997981578635518e-06,
+          "high": 0.8858414888381958
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.997981578635518e-06,
+          "high": 1.3708043098449707
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 20909872.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.340360403060913
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 46835168.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 3.5564768314361572
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.855731964111328
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.9651694297790527
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6289485096931458
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.8858623504638672
+        },
+        "exp": {
+          "calls": 25,
+          "low": 23.659015655517578,
+          "high": 20909872.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 274,
+          "familiar": 2400,
+          "familiar_correct": 1326
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 274,
+          "familiar": 2400,
+          "familiar_correct": 1326
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 310,
+          "familiar": 4000,
+          "familiar_correct": 2090
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 64,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 16,
+        "familiar": 2400,
+        "familiar_correct": 48
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.335089206695557
+        },
+        {
+          "step": 200,
+          "loss": 6.426071195164695e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.6991357774240896e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.752389627858065e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.1611995180137455e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.5547373550361954e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.4528518477163743e-05
+        }
+      ],
+      "seconds": 1.1782703341450542,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "47f1c48950bb9997df302480515c3e5372ac335ab89f1eda9d987d6ccf25240e",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 0,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 0
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 152,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 36,
+        "familiar": 2400,
+        "familiar_correct": 116
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 376,
+        "familiar": 2400,
+        "familiar_correct": 1224
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.30596399307251
+        },
+        {
+          "step": 200,
+          "loss": 6.330711039481685e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.6963399907108396e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.7494093956192955e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.142202174582053e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.5776475265738554e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.4491266483673826e-05
+        }
+      ],
+      "seconds": 1.1764436250086874,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "f58a56dc6e6fa7aca4102cf09787aec02c76dce34ac9d0509d929bd66409a93a",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 0,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 0
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 146,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 34,
+        "familiar": 2400,
+        "familiar_correct": 112
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 354,
+        "familiar": 2400,
+        "familiar_correct": 1246
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.242190361022949
+        },
+        {
+          "step": 200,
+          "loss": 0.899328887462616
+        },
+        {
+          "step": 400,
+          "loss": 0.8919614553451538
+        },
+        {
+          "step": 600,
+          "loss": 0.8414014577865601
+        },
+        {
+          "step": 800,
+          "loss": 0.8645824790000916
+        },
+        {
+          "step": 1000,
+          "loss": 0.8585591316223145
+        },
+        {
+          "step": 1080,
+          "loss": 1.0542142391204834
+        }
+      ],
+      "seconds": 1.1498905830085278,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "66d76c88c749b6eecb6e453aedde78a9fe3c2619fcd16e775370d9ce542a794e",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 390,
+          "familiar": 2400,
+          "familiar_correct": 1210
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 390,
+          "familiar": 2400,
+          "familiar_correct": 1210
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 382,
+          "familiar": 4000,
+          "familiar_correct": 2018
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 80,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 22,
+        "familiar": 2400,
+        "familiar_correct": 58
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 503,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.262790203094482
+        },
+        {
+          "step": 200,
+          "loss": 5.9485035308171064e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.68758337572217e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.495162516424898e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.8631841157912277e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.4899176676408388e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.3552502423408441e-05
+        }
+      ],
+      "seconds": 1.1544284580741078,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "c137170dff1ce87b36fc7ce581196062d3dc316d75938cb37d89c831b541d3f8",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 380,
+          "familiar": 2400,
+          "familiar_correct": 1220
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 380,
+          "familiar": 2400,
+          "familiar_correct": 1220
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 396,
+          "familiar": 4000,
+          "familiar_correct": 2004
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 80,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 22,
+        "familiar": 2400,
+        "familiar_correct": 58
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.46907901763916
+        },
+        {
+          "step": 200,
+          "loss": 0.0012912875972688198
+        },
+        {
+          "step": 400,
+          "loss": 0.0007498928462155163
+        },
+        {
+          "step": 600,
+          "loss": 0.0004699701676145196
+        },
+        {
+          "step": 800,
+          "loss": 0.00032707059290260077
+        },
+        {
+          "step": 1000,
+          "loss": 0.00026753119891509414
+        },
+        {
+          "step": 1080,
+          "loss": 0.00025525412638671696
+        }
+      ],
+      "seconds": 1.1715507910121232,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "787b5ea4f5f704bead9aa803e6b2ed8a8d68d64f2cda409532dfe6378eb5479c",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.996539120038506e-06,
+          "high": 0.9999986290931702
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.996539120038506e-06,
+          "high": 1.2269755601882935
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 10529276.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2269755601882935
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 12802875.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 5.058055877685547
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.16967010498047
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.482999801635742
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.942575216293335
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.2490122318267822
+        },
+        "exp": {
+          "calls": 25,
+          "low": 26.553180694580078,
+          "high": 10529276.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 36,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 6,
+        "familiar": 2400,
+        "familiar_correct": 30
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 148,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 40,
+        "familiar": 2400,
+        "familiar_correct": 108
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 472,
+        "familiar": 2400,
+        "familiar_correct": 1128
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.567441940307617
+        },
+        {
+          "step": 200,
+          "loss": 0.0012139242608100176
+        },
+        {
+          "step": 400,
+          "loss": 0.0007148304139263928
+        },
+        {
+          "step": 600,
+          "loss": 0.000419296498876065
+        },
+        {
+          "step": 800,
+          "loss": 0.00033859681570902467
+        },
+        {
+          "step": 1000,
+          "loss": 0.00027968824724666774
+        },
+        {
+          "step": 1080,
+          "loss": 0.0003138114116154611
+        }
+      ],
+      "seconds": 1.1710277078673244,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "b4c9e4040ad836f34e2d63fbdb68e07aeaa7be22b731643d33bb4ce9e6f1000f",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.995939763030037e-06,
+          "high": 0.9999986290931702
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.995939763030037e-06,
+          "high": 1.2823885679244995
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 10894366.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.2823885679244995
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 13988604.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 4.904198169708252
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.20375633239746
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 3.649749755859375
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.9197747111320496
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.2145423889160156
+        },
+        "exp": {
+          "calls": 25,
+          "low": 26.004344940185547,
+          "high": 10894366.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3198,
+          "scenes": 399,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2398
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 36,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 6,
+        "familiar": 2400,
+        "familiar_correct": 30
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 222,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 50,
+        "familiar": 2400,
+        "familiar_correct": 172
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1596,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 412,
+        "familiar": 2400,
+        "familiar_correct": 1184
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.037869453430176
+        },
+        {
+          "step": 200,
+          "loss": 0.8473431468009949
+        },
+        {
+          "step": 400,
+          "loss": 0.7913705110549927
+        },
+        {
+          "step": 600,
+          "loss": 0.806745171546936
+        },
+        {
+          "step": 800,
+          "loss": 0.829523503780365
+        },
+        {
+          "step": 1000,
+          "loss": 0.8772808313369751
+        },
+        {
+          "step": 1080,
+          "loss": 0.8274300694465637
+        }
+      ],
+      "seconds": 1.1738573748152703,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "d76685028056f9f9eb9b709bf75153e8128b8787629455b4c490a7e2ff6c3793",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.955099812941626e-06,
+          "high": 0.9999986290931702
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.955099812941626e-06,
+          "high": 2.12783145904541
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 23970544.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.12783145904541
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 52343700.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 6.034107685089111
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 35.526039123535156
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 5.960372447967529
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6567357778549194
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 2.45644211769104
+        },
+        "exp": {
+          "calls": 25,
+          "low": 10.997307777404785,
+          "high": 23970544.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 450,
+          "familiar": 2400,
+          "familiar_correct": 1150
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 450,
+          "familiar": 2400,
+          "familiar_correct": 1150
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 434,
+          "familiar": 4000,
+          "familiar_correct": 1966
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 96,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 22,
+        "familiar": 2400,
+        "familiar_correct": 74
+      }
+    },
+    {
+      "sign": "positive",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.819510459899902
+        },
+        {
+          "step": 200,
+          "loss": 0.0008959068800322711
+        },
+        {
+          "step": 400,
+          "loss": 0.00057177001144737
+        },
+        {
+          "step": 600,
+          "loss": 0.0003712178731802851
+        },
+        {
+          "step": 800,
+          "loss": 0.00027220987249165773
+        },
+        {
+          "step": 1000,
+          "loss": 0.00020523530838545412
+        },
+        {
+          "step": 1080,
+          "loss": 0.00019433193665463477
+        }
+      ],
+      "seconds": 1.1746179580222815,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "8bc40767d7a5797aebb835f398bae59ae795019c1b81c5399ee33a5941b3ecd5",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "banana",
+        "bell",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "forward": {
+        "__get__": {
+          "calls": 75,
+          "low": 9.999081157729961e-06,
+          "high": 0.9999986290931702
+        },
+        "__getitem__": {
+          "calls": 175,
+          "low": 9.999078429245856e-06,
+          "high": 1.378529667854309
+        },
+        "mul": {
+          "calls": 225,
+          "low": 0.0,
+          "high": 20667762.0
+        },
+        "unsqueeze": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 1.3496909141540527
+        },
+        "sum": {
+          "calls": 175,
+          "low": 0.0,
+          "high": 47525532.0
+        },
+        "square": {
+          "calls": 75,
+          "low": 0.0,
+          "high": 2.628669261932373
+        },
+        "add": {
+          "calls": 100,
+          "low": 9.999999974752427e-07,
+          "high": 16.844085693359375
+        },
+        "sqrt": {
+          "calls": 75,
+          "low": 0.0010000000474974513,
+          "high": 4.005388259887695
+        },
+        "div": {
+          "calls": 100,
+          "low": 0.0,
+          "high": 0.6488852500915527
+        },
+        "float": {
+          "calls": 25,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "matmul": {
+          "calls": 50,
+          "low": 0.0,
+          "high": 1.6213171482086182
+        },
+        "exp": {
+          "calls": 25,
+          "low": 31.199045181274414,
+          "high": 20667762.0
+        }
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 282,
+          "familiar": 2400,
+          "familiar_correct": 1318
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 282,
+          "familiar": 2400,
+          "familiar_correct": 1318
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 284,
+          "familiar": 4000,
+          "familiar_correct": 2116
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 96,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 22,
+        "familiar": 2400,
+        "familiar_correct": 74
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "repeated",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.164805889129639
+        },
+        {
+          "step": 200,
+          "loss": 5.724461152567528e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.8468398997792974e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.8144140742369927e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.152447632397525e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.790915848687291e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.623653224669397e-05
+        }
+      ],
+      "seconds": 1.17710579209961,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "a0750d3761a51553018b4ec9d5440f7828c160ad7db8f25ef404bb02e044f13e",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 10,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 10
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 72,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 16,
+        "familiar": 2400,
+        "familiar_correct": 56
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 418,
+        "familiar": 2400,
+        "familiar_correct": 1182
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "whole",
+      "regime": "unique",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.173701763153076
+        },
+        {
+          "step": 200,
+          "loss": 5.688146120519377e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.8717978895874694e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.8453332561184652e-05
+        },
+        {
+          "step": 800,
+          "loss": 2.170887637475971e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.786073153198231e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.6279374904115684e-05
+        }
+      ],
+      "seconds": 1.1836216661613435,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "47cb61875877489c733452dea112efcd6fdd11e8d18e6c1531e7ba430ce415cc",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 1600,
+        "both": 1600
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 2400,
+          "familiar_correct": 2400
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 4800,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 800,
+          "familiar": 4000,
+          "familiar_correct": 4000
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 10,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 0,
+        "familiar": 2400,
+        "familiar_correct": 10
+      },
+      "name": {
+        "prompts": 3200,
+        "correct": 80,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 22,
+        "familiar": 2400,
+        "familiar_correct": 58
+      },
+      "no_name": {
+        "prompts": 3200,
+        "correct": 1600,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 392,
+        "familiar": 2400,
+        "familiar_correct": 1208
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "repeated",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 6.7645721435546875
+        },
+        {
+          "step": 200,
+          "loss": 0.853708803653717
+        },
+        {
+          "step": 400,
+          "loss": 0.8286625146865845
+        },
+        {
+          "step": 600,
+          "loss": 0.7595855593681335
+        },
+        {
+          "step": 800,
+          "loss": 0.8315911293029785
+        },
+        {
+          "step": 1000,
+          "loss": 0.8815463185310364
+        },
+        {
+          "step": 1080,
+          "loss": 0.8656930327415466
+        }
+      ],
+      "seconds": 1.1803803339134902,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "cc659ddd485818d0b345395330300bef6b468c8666529b30ed661e637731dbae",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "ball",
+        "banana",
+        "ball",
+        "banana"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 416,
+          "familiar": 2400,
+          "familiar_correct": 1184
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 416,
+          "familiar": 2400,
+          "familiar_correct": 1184
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 414,
+          "familiar": 4000,
+          "familiar_correct": 1986
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 62,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 18,
+        "familiar": 2400,
+        "familiar_correct": 44
+      }
+    },
+    {
+      "sign": "signed",
+      "mode": "final",
+      "regime": "unique",
+      "seed": 521,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.282811164855957
+        },
+        {
+          "step": 200,
+          "loss": 6.158040196169168e-05
+        },
+        {
+          "step": 400,
+          "loss": 3.32159070239868e-05
+        },
+        {
+          "step": 600,
+          "loss": 2.416746247035917e-05
+        },
+        {
+          "step": 800,
+          "loss": 1.6739433704060502e-05
+        },
+        {
+          "step": 1000,
+          "loss": 1.3502211913873907e-05
+        },
+        {
+          "step": 1080,
+          "loss": 1.3222815141489264e-05
+        }
+      ],
+      "seconds": 1.1824832081329077,
+      "training_input_tokens": 1831680,
+      "parameters": 9052,
+      "sha256": "99e5e8f2d6d3877bc34a565f19c140762ef7f986925bb68d971d88065938f19d",
+      "sources": {
+        "scope.py": "32660d63bc7e823483f99726873882b09d8f4e516a9aa49c5cf054aa85febc42",
+        "scope_data.py": "dba1866520c155994b3d7570ff3296ed36439fee6087cc2ef8598a633eb72323",
+        "SCOPE.md": "cb9759c5c2c91449448b8e51fb112319f852a1507dc740e55861791879146844",
+        "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+        "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+        "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+        "tied_primary.py": "53d31a4e6e6a4342cbba589fb2383507cbc1dd787d9f979f2eb238af3a117dca",
+        "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+        "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+        "compose.py": "a189a1fd4d2ba65fc8b42419854afb70c77da073e8b321aee8354f9aa00a5dea",
+        "action_pairs.py": "d761bb9449fa1b797b57e965f133846a3ac9823dcd666da8f8efd3b4f71b1012",
+        "COMPOSE.md": "f56bb462d96d05cfbd4b35af08da899ab87c69aac19fd1ed889b6dfb388b0bbf"
+      },
+      "example": [
+        "bell",
+        "plum",
+        "bell",
+        "plum"
+      ],
+      "paired": {
+        "n": 1600,
+        "switched": 0,
+        "both": 0
+      },
+      "scores": {
+        "unique4": {
+          "prompts": 3200,
+          "correct": 3200,
+          "scenes": 400,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 3200
+        },
+        "familiar4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 0,
+          "novel_correct": 0,
+          "familiar": 3200,
+          "familiar_correct": 1600
+        },
+        "novel4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 382,
+          "familiar": 2400,
+          "familiar_correct": 1218
+        },
+        "rephrase4": {
+          "prompts": 3200,
+          "correct": 1600,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 382,
+          "familiar": 2400,
+          "familiar_correct": 1218
+        },
+        "novel6": {
+          "prompts": 4800,
+          "correct": 2400,
+          "scenes": 0,
+          "n_scenes": 400,
+          "novel": 800,
+          "novel_correct": 394,
+          "familiar": 4000,
+          "familiar_correct": 2006
+        }
+      },
+      "before": {
+        "prompts": 3200,
+        "correct": 62,
+        "scenes": 0,
+        "n_scenes": 400,
+        "novel": 800,
+        "novel_correct": 18,
+        "familiar": 2400,
+        "familiar_correct": 44
+      }
+    }
+  ]
+}

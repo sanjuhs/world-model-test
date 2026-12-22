@@ -1,0 +1,175 @@
+{
+  "kind": "signed",
+  "seed": 101,
+  "width": 32,
+  "depth": 2,
+  "stage": 1,
+  "parameters": 279041,
+  "targets": 12027,
+  "start_slice": {
+    "targets": 5138,
+    "prose_targets": 1916,
+    "next_token_accuracy": 0.0,
+    "layers": [
+      {
+        "layer": 1,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 0.5096249756714675,
+        "effective": 59.03670420117175,
+        "attention_rms": 0.9999985744990326,
+        "update_rms": 0.8404412113794779
+      },
+      {
+        "layer": 2,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 0.5118023793304788,
+        "effective": 50.916712640166544,
+        "attention_rms": 0.9999988625691836,
+        "update_rms": 0.8161643329614304,
+        "ce": 12.866058789138526,
+        "ppl": 386953.1050694855,
+        "prose_ce": 13.147848045651749,
+        "exercises_ce": 12.698489510591248
+      }
+    ]
+  },
+  "steps": 18,
+  "history": [
+    {
+      "step": 1,
+      "tokens": 74,
+      "loss": 11.945699691772461,
+      "final_ce": 11.981085777282715,
+      "grad": 10.960190773010254,
+      "seconds": 0.051413208013400435,
+      "validation": {
+        "targets": 5138,
+        "prose_targets": 1916,
+        "next_token_accuracy": 0.0,
+        "layers": [
+          {
+            "layer": 1,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 0.5093117458154924,
+            "effective": 58.924447419543945,
+            "attention_rms": 0.9999985626198493,
+            "update_rms": 0.8412957992321961
+          },
+          {
+            "layer": 2,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 0.5090350087582717,
+            "effective": 50.19121054016618,
+            "attention_rms": 0.9999988625691836,
+            "update_rms": 0.815399955296931,
+            "ce": 12.710519495897602,
+            "ppl": 331213.8425959936,
+            "prose_ce": 13.07025350359636,
+            "exercises_ce": 12.496599459041356
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tokens": 12027,
+      "loss": 8.408798217773438,
+      "final_ce": 7.988826274871826,
+      "grad": 4.546385765075684,
+      "seconds": 0.36151062487624586,
+      "validation": {
+        "targets": 5138,
+        "prose_targets": 1916,
+        "next_token_accuracy": 0.06111327364733359,
+        "layers": [
+          {
+            "layer": 1,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 0.5074688594783963,
+            "effective": 55.86927159239599,
+            "attention_rms": 0.9999987734753313,
+            "update_rms": 0.8647607099243592
+          },
+          {
+            "layer": 2,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 0.5214912173997664,
+            "effective": 39.352710210255154,
+            "attention_rms": 0.9999995159238577,
+            "update_rms": 0.8122372214169935,
+            "ce": 9.041831486138818,
+            "ppl": 8449.237555305024,
+            "prose_ce": 9.534739834779488,
+            "exercises_ce": 8.748717769194212
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "targets": 12026,
+    "prose_targets": 5211,
+    "next_token_accuracy": 0.0584566771994013,
+    "layers": [
+      {
+        "layer": 1,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 0.5071355812406453,
+        "effective": 56.157390998879436,
+        "attention_rms": 0.9999987939890446,
+        "update_rms": 0.8637382069283458,
+        "ce": 10.804762974289755,
+        "ppl": 49254.8428767994,
+        "prose_ce": 11.095218954926327,
+        "exercises_ce": 10.582669633849964
+      },
+      {
+        "layer": 2,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 0.5211092112922002,
+        "effective": 39.55872567093493,
+        "attention_rms": 0.9999995038925659,
+        "update_rms": 0.8152176246952305,
+        "ce": 9.016102648566452,
+        "ppl": 8234.621247747289,
+        "prose_ce": 9.465564564536708,
+        "exercises_ce": 8.672427513699102
+      }
+    ]
+  },
+  "elapsed": 0.5544012919999659,
+  "settings": {
+    "kinds": [
+      "C",
+      "B",
+      "signed",
+      "A"
+    ],
+    "seeds": [
+      101
+    ],
+    "stages": 4,
+    "limit": 12000,
+    "width": 32,
+    "fixed_depth": 0,
+    "threads": 2,
+    "batch": 24,
+    "lr": 0.003,
+    "final_only": false,
+    "tag": "growth_smoke",
+    "deadline": null
+  },
+  "sha256": {
+    "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+    "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+    "manifest.json": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b"
+  }
+}

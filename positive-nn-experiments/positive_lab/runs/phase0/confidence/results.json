@@ -1,0 +1,2414 @@
+{
+  "seed": 101,
+  "inputs": {
+    "source_sha256": {
+      "calibration.py": "d3607213f1460d83acd936c86f613e6714ee4e190d389434ad2e404c67cf8e78",
+      "CALIBRATION.md": "8688fe8fef16e35b0b308e9e5a86cef1ea318b5034d8967f8dbe7047f5fdd495",
+      "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "tied_lm.py": "386a738f1410d4557e46e1c44a3e29bc7aa8f41f9c741bb43c89432946701c6c",
+      "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "final_exam.py": "da8c98148905759255d33660e6b9fd9b3b97f0e59af70fabf77f3cbee5a7a8c6",
+      "loader.py": "b7fe7e50606f56df1163a8962fb0112204d1e8d0b31f8de22d5124ef09692751",
+      "phase0_confidence.py": "e4b7ea5103a1f9f5f3e7da2be886e41910c8f26fed3622e9e91bee90bb612766"
+    },
+    "data_sha256": {
+      "tokenizer.json": "6f2518ad826b94eb69b4fbdd05a7a1641c7ccaf1253b9f9b648d62488d726c6d",
+      "val_1.bin": "a60f91e507d475b5a59b3895bf64d9834caa1c3e10fc452d35424faed413e31c",
+      "val_1.jsonl": "78f643f28b1c158ec529f9c19788e33e2307109880f6e445bd9235868f49482f",
+      "val_2.bin": "fc483085a67ae1514cc56b938690be2806149a8c67af89033c43ddc0371a7ca4",
+      "val_2.jsonl": "e7d173105090fd6cbd221830bff9e4e3f542560225594e45401c3c1b13fd99a2",
+      "val_3.bin": "68875f8e4cc54955a7a70ac7ff59070b602afd3b32c417e6ec41881658adebbf",
+      "val_3.jsonl": "1d3a78467d435b6e84d4f1185ca35932209072aa2358da49287d6c57eadbb666",
+      "val_4.bin": "37f1345487a9069520e902723396acfa37f1011f26055d687b6e5506583a1865",
+      "val_4.jsonl": "c9552e4909b7cae676505c35bf3313b1f7f97cf0a07729b9d1b019ec03036d1b",
+      "train_1.bin": "007b403623561b827e15ab59e9ee6a870d19edb57630e1fcbbc0b833b7481be3",
+      "train_1.jsonl": "96d1a7f609939399211bbaf42512f9939c5c2007ffe41f7e0c21604ee76f92a0",
+      "train_2.bin": "af2d16eff7669ac21421d00d54e4612347c60059a0dd254a634e7bff4ad2f02b",
+      "train_2.jsonl": "f6ebe20351485161f79fa1cf3975156f55c0d997fb518a1f7d4799b901319b5f",
+      "train_3.bin": "c17ffb7376879f0740161e9311b26abc1902d5b9f06fd8e432e2fb022f59f0c9",
+      "train_3.jsonl": "d6d4be3b717da689134c0e39cf871bd7f7a3f2806e2c188351e1975e4208eda0",
+      "train_4.bin": "04e182895ee3c04312698c5567be9be9dd9b95f6f4f07eb9a6d0d404cb233374",
+      "train_4.jsonl": "88caa5d409d8e237bd80c3e5fb7561f6c794c19334c49c5ce1d764e7964a7374"
+    },
+    "manifest_sha256": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b",
+    "grid": [
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0,
+      1.125,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "torch": "2.8.0",
+    "numpy": "2.2.6",
+    "prior": 10.0,
+    "alpha": 0.5,
+    "batch": 24,
+    "chunk": 512,
+    "split": {
+      "fit": {
+        "record_sha256": "6e30cf1dc22e726835bcff073b40aa1f5ea0d8042de2a76c2258ce1c83473715",
+        "records": 2112,
+        "groups": 2002,
+        "tokens": 128931,
+        "prose": 51531,
+        "exercises": 77400,
+        "strata": {
+          "1/lm": {
+            "records": 201,
+            "tokens": 12951
+          },
+          "1/qa": {
+            "records": 523,
+            "tokens": 19264
+          },
+          "2/lm": {
+            "records": 126,
+            "tokens": 12962
+          },
+          "2/qa": {
+            "records": 402,
+            "tokens": 18863
+          },
+          "2/writing": {
+            "records": 4,
+            "tokens": 352
+          },
+          "3/lm": {
+            "records": 90,
+            "tokens": 12740
+          },
+          "3/qa": {
+            "records": 358,
+            "tokens": 18021
+          },
+          "3/writing": {
+            "records": 27,
+            "tokens": 1618
+          },
+          "4/lm": {
+            "records": 73,
+            "tokens": 12878
+          },
+          "4/qa": {
+            "records": 261,
+            "tokens": 15886
+          },
+          "4/writing": {
+            "records": 47,
+            "tokens": 3396
+          }
+        }
+      },
+      "score": {
+        "record_sha256": "a7e3d549511baa5d1de36ddd69e0006487b2c568b39cdac502b56aa0d09c817d",
+        "records": 2113,
+        "groups": 2005,
+        "tokens": 127903,
+        "prose": 51042,
+        "exercises": 76861,
+        "strata": {
+          "1/lm": {
+            "records": 201,
+            "tokens": 12706
+          },
+          "1/qa": {
+            "records": 522,
+            "tokens": 19248
+          },
+          "2/lm": {
+            "records": 125,
+            "tokens": 12680
+          },
+          "2/qa": {
+            "records": 402,
+            "tokens": 18851
+          },
+          "2/writing": {
+            "records": 5,
+            "tokens": 458
+          },
+          "3/lm": {
+            "records": 90,
+            "tokens": 12866
+          },
+          "3/qa": {
+            "records": 359,
+            "tokens": 17235
+          },
+          "3/writing": {
+            "records": 28,
+            "tokens": 1680
+          },
+          "4/lm": {
+            "records": 73,
+            "tokens": 12790
+          },
+          "4/qa": {
+            "records": 261,
+            "tokens": 15826
+          },
+          "4/writing": {
+            "records": 47,
+            "tokens": 3563
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "bigram",
+      "checkpoint": null,
+      "fit": {
+        "tokens": 128931,
+        "selected": 1.5,
+        "ce": {
+          "0.5": 6.410036826410503,
+          "0.625": 5.420748362331593,
+          "0.75": 4.832234230670057,
+          "0.875": 4.472765057643921,
+          "1.0": 4.254036580737101,
+          "1.125": 4.126257804711979,
+          "1.25": 4.059993627436047,
+          "1.5": 4.046761669115738,
+          "2.0": 4.278512866141413
+        }
+      },
+      "raw": {
+        "all": {
+          "tokens": 127903,
+          "ce": 4.235177328494463,
+          "ppl": 69.07392642293314,
+          "correct": 38552,
+          "accuracy": 0.30141591674941165,
+          "mean_confidence": 0.356277910061893,
+          "ece": 0.055666194712388616,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 14814,
+              "correct": 925,
+              "probability_mass": 873.5701141738311
+            },
+            {
+              "bin": 1,
+              "tokens": 23932,
+              "correct": 3068,
+              "probability_mass": 3569.8104295982353
+            },
+            {
+              "bin": 2,
+              "tokens": 32695,
+              "correct": 6785,
+              "probability_mass": 7885.866661971151
+            },
+            {
+              "bin": 3,
+              "tokens": 14159,
+              "correct": 4323,
+              "probability_mass": 4937.130067961737
+            },
+            {
+              "bin": 4,
+              "tokens": 11847,
+              "correct": 4686,
+              "probability_mass": 5446.16941861391
+            },
+            {
+              "bin": 5,
+              "tokens": 8421,
+              "correct": 3621,
+              "probability_mass": 4653.024185904716
+            },
+            {
+              "bin": 6,
+              "tokens": 5277,
+              "correct": 2500,
+              "probability_mass": 3427.259744511825
+            },
+            {
+              "bin": 7,
+              "tokens": 5738,
+              "correct": 3622,
+              "probability_mass": 4306.997894910369
+            },
+            {
+              "bin": 8,
+              "tokens": 2873,
+              "correct": 1589,
+              "probability_mass": 2469.3348398588105
+            },
+            {
+              "bin": 9,
+              "tokens": 8147,
+              "correct": 7433,
+              "probability_mass": 7999.850173141718
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 3.7263117441971567,
+          "ppl": 41.52566808855039,
+          "correct": 13640,
+          "accuracy": 0.26723090787978526,
+          "mean_confidence": 0.3086956622226491,
+          "ece": 0.055847996398684416,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 6645,
+              "correct": 542,
+              "probability_mass": 439.2117560959636
+            },
+            {
+              "bin": 1,
+              "tokens": 11191,
+              "correct": 1951,
+              "probability_mass": 1686.7135233974398
+            },
+            {
+              "bin": 2,
+              "tokens": 15114,
+              "correct": 2484,
+              "probability_mass": 3645.685452966039
+            },
+            {
+              "bin": 3,
+              "tokens": 5778,
+              "correct": 1742,
+              "probability_mass": 2021.1032165547965
+            },
+            {
+              "bin": 4,
+              "tokens": 3136,
+              "correct": 1163,
+              "probability_mass": 1391.9065881033284
+            },
+            {
+              "bin": 5,
+              "tokens": 2489,
+              "correct": 1069,
+              "probability_mass": 1369.1493422405026
+            },
+            {
+              "bin": 6,
+              "tokens": 1917,
+              "correct": 940,
+              "probability_mass": 1233.2494941471973
+            },
+            {
+              "bin": 7,
+              "tokens": 2534,
+              "correct": 1875,
+              "probability_mass": 1903.9862274406814
+            },
+            {
+              "bin": 8,
+              "tokens": 943,
+              "correct": 698,
+              "probability_mass": 818.0330287476814
+            },
+            {
+              "bin": 9,
+              "tokens": 1295,
+              "correct": 1176,
+              "probability_mass": 1247.4053614748263
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.573105759736617,
+          "ppl": 96.8444186840553,
+          "correct": 24912,
+          "accuracy": 0.32411756287323873,
+          "mean_confidence": 0.38787642028438146,
+          "ece": 0.06534142310752687,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 8169,
+              "correct": 383,
+              "probability_mass": 434.3583580778675
+            },
+            {
+              "bin": 1,
+              "tokens": 12741,
+              "correct": 1117,
+              "probability_mass": 1883.0969062007955
+            },
+            {
+              "bin": 2,
+              "tokens": 17581,
+              "correct": 4301,
+              "probability_mass": 4240.181209005113
+            },
+            {
+              "bin": 3,
+              "tokens": 8381,
+              "correct": 2581,
+              "probability_mass": 2916.0268514069403
+            },
+            {
+              "bin": 4,
+              "tokens": 8711,
+              "correct": 3523,
+              "probability_mass": 4054.262830510582
+            },
+            {
+              "bin": 5,
+              "tokens": 5932,
+              "correct": 2552,
+              "probability_mass": 3283.874843664214
+            },
+            {
+              "bin": 6,
+              "tokens": 3360,
+              "correct": 1560,
+              "probability_mass": 2194.0102503646276
+            },
+            {
+              "bin": 7,
+              "tokens": 3204,
+              "correct": 1747,
+              "probability_mass": 2403.0116674696874
+            },
+            {
+              "bin": 8,
+              "tokens": 1930,
+              "correct": 891,
+              "probability_mass": 1651.3018111111292
+            },
+            {
+              "bin": 9,
+              "tokens": 6852,
+              "correct": 6257,
+              "probability_mass": 6752.444811666892
+            }
+          ]
+        }
+      },
+      "calibrated": {
+        "all": {
+          "tokens": 127903,
+          "ce": 4.0357334747789615,
+          "ppl": 56.584408257594504,
+          "correct": 38552,
+          "accuracy": 0.30141591674941165,
+          "mean_confidence": 0.19999511022234895,
+          "ece": 0.10142080652706269,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 57976,
+              "correct": 7977,
+              "probability_mass": 3473.7458048973212
+            },
+            {
+              "bin": 1,
+              "tokens": 28321,
+              "correct": 7555,
+              "probability_mass": 3979.7768964115476
+            },
+            {
+              "bin": 2,
+              "tokens": 16147,
+              "correct": 6268,
+              "probability_mass": 3901.317703345636
+            },
+            {
+              "bin": 3,
+              "tokens": 7450,
+              "correct": 3951,
+              "probability_mass": 2630.7724930893924
+            },
+            {
+              "bin": 4,
+              "tokens": 8302,
+              "correct": 4197,
+              "probability_mass": 3883.7502467744757
+            },
+            {
+              "bin": 5,
+              "tokens": 1578,
+              "correct": 1216,
+              "probability_mass": 861.195784072072
+            },
+            {
+              "bin": 6,
+              "tokens": 1201,
+              "correct": 1047,
+              "probability_mass": 775.1177040671848
+            },
+            {
+              "bin": 7,
+              "tokens": 1105,
+              "correct": 853,
+              "probability_mass": 840.0676612406808
+            },
+            {
+              "bin": 8,
+              "tokens": 1976,
+              "correct": 1761,
+              "probability_mass": 1599.5722152066605
+            },
+            {
+              "bin": 9,
+              "tokens": 3847,
+              "correct": 3727,
+              "probability_mass": 3634.65807366413
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 3.836015694469844,
+          "ppl": 46.34047153347558,
+          "correct": 13640,
+          "accuracy": 0.26723090787978526,
+          "mean_confidence": 0.147640179376545,
+          "ece": 0.11965409428045225,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 28890,
+              "correct": 4182,
+              "probability_mass": 1787.7781230412284
+            },
+            {
+              "bin": 1,
+              "tokens": 10704,
+              "correct": 2895,
+              "probability_mass": 1504.5373246081656
+            },
+            {
+              "bin": 2,
+              "tokens": 5624,
+              "correct": 2448,
+              "probability_mass": 1355.729257374244
+            },
+            {
+              "bin": 3,
+              "tokens": 2678,
+              "correct": 1555,
+              "probability_mass": 966.5579367094871
+            },
+            {
+              "bin": 4,
+              "tokens": 1392,
+              "correct": 1020,
+              "probability_mass": 637.205338647479
+            },
+            {
+              "bin": 5,
+              "tokens": 294,
+              "correct": 194,
+              "probability_mass": 160.1279360996916
+            },
+            {
+              "bin": 6,
+              "tokens": 485,
+              "correct": 418,
+              "probability_mass": 308.6771285121913
+            },
+            {
+              "bin": 7,
+              "tokens": 628,
+              "correct": 590,
+              "probability_mass": 489.09039012596395
+            },
+            {
+              "bin": 8,
+              "tokens": 2,
+              "correct": 0,
+              "probability_mass": 1.6171580002264188
+            },
+            {
+              "bin": 9,
+              "tokens": 345,
+              "correct": 338,
+              "probability_mass": 324.5294426189324
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.168362440607378,
+          "ppl": 64.60956343411516,
+          "correct": 24912,
+          "accuracy": 0.32411756287323873,
+          "mean_confidence": 0.23476307291124873,
+          "ece": 0.09345337442203376,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 29086,
+              "correct": 3795,
+              "probability_mass": 1685.9676818560927
+            },
+            {
+              "bin": 1,
+              "tokens": 17617,
+              "correct": 4660,
+              "probability_mass": 2475.239571803382
+            },
+            {
+              "bin": 2,
+              "tokens": 10523,
+              "correct": 3820,
+              "probability_mass": 2545.5884459713916
+            },
+            {
+              "bin": 3,
+              "tokens": 4772,
+              "correct": 2396,
+              "probability_mass": 1664.2145563799054
+            },
+            {
+              "bin": 4,
+              "tokens": 6910,
+              "correct": 3177,
+              "probability_mass": 3246.5449081269967
+            },
+            {
+              "bin": 5,
+              "tokens": 1284,
+              "correct": 1022,
+              "probability_mass": 701.0678479723804
+            },
+            {
+              "bin": 6,
+              "tokens": 716,
+              "correct": 629,
+              "probability_mass": 466.4405755549935
+            },
+            {
+              "bin": 7,
+              "tokens": 477,
+              "correct": 263,
+              "probability_mass": 350.97727111471676
+            },
+            {
+              "bin": 8,
+              "tokens": 1974,
+              "correct": 1761,
+              "probability_mass": 1597.955057206434
+            },
+            {
+              "bin": 9,
+              "tokens": 3502,
+              "correct": 3389,
+              "probability_mass": 3310.1286310451974
+            }
+          ]
+        }
+      },
+      "unchanged_top1": 127903
+    },
+    {
+      "model": "nonneg_asym",
+      "checkpoint": "5d6621dc6c45ac62ee1fa7c4fac468a1ed8128c05df6122e865de60f7943548c",
+      "fit": {
+        "tokens": 128931,
+        "selected": 1.5,
+        "ce": {
+          "0.5": 8.411532073615946,
+          "0.625": 6.938388110050809,
+          "0.75": 6.01300583258037,
+          "0.875": 5.404713864358592,
+          "1.0": 4.9966961275600195,
+          "1.125": 4.722831027076805,
+          "1.25": 4.542542892169137,
+          "1.5": 4.36529813235196,
+          "2.0": 4.391494405510569
+        }
+      },
+      "raw": {
+        "all": {
+          "tokens": 127903,
+          "ce": 4.990846147231469,
+          "ppl": 147.0608059591551,
+          "correct": 50092,
+          "accuracy": 0.3916405400967921,
+          "mean_confidence": 0.5077670013101603,
+          "ece": 0.11612646121336824,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 10474,
+              "correct": 532,
+              "probability_mass": 727.313613534307
+            },
+            {
+              "bin": 1,
+              "tokens": 23063,
+              "correct": 2881,
+              "probability_mass": 3397.1536214691314
+            },
+            {
+              "bin": 2,
+              "tokens": 15946,
+              "correct": 3276,
+              "probability_mass": 3943.3055869069267
+            },
+            {
+              "bin": 3,
+              "tokens": 11971,
+              "correct": 3171,
+              "probability_mass": 4161.679796492794
+            },
+            {
+              "bin": 4,
+              "tokens": 8788,
+              "correct": 2665,
+              "probability_mass": 3939.82216728562
+            },
+            {
+              "bin": 5,
+              "tokens": 7375,
+              "correct": 2742,
+              "probability_mass": 4049.2832596537246
+            },
+            {
+              "bin": 6,
+              "tokens": 6462,
+              "correct": 2770,
+              "probability_mass": 4188.441089307273
+            },
+            {
+              "bin": 7,
+              "tokens": 5979,
+              "correct": 3058,
+              "probability_mass": 4489.177186928426
+            },
+            {
+              "bin": 8,
+              "tokens": 7682,
+              "correct": 4694,
+              "probability_mass": 6567.3912740363285
+            },
+            {
+              "bin": 9,
+              "tokens": 30163,
+              "correct": 24303,
+              "probability_mass": 29481.35517295891
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 3.591367580965141,
+          "ppl": 36.28366285834662,
+          "correct": 18902,
+          "accuracy": 0.3703224795266643,
+          "mean_confidence": 0.35346921896580663,
+          "ece": 0.018245380164998798,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 6605,
+              "correct": 419,
+              "probability_mass": 443.14268616759057
+            },
+            {
+              "bin": 1,
+              "tokens": 13034,
+              "correct": 2352,
+              "probability_mass": 1938.443104013124
+            },
+            {
+              "bin": 2,
+              "tokens": 9408,
+              "correct": 2534,
+              "probability_mass": 2316.9179908668484
+            },
+            {
+              "bin": 3,
+              "tokens": 6109,
+              "correct": 2286,
+              "probability_mass": 2110.1558280251766
+            },
+            {
+              "bin": 4,
+              "tokens": 3449,
+              "correct": 1577,
+              "probability_mass": 1538.3740939915544
+            },
+            {
+              "bin": 5,
+              "tokens": 2456,
+              "correct": 1362,
+              "probability_mass": 1345.7513962098258
+            },
+            {
+              "bin": 6,
+              "tokens": 1992,
+              "correct": 1282,
+              "probability_mass": 1290.3780174009862
+            },
+            {
+              "bin": 7,
+              "tokens": 1686,
+              "correct": 1261,
+              "probability_mass": 1264.0075808487074
+            },
+            {
+              "bin": 8,
+              "tokens": 2414,
+              "correct": 2100,
+              "probability_mass": 2075.385322978959
+            },
+            {
+              "bin": 9,
+              "tokens": 3889,
+              "correct": 3729,
+              "probability_mass": 3719.2198539499277
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 5.920214552266089,
+          "ppl": 372.4916242254793,
+          "correct": 31190,
+          "accuracy": 0.4057974785652021,
+          "mean_confidence": 0.6102333679515065,
+          "ece": 0.20443588938630436,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 3869,
+              "correct": 113,
+              "probability_mass": 284.1709273667165
+            },
+            {
+              "bin": 1,
+              "tokens": 10029,
+              "correct": 529,
+              "probability_mass": 1458.7105174560077
+            },
+            {
+              "bin": 2,
+              "tokens": 6538,
+              "correct": 742,
+              "probability_mass": 1626.3875960400783
+            },
+            {
+              "bin": 3,
+              "tokens": 5862,
+              "correct": 885,
+              "probability_mass": 2051.5239684676167
+            },
+            {
+              "bin": 4,
+              "tokens": 5339,
+              "correct": 1088,
+              "probability_mass": 2401.4480732940656
+            },
+            {
+              "bin": 5,
+              "tokens": 4919,
+              "correct": 1380,
+              "probability_mass": 2703.5318634438986
+            },
+            {
+              "bin": 6,
+              "tokens": 4470,
+              "correct": 1488,
+              "probability_mass": 2898.0630719062865
+            },
+            {
+              "bin": 7,
+              "tokens": 4293,
+              "correct": 1797,
+              "probability_mass": 3225.169606079718
+            },
+            {
+              "bin": 8,
+              "tokens": 5268,
+              "correct": 2594,
+              "probability_mass": 4492.00595105737
+            },
+            {
+              "bin": 9,
+              "tokens": 26274,
+              "correct": 20574,
+              "probability_mass": 25762.13531900898
+            }
+          ]
+        }
+      },
+      "calibrated": {
+        "all": {
+          "tokens": 127903,
+          "ce": 4.357610232681968,
+          "ppl": 78.07034136570675,
+          "correct": 50092,
+          "accuracy": 0.3916405400967921,
+          "mean_confidence": 0.3351383558765267,
+          "ece": 0.09025413546024928,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 44237,
+              "correct": 6315,
+              "probability_mass": 2435.6121017328173
+            },
+            {
+              "bin": 1,
+              "tokens": 23223,
+              "correct": 6433,
+              "probability_mass": 3304.9491559493517
+            },
+            {
+              "bin": 2,
+              "tokens": 11100,
+              "correct": 3957,
+              "probability_mass": 2736.413703109131
+            },
+            {
+              "bin": 3,
+              "tokens": 7563,
+              "correct": 3374,
+              "probability_mass": 2627.7038584379015
+            },
+            {
+              "bin": 4,
+              "tokens": 6116,
+              "correct": 3101,
+              "probability_mass": 2737.8118254978426
+            },
+            {
+              "bin": 5,
+              "tokens": 5066,
+              "correct": 2825,
+              "probability_mass": 2777.222577224521
+            },
+            {
+              "bin": 6,
+              "tokens": 5183,
+              "correct": 3213,
+              "probability_mass": 3348.1814050809785
+            },
+            {
+              "bin": 7,
+              "tokens": 4853,
+              "correct": 3354,
+              "probability_mass": 3625.315550156131
+            },
+            {
+              "bin": 8,
+              "tokens": 5461,
+              "correct": 3838,
+              "probability_mass": 4639.752149779253
+            },
+            {
+              "bin": 9,
+              "tokens": 15101,
+              "correct": 13682,
+              "probability_mass": 14632.238804707467
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 3.8422426443457165,
+          "ppl": 46.6299316183436,
+          "correct": 18902,
+          "accuracy": 0.3703224795266643,
+          "mean_confidence": 0.1636008326410205,
+          "ece": 0.20672164688564384,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 28338,
+              "correct": 5332,
+              "probability_mass": 1475.8164020457264
+            },
+            {
+              "bin": 1,
+              "tokens": 11492,
+              "correct": 4606,
+              "probability_mass": 1598.748512393217
+            },
+            {
+              "bin": 2,
+              "tokens": 3484,
+              "correct": 2106,
+              "probability_mass": 846.3871270462738
+            },
+            {
+              "bin": 3,
+              "tokens": 1925,
+              "correct": 1477,
+              "probability_mass": 665.6391944074783
+            },
+            {
+              "bin": 4,
+              "tokens": 1240,
+              "correct": 1082,
+              "probability_mass": 553.4788815430506
+            },
+            {
+              "bin": 5,
+              "tokens": 980,
+              "correct": 896,
+              "probability_mass": 541.6094168512179
+            },
+            {
+              "bin": 6,
+              "tokens": 1265,
+              "correct": 1162,
+              "probability_mass": 808.7560868851589
+            },
+            {
+              "bin": 7,
+              "tokens": 1040,
+              "correct": 979,
+              "probability_mass": 765.9390708712876
+            },
+            {
+              "bin": 8,
+              "tokens": 897,
+              "correct": 883,
+              "probability_mass": 743.3160098184602
+            },
+            {
+              "bin": 9,
+              "tokens": 381,
+              "correct": 379,
+              "probability_mass": 350.82299780109724
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.6998565272118205,
+          "ppl": 109.93139915628576,
+          "correct": 31190,
+          "accuracy": 0.4057974785652021,
+          "mean_confidence": 0.4490533226475381,
+          "ece": 0.047002963083045704,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 15899,
+              "correct": 983,
+              "probability_mass": 959.795699687091
+            },
+            {
+              "bin": 1,
+              "tokens": 11731,
+              "correct": 1827,
+              "probability_mass": 1706.200643556135
+            },
+            {
+              "bin": 2,
+              "tokens": 7616,
+              "correct": 1851,
+              "probability_mass": 1890.026576062857
+            },
+            {
+              "bin": 3,
+              "tokens": 5638,
+              "correct": 1897,
+              "probability_mass": 1962.064664030423
+            },
+            {
+              "bin": 4,
+              "tokens": 4876,
+              "correct": 2019,
+              "probability_mass": 2184.332943954792
+            },
+            {
+              "bin": 5,
+              "tokens": 4086,
+              "correct": 1929,
+              "probability_mass": 2235.6131603733033
+            },
+            {
+              "bin": 6,
+              "tokens": 3918,
+              "correct": 2051,
+              "probability_mass": 2539.4253181958197
+            },
+            {
+              "bin": 7,
+              "tokens": 3813,
+              "correct": 2375,
+              "probability_mass": 2859.3764792848433
+            },
+            {
+              "bin": 8,
+              "tokens": 4564,
+              "correct": 2955,
+              "probability_mass": 3896.436139960793
+            },
+            {
+              "bin": 9,
+              "tokens": 14720,
+              "correct": 13303,
+              "probability_mass": 14281.41580690637
+            }
+          ]
+        }
+      },
+      "unchanged_top1": 127903
+    },
+    {
+      "model": "nonneg_cp",
+      "checkpoint": "7d08e7d2f60776ab4ad668e36dbe2a75973687faa0cd05f0ca724cc609b48853",
+      "fit": {
+        "tokens": 128931,
+        "selected": 1.5,
+        "ce": {
+          "0.5": 8.185503658542919,
+          "0.625": 6.7846880646714745,
+          "0.75": 5.915674731300759,
+          "0.875": 5.354737200577209,
+          "1.0": 4.988019340405075,
+          "1.125": 4.750647633786129,
+          "1.25": 4.602550229017108,
+          "1.5": 4.477576264757077,
+          "2.0": 4.564846348580462
+        }
+      },
+      "raw": {
+        "all": {
+          "tokens": 127903,
+          "ce": 4.964149942321615,
+          "ppl": 143.18678150237776,
+          "correct": 47365,
+          "accuracy": 0.37031969539416587,
+          "mean_confidence": 0.45708725526171323,
+          "ece": 0.08676755986754733,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 12873,
+              "correct": 792,
+              "probability_mass": 883.7868102187097
+            },
+            {
+              "bin": 1,
+              "tokens": 27569,
+              "correct": 3646,
+              "probability_mass": 4122.881769139021
+            },
+            {
+              "bin": 2,
+              "tokens": 17170,
+              "correct": 3760,
+              "probability_mass": 4247.941225392015
+            },
+            {
+              "bin": 3,
+              "tokens": 11765,
+              "correct": 3341,
+              "probability_mass": 4091.358597226459
+            },
+            {
+              "bin": 4,
+              "tokens": 9092,
+              "correct": 3185,
+              "probability_mass": 4078.7544684115865
+            },
+            {
+              "bin": 5,
+              "tokens": 7233,
+              "correct": 2863,
+              "probability_mass": 3961.596994685524
+            },
+            {
+              "bin": 6,
+              "tokens": 5918,
+              "correct": 2833,
+              "probability_mass": 3839.8432565313033
+            },
+            {
+              "bin": 7,
+              "tokens": 5535,
+              "correct": 2931,
+              "probability_mass": 4154.11509099732
+            },
+            {
+              "bin": 8,
+              "tokens": 7161,
+              "correct": 4520,
+              "probability_mass": 6121.424329975996
+            },
+            {
+              "bin": 9,
+              "tokens": 23587,
+              "correct": 19494,
+              "probability_mass": 22961.12866716097
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 3.722973062703685,
+          "ppl": 41.38725829068319,
+          "correct": 17682,
+          "accuracy": 0.34642059480427884,
+          "mean_confidence": 0.32722954134187426,
+          "ece": 0.019191053462404524,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 7283,
+              "correct": 534,
+              "probability_mass": 493.0845164242333
+            },
+            {
+              "bin": 1,
+              "tokens": 15147,
+              "correct": 2708,
+              "probability_mass": 2259.3937970350894
+            },
+            {
+              "bin": 2,
+              "tokens": 9143,
+              "correct": 2474,
+              "probability_mass": 2251.446835349517
+            },
+            {
+              "bin": 3,
+              "tokens": 5210,
+              "correct": 1920,
+              "probability_mass": 1807.3722198915145
+            },
+            {
+              "bin": 4,
+              "tokens": 3474,
+              "correct": 1572,
+              "probability_mass": 1556.5187240800153
+            },
+            {
+              "bin": 5,
+              "tokens": 2340,
+              "correct": 1317,
+              "probability_mass": 1280.3545247382726
+            },
+            {
+              "bin": 6,
+              "tokens": 1690,
+              "correct": 1129,
+              "probability_mass": 1096.7101015116123
+            },
+            {
+              "bin": 7,
+              "tokens": 1311,
+              "correct": 1015,
+              "probability_mass": 981.4085303932898
+            },
+            {
+              "bin": 8,
+              "tokens": 2183,
+              "correct": 1891,
+              "probability_mass": 1874.3523090390975
+            },
+            {
+              "bin": 9,
+              "tokens": 3261,
+              "correct": 3122,
+              "probability_mass": 3101.8086907093066
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 5.788393060280768,
+          "ppl": 326.48795614787895,
+          "correct": 29683,
+          "accuracy": 0.3861906558592784,
+          "mean_confidence": 0.5433234144828581,
+          "ece": 0.1571327586235797,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 5590,
+              "correct": 258,
+              "probability_mass": 390.70229379447636
+            },
+            {
+              "bin": 1,
+              "tokens": 12422,
+              "correct": 938,
+              "probability_mass": 1863.4879721039322
+            },
+            {
+              "bin": 2,
+              "tokens": 8027,
+              "correct": 1286,
+              "probability_mass": 1996.494390042498
+            },
+            {
+              "bin": 3,
+              "tokens": 6555,
+              "correct": 1421,
+              "probability_mass": 2283.986377334945
+            },
+            {
+              "bin": 4,
+              "tokens": 5618,
+              "correct": 1613,
+              "probability_mass": 2522.2357443315714
+            },
+            {
+              "bin": 5,
+              "tokens": 4893,
+              "correct": 1546,
+              "probability_mass": 2681.2424699472513
+            },
+            {
+              "bin": 6,
+              "tokens": 4228,
+              "correct": 1704,
+              "probability_mass": 2743.133155019691
+            },
+            {
+              "bin": 7,
+              "tokens": 4224,
+              "correct": 1916,
+              "probability_mass": 3172.70656060403
+            },
+            {
+              "bin": 8,
+              "tokens": 4978,
+              "correct": 2629,
+              "probability_mass": 4247.072020936899
+            },
+            {
+              "bin": 9,
+              "tokens": 20326,
+              "correct": 16372,
+              "probability_mass": 19859.319976451665
+            }
+          ]
+        }
+      },
+      "calibrated": {
+        "all": {
+          "tokens": 127903,
+          "ce": 4.459917882233204,
+          "ppl": 86.48040722682545,
+          "correct": 47365,
+          "accuracy": 0.37031969539416587,
+          "mean_confidence": 0.28035157917009607,
+          "ece": 0.10217205293362767,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 53510,
+              "correct": 8072,
+              "probability_mass": 2925.6269061196035
+            },
+            {
+              "bin": 1,
+              "tokens": 23131,
+              "correct": 7086,
+              "probability_mass": 3283.152984942543
+            },
+            {
+              "bin": 2,
+              "tokens": 11064,
+              "correct": 4377,
+              "probability_mass": 2706.6091414234593
+            },
+            {
+              "bin": 3,
+              "tokens": 7085,
+              "correct": 3333,
+              "probability_mass": 2460.0252205680104
+            },
+            {
+              "bin": 4,
+              "tokens": 5190,
+              "correct": 2750,
+              "probability_mass": 2326.0078559627887
+            },
+            {
+              "bin": 5,
+              "tokens": 4678,
+              "correct": 2771,
+              "probability_mass": 2580.9196234560363
+            },
+            {
+              "bin": 6,
+              "tokens": 4823,
+              "correct": 3300,
+              "probability_mass": 3119.0062396390667
+            },
+            {
+              "bin": 7,
+              "tokens": 4070,
+              "correct": 2926,
+              "probability_mass": 3059.1777997459158
+            },
+            {
+              "bin": 8,
+              "tokens": 4031,
+              "correct": 3008,
+              "probability_mass": 3414.684359165141
+            },
+            {
+              "bin": 9,
+              "tokens": 10321,
+              "correct": 9742,
+              "probability_mass": 9982.59789957023
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 3.9795221302909827,
+          "ppl": 53.491466167504655,
+          "correct": 17682,
+          "accuracy": 0.34642059480427884,
+          "mean_confidence": 0.1461033206620775,
+          "ece": 0.2003172741422013,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 31740,
+              "correct": 5939,
+              "probability_mass": 1665.4099233872387
+            },
+            {
+              "bin": 1,
+              "tokens": 9821,
+              "correct": 4085,
+              "probability_mass": 1359.1323487410618
+            },
+            {
+              "bin": 2,
+              "tokens": 3009,
+              "correct": 1886,
+              "probability_mass": 726.5364946092851
+            },
+            {
+              "bin": 3,
+              "tokens": 1527,
+              "correct": 1221,
+              "probability_mass": 530.3008316330659
+            },
+            {
+              "bin": 4,
+              "tokens": 842,
+              "correct": 713,
+              "probability_mass": 376.89688637404635
+            },
+            {
+              "bin": 5,
+              "tokens": 1083,
+              "correct": 948,
+              "probability_mass": 597.815224026525
+            },
+            {
+              "bin": 6,
+              "tokens": 1460,
+              "correct": 1383,
+              "probability_mass": 946.8133630285939
+            },
+            {
+              "bin": 7,
+              "tokens": 944,
+              "correct": 900,
+              "probability_mass": 717.6068801570042
+            },
+            {
+              "bin": 8,
+              "tokens": 254,
+              "correct": 246,
+              "probability_mass": 207.9444416502958
+            },
+            {
+              "bin": 9,
+              "tokens": 362,
+              "correct": 361,
+              "probability_mass": 328.9492996266434
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.778940012710752,
+          "ppl": 118.9781678352559,
+          "correct": 29683,
+          "accuracy": 0.3861906558592784,
+          "mean_confidence": 0.3695034196453212,
+          "ece": 0.05437232261895658,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 21770,
+              "correct": 2133,
+              "probability_mass": 1260.2169827323646
+            },
+            {
+              "bin": 1,
+              "tokens": 13310,
+              "correct": 3001,
+              "probability_mass": 1924.020636201481
+            },
+            {
+              "bin": 2,
+              "tokens": 8055,
+              "correct": 2491,
+              "probability_mass": 1980.0726468141743
+            },
+            {
+              "bin": 3,
+              "tokens": 5558,
+              "correct": 2112,
+              "probability_mass": 1929.7243889349445
+            },
+            {
+              "bin": 4,
+              "tokens": 4348,
+              "correct": 2037,
+              "probability_mass": 1949.1109695887421
+            },
+            {
+              "bin": 5,
+              "tokens": 3595,
+              "correct": 1823,
+              "probability_mass": 1983.1043994295114
+            },
+            {
+              "bin": 6,
+              "tokens": 3363,
+              "correct": 1917,
+              "probability_mass": 2172.192876610473
+            },
+            {
+              "bin": 7,
+              "tokens": 3126,
+              "correct": 2026,
+              "probability_mass": 2341.5709195889117
+            },
+            {
+              "bin": 8,
+              "tokens": 3777,
+              "correct": 2762,
+              "probability_mass": 3206.7399175148453
+            },
+            {
+              "bin": 9,
+              "tokens": 9959,
+              "correct": 9381,
+              "probability_mass": 9653.648599943586
+            }
+          ]
+        }
+      },
+      "unchanged_top1": 127903
+    },
+    {
+      "model": "true_transformer",
+      "checkpoint": "90b612ee1086cfc6d4e0d0525c0c04a9119d31eec38f110af453244db7a0bb2c",
+      "fit": {
+        "tokens": 128931,
+        "selected": 1.25,
+        "ce": {
+          "0.5": 6.240542218084349,
+          "0.625": 5.190100351509212,
+          "0.75": 4.546997763332108,
+          "0.875": 4.144258955138746,
+          "1.0": 3.897536634009548,
+          "1.125": 3.7585379727103145,
+          "1.25": 3.69667998219378,
+          "1.5": 3.7264486553536593,
+          "2.0": 4.089314336448185
+        }
+      },
+      "raw": {
+        "all": {
+          "tokens": 127903,
+          "ce": 3.8718907063043417,
+          "ppl": 48.03311679796844,
+          "correct": 55471,
+          "accuracy": 0.43369584763453556,
+          "mean_confidence": 0.5125608387572346,
+          "ece": 0.078864991122699,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 9587,
+              "correct": 451,
+              "probability_mass": 679.5139354509872
+            },
+            {
+              "bin": 1,
+              "tokens": 21009,
+              "correct": 2427,
+              "probability_mass": 3114.666142629545
+            },
+            {
+              "bin": 2,
+              "tokens": 16278,
+              "correct": 3205,
+              "probability_mass": 4037.877730492336
+            },
+            {
+              "bin": 3,
+              "tokens": 12862,
+              "correct": 3782,
+              "probability_mass": 4475.256268530006
+            },
+            {
+              "bin": 4,
+              "tokens": 10090,
+              "correct": 3773,
+              "probability_mass": 4522.117456178274
+            },
+            {
+              "bin": 5,
+              "tokens": 7980,
+              "correct": 3604,
+              "probability_mass": 4369.012730592317
+            },
+            {
+              "bin": 6,
+              "tokens": 6904,
+              "correct": 3641,
+              "probability_mass": 4479.678620536393
+            },
+            {
+              "bin": 7,
+              "tokens": 6377,
+              "correct": 3854,
+              "probability_mass": 4781.363039932012
+            },
+            {
+              "bin": 8,
+              "tokens": 7129,
+              "correct": 5051,
+              "probability_mass": 6072.1954689681625
+            },
+            {
+              "bin": 9,
+              "tokens": 29687,
+              "correct": 25683,
+              "probability_mass": 29026.387566256537
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 2.7862053487428646,
+          "ppl": 16.21935607968368,
+          "correct": 23109,
+          "accuracy": 0.45274479840131654,
+          "mean_confidence": 0.4471092958326913,
+          "ece": 0.010667896800785743,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 3597,
+              "correct": 286,
+              "probability_mass": 252.81282288699572
+            },
+            {
+              "bin": 1,
+              "tokens": 8479,
+              "correct": 1629,
+              "probability_mass": 1280.401123848659
+            },
+            {
+              "bin": 2,
+              "tokens": 8117,
+              "correct": 2031,
+              "probability_mass": 2021.9820506246904
+            },
+            {
+              "bin": 3,
+              "tokens": 6964,
+              "correct": 2443,
+              "probability_mass": 2417.724947332919
+            },
+            {
+              "bin": 4,
+              "tokens": 5172,
+              "correct": 2278,
+              "probability_mass": 2314.1179987975443
+            },
+            {
+              "bin": 5,
+              "tokens": 3916,
+              "correct": 2141,
+              "probability_mass": 2142.880918017855
+            },
+            {
+              "bin": 6,
+              "tokens": 3075,
+              "correct": 1959,
+              "probability_mass": 1992.5200073493413
+            },
+            {
+              "bin": 7,
+              "tokens": 2580,
+              "correct": 1911,
+              "probability_mass": 1932.8389516182647
+            },
+            {
+              "bin": 8,
+              "tokens": 2874,
+              "correct": 2436,
+              "probability_mass": 2445.3601383765695
+            },
+            {
+              "bin": 9,
+              "tokens": 6268,
+              "correct": 5995,
+              "probability_mass": 6020.713719039395
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.592874716669194,
+          "ppl": 98.7779811112039,
+          "correct": 32362,
+          "accuracy": 0.42104578394764575,
+          "mean_confidence": 0.5560260246636699,
+          "ece": 0.13498024071602419,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 5990,
+              "correct": 165,
+              "probability_mass": 426.70111256399144
+            },
+            {
+              "bin": 1,
+              "tokens": 12530,
+              "correct": 798,
+              "probability_mass": 1834.2650187808858
+            },
+            {
+              "bin": 2,
+              "tokens": 8161,
+              "correct": 1174,
+              "probability_mass": 2015.8956798676459
+            },
+            {
+              "bin": 3,
+              "tokens": 5898,
+              "correct": 1339,
+              "probability_mass": 2057.5313211970874
+            },
+            {
+              "bin": 4,
+              "tokens": 4918,
+              "correct": 1495,
+              "probability_mass": 2207.999457380729
+            },
+            {
+              "bin": 5,
+              "tokens": 4064,
+              "correct": 1463,
+              "probability_mass": 2226.131812574462
+            },
+            {
+              "bin": 6,
+              "tokens": 3829,
+              "correct": 1682,
+              "probability_mass": 2487.1586131870517
+            },
+            {
+              "bin": 7,
+              "tokens": 3797,
+              "correct": 1943,
+              "probability_mass": 2848.5240883137467
+            },
+            {
+              "bin": 8,
+              "tokens": 4255,
+              "correct": 2615,
+              "probability_mass": 3626.8353305915934
+            },
+            {
+              "bin": 9,
+              "tokens": 23419,
+              "correct": 19688,
+              "probability_mass": 23005.673847217142
+            }
+          ]
+        }
+      },
+      "calibrated": {
+        "all": {
+          "tokens": 127903,
+          "ce": 3.6718860963092768,
+          "ppl": 39.326008595559934,
+          "correct": 55471,
+          "accuracy": 0.43369584763453556,
+          "mean_confidence": 0.40516622758431153,
+          "ece": 0.05829149435304028,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 26401,
+              "correct": 2347,
+              "probability_mass": 1694.9116757778434
+            },
+            {
+              "bin": 1,
+              "tokens": 25163,
+              "correct": 5150,
+              "probability_mass": 3656.4629842146664
+            },
+            {
+              "bin": 2,
+              "tokens": 15530,
+              "correct": 5219,
+              "probability_mass": 3817.462981893272
+            },
+            {
+              "bin": 3,
+              "tokens": 10439,
+              "correct": 4611,
+              "probability_mass": 3614.2743683775107
+            },
+            {
+              "bin": 4,
+              "tokens": 7533,
+              "correct": 3907,
+              "probability_mass": 3371.030860068473
+            },
+            {
+              "bin": 5,
+              "tokens": 5980,
+              "correct": 3625,
+              "probability_mass": 3276.0264630071674
+            },
+            {
+              "bin": 6,
+              "tokens": 4940,
+              "correct": 3328,
+              "probability_mass": 3204.4901689007093
+            },
+            {
+              "bin": 7,
+              "tokens": 5152,
+              "correct": 3867,
+              "probability_mass": 3873.881565259545
+            },
+            {
+              "bin": 8,
+              "tokens": 6382,
+              "correct": 5102,
+              "probability_mass": 5448.126042879849
+            },
+            {
+              "bin": 9,
+              "tokens": 20383,
+              "correct": 18315,
+              "probability_mass": 19865.30889633716
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 2.8875757703849785,
+          "ppl": 17.94974251718664,
+          "correct": 23109,
+          "accuracy": 0.45274479840131654,
+          "mean_confidence": 0.32444274884613084,
+          "ece": 0.1283020495551858,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 10544,
+              "correct": 1625,
+              "probability_mass": 667.1114537127664
+            },
+            {
+              "bin": 1,
+              "tokens": 12226,
+              "correct": 3236,
+              "probability_mass": 1798.974118663315
+            },
+            {
+              "bin": 2,
+              "tokens": 8229,
+              "correct": 3263,
+              "probability_mass": 2020.4966378044637
+            },
+            {
+              "bin": 3,
+              "tokens": 5182,
+              "correct": 2712,
+              "probability_mass": 1788.6317736029116
+            },
+            {
+              "bin": 4,
+              "tokens": 3318,
+              "correct": 2100,
+              "probability_mass": 1482.087328846975
+            },
+            {
+              "bin": 5,
+              "tokens": 2428,
+              "correct": 1803,
+              "probability_mass": 1329.5444748004231
+            },
+            {
+              "bin": 6,
+              "tokens": 1828,
+              "correct": 1508,
+              "probability_mass": 1184.1536341593971
+            },
+            {
+              "bin": 7,
+              "tokens": 2104,
+              "correct": 1858,
+              "probability_mass": 1586.7935467941786
+            },
+            {
+              "bin": 8,
+              "tokens": 2401,
+              "correct": 2258,
+              "probability_mass": 2051.0831801419567
+            },
+            {
+              "bin": 9,
+              "tokens": 2782,
+              "correct": 2746,
+              "probability_mass": 2651.33063807782
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.1927323988011524,
+          "ppl": 66.20343824309545,
+          "correct": 32362,
+          "accuracy": 0.42104578394764575,
+          "mean_confidence": 0.4587732298579512,
+          "ece": 0.045244969637169306,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 15857,
+              "correct": 722,
+              "probability_mass": 1027.800222065077
+            },
+            {
+              "bin": 1,
+              "tokens": 12937,
+              "correct": 1914,
+              "probability_mass": 1857.4888655513514
+            },
+            {
+              "bin": 2,
+              "tokens": 7301,
+              "correct": 1956,
+              "probability_mass": 1796.9663440888085
+            },
+            {
+              "bin": 3,
+              "tokens": 5257,
+              "correct": 1899,
+              "probability_mass": 1825.6425947745993
+            },
+            {
+              "bin": 4,
+              "tokens": 4215,
+              "correct": 1807,
+              "probability_mass": 1888.9435312214982
+            },
+            {
+              "bin": 5,
+              "tokens": 3552,
+              "correct": 1822,
+              "probability_mass": 1946.4819882067443
+            },
+            {
+              "bin": 6,
+              "tokens": 3112,
+              "correct": 1820,
+              "probability_mass": 2020.336534741312
+            },
+            {
+              "bin": 7,
+              "tokens": 3048,
+              "correct": 2009,
+              "probability_mass": 2287.0880184653665
+            },
+            {
+              "bin": 8,
+              "tokens": 3981,
+              "correct": 2844,
+              "probability_mass": 3397.0428627378915
+            },
+            {
+              "bin": 9,
+              "tokens": 17601,
+              "correct": 15569,
+              "probability_mass": 17213.97825825934
+            }
+          ]
+        }
+      },
+      "unchanged_top1": 127903
+    },
+    {
+      "model": "semi_nonnegative",
+      "checkpoint": "0ee9dd0e2919b78890ababba9c86f5bceeca28af937c560dceba6f9fc325e70e",
+      "fit": {
+        "tokens": 128931,
+        "selected": 1.25,
+        "ce": {
+          "0.5": 6.16817143118713,
+          "0.625": 5.121169359108333,
+          "0.75": 4.477393941798865,
+          "0.875": 4.071492367099579,
+          "1.0": 3.8200154493620198,
+          "1.125": 3.675222831373894,
+          "1.25": 3.606924194024025,
+          "1.5": 3.6231686621022967,
+          "2.0": 3.964930648617424
+        }
+      },
+      "raw": {
+        "all": {
+          "tokens": 127903,
+          "ce": 3.8011063975787973,
+          "ppl": 44.75066914539531,
+          "correct": 57370,
+          "accuracy": 0.4485430365198627,
+          "mean_confidence": 0.5355524677451242,
+          "ece": 0.08700943122526156,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 8330,
+              "correct": 457,
+              "probability_mass": 595.699004687349
+            },
+            {
+              "bin": 1,
+              "tokens": 20338,
+              "correct": 2353,
+              "probability_mass": 3018.2609374400636
+            },
+            {
+              "bin": 2,
+              "tokens": 15306,
+              "correct": 3031,
+              "probability_mass": 3800.948814202091
+            },
+            {
+              "bin": 3,
+              "tokens": 12545,
+              "correct": 3452,
+              "probability_mass": 4352.191102392835
+            },
+            {
+              "bin": 4,
+              "tokens": 9843,
+              "correct": 3533,
+              "probability_mass": 4412.557493074481
+            },
+            {
+              "bin": 5,
+              "tokens": 8102,
+              "correct": 3586,
+              "probability_mass": 4443.656850251263
+            },
+            {
+              "bin": 6,
+              "tokens": 6586,
+              "correct": 3366,
+              "probability_mass": 4270.986233808771
+            },
+            {
+              "bin": 7,
+              "tokens": 6142,
+              "correct": 3734,
+              "probability_mass": 4604.1537898972865
+            },
+            {
+              "bin": 8,
+              "tokens": 7184,
+              "correct": 4981,
+              "probability_mass": 6117.363761128917
+            },
+            {
+              "bin": 9,
+              "tokens": 33527,
+              "correct": 28877,
+              "probability_mass": 32882.94929512157
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 2.724443790526248,
+          "ppl": 15.247930524390675,
+          "correct": 23682,
+          "accuracy": 0.4639708475373222,
+          "mean_confidence": 0.45463912443651466,
+          "ece": 0.01298873849444988,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 3477,
+              "correct": 293,
+              "probability_mass": 243.91195892321872
+            },
+            {
+              "bin": 1,
+              "tokens": 8186,
+              "correct": 1645,
+              "probability_mass": 1233.8076631446204
+            },
+            {
+              "bin": 2,
+              "tokens": 7952,
+              "correct": 2064,
+              "probability_mass": 1981.8723953277454
+            },
+            {
+              "bin": 3,
+              "tokens": 6833,
+              "correct": 2360,
+              "probability_mass": 2363.21899114649
+            },
+            {
+              "bin": 4,
+              "tokens": 5261,
+              "correct": 2358,
+              "probability_mass": 2355.5673565425514
+            },
+            {
+              "bin": 5,
+              "tokens": 4008,
+              "correct": 2217,
+              "probability_mass": 2192.232547264768
+            },
+            {
+              "bin": 6,
+              "tokens": 3117,
+              "correct": 1958,
+              "probability_mass": 2020.2022739226454
+            },
+            {
+              "bin": 7,
+              "tokens": 2704,
+              "correct": 2003,
+              "probability_mass": 2024.2653161952778
+            },
+            {
+              "bin": 8,
+              "tokens": 3062,
+              "correct": 2601,
+              "probability_mass": 2600.9675784245314
+            },
+            {
+              "bin": 9,
+              "tokens": 6442,
+              "correct": 6183,
+              "probability_mass": 6189.644108596733
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.516098562515191,
+          "ppl": 91.47800515037925,
+          "correct": 33688,
+          "accuracy": 0.4382977062489429,
+          "mean_confidence": 0.5892855556461151,
+          "ece": 0.15098784939717214,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 4853,
+              "correct": 164,
+              "probability_mass": 351.78704576413026
+            },
+            {
+              "bin": 1,
+              "tokens": 12152,
+              "correct": 708,
+              "probability_mass": 1784.453274295443
+            },
+            {
+              "bin": 2,
+              "tokens": 7354,
+              "correct": 967,
+              "probability_mass": 1819.0764188743458
+            },
+            {
+              "bin": 3,
+              "tokens": 5712,
+              "correct": 1092,
+              "probability_mass": 1988.972111246345
+            },
+            {
+              "bin": 4,
+              "tokens": 4582,
+              "correct": 1175,
+              "probability_mass": 2056.990136531929
+            },
+            {
+              "bin": 5,
+              "tokens": 4094,
+              "correct": 1369,
+              "probability_mass": 2251.4243029864947
+            },
+            {
+              "bin": 6,
+              "tokens": 3469,
+              "correct": 1408,
+              "probability_mass": 2250.7839598861265
+            },
+            {
+              "bin": 7,
+              "tokens": 3438,
+              "correct": 1731,
+              "probability_mass": 2579.8884737020085
+            },
+            {
+              "bin": 8,
+              "tokens": 4122,
+              "correct": 2380,
+              "probability_mass": 3516.3961827043854
+            },
+            {
+              "bin": 9,
+              "tokens": 27085,
+              "correct": 22694,
+              "probability_mass": 26693.305186524838
+            }
+          ]
+        }
+      },
+      "calibrated": {
+        "all": {
+          "tokens": 127903,
+          "ce": 3.585550382700597,
+          "ppl": 36.07320632490978,
+          "correct": 57370,
+          "accuracy": 0.4485430365198627,
+          "mean_confidence": 0.4314441035154993,
+          "ece": 0.05887304866941029,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 24365,
+              "correct": 2337,
+              "probability_mass": 1606.045530167885
+            },
+            {
+              "bin": 1,
+              "tokens": 24503,
+              "correct": 4849,
+              "probability_mass": 3570.3555815067057
+            },
+            {
+              "bin": 2,
+              "tokens": 14977,
+              "correct": 4771,
+              "probability_mass": 3694.2141833483142
+            },
+            {
+              "bin": 3,
+              "tokens": 10166,
+              "correct": 4338,
+              "probability_mass": 3526.014716407311
+            },
+            {
+              "bin": 4,
+              "tokens": 7393,
+              "correct": 3878,
+              "probability_mass": 3308.779979389969
+            },
+            {
+              "bin": 5,
+              "tokens": 5757,
+              "correct": 3419,
+              "probability_mass": 3151.973165936899
+            },
+            {
+              "bin": 6,
+              "tokens": 4832,
+              "correct": 3261,
+              "probability_mass": 3137.0946572325756
+            },
+            {
+              "bin": 7,
+              "tokens": 5220,
+              "correct": 3780,
+              "probability_mass": 3917.875723907274
+            },
+            {
+              "bin": 8,
+              "tokens": 6259,
+              "correct": 4872,
+              "probability_mass": 5337.35028013817
+            },
+            {
+              "bin": 9,
+              "tokens": 24431,
+              "correct": 21865,
+              "probability_mass": 23933.2913539078
+            }
+          ]
+        },
+        "prose": {
+          "tokens": 51042,
+          "ce": 2.82637888304428,
+          "ppl": 16.884210293623696,
+          "correct": 23682,
+          "accuracy": 0.4639708475373222,
+          "mean_confidence": 0.3320274158058311,
+          "ece": 0.1319434317314911,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 10227,
+              "correct": 1690,
+              "probability_mass": 650.0406365196901
+            },
+            {
+              "bin": 1,
+              "tokens": 11905,
+              "correct": 3244,
+              "probability_mass": 1755.4890830116074
+            },
+            {
+              "bin": 2,
+              "tokens": 8149,
+              "correct": 3197,
+              "probability_mass": 2015.113815317457
+            },
+            {
+              "bin": 3,
+              "tokens": 5231,
+              "correct": 2728,
+              "probability_mass": 1814.4753287029264
+            },
+            {
+              "bin": 4,
+              "tokens": 3594,
+              "correct": 2271,
+              "probability_mass": 1607.5309018283917
+            },
+            {
+              "bin": 5,
+              "tokens": 2482,
+              "correct": 1841,
+              "probability_mass": 1360.0335440489234
+            },
+            {
+              "bin": 6,
+              "tokens": 1929,
+              "correct": 1601,
+              "probability_mass": 1250.507916509984
+            },
+            {
+              "bin": 7,
+              "tokens": 2113,
+              "correct": 1876,
+              "probability_mass": 1584.6356221939016
+            },
+            {
+              "bin": 8,
+              "tokens": 2531,
+              "correct": 2391,
+              "probability_mass": 2162.5372651994367
+            },
+            {
+              "bin": 9,
+              "tokens": 2881,
+              "correct": 2843,
+              "probability_mass": 2746.9792442289136
+            }
+          ]
+        },
+        "exercises": {
+          "tokens": 76861,
+          "ce": 4.089702445326086,
+          "ppl": 59.722118464535924,
+          "correct": 33688,
+          "accuracy": 0.4382977062489429,
+          "mean_confidence": 0.4974649277836832,
+          "ece": 0.05916722153474026,
+          "bins": [
+            {
+              "bin": 0,
+              "tokens": 14138,
+              "correct": 647,
+              "probability_mass": 956.004893648195
+            },
+            {
+              "bin": 1,
+              "tokens": 12598,
+              "correct": 1605,
+              "probability_mass": 1814.866498495098
+            },
+            {
+              "bin": 2,
+              "tokens": 6828,
+              "correct": 1574,
+              "probability_mass": 1679.1003680308572
+            },
+            {
+              "bin": 3,
+              "tokens": 4935,
+              "correct": 1610,
+              "probability_mass": 1711.5393877043846
+            },
+            {
+              "bin": 4,
+              "tokens": 3799,
+              "correct": 1607,
+              "probability_mass": 1701.2490775615772
+            },
+            {
+              "bin": 5,
+              "tokens": 3275,
+              "correct": 1578,
+              "probability_mass": 1791.9396218879756
+            },
+            {
+              "bin": 6,
+              "tokens": 2903,
+              "correct": 1660,
+              "probability_mass": 1886.586740722592
+            },
+            {
+              "bin": 7,
+              "tokens": 3107,
+              "correct": 1904,
+              "probability_mass": 2333.2401017133725
+            },
+            {
+              "bin": 8,
+              "tokens": 3728,
+              "correct": 2481,
+              "probability_mass": 3174.8130149387334
+            },
+            {
+              "bin": 9,
+              "tokens": 21550,
+              "correct": 19022,
+              "probability_mass": 21186.312109678885
+            }
+          ]
+        }
+      },
+      "unchanged_top1": 127903
+    }
+  ]
+}

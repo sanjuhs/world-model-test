@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Following a name · Positive networks</title>
+<style>
+:root{color-scheme:light dark;--page:#f7f6f1;--paper:#fffefa;--ink:#172d30;--muted:#546869;--fine:#d3dbd6;--track:#ebece7;--a:#056c60;--pale:#d8ede4;--b:#ab451b;--b-pale:#fbe6d8;--navy:#405fa2;--on:#f9fffb;--fill:#183e3d}
+@media(prefers-color-scheme:dark){:root{--page:#111c1f;--paper:#172529;--ink:#ecf5ee;--muted:#b0c2bd;--fine:#3e5152;--track:#24383c;--a:#76d4b9;--pale:#21433c;--b:#ffa979;--b-pale:#4d3329;--navy:#94b4ff;--on:#122427;--fill:#9de0cb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:27px 36px 48px}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(31px,4.2vw,49px)/1.1 Georgia,serif;letter-spacing:-.038em;margin:17px 0 10px}
+h2{font-size:17px;font-weight:650;letter-spacing:-.02em}
+p{max-width:82ch}
+.lede{font-size:16px;color:var(--muted)}
+small,footer,.sub,caption{font-size:13px;color:var(--muted)}
+.band,.bar,.group,.picker,.switch,.leg{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.band,.bar{justify-content:space-between}
+.band,.kicker{font:600 11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+.band{border-bottom:1px solid var(--fine);padding-bottom:12px}
+.band span:first-child,.orig{color:var(--a)}
+.targ{color:var(--b)}
+.mark{white-space:nowrap;border-radius:4px;padding:1px 4px;color:var(--a);background:var(--pale);font-weight:650}
+.mark.targ{background:var(--b-pale);color:var(--b)}
+button,select,input{font:500 14px/1.35 system-ui;color:var(--ink);background:var(--paper);border:1px solid var(--fine);border-radius:7px;min-height:39px;max-width:100%;padding:8px 12px}
+button,summary,select{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+button:hover,select:hover{border-color:var(--a)}
+button:disabled{cursor:default;color:var(--muted);background:var(--track)}
+button[aria-pressed=true]{background:var(--fill);color:var(--on);border-color:transparent}
+button[aria-pressed=true]:hover{box-shadow:inset 0 0 0 2px var(--a)}
+input{width:70px;padding:7px;text-align:center}
+select{padding-right:19px}
+.controlbar{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}
+.field{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.picker,.switch{gap:4px}
+.picker button{font-size:17px;padding:5px 11px}
+#miss{font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--muted);background:transparent;border:0;font-size:13px;padding:6px 5px}
+.question{border-top:1px solid var(--fine);padding:16px 0 13px}
+#question{font-weight:500;line-height:1.75}
+#question b{font-weight:650}
+.leg{color:var(--muted);font-size:12px;gap:14px}
+.leg span{display:inline-flex;gap:6px;align-items:center}
+.leg i{display:inline-block;width:12px;height:9px;border-radius:2px;background:var(--a)}
+.leg span:last-child i{background:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.scene{background:var(--paper);border:1px solid var(--fine);border-radius:14px;padding:18px 22px 20px;display:flex;flex-direction:column}
+h3{font-size:14px;font-weight:600}
+.story{font:400 clamp(19px,2vw,23px)/1.55 Georgia,serif;letter-spacing:-.012em;margin:9px 0 15px;flex:1}
+.verdict{font-size:12px;font-weight:600}
+.answers{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:13px 0;border-block:1px solid var(--fine)}
+.answers small{display:block}
+.answers strong{font:500 27px/1.15 Georgia,serif;overflow-wrap:anywhere;display:block;margin-top:2px}
+.arrow{font-weight:500;font-size:20px;color:var(--muted)}
+.att{display:grid;grid-template-columns:75px minmax(40px,1fr) 60px 60px;align-items:center;gap:7px 9px;font-size:13px;text-align:right}
+.att div:nth-child(4n+1){text-align:left}
+.att .head{color:var(--muted);font-size:12px;padding:12px 0 2px}
+.rail{background:var(--track);height:5px;border-radius:2px;overflow:hidden}
+.rail+.rail{margin-top:3px}
+.rail i{display:block;height:100%;width:var(--w);background:var(--a)}
+.rail+.rail i{background:var(--b)}
+#outcome{margin:12px 0 0}
+#explain{margin:4px 0}
+.comparison{margin:24px 0 14px}
+#comparison{margin:11px 0;display:grid;grid-template-columns:145px 1fr 80px 110px;gap:11px 14px;align-items:center;font-size:14px}
+#comparison .rail{height:11px}
+#comparison .rail i{background:var(--muted)}
+#comparison .chosen{font-weight:650}
+#comparison .rail.chosen i{background:var(--a)}
+.right{text-align:right}
+details{padding:12px 0;border-bottom:1px solid var(--fine)}
+summary{font-weight:600}
+details p{font-size:14px;margin:9px 0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px}
+td,th{border-bottom:1px solid var(--fine);padding:7px 10px;overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:var(--muted)}
+caption{text-align:left;padding:10px 0 8px}
+tr.focus{background:var(--pale)}
+#coords tr.focus{color:var(--b);background:var(--b-pale)}
+.seedlink{border:0;min-height:30px;background:transparent;padding:4px 10px;font-size:13px}
+footer{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding-top:18px}
+a{color:var(--a);text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:880px){main{padding:22px}.scene{padding:16px}.att{grid-template-columns:66px minmax(24px,1fr) 53px 53px;gap:8px 6px;font-size:12px}}
+@media(max-width:700px){main{padding:18px}.grid{grid-template-columns:1fr}.scene{padding:16px 18px}.controlbar{justify-content:flex-start;gap:12px 20px}.answers strong{font-size:24px}.story{font-size:20px;margin-bottom:12px}#comparison{grid-template-columns:112px 1fr 60px;gap:9px;font-size:13px}#comparison small{display:none}td,th{font-size:12px;padding:7px 3px}.seedlink{font-size:12px;padding:6px}.att{grid-template-columns:68px minmax(24px,1fr) 51px 51px}}
+@media(max-width:380px){main{padding:14px}.scene{padding:13px}.switch button{padding:8px}.att{grid-template-columns:58px minmax(25px,1fr) 49px 49px;gap:8px 4px}#comparison{grid-template-columns:106px 1fr 54px;gap:7px}.answers{gap:9px}td,th{font-size:11px;padding:7px 2px}.seedlink{padding:6px 2px}}
+@media(pointer:coarse){button,select,input,summary,.seedlink{min-height:44px}input,select{font-size:16px}summary{padding-block:10px}}
+</style>
+</head>
+<body>
+<main>
+<div class="band"><span>Positive networks &nbsp;/&nbsp; Query intervention</span><span>9,052 parameters &nbsp;·&nbsp; Local inference</span></div>
+<h1>Can a name redirect the answer?</h1>
+<p class="lede" id="lede"></p>
+<div class="controlbar">
+<div class="field">Story pair (1–500)<div class="picker">
+<button id="previous" aria-label="Previous pair">←</button>
+<input id="pair" aria-label="Pair number" type="number" min="1" max="500" value="1" step="1">
+<button id="next" aria-label="Next pair">→</button>
+<button id="miss">Find a miss</button>
+</div></div>
+<label class="field">Intervention<select id="mode"></select></label>
+<div class="field">Model<div id="model" class="switch" role="group" aria-label="Model"><button data-rule="projected" aria-pressed="true">Nonnegative</button><button data-rule="free" aria-pressed="false">Signed</button></div></div>
+<label class="field">Training seed<select id="seed"></select></label>
+</div>
+<div class="question bar"><div id="question"></div><div class="leg"><span><i></i>Before</span><span><i></i>After</span></div></div>
+<div class="grid" aria-live="polite" aria-atomic="true"><section id="a" class="scene"></section><section id="b" class="scene"></section></div>
+<p id="outcome" role="status"></p>
+<p class="sub" id="explain">Bars show the share of attention on each item. Other includes every remaining token. Rounding may affect totals.</p>
+<section class="comparison">
+<div class="bar"><h2 id="compare-title">Across all 500 pairs</h2><small>Five training seeds per model</small></div>
+<div id="comparison"></div>
+<p class="sub" id="aggregate"></p>
+</section>
+<details open>
+<summary>Compare training seeds</summary>
+<table><caption>Each row uses the selected model and intervention. Choose a seed to inspect its results above.</caption>
+<thead><tr><th>Seed</th><th>Story A</th><th>Story B</th><th>Pairs redirected</th></tr></thead><tbody id="seeds"></tbody></table>
+</details>
+<details>
+<summary>Inspect all 48 query values</summary>
+<table><caption id="vec-label"></caption>
+<thead><tr><th>ID</th><th>Before</th><th>Added</th><th>After</th></tr></thead><tbody id="coords"></tbody></table>
+</details>
+<details>
+<summary>What this demonstrates</summary>
+<p>These are trained word memories. Each has 62 possible answers. The final word of the question supplies the lookup key. The intervention changes the key before the model chooses what to read. It never supplies an item or changes the stored weights.</p>
+<p>For each name we take its largest key entries by absolute magnitude. We keep their signs, normalize this sparse direction, multiply it by the chosen strength, add it to the query and normalize again. The rotated control moves the additions by 24 positions. This preserves the length of the addition. The displacement after normalization may differ.</p>
+<p>The primary experiment used eight entries and strength two. The study tested five pairs of models that started with identical dense weights. One member of each pair could learn negative weights. A reliable shift in the answers here shows that a known name can redirect this specialized lookup. Both model types respond to the intervention. This is weak evidence for a unique advantage of nonnegativity and leaves general reasoning untested.</p>
+<p>Each pair includes a combination of two nouns withheld during training. All words are familiar. The first example is the first pair in the fixed sequence. “Find a miss” cycles through pairs in which the selected edit fails to follow the target in both stories. The model computes predictions in this page. The totals come from the saved experiment.</p>
+</details>
+<footer><span>22 December 2026 · Dense initialization study</span><a href="WORD_EXPLORER.html">Inspect the word memory →</a></footer>
+</main>
+<script type="application/json" id="pack">__BUNDLE__</script>
+<script>
+__ENGINE__
+__UI__
+</script>
+</body>
+</html>

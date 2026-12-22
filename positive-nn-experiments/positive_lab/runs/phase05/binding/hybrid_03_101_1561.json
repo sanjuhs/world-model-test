@@ -1,0 +1,112 @@
+{
+  "spec": {
+    "kind": "hybrid_03",
+    "seed": 101,
+    "data_seed": 101,
+    "shape": {
+      "dim": 64,
+      "layers": 8,
+      "heads": 4,
+      "length": 128
+    },
+    "vocab": 61,
+    "batch": 64,
+    "examples_per_pass": 99900,
+    "inputs_per_pass": 2097576,
+    "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+    "passes": 2,
+    "steps": 3122,
+    "peak_lr": 0.003,
+    "warmup": 100,
+    "qk_heads": [
+      0,
+      3
+    ],
+    "vo_tied": false,
+    "strict": true,
+    "attention_density": 0.05,
+    "parameters": 254654,
+    "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+    "initial_sha256": "b655887fd8f815c96e947e5ad99a1fc19805fdd4ca2434db8243569037cf78c5",
+    "sources": {
+      "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+      "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+      "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+      "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+      "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+      "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+    },
+    "torch": "2.8.0",
+    "threads": 1
+  },
+  "examples": 99900,
+  "input_tokens": 2097576,
+  "history": [
+    {
+      "step": 1,
+      "examples_in_interval": 64,
+      "ce": 6.5382208824157715,
+      "lr": 3e-05,
+      "seconds": 0.08121216692961752
+    },
+    {
+      "step": 25,
+      "examples_in_interval": 1536,
+      "ce": 6.270356794198354,
+      "lr": 0.00075,
+      "seconds": 1.9019577079452574
+    },
+    {
+      "step": 250,
+      "examples_in_interval": 14400,
+      "ce": 2.96330424785614,
+      "lr": 0.002986349905310485,
+      "seconds": 21.028043041937053
+    },
+    {
+      "step": 500,
+      "examples_in_interval": 16000,
+      "ce": 1.3565115222930908,
+      "lr": 0.002904129207626778,
+      "seconds": 40.99652249994688
+    },
+    {
+      "step": 750,
+      "examples_in_interval": 16000,
+      "ce": 1.167497230052948,
+      "lr": 0.0027527867404207257,
+      "seconds": 60.2533437081147
+    },
+    {
+      "step": 1000,
+      "examples_in_interval": 16000,
+      "ce": 1.104620998620987,
+      "lr": 0.002542487465545159,
+      "seconds": 83.98471179208718
+    },
+    {
+      "step": 1250,
+      "examples_in_interval": 16000,
+      "ce": 1.081094627380371,
+      "lr": 0.002287356196386908,
+      "seconds": 107.30080020800233
+    },
+    {
+      "step": 1500,
+      "examples_in_interval": 16000,
+      "ce": 1.0531615643501282,
+      "lr": 0.002004528900571814,
+      "seconds": 129.26021483307704
+    },
+    {
+      "step": 1561,
+      "examples_in_interval": 3900,
+      "ce": 1.0341855989358364,
+      "lr": 0.0019334497099165937,
+      "seconds": 134.55360591690987
+    }
+  ],
+  "sha256": "e9f19a3b7cdace5c66b9979912800ee0d3de0296e6e786c3571922d086e7c9d8"
+}

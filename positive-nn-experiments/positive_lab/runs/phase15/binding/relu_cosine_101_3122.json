@@ -1,0 +1,177 @@
+{
+  "spec": {
+    "kind": "relu_cosine",
+    "seed": 101,
+    "data_seed": 101,
+    "shape": {
+      "dim": 64,
+      "layers": 8,
+      "heads": 4,
+      "length": 128
+    },
+    "vocab": 61,
+    "batch": 64,
+    "examples_per_pass": 99900,
+    "inputs_per_pass": 2097576,
+    "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+    "passes": 2,
+    "steps": 3122,
+    "peak_lr": 0.003,
+    "warmup": 100,
+    "vo_tied": false,
+    "strict": false,
+    "attention_density": null,
+    "parameters": 402173,
+    "bank_sha256": "1c34505f8141e288983762daf373d77cb0f0266f8806dc5cb3075270c5e921df",
+    "initial_sha256": "1c34505f8141e288983762daf373d77cb0f0266f8806dc5cb3075270c5e921df",
+    "sources": {
+      "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+      "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+      "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+      "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+      "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+      "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0",
+      "phase15_binding.py": "b8270fef48b42a6df89d57d4cb7fe4e15e342200136d4752462b8011c2ea8126",
+      "PROTOCOL.md": "2507d2b854b4d094e21d830b80b5ce4e0470dbcb60a5e91c2667244e378948f1"
+    },
+    "torch": "2.8.0",
+    "threads": 1,
+    "activation": "relu",
+    "self_visible": true,
+    "position": "alibi",
+    "cosine": true,
+    "score_scale": 12.0,
+    "tied_by_layer": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "objective": "answer_ce",
+    "weight_decay": 0.001,
+    "gradient_norm_cap": 1.0
+  },
+  "examples": 199800,
+  "input_tokens": 4195152,
+  "history": [
+    {
+      "step": 1,
+      "examples_in_interval": 64,
+      "ce": 4.10786247253418,
+      "lr": 3e-05,
+      "seconds": 0.06394470785744488
+    },
+    {
+      "step": 25,
+      "examples_in_interval": 1536,
+      "ce": 3.8740244110425315,
+      "lr": 0.00075,
+      "seconds": 1.1040038329083472
+    },
+    {
+      "step": 250,
+      "examples_in_interval": 14400,
+      "ce": 2.2006501049465603,
+      "lr": 0.002986349905310485,
+      "seconds": 10.832291583064944
+    },
+    {
+      "step": 500,
+      "examples_in_interval": 16000,
+      "ce": 1.266630218744278,
+      "lr": 0.002904129207626778,
+      "seconds": 22.061063250061125
+    },
+    {
+      "step": 750,
+      "examples_in_interval": 16000,
+      "ce": 1.1471663203239442,
+      "lr": 0.0027527867404207257,
+      "seconds": 33.21097833290696
+    },
+    {
+      "step": 1000,
+      "examples_in_interval": 16000,
+      "ce": 1.0801539671421052,
+      "lr": 0.002542487465545159,
+      "seconds": 44.33885150006972
+    },
+    {
+      "step": 1250,
+      "examples_in_interval": 16000,
+      "ce": 1.0553178570270538,
+      "lr": 0.002287356196386908,
+      "seconds": 55.46321279206313
+    },
+    {
+      "step": 1500,
+      "examples_in_interval": 16000,
+      "ce": 1.0257754390239715,
+      "lr": 0.002004528900571814,
+      "seconds": 66.70053479191847
+    },
+    {
+      "step": 1561,
+      "examples_in_interval": 3900,
+      "ce": 1.0216563713856233,
+      "lr": 0.0019334497099165937,
+      "seconds": 69.42731891688891
+    },
+    {
+      "step": 1750,
+      "examples_in_interval": 12096,
+      "ce": 1.0155834776383859,
+      "lr": 0.0017130017575990885,
+      "seconds": 77.95723379193805
+    },
+    {
+      "step": 2000,
+      "examples_in_interval": 16000,
+      "ce": 0.9936954193115234,
+      "lr": 0.0014323552747915554,
+      "seconds": 89.10397208295763
+    },
+    {
+      "step": 2250,
+      "examples_in_interval": 16000,
+      "ce": 0.9769773950576782,
+      "lr": 0.001181439156693714,
+      "seconds": 100.26059812493622
+    },
+    {
+      "step": 2500,
+      "examples_in_interval": 16000,
+      "ce": 0.9613541851043701,
+      "lr": 0.0009771062590559084,
+      "seconds": 111.4029270419851
+    },
+    {
+      "step": 2750,
+      "examples_in_interval": 16000,
+      "ce": 0.9576349122524261,
+      "lr": 0.0008330806617620671,
+      "seconds": 122.51180879189633
+    },
+    {
+      "step": 3000,
+      "examples_in_interval": 16000,
+      "ce": 0.949812982082367,
+      "lr": 0.0007590358869197009,
+      "seconds": 133.95565666700713
+    },
+    {
+      "step": 3122,
+      "examples_in_interval": 7804,
+      "ce": 0.9500017874305643,
+      "lr": 0.00075,
+      "seconds": 139.58304737485014
+    }
+  ],
+  "sha256": "cc54745e9f7483068d676aa4151dbc42bd8a6a7ef0dc89d0cb29b44605dcbe61"
+}

@@ -1,0 +1,6798 @@
+{
+  "seed": 101,
+  "complete": true,
+  "results": [
+    {
+      "kind": "nonneg_asym",
+      "seed": 101,
+      "parameters": 271038,
+      "spec": {
+        "kind": "nonneg_asym",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [],
+        "vo_tied": false,
+        "strict": true,
+        "attention_density": 0.05,
+        "parameters": 271038,
+        "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+        "initial_sha256": "13687581227ffaa5106c22f73c3af1630d2e04bb789c13423e6a8af8a99e4259",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.6111111111111112,
+      "binding_pass": false,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "nonneg_asym",
+        "step": 1561,
+        "checkpoint_sha256": "870cdc5c6ebe5694e82f59b1866b8d6ef76ed3ac7e9cbc8101bb316c503e9d19",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.37333333333333335,
+        "scores": {
+          "2_brief": {
+            "correct": 1651,
+            "prompts": 1800,
+            "scenes": 366,
+            "n_scenes": 450,
+            "ce": 0.1974164373118612
+          },
+          "3_brief": {
+            "correct": 2205,
+            "prompts": 2700,
+            "scenes": 168,
+            "n_scenes": 450,
+            "ce": 0.47334263523707454
+          },
+          "3_full": {
+            "correct": 2198,
+            "prompts": 2700,
+            "scenes": 168,
+            "n_scenes": 450,
+            "ce": 0.4660166443660475
+          },
+          "4_brief": {
+            "correct": 2526,
+            "prompts": 3600,
+            "scenes": 26,
+            "n_scenes": 450,
+            "ce": 0.7988567597650329
+          },
+          "3_cycled": {
+            "correct": 2175,
+            "prompts": 2700,
+            "scenes": 162,
+            "n_scenes": 450,
+            "ce": 0.4861930028099068
+          }
+        },
+        "middle": {
+          "count": 665,
+          "total": 900,
+          "rate": 0.7388888888888889
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2244,
+            "total": 2700,
+            "rate": 0.8311111111111111
+          },
+          "cycled_correct": {
+            "count": 2175,
+            "total": 2700,
+            "rate": 0.8055555555555556
+          },
+          "correct_before_and_after": {
+            "count": 1860,
+            "total": 2700,
+            "rate": 0.6888888888888889
+          },
+          "scenes_after": {
+            "count": 162,
+            "total": 450,
+            "rate": 0.36
+          },
+          "scenes_before_and_after": {
+            "count": 113,
+            "total": 450,
+            "rate": 0.2511111111111111
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 168,
+            "total": 450,
+            "rate": 0.37333333333333335
+          },
+          "prompts": {
+            "count": 2205,
+            "total": 2700,
+            "rate": 0.8166666666666667
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 495,
+              "total": 2700,
+              "rate": 0.18333333333333332
+            },
+            "scenes_by_mistakes": [
+              168,
+              109,
+              138,
+              30,
+              5,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 109,
+              "total": 282,
+              "rate": 0.38652482269503546
+            },
+            "missed_multiple": {
+              "count": 173,
+              "total": 282,
+              "rate": 0.6134751773049646
+            },
+            "by_distance": {
+              "3": {
+                "count": 165,
+                "total": 900,
+                "rate": 0.18333333333333332
+              },
+              "4": {
+                "count": 151,
+                "total": 900,
+                "rate": 0.16777777777777778
+              },
+              "5": {
+                "count": 179,
+                "total": 900,
+                "rate": 0.1988888888888889
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 57,
+                  "total": 300,
+                  "rate": 0.19
+                },
+                "4": {
+                  "count": 36,
+                  "total": 300,
+                  "rate": 0.12
+                },
+                "5": {
+                  "count": 52,
+                  "total": 300,
+                  "rate": 0.17333333333333334
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 68,
+                  "total": 300,
+                  "rate": 0.22666666666666666
+                },
+                "4": {
+                  "count": 82,
+                  "total": 300,
+                  "rate": 0.2733333333333333
+                },
+                "5": {
+                  "count": 85,
+                  "total": 300,
+                  "rate": 0.2833333333333333
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 40,
+                  "total": 300,
+                  "rate": 0.13333333333333333
+                },
+                "4": {
+                  "count": 33,
+                  "total": 300,
+                  "rate": 0.11
+                },
+                "5": {
+                  "count": 42,
+                  "total": 300,
+                  "rate": 0.14
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 26,
+                "total": 144,
+                "rate": 0.18055555555555555
+              },
+              "Jo": {
+                "count": 23,
+                "total": 130,
+                "rate": 0.17692307692307693
+              },
+              "Mia": {
+                "count": 34,
+                "total": 142,
+                "rate": 0.23943661971830985
+              },
+              "Leo": {
+                "count": 24,
+                "total": 138,
+                "rate": 0.17391304347826086
+              },
+              "Zara": {
+                "count": 22,
+                "total": 110,
+                "rate": 0.2
+              },
+              "Finn": {
+                "count": 32,
+                "total": 138,
+                "rate": 0.2318840579710145
+              },
+              "Pia": {
+                "count": 26,
+                "total": 134,
+                "rate": 0.19402985074626866
+              },
+              "Kai": {
+                "count": 27,
+                "total": 164,
+                "rate": 0.16463414634146342
+              },
+              "Ivy": {
+                "count": 35,
+                "total": 142,
+                "rate": 0.24647887323943662
+              },
+              "Max": {
+                "count": 25,
+                "total": 128,
+                "rate": 0.1953125
+              },
+              "Ravi": {
+                "count": 17,
+                "total": 142,
+                "rate": 0.11971830985915492
+              },
+              "Ben": {
+                "count": 24,
+                "total": 98,
+                "rate": 0.24489795918367346
+              },
+              "Lina": {
+                "count": 18,
+                "total": 120,
+                "rate": 0.15
+              },
+              "Anya": {
+                "count": 30,
+                "total": 166,
+                "rate": 0.18072289156626506
+              },
+              "Hugo": {
+                "count": 26,
+                "total": 130,
+                "rate": 0.2
+              },
+              "Eli": {
+                "count": 16,
+                "total": 152,
+                "rate": 0.10526315789473684
+              },
+              "Omar": {
+                "count": 29,
+                "total": 124,
+                "rate": 0.23387096774193547
+              },
+              "Nina": {
+                "count": 28,
+                "total": 144,
+                "rate": 0.19444444444444445
+              },
+              "Tom": {
+                "count": 11,
+                "total": 118,
+                "rate": 0.09322033898305085
+              },
+              "Rose": {
+                "count": 22,
+                "total": 136,
+                "rate": 0.16176470588235295
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 903,
+            "total": 2700,
+            "rate": 0.33444444444444443
+          },
+          "selection": [
+            {
+              "count": 886,
+              "total": 2700,
+              "rate": 0.32814814814814813
+            },
+            {
+              "count": 770,
+              "total": 2700,
+              "rate": 0.2851851851851852
+            },
+            {
+              "count": 1044,
+              "total": 2700,
+              "rate": 0.38666666666666666
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 755,
+              "total": 900,
+              "rate": 0.8388888888888889
+            },
+            {
+              "count": 665,
+              "total": 900,
+              "rate": 0.7388888888888889
+            },
+            {
+              "count": 785,
+              "total": 900,
+              "rate": 0.8722222222222222
+            }
+          ],
+          "target_by_selection": [
+            [
+              755,
+              66,
+              79,
+              0
+            ],
+            [
+              55,
+              665,
+              180,
+              0
+            ],
+            [
+              76,
+              39,
+              785,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 22,
+            "total": 900,
+            "rate": 0.024444444444444446
+          },
+          "three_distinct_answers": {
+            "count": 467,
+            "total": 900,
+            "rate": 0.5188888888888888
+          },
+          "changed_with_query": {
+            "count": 2223,
+            "total": 2700,
+            "rate": 0.8233333333333334
+          },
+          "mean_query_tv": 0.7643611767322316,
+          "changed_with_reversal": {
+            "count": 264,
+            "total": 1350,
+            "rate": 0.19555555555555557
+          },
+          "correct_both_orders": {
+            "count": 978,
+            "total": 1350,
+            "rate": 0.7244444444444444
+          }
+        },
+        "correct": 2205,
+        "prompts": 2700,
+        "scenes": 168,
+        "n_scenes": 450,
+        "ce": 0.47334263523707454
+      },
+      "final": {
+        "kind": "nonneg_asym",
+        "step": 3122,
+        "checkpoint_sha256": "1f019807424eab244e9e2d6a2ef824949dac3c11c43843c6ab50591b41c4e25f",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.6111111111111112,
+        "scores": {
+          "2_brief": {
+            "correct": 1715,
+            "prompts": 1800,
+            "scenes": 404,
+            "n_scenes": 450,
+            "ce": 0.10465504416215571
+          },
+          "3_brief": {
+            "correct": 2410,
+            "prompts": 2700,
+            "scenes": 275,
+            "n_scenes": 450,
+            "ce": 0.25981590230451396
+          },
+          "3_full": {
+            "correct": 2417,
+            "prompts": 2700,
+            "scenes": 279,
+            "n_scenes": 450,
+            "ce": 0.2592263004891988
+          },
+          "4_brief": {
+            "correct": 2979,
+            "prompts": 3600,
+            "scenes": 131,
+            "n_scenes": 450,
+            "ce": 0.4550569307286057
+          },
+          "3_cycled": {
+            "correct": 2389,
+            "prompts": 2700,
+            "scenes": 264,
+            "n_scenes": 450,
+            "ce": 0.27860971572134463
+          }
+        },
+        "middle": {
+          "count": 769,
+          "total": 900,
+          "rate": 0.8544444444444445
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2479,
+            "total": 2700,
+            "rate": 0.9181481481481482
+          },
+          "cycled_correct": {
+            "count": 2389,
+            "total": 2700,
+            "rate": 0.8848148148148148
+          },
+          "correct_before_and_after": {
+            "count": 2212,
+            "total": 2700,
+            "rate": 0.8192592592592592
+          },
+          "scenes_after": {
+            "count": 264,
+            "total": 450,
+            "rate": 0.5866666666666667
+          },
+          "scenes_before_and_after": {
+            "count": 226,
+            "total": 450,
+            "rate": 0.5022222222222222
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 275,
+            "total": 450,
+            "rate": 0.6111111111111112
+          },
+          "prompts": {
+            "count": 2410,
+            "total": 2700,
+            "rate": 0.8925925925925926
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 290,
+              "total": 2700,
+              "rate": 0.10740740740740741
+            },
+            "scenes_by_mistakes": [
+              275,
+              77,
+              84,
+              11,
+              3,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 77,
+              "total": 175,
+              "rate": 0.44
+            },
+            "missed_multiple": {
+              "count": 98,
+              "total": 175,
+              "rate": 0.56
+            },
+            "by_distance": {
+              "3": {
+                "count": 102,
+                "total": 900,
+                "rate": 0.11333333333333333
+              },
+              "4": {
+                "count": 93,
+                "total": 900,
+                "rate": 0.10333333333333333
+              },
+              "5": {
+                "count": 95,
+                "total": 900,
+                "rate": 0.10555555555555556
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 24,
+                  "total": 300,
+                  "rate": 0.08
+                },
+                "4": {
+                  "count": 15,
+                  "total": 300,
+                  "rate": 0.05
+                },
+                "5": {
+                  "count": 14,
+                  "total": 300,
+                  "rate": 0.04666666666666667
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 42,
+                  "total": 300,
+                  "rate": 0.14
+                },
+                "4": {
+                  "count": 48,
+                  "total": 300,
+                  "rate": 0.16
+                },
+                "5": {
+                  "count": 41,
+                  "total": 300,
+                  "rate": 0.13666666666666666
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 36,
+                  "total": 300,
+                  "rate": 0.12
+                },
+                "4": {
+                  "count": 30,
+                  "total": 300,
+                  "rate": 0.1
+                },
+                "5": {
+                  "count": 40,
+                  "total": 300,
+                  "rate": 0.13333333333333333
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 6,
+                "total": 144,
+                "rate": 0.041666666666666664
+              },
+              "Jo": {
+                "count": 9,
+                "total": 130,
+                "rate": 0.06923076923076923
+              },
+              "Mia": {
+                "count": 22,
+                "total": 142,
+                "rate": 0.15492957746478872
+              },
+              "Leo": {
+                "count": 15,
+                "total": 138,
+                "rate": 0.10869565217391304
+              },
+              "Zara": {
+                "count": 12,
+                "total": 110,
+                "rate": 0.10909090909090909
+              },
+              "Finn": {
+                "count": 31,
+                "total": 138,
+                "rate": 0.2246376811594203
+              },
+              "Pia": {
+                "count": 11,
+                "total": 134,
+                "rate": 0.08208955223880597
+              },
+              "Kai": {
+                "count": 25,
+                "total": 164,
+                "rate": 0.1524390243902439
+              },
+              "Ivy": {
+                "count": 27,
+                "total": 142,
+                "rate": 0.19014084507042253
+              },
+              "Max": {
+                "count": 11,
+                "total": 128,
+                "rate": 0.0859375
+              },
+              "Ravi": {
+                "count": 10,
+                "total": 142,
+                "rate": 0.07042253521126761
+              },
+              "Ben": {
+                "count": 18,
+                "total": 98,
+                "rate": 0.1836734693877551
+              },
+              "Lina": {
+                "count": 17,
+                "total": 120,
+                "rate": 0.14166666666666666
+              },
+              "Anya": {
+                "count": 13,
+                "total": 166,
+                "rate": 0.0783132530120482
+              },
+              "Hugo": {
+                "count": 6,
+                "total": 130,
+                "rate": 0.046153846153846156
+              },
+              "Eli": {
+                "count": 11,
+                "total": 152,
+                "rate": 0.07236842105263158
+              },
+              "Omar": {
+                "count": 20,
+                "total": 124,
+                "rate": 0.16129032258064516
+              },
+              "Nina": {
+                "count": 16,
+                "total": 144,
+                "rate": 0.1111111111111111
+              },
+              "Tom": {
+                "count": 0,
+                "total": 118,
+                "rate": 0.0
+              },
+              "Rose": {
+                "count": 10,
+                "total": 136,
+                "rate": 0.07352941176470588
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 572,
+            "total": 2700,
+            "rate": 0.21185185185185185
+          },
+          "selection": [
+            {
+              "count": 953,
+              "total": 2700,
+              "rate": 0.352962962962963
+            },
+            {
+              "count": 839,
+              "total": 2700,
+              "rate": 0.31074074074074076
+            },
+            {
+              "count": 908,
+              "total": 2700,
+              "rate": 0.3362962962962963
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 847,
+              "total": 900,
+              "rate": 0.9411111111111111
+            },
+            {
+              "count": 769,
+              "total": 900,
+              "rate": 0.8544444444444445
+            },
+            {
+              "count": 794,
+              "total": 900,
+              "rate": 0.8822222222222222
+            }
+          ],
+          "target_by_selection": [
+            [
+              847,
+              34,
+              19,
+              0
+            ],
+            [
+              36,
+              769,
+              95,
+              0
+            ],
+            [
+              70,
+              36,
+              794,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 7,
+            "total": 900,
+            "rate": 0.0077777777777777776
+          },
+          "three_distinct_answers": {
+            "count": 637,
+            "total": 900,
+            "rate": 0.7077777777777777
+          },
+          "changed_with_query": {
+            "count": 2423,
+            "total": 2700,
+            "rate": 0.8974074074074074
+          },
+          "mean_query_tv": 0.8681954548942216,
+          "changed_with_reversal": {
+            "count": 152,
+            "total": 1350,
+            "rate": 0.11259259259259259
+          },
+          "correct_both_orders": {
+            "count": 1131,
+            "total": 1350,
+            "rate": 0.8377777777777777
+          }
+        },
+        "correct": 2410,
+        "prompts": 2700,
+        "scenes": 275,
+        "n_scenes": 450,
+        "ce": 0.25981590230451396
+      }
+    },
+    {
+      "kind": "qk_only",
+      "seed": 101,
+      "parameters": 238270,
+      "spec": {
+        "kind": "qk_only",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "vo_tied": false,
+        "strict": true,
+        "attention_density": 0.05,
+        "parameters": 238270,
+        "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+        "initial_sha256": "28f25c1a0dc515191c2cadf85df45e5c2e8b5455e5029a91331dac130343641c",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.9711111111111111,
+      "binding_pass": true,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "qk_only",
+        "step": 1561,
+        "checkpoint_sha256": "c70471fb2f4db111d6de20e33aafb33516318ec215041f513baa46fd6a651fd6",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.8777777777777778,
+        "scores": {
+          "2_brief": {
+            "correct": 1798,
+            "prompts": 1800,
+            "scenes": 448,
+            "n_scenes": 450,
+            "ce": 0.007937207487695063
+          },
+          "3_brief": {
+            "correct": 2640,
+            "prompts": 2700,
+            "scenes": 395,
+            "n_scenes": 450,
+            "ce": 0.07547476227089756
+          },
+          "3_full": {
+            "correct": 2641,
+            "prompts": 2700,
+            "scenes": 395,
+            "n_scenes": 450,
+            "ce": 0.07354283096391385
+          },
+          "4_brief": {
+            "correct": 3334,
+            "prompts": 3600,
+            "scenes": 239,
+            "n_scenes": 450,
+            "ce": 0.23942907938189661
+          },
+          "3_cycled": {
+            "correct": 2615,
+            "prompts": 2700,
+            "scenes": 371,
+            "n_scenes": 450,
+            "ce": 0.09350535803675537
+          }
+        },
+        "middle": {
+          "count": 850,
+          "total": 900,
+          "rate": 0.9444444444444444
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2632,
+            "total": 2700,
+            "rate": 0.9748148148148148
+          },
+          "cycled_correct": {
+            "count": 2615,
+            "total": 2700,
+            "rate": 0.9685185185185186
+          },
+          "correct_before_and_after": {
+            "count": 2560,
+            "total": 2700,
+            "rate": 0.9481481481481482
+          },
+          "scenes_after": {
+            "count": 371,
+            "total": 450,
+            "rate": 0.8244444444444444
+          },
+          "scenes_before_and_after": {
+            "count": 333,
+            "total": 450,
+            "rate": 0.74
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 395,
+            "total": 450,
+            "rate": 0.8777777777777778
+          },
+          "prompts": {
+            "count": 2640,
+            "total": 2700,
+            "rate": 0.9777777777777777
+          },
+          "candidate": {
+            "count": 2688,
+            "total": 2700,
+            "rate": 0.9955555555555555
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 60,
+              "total": 2700,
+              "rate": 0.022222222222222223
+            },
+            "scenes_by_mistakes": [
+              395,
+              50,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 50,
+              "total": 55,
+              "rate": 0.9090909090909091
+            },
+            "missed_multiple": {
+              "count": 5,
+              "total": 55,
+              "rate": 0.09090909090909091
+            },
+            "by_distance": {
+              "3": {
+                "count": 20,
+                "total": 900,
+                "rate": 0.022222222222222223
+              },
+              "4": {
+                "count": 24,
+                "total": 900,
+                "rate": 0.02666666666666667
+              },
+              "5": {
+                "count": 16,
+                "total": 900,
+                "rate": 0.017777777777777778
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 2,
+                  "total": 300,
+                  "rate": 0.006666666666666667
+                },
+                "4": {
+                  "count": 4,
+                  "total": 300,
+                  "rate": 0.013333333333333334
+                },
+                "5": {
+                  "count": 0,
+                  "total": 300,
+                  "rate": 0.0
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 18,
+                  "total": 300,
+                  "rate": 0.06
+                },
+                "4": {
+                  "count": 19,
+                  "total": 300,
+                  "rate": 0.06333333333333334
+                },
+                "5": {
+                  "count": 13,
+                  "total": 300,
+                  "rate": 0.043333333333333335
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 0,
+                  "total": 300,
+                  "rate": 0.0
+                },
+                "4": {
+                  "count": 1,
+                  "total": 300,
+                  "rate": 0.0033333333333333335
+                },
+                "5": {
+                  "count": 3,
+                  "total": 300,
+                  "rate": 0.01
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 1,
+                "total": 144,
+                "rate": 0.006944444444444444
+              },
+              "Jo": {
+                "count": 3,
+                "total": 130,
+                "rate": 0.023076923076923078
+              },
+              "Mia": {
+                "count": 1,
+                "total": 142,
+                "rate": 0.007042253521126761
+              },
+              "Leo": {
+                "count": 3,
+                "total": 138,
+                "rate": 0.021739130434782608
+              },
+              "Zara": {
+                "count": 1,
+                "total": 110,
+                "rate": 0.00909090909090909
+              },
+              "Finn": {
+                "count": 3,
+                "total": 138,
+                "rate": 0.021739130434782608
+              },
+              "Pia": {
+                "count": 0,
+                "total": 134,
+                "rate": 0.0
+              },
+              "Kai": {
+                "count": 5,
+                "total": 164,
+                "rate": 0.03048780487804878
+              },
+              "Ivy": {
+                "count": 2,
+                "total": 142,
+                "rate": 0.014084507042253521
+              },
+              "Max": {
+                "count": 6,
+                "total": 128,
+                "rate": 0.046875
+              },
+              "Ravi": {
+                "count": 6,
+                "total": 142,
+                "rate": 0.04225352112676056
+              },
+              "Ben": {
+                "count": 5,
+                "total": 98,
+                "rate": 0.05102040816326531
+              },
+              "Lina": {
+                "count": 0,
+                "total": 120,
+                "rate": 0.0
+              },
+              "Anya": {
+                "count": 9,
+                "total": 166,
+                "rate": 0.05421686746987952
+              },
+              "Hugo": {
+                "count": 1,
+                "total": 130,
+                "rate": 0.007692307692307693
+              },
+              "Eli": {
+                "count": 4,
+                "total": 152,
+                "rate": 0.02631578947368421
+              },
+              "Omar": {
+                "count": 2,
+                "total": 124,
+                "rate": 0.016129032258064516
+              },
+              "Nina": {
+                "count": 3,
+                "total": 144,
+                "rate": 0.020833333333333332
+              },
+              "Tom": {
+                "count": 3,
+                "total": 118,
+                "rate": 0.025423728813559324
+              },
+              "Rose": {
+                "count": 2,
+                "total": 136,
+                "rate": 0.014705882352941176
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 35,
+            "total": 2700,
+            "rate": 0.012962962962962963
+          },
+          "selection": [
+            {
+              "count": 897,
+              "total": 2700,
+              "rate": 0.3322222222222222
+            },
+            {
+              "count": 851,
+              "total": 2700,
+              "rate": 0.3151851851851852
+            },
+            {
+              "count": 940,
+              "total": 2700,
+              "rate": 0.34814814814814815
+            },
+            {
+              "count": 12,
+              "total": 2700,
+              "rate": 0.0044444444444444444
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 894,
+              "total": 900,
+              "rate": 0.9933333333333333
+            },
+            {
+              "count": 850,
+              "total": 900,
+              "rate": 0.9444444444444444
+            },
+            {
+              "count": 896,
+              "total": 900,
+              "rate": 0.9955555555555555
+            }
+          ],
+          "target_by_selection": [
+            [
+              894,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              850,
+              42,
+              8
+            ],
+            [
+              3,
+              0,
+              896,
+              1
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 0,
+            "total": 900,
+            "rate": 0.0
+          },
+          "three_distinct_answers": {
+            "count": 852,
+            "total": 900,
+            "rate": 0.9466666666666667
+          },
+          "changed_with_query": {
+            "count": 2652,
+            "total": 2700,
+            "rate": 0.9822222222222222
+          },
+          "mean_query_tv": 0.9758736494639156,
+          "changed_with_reversal": {
+            "count": 57,
+            "total": 1350,
+            "rate": 0.042222222222222223
+          },
+          "correct_both_orders": {
+            "count": 1293,
+            "total": 1350,
+            "rate": 0.9577777777777777
+          }
+        },
+        "correct": 2640,
+        "prompts": 2700,
+        "scenes": 395,
+        "n_scenes": 450,
+        "ce": 0.07547476227089756
+      },
+      "final": {
+        "kind": "qk_only",
+        "step": 3122,
+        "checkpoint_sha256": "4e10882cd55faf53f6e92c987859bf21c411d16818b83c805b349578f56d9e5e",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.9711111111111111,
+        "scores": {
+          "2_brief": {
+            "correct": 1800,
+            "prompts": 1800,
+            "scenes": 450,
+            "n_scenes": 450,
+            "ce": 0.0006068746961045799
+          },
+          "3_brief": {
+            "correct": 2687,
+            "prompts": 2700,
+            "scenes": 437,
+            "n_scenes": 450,
+            "ce": 0.013440698262673644
+          },
+          "3_full": {
+            "correct": 2690,
+            "prompts": 2700,
+            "scenes": 440,
+            "n_scenes": 450,
+            "ce": 0.012440729325065687
+          },
+          "4_brief": {
+            "correct": 3512,
+            "prompts": 3600,
+            "scenes": 372,
+            "n_scenes": 450,
+            "ce": 0.08758290168398812
+          },
+          "3_cycled": {
+            "correct": 2684,
+            "prompts": 2700,
+            "scenes": 434,
+            "n_scenes": 450,
+            "ce": 0.02164637869406196
+          }
+        },
+        "middle": {
+          "count": 889,
+          "total": 900,
+          "rate": 0.9877777777777778
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2687,
+            "total": 2700,
+            "rate": 0.9951851851851852
+          },
+          "cycled_correct": {
+            "count": 2684,
+            "total": 2700,
+            "rate": 0.9940740740740741
+          },
+          "correct_before_and_after": {
+            "count": 2671,
+            "total": 2700,
+            "rate": 0.9892592592592593
+          },
+          "scenes_after": {
+            "count": 434,
+            "total": 450,
+            "rate": 0.9644444444444444
+          },
+          "scenes_before_and_after": {
+            "count": 421,
+            "total": 450,
+            "rate": 0.9355555555555556
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 437,
+            "total": 450,
+            "rate": 0.9711111111111111
+          },
+          "prompts": {
+            "count": 2687,
+            "total": 2700,
+            "rate": 0.9951851851851852
+          },
+          "candidate": {
+            "count": 2694,
+            "total": 2700,
+            "rate": 0.9977777777777778
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 13,
+              "total": 2700,
+              "rate": 0.004814814814814815
+            },
+            "scenes_by_mistakes": [
+              437,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 13,
+              "total": 13,
+              "rate": 1.0
+            },
+            "missed_multiple": {
+              "count": 0,
+              "total": 13,
+              "rate": 0.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 3,
+                "total": 900,
+                "rate": 0.0033333333333333335
+              },
+              "4": {
+                "count": 7,
+                "total": 900,
+                "rate": 0.0077777777777777776
+              },
+              "5": {
+                "count": 3,
+                "total": 900,
+                "rate": 0.0033333333333333335
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 0,
+                  "total": 300,
+                  "rate": 0.0
+                },
+                "4": {
+                  "count": 0,
+                  "total": 300,
+                  "rate": 0.0
+                },
+                "5": {
+                  "count": 0,
+                  "total": 300,
+                  "rate": 0.0
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 2,
+                  "total": 300,
+                  "rate": 0.006666666666666667
+                },
+                "4": {
+                  "count": 6,
+                  "total": 300,
+                  "rate": 0.02
+                },
+                "5": {
+                  "count": 3,
+                  "total": 300,
+                  "rate": 0.01
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 1,
+                  "total": 300,
+                  "rate": 0.0033333333333333335
+                },
+                "4": {
+                  "count": 1,
+                  "total": 300,
+                  "rate": 0.0033333333333333335
+                },
+                "5": {
+                  "count": 0,
+                  "total": 300,
+                  "rate": 0.0
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 0,
+                "total": 144,
+                "rate": 0.0
+              },
+              "Jo": {
+                "count": 4,
+                "total": 130,
+                "rate": 0.03076923076923077
+              },
+              "Mia": {
+                "count": 0,
+                "total": 142,
+                "rate": 0.0
+              },
+              "Leo": {
+                "count": 1,
+                "total": 138,
+                "rate": 0.007246376811594203
+              },
+              "Zara": {
+                "count": 0,
+                "total": 110,
+                "rate": 0.0
+              },
+              "Finn": {
+                "count": 2,
+                "total": 138,
+                "rate": 0.014492753623188406
+              },
+              "Pia": {
+                "count": 0,
+                "total": 134,
+                "rate": 0.0
+              },
+              "Kai": {
+                "count": 0,
+                "total": 164,
+                "rate": 0.0
+              },
+              "Ivy": {
+                "count": 1,
+                "total": 142,
+                "rate": 0.007042253521126761
+              },
+              "Max": {
+                "count": 1,
+                "total": 128,
+                "rate": 0.0078125
+              },
+              "Ravi": {
+                "count": 1,
+                "total": 142,
+                "rate": 0.007042253521126761
+              },
+              "Ben": {
+                "count": 0,
+                "total": 98,
+                "rate": 0.0
+              },
+              "Lina": {
+                "count": 0,
+                "total": 120,
+                "rate": 0.0
+              },
+              "Anya": {
+                "count": 0,
+                "total": 166,
+                "rate": 0.0
+              },
+              "Hugo": {
+                "count": 0,
+                "total": 130,
+                "rate": 0.0
+              },
+              "Eli": {
+                "count": 0,
+                "total": 152,
+                "rate": 0.0
+              },
+              "Omar": {
+                "count": 0,
+                "total": 124,
+                "rate": 0.0
+              },
+              "Nina": {
+                "count": 0,
+                "total": 144,
+                "rate": 0.0
+              },
+              "Tom": {
+                "count": 0,
+                "total": 118,
+                "rate": 0.0
+              },
+              "Rose": {
+                "count": 3,
+                "total": 136,
+                "rate": 0.022058823529411766
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 21,
+            "total": 2700,
+            "rate": 0.0077777777777777776
+          },
+          "selection": [
+            {
+              "count": 900,
+              "total": 2700,
+              "rate": 0.3333333333333333
+            },
+            {
+              "count": 890,
+              "total": 2700,
+              "rate": 0.3296296296296296
+            },
+            {
+              "count": 904,
+              "total": 2700,
+              "rate": 0.3348148148148148
+            },
+            {
+              "count": 6,
+              "total": 2700,
+              "rate": 0.0022222222222222222
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 900,
+              "total": 900,
+              "rate": 1.0
+            },
+            {
+              "count": 889,
+              "total": 900,
+              "rate": 0.9877777777777778
+            },
+            {
+              "count": 898,
+              "total": 900,
+              "rate": 0.9977777777777778
+            }
+          ],
+          "target_by_selection": [
+            [
+              900,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              889,
+              6,
+              5
+            ],
+            [
+              0,
+              1,
+              898,
+              1
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 0,
+            "total": 900,
+            "rate": 0.0
+          },
+          "three_distinct_answers": {
+            "count": 893,
+            "total": 900,
+            "rate": 0.9922222222222222
+          },
+          "changed_with_query": {
+            "count": 2693,
+            "total": 2700,
+            "rate": 0.9974074074074074
+          },
+          "mean_query_tv": 0.9944382152645876,
+          "changed_with_reversal": {
+            "count": 13,
+            "total": 1350,
+            "rate": 0.00962962962962963
+          },
+          "correct_both_orders": {
+            "count": 1337,
+            "total": 1350,
+            "rate": 0.9903703703703703
+          }
+        },
+        "correct": 2687,
+        "prompts": 2700,
+        "scenes": 437,
+        "n_scenes": 450,
+        "ce": 0.013440698262673644
+      }
+    },
+    {
+      "kind": "vo_only",
+      "seed": 101,
+      "parameters": 238270,
+      "spec": {
+        "kind": "vo_only",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [],
+        "vo_tied": true,
+        "strict": true,
+        "attention_density": 0.05,
+        "parameters": 238270,
+        "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+        "initial_sha256": "b842b5475796f80dd6b96a13809a5fd2ca4529e439c2a6bf88c2d7e9c4acc21f",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.3422222222222222,
+      "binding_pass": false,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "vo_only",
+        "step": 1561,
+        "checkpoint_sha256": "c614d08516a5201fae84fdf4428148ec6790db40612c82b3aba22860c671f475",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 933,
+            "prompts": 1800,
+            "scenes": 23,
+            "n_scenes": 450,
+            "ce": 0.877300531047804
+          },
+          "3_brief": {
+            "correct": 948,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.3374855744866945
+          },
+          "3_full": {
+            "correct": 954,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.3285443133077741
+          },
+          "4_brief": {
+            "correct": 926,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.6617779092490843
+          },
+          "3_cycled": {
+            "correct": 951,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.335556644438699
+          }
+        },
+        "middle": {
+          "count": 291,
+          "total": 900,
+          "rate": 0.3233333333333333
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 178,
+            "total": 2700,
+            "rate": 0.06592592592592593
+          },
+          "cycled_correct": {
+            "count": 951,
+            "total": 2700,
+            "rate": 0.3522222222222222
+          },
+          "correct_before_and_after": {
+            "count": 65,
+            "total": 2700,
+            "rate": 0.024074074074074074
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 948,
+            "total": 2700,
+            "rate": 0.3511111111111111
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1752,
+              "total": 2700,
+              "rate": 0.6488888888888888
+            },
+            "scenes_by_mistakes": [
+              0,
+              2,
+              15,
+              74,
+              310,
+              36,
+              13
+            ],
+            "missed_once": {
+              "count": 2,
+              "total": 450,
+              "rate": 0.0044444444444444444
+            },
+            "missed_multiple": {
+              "count": 448,
+              "total": 450,
+              "rate": 0.9955555555555555
+            },
+            "by_distance": {
+              "3": {
+                "count": 584,
+                "total": 900,
+                "rate": 0.6488888888888888
+              },
+              "4": {
+                "count": 585,
+                "total": 900,
+                "rate": 0.65
+              },
+              "5": {
+                "count": 583,
+                "total": 900,
+                "rate": 0.6477777777777778
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 197,
+                  "total": 300,
+                  "rate": 0.6566666666666666
+                },
+                "4": {
+                  "count": 199,
+                  "total": 300,
+                  "rate": 0.6633333333333333
+                },
+                "5": {
+                  "count": 213,
+                  "total": 300,
+                  "rate": 0.71
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 204,
+                  "total": 300,
+                  "rate": 0.68
+                },
+                "4": {
+                  "count": 206,
+                  "total": 300,
+                  "rate": 0.6866666666666666
+                },
+                "5": {
+                  "count": 199,
+                  "total": 300,
+                  "rate": 0.6633333333333333
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 183,
+                  "total": 300,
+                  "rate": 0.61
+                },
+                "4": {
+                  "count": 180,
+                  "total": 300,
+                  "rate": 0.6
+                },
+                "5": {
+                  "count": 171,
+                  "total": 300,
+                  "rate": 0.57
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 99,
+                "total": 144,
+                "rate": 0.6875
+              },
+              "Jo": {
+                "count": 88,
+                "total": 130,
+                "rate": 0.676923076923077
+              },
+              "Mia": {
+                "count": 98,
+                "total": 142,
+                "rate": 0.6901408450704225
+              },
+              "Leo": {
+                "count": 78,
+                "total": 138,
+                "rate": 0.5652173913043478
+              },
+              "Zara": {
+                "count": 77,
+                "total": 110,
+                "rate": 0.7
+              },
+              "Finn": {
+                "count": 92,
+                "total": 138,
+                "rate": 0.6666666666666666
+              },
+              "Pia": {
+                "count": 95,
+                "total": 134,
+                "rate": 0.7089552238805971
+              },
+              "Kai": {
+                "count": 105,
+                "total": 164,
+                "rate": 0.6402439024390244
+              },
+              "Ivy": {
+                "count": 86,
+                "total": 142,
+                "rate": 0.6056338028169014
+              },
+              "Max": {
+                "count": 68,
+                "total": 128,
+                "rate": 0.53125
+              },
+              "Ravi": {
+                "count": 82,
+                "total": 142,
+                "rate": 0.5774647887323944
+              },
+              "Ben": {
+                "count": 65,
+                "total": 98,
+                "rate": 0.6632653061224489
+              },
+              "Lina": {
+                "count": 78,
+                "total": 120,
+                "rate": 0.65
+              },
+              "Anya": {
+                "count": 96,
+                "total": 166,
+                "rate": 0.5783132530120482
+              },
+              "Hugo": {
+                "count": 81,
+                "total": 130,
+                "rate": 0.6230769230769231
+              },
+              "Eli": {
+                "count": 122,
+                "total": 152,
+                "rate": 0.8026315789473685
+              },
+              "Omar": {
+                "count": 91,
+                "total": 124,
+                "rate": 0.7338709677419355
+              },
+              "Nina": {
+                "count": 85,
+                "total": 144,
+                "rate": 0.5902777777777778
+              },
+              "Tom": {
+                "count": 76,
+                "total": 118,
+                "rate": 0.6440677966101694
+              },
+              "Rose": {
+                "count": 90,
+                "total": 136,
+                "rate": 0.6617647058823529
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 2691,
+            "total": 2700,
+            "rate": 0.9966666666666667
+          },
+          "selection": [
+            {
+              "count": 799,
+              "total": 2700,
+              "rate": 0.2959259259259259
+            },
+            {
+              "count": 823,
+              "total": 2700,
+              "rate": 0.3048148148148148
+            },
+            {
+              "count": 1078,
+              "total": 2700,
+              "rate": 0.39925925925925926
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 291,
+              "total": 900,
+              "rate": 0.3233333333333333
+            },
+            {
+              "count": 291,
+              "total": 900,
+              "rate": 0.3233333333333333
+            },
+            {
+              "count": 366,
+              "total": 900,
+              "rate": 0.4066666666666667
+            }
+          ],
+          "target_by_selection": [
+            [
+              291,
+              261,
+              348,
+              0
+            ],
+            [
+              245,
+              291,
+              364,
+              0
+            ],
+            [
+              263,
+              271,
+              366,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 631,
+            "total": 900,
+            "rate": 0.7011111111111111
+          },
+          "three_distinct_answers": {
+            "count": 14,
+            "total": 900,
+            "rate": 0.015555555555555555
+          },
+          "changed_with_query": {
+            "count": 552,
+            "total": 2700,
+            "rate": 0.20444444444444446
+          },
+          "mean_query_tv": 0.10210863590023568,
+          "changed_with_reversal": {
+            "count": 347,
+            "total": 1350,
+            "rate": 0.25703703703703706
+          },
+          "correct_both_orders": {
+            "count": 359,
+            "total": 1350,
+            "rate": 0.2659259259259259
+          }
+        },
+        "correct": 948,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.3374855744866945
+      },
+      "final": {
+        "kind": "vo_only",
+        "step": 3122,
+        "checkpoint_sha256": "1fd1ab9d6e7727f3d016e46b9359299e671657aa27daceb24c84646c26c038ae",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.3422222222222222,
+        "scores": {
+          "2_brief": {
+            "correct": 1577,
+            "prompts": 1800,
+            "scenes": 335,
+            "n_scenes": 450,
+            "ce": 0.24406946371729923
+          },
+          "3_brief": {
+            "correct": 2096,
+            "prompts": 2700,
+            "scenes": 154,
+            "n_scenes": 450,
+            "ce": 0.4481112051804957
+          },
+          "3_full": {
+            "correct": 2090,
+            "prompts": 2700,
+            "scenes": 152,
+            "n_scenes": 450,
+            "ce": 0.450187775426747
+          },
+          "4_brief": {
+            "correct": 2399,
+            "prompts": 3600,
+            "scenes": 23,
+            "n_scenes": 450,
+            "ce": 0.6928315686942869
+          },
+          "3_cycled": {
+            "correct": 2077,
+            "prompts": 2700,
+            "scenes": 158,
+            "n_scenes": 450,
+            "ce": 0.45882919210681816
+          }
+        },
+        "middle": {
+          "count": 644,
+          "total": 900,
+          "rate": 0.7155555555555555
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2151,
+            "total": 2700,
+            "rate": 0.7966666666666666
+          },
+          "cycled_correct": {
+            "count": 2077,
+            "total": 2700,
+            "rate": 0.7692592592592593
+          },
+          "correct_before_and_after": {
+            "count": 1673,
+            "total": 2700,
+            "rate": 0.6196296296296296
+          },
+          "scenes_after": {
+            "count": 158,
+            "total": 450,
+            "rate": 0.3511111111111111
+          },
+          "scenes_before_and_after": {
+            "count": 130,
+            "total": 450,
+            "rate": 0.28888888888888886
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 154,
+            "total": 450,
+            "rate": 0.3422222222222222
+          },
+          "prompts": {
+            "count": 2096,
+            "total": 2700,
+            "rate": 0.7762962962962963
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 604,
+              "total": 2700,
+              "rate": 0.2237037037037037
+            },
+            "scenes_by_mistakes": [
+              154,
+              54,
+              201,
+              16,
+              25,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 54,
+              "total": 296,
+              "rate": 0.18243243243243243
+            },
+            "missed_multiple": {
+              "count": 242,
+              "total": 296,
+              "rate": 0.8175675675675675
+            },
+            "by_distance": {
+              "3": {
+                "count": 223,
+                "total": 900,
+                "rate": 0.2477777777777778
+              },
+              "4": {
+                "count": 192,
+                "total": 900,
+                "rate": 0.21333333333333335
+              },
+              "5": {
+                "count": 189,
+                "total": 900,
+                "rate": 0.21
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 75,
+                  "total": 300,
+                  "rate": 0.25
+                },
+                "4": {
+                  "count": 70,
+                  "total": 300,
+                  "rate": 0.23333333333333334
+                },
+                "5": {
+                  "count": 68,
+                  "total": 300,
+                  "rate": 0.22666666666666666
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 96,
+                  "total": 300,
+                  "rate": 0.32
+                },
+                "4": {
+                  "count": 83,
+                  "total": 300,
+                  "rate": 0.27666666666666667
+                },
+                "5": {
+                  "count": 77,
+                  "total": 300,
+                  "rate": 0.25666666666666665
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 52,
+                  "total": 300,
+                  "rate": 0.17333333333333334
+                },
+                "4": {
+                  "count": 39,
+                  "total": 300,
+                  "rate": 0.13
+                },
+                "5": {
+                  "count": 44,
+                  "total": 300,
+                  "rate": 0.14666666666666667
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 33,
+                "total": 144,
+                "rate": 0.22916666666666666
+              },
+              "Jo": {
+                "count": 35,
+                "total": 130,
+                "rate": 0.2692307692307692
+              },
+              "Mia": {
+                "count": 42,
+                "total": 142,
+                "rate": 0.29577464788732394
+              },
+              "Leo": {
+                "count": 28,
+                "total": 138,
+                "rate": 0.2028985507246377
+              },
+              "Zara": {
+                "count": 31,
+                "total": 110,
+                "rate": 0.2818181818181818
+              },
+              "Finn": {
+                "count": 42,
+                "total": 138,
+                "rate": 0.30434782608695654
+              },
+              "Pia": {
+                "count": 31,
+                "total": 134,
+                "rate": 0.23134328358208955
+              },
+              "Kai": {
+                "count": 26,
+                "total": 164,
+                "rate": 0.15853658536585366
+              },
+              "Ivy": {
+                "count": 16,
+                "total": 142,
+                "rate": 0.11267605633802817
+              },
+              "Max": {
+                "count": 30,
+                "total": 128,
+                "rate": 0.234375
+              },
+              "Ravi": {
+                "count": 35,
+                "total": 142,
+                "rate": 0.24647887323943662
+              },
+              "Ben": {
+                "count": 32,
+                "total": 98,
+                "rate": 0.32653061224489793
+              },
+              "Lina": {
+                "count": 26,
+                "total": 120,
+                "rate": 0.21666666666666667
+              },
+              "Anya": {
+                "count": 29,
+                "total": 166,
+                "rate": 0.1746987951807229
+              },
+              "Hugo": {
+                "count": 36,
+                "total": 130,
+                "rate": 0.27692307692307694
+              },
+              "Eli": {
+                "count": 21,
+                "total": 152,
+                "rate": 0.13815789473684212
+              },
+              "Omar": {
+                "count": 34,
+                "total": 124,
+                "rate": 0.27419354838709675
+              },
+              "Nina": {
+                "count": 29,
+                "total": 144,
+                "rate": 0.2013888888888889
+              },
+              "Tom": {
+                "count": 26,
+                "total": 118,
+                "rate": 0.22033898305084745
+              },
+              "Rose": {
+                "count": 22,
+                "total": 136,
+                "rate": 0.16176470588235295
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 1002,
+            "total": 2700,
+            "rate": 0.3711111111111111
+          },
+          "selection": [
+            {
+              "count": 863,
+              "total": 2700,
+              "rate": 0.31962962962962965
+            },
+            {
+              "count": 801,
+              "total": 2700,
+              "rate": 0.2966666666666667
+            },
+            {
+              "count": 1036,
+              "total": 2700,
+              "rate": 0.3837037037037037
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 687,
+              "total": 900,
+              "rate": 0.7633333333333333
+            },
+            {
+              "count": 644,
+              "total": 900,
+              "rate": 0.7155555555555555
+            },
+            {
+              "count": 765,
+              "total": 900,
+              "rate": 0.85
+            }
+          ],
+          "target_by_selection": [
+            [
+              687,
+              83,
+              130,
+              0
+            ],
+            [
+              115,
+              644,
+              141,
+              0
+            ],
+            [
+              61,
+              74,
+              765,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 50,
+            "total": 900,
+            "rate": 0.05555555555555555
+          },
+          "three_distinct_answers": {
+            "count": 373,
+            "total": 900,
+            "rate": 0.41444444444444445
+          },
+          "changed_with_query": {
+            "count": 2073,
+            "total": 2700,
+            "rate": 0.7677777777777778
+          },
+          "mean_query_tv": 0.7193375120763335,
+          "changed_with_reversal": {
+            "count": 188,
+            "total": 1350,
+            "rate": 0.13925925925925925
+          },
+          "correct_both_orders": {
+            "count": 958,
+            "total": 1350,
+            "rate": 0.7096296296296296
+          }
+        },
+        "correct": 2096,
+        "prompts": 2700,
+        "scenes": 154,
+        "n_scenes": 450,
+        "ce": 0.4481112051804957
+      }
+    },
+    {
+      "kind": "nonneg_cp",
+      "seed": 101,
+      "parameters": 205502,
+      "spec": {
+        "kind": "nonneg_cp",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "vo_tied": true,
+        "strict": true,
+        "attention_density": 0.05,
+        "parameters": 205502,
+        "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+        "initial_sha256": "7f87fbf2bcd1ce0979a10abb1394536ae75f611e8764b7675ebbab295563e46d",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.9244444444444444,
+      "binding_pass": true,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "nonneg_cp",
+        "step": 1561,
+        "checkpoint_sha256": "4073d21f892e138608510b6a3e45d78c942852c03e9f8949bf012cf4995585db",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.6377777777777778,
+        "scores": {
+          "2_brief": {
+            "correct": 1754,
+            "prompts": 1800,
+            "scenes": 419,
+            "n_scenes": 450,
+            "ce": 0.07875475085289566
+          },
+          "3_brief": {
+            "correct": 2484,
+            "prompts": 2700,
+            "scenes": 287,
+            "n_scenes": 450,
+            "ce": 0.24958585951621137
+          },
+          "3_full": {
+            "correct": 2491,
+            "prompts": 2700,
+            "scenes": 293,
+            "n_scenes": 450,
+            "ce": 0.24695569741925175
+          },
+          "4_brief": {
+            "correct": 2979,
+            "prompts": 3600,
+            "scenes": 107,
+            "n_scenes": 450,
+            "ce": 0.5046289126965325
+          },
+          "3_cycled": {
+            "correct": 2449,
+            "prompts": 2700,
+            "scenes": 275,
+            "n_scenes": 450,
+            "ce": 0.26988965003464893
+          }
+        },
+        "middle": {
+          "count": 792,
+          "total": 900,
+          "rate": 0.88
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2478,
+            "total": 2700,
+            "rate": 0.9177777777777778
+          },
+          "cycled_correct": {
+            "count": 2449,
+            "total": 2700,
+            "rate": 0.9070370370370371
+          },
+          "correct_before_and_after": {
+            "count": 2275,
+            "total": 2700,
+            "rate": 0.8425925925925926
+          },
+          "scenes_after": {
+            "count": 275,
+            "total": 450,
+            "rate": 0.6111111111111112
+          },
+          "scenes_before_and_after": {
+            "count": 219,
+            "total": 450,
+            "rate": 0.4866666666666667
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 287,
+            "total": 450,
+            "rate": 0.6377777777777778
+          },
+          "prompts": {
+            "count": 2484,
+            "total": 2700,
+            "rate": 0.92
+          },
+          "candidate": {
+            "count": 2699,
+            "total": 2700,
+            "rate": 0.9996296296296296
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 216,
+              "total": 2700,
+              "rate": 0.08
+            },
+            "scenes_by_mistakes": [
+              287,
+              114,
+              45,
+              4,
+              0,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 114,
+              "total": 163,
+              "rate": 0.6993865030674846
+            },
+            "missed_multiple": {
+              "count": 49,
+              "total": 163,
+              "rate": 0.3006134969325153
+            },
+            "by_distance": {
+              "3": {
+                "count": 66,
+                "total": 900,
+                "rate": 0.07333333333333333
+              },
+              "4": {
+                "count": 78,
+                "total": 900,
+                "rate": 0.08666666666666667
+              },
+              "5": {
+                "count": 72,
+                "total": 900,
+                "rate": 0.08
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 18,
+                  "total": 300,
+                  "rate": 0.06
+                },
+                "4": {
+                  "count": 22,
+                  "total": 300,
+                  "rate": 0.07333333333333333
+                },
+                "5": {
+                  "count": 20,
+                  "total": 300,
+                  "rate": 0.06666666666666667
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 33,
+                  "total": 300,
+                  "rate": 0.11
+                },
+                "4": {
+                  "count": 42,
+                  "total": 300,
+                  "rate": 0.14
+                },
+                "5": {
+                  "count": 33,
+                  "total": 300,
+                  "rate": 0.11
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 15,
+                  "total": 300,
+                  "rate": 0.05
+                },
+                "4": {
+                  "count": 14,
+                  "total": 300,
+                  "rate": 0.04666666666666667
+                },
+                "5": {
+                  "count": 19,
+                  "total": 300,
+                  "rate": 0.06333333333333334
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 12,
+                "total": 144,
+                "rate": 0.08333333333333333
+              },
+              "Jo": {
+                "count": 16,
+                "total": 130,
+                "rate": 0.12307692307692308
+              },
+              "Mia": {
+                "count": 8,
+                "total": 142,
+                "rate": 0.056338028169014086
+              },
+              "Leo": {
+                "count": 10,
+                "total": 138,
+                "rate": 0.07246376811594203
+              },
+              "Zara": {
+                "count": 14,
+                "total": 110,
+                "rate": 0.12727272727272726
+              },
+              "Finn": {
+                "count": 16,
+                "total": 138,
+                "rate": 0.11594202898550725
+              },
+              "Pia": {
+                "count": 12,
+                "total": 134,
+                "rate": 0.08955223880597014
+              },
+              "Kai": {
+                "count": 8,
+                "total": 164,
+                "rate": 0.04878048780487805
+              },
+              "Ivy": {
+                "count": 11,
+                "total": 142,
+                "rate": 0.07746478873239436
+              },
+              "Max": {
+                "count": 13,
+                "total": 128,
+                "rate": 0.1015625
+              },
+              "Ravi": {
+                "count": 11,
+                "total": 142,
+                "rate": 0.07746478873239436
+              },
+              "Ben": {
+                "count": 8,
+                "total": 98,
+                "rate": 0.08163265306122448
+              },
+              "Lina": {
+                "count": 4,
+                "total": 120,
+                "rate": 0.03333333333333333
+              },
+              "Anya": {
+                "count": 10,
+                "total": 166,
+                "rate": 0.060240963855421686
+              },
+              "Hugo": {
+                "count": 4,
+                "total": 130,
+                "rate": 0.03076923076923077
+              },
+              "Eli": {
+                "count": 8,
+                "total": 152,
+                "rate": 0.05263157894736842
+              },
+              "Omar": {
+                "count": 8,
+                "total": 124,
+                "rate": 0.06451612903225806
+              },
+              "Nina": {
+                "count": 14,
+                "total": 144,
+                "rate": 0.09722222222222222
+              },
+              "Tom": {
+                "count": 14,
+                "total": 118,
+                "rate": 0.11864406779661017
+              },
+              "Rose": {
+                "count": 15,
+                "total": 136,
+                "rate": 0.11029411764705882
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 227,
+            "total": 2700,
+            "rate": 0.08407407407407408
+          },
+          "selection": [
+            {
+              "count": 887,
+              "total": 2700,
+              "rate": 0.32851851851851854
+            },
+            {
+              "count": 842,
+              "total": 2700,
+              "rate": 0.3118518518518518
+            },
+            {
+              "count": 970,
+              "total": 2700,
+              "rate": 0.3592592592592593
+            },
+            {
+              "count": 1,
+              "total": 2700,
+              "rate": 0.00037037037037037035
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 840,
+              "total": 900,
+              "rate": 0.9333333333333333
+            },
+            {
+              "count": 792,
+              "total": 900,
+              "rate": 0.88
+            },
+            {
+              "count": 852,
+              "total": 900,
+              "rate": 0.9466666666666667
+            }
+          ],
+          "target_by_selection": [
+            [
+              840,
+              30,
+              29,
+              1
+            ],
+            [
+              19,
+              792,
+              89,
+              0
+            ],
+            [
+              28,
+              20,
+              852,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 2,
+            "total": 900,
+            "rate": 0.0022222222222222222
+          },
+          "three_distinct_answers": {
+            "count": 694,
+            "total": 900,
+            "rate": 0.7711111111111111
+          },
+          "changed_with_query": {
+            "count": 2490,
+            "total": 2700,
+            "rate": 0.9222222222222223
+          },
+          "mean_query_tv": 0.8950394663075949,
+          "changed_with_reversal": {
+            "count": 147,
+            "total": 1350,
+            "rate": 0.10888888888888888
+          },
+          "correct_both_orders": {
+            "count": 1171,
+            "total": 1350,
+            "rate": 0.8674074074074074
+          }
+        },
+        "correct": 2484,
+        "prompts": 2700,
+        "scenes": 287,
+        "n_scenes": 450,
+        "ce": 0.24958585951621137
+      },
+      "final": {
+        "kind": "nonneg_cp",
+        "step": 3122,
+        "checkpoint_sha256": "baff2d967ef4c8bd6cecdfd2d4e781746d30c46d326d5e21ba281c3728cfe21a",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.9244444444444444,
+        "scores": {
+          "2_brief": {
+            "correct": 1798,
+            "prompts": 1800,
+            "scenes": 448,
+            "n_scenes": 450,
+            "ce": 0.003931489007512645
+          },
+          "3_brief": {
+            "correct": 2665,
+            "prompts": 2700,
+            "scenes": 416,
+            "n_scenes": 450,
+            "ce": 0.03944987693224569
+          },
+          "3_full": {
+            "correct": 2670,
+            "prompts": 2700,
+            "scenes": 421,
+            "n_scenes": 450,
+            "ce": 0.03758917965219993
+          },
+          "4_brief": {
+            "correct": 3466,
+            "prompts": 3600,
+            "scenes": 338,
+            "n_scenes": 450,
+            "ce": 0.11447670167775639
+          },
+          "3_cycled": {
+            "correct": 2667,
+            "prompts": 2700,
+            "scenes": 419,
+            "n_scenes": 450,
+            "ce": 0.03243477624550635
+          }
+        },
+        "middle": {
+          "count": 882,
+          "total": 900,
+          "rate": 0.98
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2662,
+            "total": 2700,
+            "rate": 0.9859259259259259
+          },
+          "cycled_correct": {
+            "count": 2667,
+            "total": 2700,
+            "rate": 0.9877777777777778
+          },
+          "correct_before_and_after": {
+            "count": 2634,
+            "total": 2700,
+            "rate": 0.9755555555555555
+          },
+          "scenes_after": {
+            "count": 419,
+            "total": 450,
+            "rate": 0.9311111111111111
+          },
+          "scenes_before_and_after": {
+            "count": 395,
+            "total": 450,
+            "rate": 0.8777777777777778
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 416,
+            "total": 450,
+            "rate": 0.9244444444444444
+          },
+          "prompts": {
+            "count": 2665,
+            "total": 2700,
+            "rate": 0.987037037037037
+          },
+          "candidate": {
+            "count": 2698,
+            "total": 2700,
+            "rate": 0.9992592592592593
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 35,
+              "total": 2700,
+              "rate": 0.012962962962962963
+            },
+            "scenes_by_mistakes": [
+              416,
+              33,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 33,
+              "total": 34,
+              "rate": 0.9705882352941176
+            },
+            "missed_multiple": {
+              "count": 1,
+              "total": 34,
+              "rate": 0.029411764705882353
+            },
+            "by_distance": {
+              "3": {
+                "count": 14,
+                "total": 900,
+                "rate": 0.015555555555555555
+              },
+              "4": {
+                "count": 12,
+                "total": 900,
+                "rate": 0.013333333333333334
+              },
+              "5": {
+                "count": 9,
+                "total": 900,
+                "rate": 0.01
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 6,
+                  "total": 300,
+                  "rate": 0.02
+                },
+                "4": {
+                  "count": 2,
+                  "total": 300,
+                  "rate": 0.006666666666666667
+                },
+                "5": {
+                  "count": 2,
+                  "total": 300,
+                  "rate": 0.006666666666666667
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 5,
+                  "total": 300,
+                  "rate": 0.016666666666666666
+                },
+                "4": {
+                  "count": 9,
+                  "total": 300,
+                  "rate": 0.03
+                },
+                "5": {
+                  "count": 4,
+                  "total": 300,
+                  "rate": 0.013333333333333334
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 3,
+                  "total": 300,
+                  "rate": 0.01
+                },
+                "4": {
+                  "count": 1,
+                  "total": 300,
+                  "rate": 0.0033333333333333335
+                },
+                "5": {
+                  "count": 3,
+                  "total": 300,
+                  "rate": 0.01
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 2,
+                "total": 144,
+                "rate": 0.013888888888888888
+              },
+              "Jo": {
+                "count": 0,
+                "total": 130,
+                "rate": 0.0
+              },
+              "Mia": {
+                "count": 3,
+                "total": 142,
+                "rate": 0.02112676056338028
+              },
+              "Leo": {
+                "count": 4,
+                "total": 138,
+                "rate": 0.028985507246376812
+              },
+              "Zara": {
+                "count": 2,
+                "total": 110,
+                "rate": 0.01818181818181818
+              },
+              "Finn": {
+                "count": 1,
+                "total": 138,
+                "rate": 0.007246376811594203
+              },
+              "Pia": {
+                "count": 1,
+                "total": 134,
+                "rate": 0.007462686567164179
+              },
+              "Kai": {
+                "count": 0,
+                "total": 164,
+                "rate": 0.0
+              },
+              "Ivy": {
+                "count": 4,
+                "total": 142,
+                "rate": 0.028169014084507043
+              },
+              "Max": {
+                "count": 1,
+                "total": 128,
+                "rate": 0.0078125
+              },
+              "Ravi": {
+                "count": 1,
+                "total": 142,
+                "rate": 0.007042253521126761
+              },
+              "Ben": {
+                "count": 3,
+                "total": 98,
+                "rate": 0.030612244897959183
+              },
+              "Lina": {
+                "count": 0,
+                "total": 120,
+                "rate": 0.0
+              },
+              "Anya": {
+                "count": 3,
+                "total": 166,
+                "rate": 0.018072289156626505
+              },
+              "Hugo": {
+                "count": 1,
+                "total": 130,
+                "rate": 0.007692307692307693
+              },
+              "Eli": {
+                "count": 0,
+                "total": 152,
+                "rate": 0.0
+              },
+              "Omar": {
+                "count": 3,
+                "total": 124,
+                "rate": 0.024193548387096774
+              },
+              "Nina": {
+                "count": 1,
+                "total": 144,
+                "rate": 0.006944444444444444
+              },
+              "Tom": {
+                "count": 2,
+                "total": 118,
+                "rate": 0.01694915254237288
+              },
+              "Rose": {
+                "count": 3,
+                "total": 136,
+                "rate": 0.022058823529411766
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 120,
+            "total": 2700,
+            "rate": 0.044444444444444446
+          },
+          "selection": [
+            {
+              "count": 891,
+              "total": 2700,
+              "rate": 0.33
+            },
+            {
+              "count": 890,
+              "total": 2700,
+              "rate": 0.3296296296296296
+            },
+            {
+              "count": 917,
+              "total": 2700,
+              "rate": 0.3396296296296296
+            },
+            {
+              "count": 2,
+              "total": 2700,
+              "rate": 0.0007407407407407407
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 890,
+              "total": 900,
+              "rate": 0.9888888888888889
+            },
+            {
+              "count": 882,
+              "total": 900,
+              "rate": 0.98
+            },
+            {
+              "count": 893,
+              "total": 900,
+              "rate": 0.9922222222222222
+            }
+          ],
+          "target_by_selection": [
+            [
+              890,
+              2,
+              8,
+              0
+            ],
+            [
+              0,
+              882,
+              16,
+              2
+            ],
+            [
+              1,
+              6,
+              893,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 0,
+            "total": 900,
+            "rate": 0.0
+          },
+          "three_distinct_answers": {
+            "count": 867,
+            "total": 900,
+            "rate": 0.9633333333333334
+          },
+          "changed_with_query": {
+            "count": 2667,
+            "total": 2700,
+            "rate": 0.9877777777777778
+          },
+          "mean_query_tv": 0.9806761679351328,
+          "changed_with_reversal": {
+            "count": 33,
+            "total": 1350,
+            "rate": 0.024444444444444446
+          },
+          "correct_both_orders": {
+            "count": 1316,
+            "total": 1350,
+            "rate": 0.9748148148148148
+          }
+        },
+        "correct": 2665,
+        "prompts": 2700,
+        "scenes": 416,
+        "n_scenes": 450,
+        "ce": 0.03944987693224569
+      }
+    },
+    {
+      "kind": "hybrid_03",
+      "seed": 101,
+      "parameters": 254654,
+      "spec": {
+        "kind": "hybrid_03",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [
+          0,
+          3
+        ],
+        "vo_tied": false,
+        "strict": true,
+        "attention_density": 0.05,
+        "parameters": 254654,
+        "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+        "initial_sha256": "b655887fd8f815c96e947e5ad99a1fc19805fdd4ca2434db8243569037cf78c5",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.028888888888888888,
+      "binding_pass": false,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "hybrid_03",
+        "step": 1561,
+        "checkpoint_sha256": "e9f19a3b7cdace5c66b9979912800ee0d3de0296e6e786c3571922d086e7c9d8",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 939,
+            "prompts": 1800,
+            "scenes": 28,
+            "n_scenes": 450,
+            "ce": 0.8900323274105546
+          },
+          "3_brief": {
+            "correct": 936,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4448330520203216
+          },
+          "3_full": {
+            "correct": 951,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4439968265296783
+          },
+          "4_brief": {
+            "correct": 921,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.798803667658037
+          },
+          "3_cycled": {
+            "correct": 930,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4452980343200026
+          }
+        },
+        "middle": {
+          "count": 275,
+          "total": 900,
+          "rate": 0.3055555555555556
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 144,
+            "total": 2700,
+            "rate": 0.05333333333333334
+          },
+          "cycled_correct": {
+            "count": 930,
+            "total": 2700,
+            "rate": 0.34444444444444444
+          },
+          "correct_before_and_after": {
+            "count": 31,
+            "total": 2700,
+            "rate": 0.011481481481481481
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 936,
+            "total": 2700,
+            "rate": 0.3466666666666667
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1764,
+              "total": 2700,
+              "rate": 0.6533333333333333
+            },
+            "scenes_by_mistakes": [
+              0,
+              0,
+              13,
+              60,
+              336,
+              32,
+              9
+            ],
+            "missed_once": {
+              "count": 0,
+              "total": 450,
+              "rate": 0.0
+            },
+            "missed_multiple": {
+              "count": 450,
+              "total": 450,
+              "rate": 1.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 604,
+                "total": 900,
+                "rate": 0.6711111111111111
+              },
+              "4": {
+                "count": 569,
+                "total": 900,
+                "rate": 0.6322222222222222
+              },
+              "5": {
+                "count": 591,
+                "total": 900,
+                "rate": 0.6566666666666666
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 211,
+                  "total": 300,
+                  "rate": 0.7033333333333334
+                },
+                "4": {
+                  "count": 196,
+                  "total": 300,
+                  "rate": 0.6533333333333333
+                },
+                "5": {
+                  "count": 204,
+                  "total": 300,
+                  "rate": 0.68
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 212,
+                  "total": 300,
+                  "rate": 0.7066666666666667
+                },
+                "4": {
+                  "count": 206,
+                  "total": 300,
+                  "rate": 0.6866666666666666
+                },
+                "5": {
+                  "count": 207,
+                  "total": 300,
+                  "rate": 0.69
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 181,
+                  "total": 300,
+                  "rate": 0.6033333333333334
+                },
+                "4": {
+                  "count": 167,
+                  "total": 300,
+                  "rate": 0.5566666666666666
+                },
+                "5": {
+                  "count": 180,
+                  "total": 300,
+                  "rate": 0.6
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 95,
+                "total": 144,
+                "rate": 0.6597222222222222
+              },
+              "Jo": {
+                "count": 91,
+                "total": 130,
+                "rate": 0.7
+              },
+              "Mia": {
+                "count": 101,
+                "total": 142,
+                "rate": 0.7112676056338029
+              },
+              "Leo": {
+                "count": 95,
+                "total": 138,
+                "rate": 0.6884057971014492
+              },
+              "Zara": {
+                "count": 78,
+                "total": 110,
+                "rate": 0.7090909090909091
+              },
+              "Finn": {
+                "count": 86,
+                "total": 138,
+                "rate": 0.6231884057971014
+              },
+              "Pia": {
+                "count": 95,
+                "total": 134,
+                "rate": 0.7089552238805971
+              },
+              "Kai": {
+                "count": 97,
+                "total": 164,
+                "rate": 0.5914634146341463
+              },
+              "Ivy": {
+                "count": 99,
+                "total": 142,
+                "rate": 0.6971830985915493
+              },
+              "Max": {
+                "count": 83,
+                "total": 128,
+                "rate": 0.6484375
+              },
+              "Ravi": {
+                "count": 77,
+                "total": 142,
+                "rate": 0.5422535211267606
+              },
+              "Ben": {
+                "count": 59,
+                "total": 98,
+                "rate": 0.6020408163265306
+              },
+              "Lina": {
+                "count": 71,
+                "total": 120,
+                "rate": 0.5916666666666667
+              },
+              "Anya": {
+                "count": 109,
+                "total": 166,
+                "rate": 0.6566265060240963
+              },
+              "Hugo": {
+                "count": 75,
+                "total": 130,
+                "rate": 0.5769230769230769
+              },
+              "Eli": {
+                "count": 107,
+                "total": 152,
+                "rate": 0.7039473684210527
+              },
+              "Omar": {
+                "count": 85,
+                "total": 124,
+                "rate": 0.6854838709677419
+              },
+              "Nina": {
+                "count": 92,
+                "total": 144,
+                "rate": 0.6388888888888888
+              },
+              "Tom": {
+                "count": 75,
+                "total": 118,
+                "rate": 0.635593220338983
+              },
+              "Rose": {
+                "count": 94,
+                "total": 136,
+                "rate": 0.6911764705882353
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 2627,
+            "total": 2700,
+            "rate": 0.9729629629629629
+          },
+          "selection": [
+            {
+              "count": 835,
+              "total": 2700,
+              "rate": 0.30925925925925923
+            },
+            {
+              "count": 779,
+              "total": 2700,
+              "rate": 0.2885185185185185
+            },
+            {
+              "count": 1086,
+              "total": 2700,
+              "rate": 0.4022222222222222
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 289,
+              "total": 900,
+              "rate": 0.3211111111111111
+            },
+            {
+              "count": 275,
+              "total": 900,
+              "rate": 0.3055555555555556
+            },
+            {
+              "count": 372,
+              "total": 900,
+              "rate": 0.41333333333333333
+            }
+          ],
+          "target_by_selection": [
+            [
+              289,
+              254,
+              357,
+              0
+            ],
+            [
+              268,
+              275,
+              357,
+              0
+            ],
+            [
+              278,
+              250,
+              372,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 670,
+            "total": 900,
+            "rate": 0.7444444444444445
+          },
+          "three_distinct_answers": {
+            "count": 8,
+            "total": 900,
+            "rate": 0.008888888888888889
+          },
+          "changed_with_query": {
+            "count": 468,
+            "total": 2700,
+            "rate": 0.17333333333333334
+          },
+          "mean_query_tv": 0.10219383103119517,
+          "changed_with_reversal": {
+            "count": 278,
+            "total": 1350,
+            "rate": 0.20592592592592593
+          },
+          "correct_both_orders": {
+            "count": 372,
+            "total": 1350,
+            "rate": 0.27555555555555555
+          }
+        },
+        "correct": 936,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.4448330520203216
+      },
+      "final": {
+        "kind": "hybrid_03",
+        "step": 3122,
+        "checkpoint_sha256": "5b97080b660eaa5b8406d4d9bc3414569bd10cce2ac4cc4e599be5a8e16cf329",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.028888888888888888,
+        "scores": {
+          "2_brief": {
+            "correct": 1399,
+            "prompts": 1800,
+            "scenes": 241,
+            "n_scenes": 450,
+            "ce": 0.42574511340167076
+          },
+          "3_brief": {
+            "correct": 1615,
+            "prompts": 2700,
+            "scenes": 13,
+            "n_scenes": 450,
+            "ce": 0.8450277172622144
+          },
+          "3_full": {
+            "correct": 1638,
+            "prompts": 2700,
+            "scenes": 15,
+            "n_scenes": 450,
+            "ce": 0.8383765249495173
+          },
+          "4_brief": {
+            "correct": 1670,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.2062547402044699
+          },
+          "3_cycled": {
+            "correct": 1635,
+            "prompts": 2700,
+            "scenes": 19,
+            "n_scenes": 450,
+            "ce": 0.8358970516001079
+          }
+        },
+        "middle": {
+          "count": 461,
+          "total": 900,
+          "rate": 0.5122222222222222
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 1597,
+            "total": 2700,
+            "rate": 0.5914814814814815
+          },
+          "cycled_correct": {
+            "count": 1635,
+            "total": 2700,
+            "rate": 0.6055555555555555
+          },
+          "correct_before_and_after": {
+            "count": 1037,
+            "total": 2700,
+            "rate": 0.38407407407407407
+          },
+          "scenes_after": {
+            "count": 19,
+            "total": 450,
+            "rate": 0.042222222222222223
+          },
+          "scenes_before_and_after": {
+            "count": 6,
+            "total": 450,
+            "rate": 0.013333333333333334
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 13,
+            "total": 450,
+            "rate": 0.028888888888888888
+          },
+          "prompts": {
+            "count": 1615,
+            "total": 2700,
+            "rate": 0.5981481481481481
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1085,
+              "total": 2700,
+              "rate": 0.40185185185185185
+            },
+            "scenes_by_mistakes": [
+              13,
+              43,
+              243,
+              52,
+              95,
+              4,
+              0
+            ],
+            "missed_once": {
+              "count": 43,
+              "total": 437,
+              "rate": 0.09839816933638444
+            },
+            "missed_multiple": {
+              "count": 394,
+              "total": 437,
+              "rate": 0.9016018306636155
+            },
+            "by_distance": {
+              "3": {
+                "count": 386,
+                "total": 900,
+                "rate": 0.4288888888888889
+              },
+              "4": {
+                "count": 349,
+                "total": 900,
+                "rate": 0.3877777777777778
+              },
+              "5": {
+                "count": 350,
+                "total": 900,
+                "rate": 0.3888888888888889
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 126,
+                  "total": 300,
+                  "rate": 0.42
+                },
+                "4": {
+                  "count": 97,
+                  "total": 300,
+                  "rate": 0.3233333333333333
+                },
+                "5": {
+                  "count": 113,
+                  "total": 300,
+                  "rate": 0.37666666666666665
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 147,
+                  "total": 300,
+                  "rate": 0.49
+                },
+                "4": {
+                  "count": 156,
+                  "total": 300,
+                  "rate": 0.52
+                },
+                "5": {
+                  "count": 136,
+                  "total": 300,
+                  "rate": 0.4533333333333333
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 113,
+                  "total": 300,
+                  "rate": 0.37666666666666665
+                },
+                "4": {
+                  "count": 96,
+                  "total": 300,
+                  "rate": 0.32
+                },
+                "5": {
+                  "count": 101,
+                  "total": 300,
+                  "rate": 0.33666666666666667
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 71,
+                "total": 144,
+                "rate": 0.4930555555555556
+              },
+              "Jo": {
+                "count": 69,
+                "total": 130,
+                "rate": 0.5307692307692308
+              },
+              "Mia": {
+                "count": 75,
+                "total": 142,
+                "rate": 0.528169014084507
+              },
+              "Leo": {
+                "count": 39,
+                "total": 138,
+                "rate": 0.2826086956521739
+              },
+              "Zara": {
+                "count": 24,
+                "total": 110,
+                "rate": 0.21818181818181817
+              },
+              "Finn": {
+                "count": 73,
+                "total": 138,
+                "rate": 0.5289855072463768
+              },
+              "Pia": {
+                "count": 35,
+                "total": 134,
+                "rate": 0.26119402985074625
+              },
+              "Kai": {
+                "count": 82,
+                "total": 164,
+                "rate": 0.5
+              },
+              "Ivy": {
+                "count": 40,
+                "total": 142,
+                "rate": 0.28169014084507044
+              },
+              "Max": {
+                "count": 33,
+                "total": 128,
+                "rate": 0.2578125
+              },
+              "Ravi": {
+                "count": 59,
+                "total": 142,
+                "rate": 0.4154929577464789
+              },
+              "Ben": {
+                "count": 38,
+                "total": 98,
+                "rate": 0.3877551020408163
+              },
+              "Lina": {
+                "count": 52,
+                "total": 120,
+                "rate": 0.43333333333333335
+              },
+              "Anya": {
+                "count": 76,
+                "total": 166,
+                "rate": 0.4578313253012048
+              },
+              "Hugo": {
+                "count": 41,
+                "total": 130,
+                "rate": 0.3153846153846154
+              },
+              "Eli": {
+                "count": 79,
+                "total": 152,
+                "rate": 0.5197368421052632
+              },
+              "Omar": {
+                "count": 43,
+                "total": 124,
+                "rate": 0.3467741935483871
+              },
+              "Nina": {
+                "count": 35,
+                "total": 144,
+                "rate": 0.24305555555555555
+              },
+              "Tom": {
+                "count": 62,
+                "total": 118,
+                "rate": 0.5254237288135594
+              },
+              "Rose": {
+                "count": 59,
+                "total": 136,
+                "rate": 0.4338235294117647
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 1673,
+            "total": 2700,
+            "rate": 0.6196296296296296
+          },
+          "selection": [
+            {
+              "count": 938,
+              "total": 2700,
+              "rate": 0.3474074074074074
+            },
+            {
+              "count": 729,
+              "total": 2700,
+              "rate": 0.27
+            },
+            {
+              "count": 1033,
+              "total": 2700,
+              "rate": 0.3825925925925926
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 564,
+              "total": 900,
+              "rate": 0.6266666666666667
+            },
+            {
+              "count": 461,
+              "total": 900,
+              "rate": 0.5122222222222222
+            },
+            {
+              "count": 590,
+              "total": 900,
+              "rate": 0.6555555555555556
+            }
+          ],
+          "target_by_selection": [
+            [
+              564,
+              158,
+              178,
+              0
+            ],
+            [
+              174,
+              461,
+              265,
+              0
+            ],
+            [
+              200,
+              110,
+              590,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 200,
+            "total": 900,
+            "rate": 0.2222222222222222
+          },
+          "three_distinct_answers": {
+            "count": 96,
+            "total": 900,
+            "rate": 0.10666666666666667
+          },
+          "changed_with_query": {
+            "count": 1496,
+            "total": 2700,
+            "rate": 0.554074074074074
+          },
+          "mean_query_tv": 0.4918602914743078,
+          "changed_with_reversal": {
+            "count": 337,
+            "total": 1350,
+            "rate": 0.24962962962962962
+          },
+          "correct_both_orders": {
+            "count": 658,
+            "total": 1350,
+            "rate": 0.4874074074074074
+          }
+        },
+        "correct": 1615,
+        "prompts": 2700,
+        "scenes": 13,
+        "n_scenes": 450,
+        "ce": 0.8450277172622144
+      }
+    },
+    {
+      "kind": "hybrid_12",
+      "seed": 101,
+      "parameters": 254654,
+      "spec": {
+        "kind": "hybrid_12",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [
+          1,
+          2
+        ],
+        "vo_tied": false,
+        "strict": true,
+        "attention_density": 0.05,
+        "parameters": 254654,
+        "bank_sha256": "9fbd27694333c7943c67a074f4c472afc7bcc6309b6606ecaf7f4546564a8792",
+        "initial_sha256": "5cd677d68e5f188e331991da279abb5cd6f1f72cd9f250caf0e8ef393a8a4eb7",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.42,
+      "binding_pass": false,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "hybrid_12",
+        "step": 1561,
+        "checkpoint_sha256": "6a8361cc237a70a0c026fdcefa17b663862194b3e97cda01433b385c2d066cf5",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 909,
+            "prompts": 1800,
+            "scenes": 12,
+            "n_scenes": 450,
+            "ce": 0.9027319198992018
+          },
+          "3_brief": {
+            "correct": 909,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4477639783173826
+          },
+          "3_full": {
+            "correct": 910,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.448932709403662
+          },
+          "4_brief": {
+            "correct": 888,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.758131718010253
+          },
+          "3_cycled": {
+            "correct": 917,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4433386523497036
+          }
+        },
+        "middle": {
+          "count": 287,
+          "total": 900,
+          "rate": 0.3188888888888889
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 64,
+            "total": 2700,
+            "rate": 0.023703703703703703
+          },
+          "cycled_correct": {
+            "count": 917,
+            "total": 2700,
+            "rate": 0.3396296296296296
+          },
+          "correct_before_and_after": {
+            "count": 15,
+            "total": 2700,
+            "rate": 0.005555555555555556
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 909,
+            "total": 2700,
+            "rate": 0.33666666666666667
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1791,
+              "total": 2700,
+              "rate": 0.6633333333333333
+            },
+            "scenes_by_mistakes": [
+              0,
+              0,
+              10,
+              36,
+              364,
+              33,
+              7
+            ],
+            "missed_once": {
+              "count": 0,
+              "total": 450,
+              "rate": 0.0
+            },
+            "missed_multiple": {
+              "count": 450,
+              "total": 450,
+              "rate": 1.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 616,
+                "total": 900,
+                "rate": 0.6844444444444444
+              },
+              "4": {
+                "count": 588,
+                "total": 900,
+                "rate": 0.6533333333333333
+              },
+              "5": {
+                "count": 587,
+                "total": 900,
+                "rate": 0.6522222222222223
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 214,
+                  "total": 300,
+                  "rate": 0.7133333333333334
+                },
+                "4": {
+                  "count": 198,
+                  "total": 300,
+                  "rate": 0.66
+                },
+                "5": {
+                  "count": 192,
+                  "total": 300,
+                  "rate": 0.64
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 194,
+                  "total": 300,
+                  "rate": 0.6466666666666666
+                },
+                "4": {
+                  "count": 207,
+                  "total": 300,
+                  "rate": 0.69
+                },
+                "5": {
+                  "count": 212,
+                  "total": 300,
+                  "rate": 0.7066666666666667
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 208,
+                  "total": 300,
+                  "rate": 0.6933333333333334
+                },
+                "4": {
+                  "count": 183,
+                  "total": 300,
+                  "rate": 0.61
+                },
+                "5": {
+                  "count": 183,
+                  "total": 300,
+                  "rate": 0.61
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 99,
+                "total": 144,
+                "rate": 0.6875
+              },
+              "Jo": {
+                "count": 73,
+                "total": 130,
+                "rate": 0.5615384615384615
+              },
+              "Mia": {
+                "count": 97,
+                "total": 142,
+                "rate": 0.6830985915492958
+              },
+              "Leo": {
+                "count": 83,
+                "total": 138,
+                "rate": 0.6014492753623188
+              },
+              "Zara": {
+                "count": 85,
+                "total": 110,
+                "rate": 0.7727272727272727
+              },
+              "Finn": {
+                "count": 95,
+                "total": 138,
+                "rate": 0.6884057971014492
+              },
+              "Pia": {
+                "count": 98,
+                "total": 134,
+                "rate": 0.7313432835820896
+              },
+              "Kai": {
+                "count": 107,
+                "total": 164,
+                "rate": 0.6524390243902439
+              },
+              "Ivy": {
+                "count": 109,
+                "total": 142,
+                "rate": 0.7676056338028169
+              },
+              "Max": {
+                "count": 80,
+                "total": 128,
+                "rate": 0.625
+              },
+              "Ravi": {
+                "count": 78,
+                "total": 142,
+                "rate": 0.5492957746478874
+              },
+              "Ben": {
+                "count": 66,
+                "total": 98,
+                "rate": 0.673469387755102
+              },
+              "Lina": {
+                "count": 92,
+                "total": 120,
+                "rate": 0.7666666666666667
+              },
+              "Anya": {
+                "count": 99,
+                "total": 166,
+                "rate": 0.5963855421686747
+              },
+              "Hugo": {
+                "count": 82,
+                "total": 130,
+                "rate": 0.6307692307692307
+              },
+              "Eli": {
+                "count": 107,
+                "total": 152,
+                "rate": 0.7039473684210527
+              },
+              "Omar": {
+                "count": 97,
+                "total": 124,
+                "rate": 0.782258064516129
+              },
+              "Nina": {
+                "count": 81,
+                "total": 144,
+                "rate": 0.5625
+              },
+              "Tom": {
+                "count": 77,
+                "total": 118,
+                "rate": 0.652542372881356
+              },
+              "Rose": {
+                "count": 86,
+                "total": 136,
+                "rate": 0.6323529411764706
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 2580,
+            "total": 2700,
+            "rate": 0.9555555555555556
+          },
+          "selection": [
+            {
+              "count": 874,
+              "total": 2700,
+              "rate": 0.3237037037037037
+            },
+            {
+              "count": 855,
+              "total": 2700,
+              "rate": 0.31666666666666665
+            },
+            {
+              "count": 971,
+              "total": 2700,
+              "rate": 0.35962962962962963
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 296,
+              "total": 900,
+              "rate": 0.3288888888888889
+            },
+            {
+              "count": 287,
+              "total": 900,
+              "rate": 0.3188888888888889
+            },
+            {
+              "count": 326,
+              "total": 900,
+              "rate": 0.3622222222222222
+            }
+          ],
+          "target_by_selection": [
+            [
+              296,
+              287,
+              317,
+              0
+            ],
+            [
+              285,
+              287,
+              328,
+              0
+            ],
+            [
+              293,
+              281,
+              326,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 743,
+            "total": 900,
+            "rate": 0.8255555555555556
+          },
+          "three_distinct_answers": {
+            "count": 2,
+            "total": 900,
+            "rate": 0.0022222222222222222
+          },
+          "changed_with_query": {
+            "count": 316,
+            "total": 2700,
+            "rate": 0.11703703703703704
+          },
+          "mean_query_tv": 0.07554990749043876,
+          "changed_with_reversal": {
+            "count": 157,
+            "total": 1350,
+            "rate": 0.1162962962962963
+          },
+          "correct_both_orders": {
+            "count": 402,
+            "total": 1350,
+            "rate": 0.29777777777777775
+          }
+        },
+        "correct": 909,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.4477639783173826
+      },
+      "final": {
+        "kind": "hybrid_12",
+        "step": 3122,
+        "checkpoint_sha256": "4b5f6f9fe151c7ad06fe84db29ae14a346a5b6748666538b00c7abafddb4b3f0",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.42,
+        "scores": {
+          "2_brief": {
+            "correct": 1656,
+            "prompts": 1800,
+            "scenes": 370,
+            "n_scenes": 450,
+            "ce": 0.16892544863997583
+          },
+          "3_brief": {
+            "correct": 2212,
+            "prompts": 2700,
+            "scenes": 189,
+            "n_scenes": 450,
+            "ce": 0.4228411095911441
+          },
+          "3_full": {
+            "correct": 2202,
+            "prompts": 2700,
+            "scenes": 188,
+            "n_scenes": 450,
+            "ce": 0.42418052663708966
+          },
+          "4_brief": {
+            "correct": 2576,
+            "prompts": 3600,
+            "scenes": 45,
+            "n_scenes": 450,
+            "ce": 0.6892403867453837
+          },
+          "3_cycled": {
+            "correct": 2185,
+            "prompts": 2700,
+            "scenes": 173,
+            "n_scenes": 450,
+            "ce": 0.442446840388862
+          }
+        },
+        "middle": {
+          "count": 682,
+          "total": 900,
+          "rate": 0.7577777777777778
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 2334,
+            "total": 2700,
+            "rate": 0.8644444444444445
+          },
+          "cycled_correct": {
+            "count": 2185,
+            "total": 2700,
+            "rate": 0.8092592592592592
+          },
+          "correct_before_and_after": {
+            "count": 1912,
+            "total": 2700,
+            "rate": 0.7081481481481482
+          },
+          "scenes_after": {
+            "count": 173,
+            "total": 450,
+            "rate": 0.3844444444444444
+          },
+          "scenes_before_and_after": {
+            "count": 139,
+            "total": 450,
+            "rate": 0.3088888888888889
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 189,
+            "total": 450,
+            "rate": 0.42
+          },
+          "prompts": {
+            "count": 2212,
+            "total": 2700,
+            "rate": 0.8192592592592592
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 488,
+              "total": 2700,
+              "rate": 0.18074074074074073
+            },
+            "scenes_by_mistakes": [
+              189,
+              76,
+              156,
+              16,
+              13,
+              0,
+              0
+            ],
+            "missed_once": {
+              "count": 76,
+              "total": 261,
+              "rate": 0.29118773946360155
+            },
+            "missed_multiple": {
+              "count": 185,
+              "total": 261,
+              "rate": 0.7088122605363985
+            },
+            "by_distance": {
+              "3": {
+                "count": 175,
+                "total": 900,
+                "rate": 0.19444444444444445
+              },
+              "4": {
+                "count": 159,
+                "total": 900,
+                "rate": 0.17666666666666667
+              },
+              "5": {
+                "count": 154,
+                "total": 900,
+                "rate": 0.1711111111111111
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 57,
+                  "total": 300,
+                  "rate": 0.19
+                },
+                "4": {
+                  "count": 45,
+                  "total": 300,
+                  "rate": 0.15
+                },
+                "5": {
+                  "count": 36,
+                  "total": 300,
+                  "rate": 0.12
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 67,
+                  "total": 300,
+                  "rate": 0.22333333333333333
+                },
+                "4": {
+                  "count": 70,
+                  "total": 300,
+                  "rate": 0.23333333333333334
+                },
+                "5": {
+                  "count": 81,
+                  "total": 300,
+                  "rate": 0.27
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 51,
+                  "total": 300,
+                  "rate": 0.17
+                },
+                "4": {
+                  "count": 44,
+                  "total": 300,
+                  "rate": 0.14666666666666667
+                },
+                "5": {
+                  "count": 37,
+                  "total": 300,
+                  "rate": 0.12333333333333334
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 30,
+                "total": 144,
+                "rate": 0.20833333333333334
+              },
+              "Jo": {
+                "count": 26,
+                "total": 130,
+                "rate": 0.2
+              },
+              "Mia": {
+                "count": 19,
+                "total": 142,
+                "rate": 0.13380281690140844
+              },
+              "Leo": {
+                "count": 29,
+                "total": 138,
+                "rate": 0.21014492753623187
+              },
+              "Zara": {
+                "count": 26,
+                "total": 110,
+                "rate": 0.23636363636363636
+              },
+              "Finn": {
+                "count": 22,
+                "total": 138,
+                "rate": 0.15942028985507245
+              },
+              "Pia": {
+                "count": 19,
+                "total": 134,
+                "rate": 0.1417910447761194
+              },
+              "Kai": {
+                "count": 20,
+                "total": 164,
+                "rate": 0.12195121951219512
+              },
+              "Ivy": {
+                "count": 32,
+                "total": 142,
+                "rate": 0.22535211267605634
+              },
+              "Max": {
+                "count": 21,
+                "total": 128,
+                "rate": 0.1640625
+              },
+              "Ravi": {
+                "count": 16,
+                "total": 142,
+                "rate": 0.11267605633802817
+              },
+              "Ben": {
+                "count": 30,
+                "total": 98,
+                "rate": 0.30612244897959184
+              },
+              "Lina": {
+                "count": 15,
+                "total": 120,
+                "rate": 0.125
+              },
+              "Anya": {
+                "count": 36,
+                "total": 166,
+                "rate": 0.21686746987951808
+              },
+              "Hugo": {
+                "count": 20,
+                "total": 130,
+                "rate": 0.15384615384615385
+              },
+              "Eli": {
+                "count": 16,
+                "total": 152,
+                "rate": 0.10526315789473684
+              },
+              "Omar": {
+                "count": 24,
+                "total": 124,
+                "rate": 0.1935483870967742
+              },
+              "Nina": {
+                "count": 23,
+                "total": 144,
+                "rate": 0.1597222222222222
+              },
+              "Tom": {
+                "count": 33,
+                "total": 118,
+                "rate": 0.2796610169491525
+              },
+              "Rose": {
+                "count": 31,
+                "total": 136,
+                "rate": 0.22794117647058823
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 794,
+            "total": 2700,
+            "rate": 0.2940740740740741
+          },
+          "selection": [
+            {
+              "count": 901,
+              "total": 2700,
+              "rate": 0.3337037037037037
+            },
+            {
+              "count": 828,
+              "total": 2700,
+              "rate": 0.30666666666666664
+            },
+            {
+              "count": 971,
+              "total": 2700,
+              "rate": 0.35962962962962963
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 762,
+              "total": 900,
+              "rate": 0.8466666666666667
+            },
+            {
+              "count": 682,
+              "total": 900,
+              "rate": 0.7577777777777778
+            },
+            {
+              "count": 768,
+              "total": 900,
+              "rate": 0.8533333333333334
+            }
+          ],
+          "target_by_selection": [
+            [
+              762,
+              90,
+              48,
+              0
+            ],
+            [
+              63,
+              682,
+              155,
+              0
+            ],
+            [
+              76,
+              56,
+              768,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 28,
+            "total": 900,
+            "rate": 0.03111111111111111
+          },
+          "three_distinct_answers": {
+            "count": 466,
+            "total": 900,
+            "rate": 0.5177777777777778
+          },
+          "changed_with_query": {
+            "count": 2210,
+            "total": 2700,
+            "rate": 0.8185185185185185
+          },
+          "mean_query_tv": 0.7741645260276491,
+          "changed_with_reversal": {
+            "count": 214,
+            "total": 1350,
+            "rate": 0.15851851851851853
+          },
+          "correct_both_orders": {
+            "count": 1006,
+            "total": 1350,
+            "rate": 0.7451851851851852
+          }
+        },
+        "correct": 2212,
+        "prompts": 2700,
+        "scenes": 189,
+        "n_scenes": 450,
+        "ce": 0.4228411095911441
+      }
+    },
+    {
+      "kind": "true_transformer",
+      "seed": 101,
+      "parameters": 402173,
+      "spec": {
+        "kind": "true_transformer",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [],
+        "vo_tied": false,
+        "strict": false,
+        "attention_density": null,
+        "parameters": 402173,
+        "bank_sha256": null,
+        "initial_sha256": "1c34505f8141e288983762daf373d77cb0f0266f8806dc5cb3075270c5e921df",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.0,
+      "binding_pass": false,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "true_transformer",
+        "step": 1561,
+        "checkpoint_sha256": "67e2775539e65f26673037e81886fbf3ad87485c00405638bfd0cd5fbd09face",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 832,
+            "prompts": 1800,
+            "scenes": 4,
+            "n_scenes": 450,
+            "ce": 1.8116570252334971
+          },
+          "3_brief": {
+            "correct": 886,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.9929492316613866
+          },
+          "3_full": {
+            "correct": 886,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.9739060540322722
+          },
+          "4_brief": {
+            "correct": 902,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 2.138831350177561
+          },
+          "3_cycled": {
+            "correct": 914,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.9824372214399941
+          }
+        },
+        "middle": {
+          "count": 295,
+          "total": 900,
+          "rate": 0.3277777777777778
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 82,
+            "total": 2700,
+            "rate": 0.03037037037037037
+          },
+          "cycled_correct": {
+            "count": 914,
+            "total": 2700,
+            "rate": 0.3385185185185185
+          },
+          "correct_before_and_after": {
+            "count": 12,
+            "total": 2700,
+            "rate": 0.0044444444444444444
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 886,
+            "total": 2700,
+            "rate": 0.32814814814814813
+          },
+          "candidate": {
+            "count": 2693,
+            "total": 2700,
+            "rate": 0.9974074074074074
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1814,
+              "total": 2700,
+              "rate": 0.6718518518518518
+            },
+            "scenes_by_mistakes": [
+              0,
+              0,
+              3,
+              21,
+              393,
+              25,
+              8
+            ],
+            "missed_once": {
+              "count": 0,
+              "total": 450,
+              "rate": 0.0
+            },
+            "missed_multiple": {
+              "count": 450,
+              "total": 450,
+              "rate": 1.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 582,
+                "total": 900,
+                "rate": 0.6466666666666666
+              },
+              "4": {
+                "count": 612,
+                "total": 900,
+                "rate": 0.68
+              },
+              "5": {
+                "count": 620,
+                "total": 900,
+                "rate": 0.6888888888888889
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 189,
+                  "total": 300,
+                  "rate": 0.63
+                },
+                "4": {
+                  "count": 190,
+                  "total": 300,
+                  "rate": 0.6333333333333333
+                },
+                "5": {
+                  "count": 199,
+                  "total": 300,
+                  "rate": 0.6633333333333333
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 184,
+                  "total": 300,
+                  "rate": 0.6133333333333333
+                },
+                "4": {
+                  "count": 207,
+                  "total": 300,
+                  "rate": 0.69
+                },
+                "5": {
+                  "count": 214,
+                  "total": 300,
+                  "rate": 0.7133333333333334
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 209,
+                  "total": 300,
+                  "rate": 0.6966666666666667
+                },
+                "4": {
+                  "count": 215,
+                  "total": 300,
+                  "rate": 0.7166666666666667
+                },
+                "5": {
+                  "count": 207,
+                  "total": 300,
+                  "rate": 0.69
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 96,
+                "total": 144,
+                "rate": 0.6666666666666666
+              },
+              "Jo": {
+                "count": 86,
+                "total": 130,
+                "rate": 0.6615384615384615
+              },
+              "Mia": {
+                "count": 94,
+                "total": 142,
+                "rate": 0.6619718309859155
+              },
+              "Leo": {
+                "count": 69,
+                "total": 138,
+                "rate": 0.5
+              },
+              "Zara": {
+                "count": 83,
+                "total": 110,
+                "rate": 0.7545454545454545
+              },
+              "Finn": {
+                "count": 98,
+                "total": 138,
+                "rate": 0.7101449275362319
+              },
+              "Pia": {
+                "count": 93,
+                "total": 134,
+                "rate": 0.6940298507462687
+              },
+              "Kai": {
+                "count": 109,
+                "total": 164,
+                "rate": 0.6646341463414634
+              },
+              "Ivy": {
+                "count": 91,
+                "total": 142,
+                "rate": 0.6408450704225352
+              },
+              "Max": {
+                "count": 91,
+                "total": 128,
+                "rate": 0.7109375
+              },
+              "Ravi": {
+                "count": 101,
+                "total": 142,
+                "rate": 0.7112676056338029
+              },
+              "Ben": {
+                "count": 70,
+                "total": 98,
+                "rate": 0.7142857142857143
+              },
+              "Lina": {
+                "count": 90,
+                "total": 120,
+                "rate": 0.75
+              },
+              "Anya": {
+                "count": 107,
+                "total": 166,
+                "rate": 0.6445783132530121
+              },
+              "Hugo": {
+                "count": 92,
+                "total": 130,
+                "rate": 0.7076923076923077
+              },
+              "Eli": {
+                "count": 101,
+                "total": 152,
+                "rate": 0.6644736842105263
+              },
+              "Omar": {
+                "count": 84,
+                "total": 124,
+                "rate": 0.6774193548387096
+              },
+              "Nina": {
+                "count": 92,
+                "total": 144,
+                "rate": 0.6388888888888888
+              },
+              "Tom": {
+                "count": 75,
+                "total": 118,
+                "rate": 0.635593220338983
+              },
+              "Rose": {
+                "count": 92,
+                "total": 136,
+                "rate": 0.6764705882352942
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 1828,
+            "total": 2700,
+            "rate": 0.677037037037037
+          },
+          "selection": [
+            {
+              "count": 970,
+              "total": 2700,
+              "rate": 0.3592592592592593
+            },
+            {
+              "count": 912,
+              "total": 2700,
+              "rate": 0.3377777777777778
+            },
+            {
+              "count": 811,
+              "total": 2700,
+              "rate": 0.30037037037037034
+            },
+            {
+              "count": 7,
+              "total": 2700,
+              "rate": 0.0025925925925925925
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 322,
+              "total": 900,
+              "rate": 0.35777777777777775
+            },
+            {
+              "count": 295,
+              "total": 900,
+              "rate": 0.3277777777777778
+            },
+            {
+              "count": 269,
+              "total": 900,
+              "rate": 0.29888888888888887
+            }
+          ],
+          "target_by_selection": [
+            [
+              322,
+              306,
+              270,
+              2
+            ],
+            [
+              332,
+              295,
+              272,
+              1
+            ],
+            [
+              316,
+              311,
+              269,
+              4
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 794,
+            "total": 900,
+            "rate": 0.8822222222222222
+          },
+          "three_distinct_answers": {
+            "count": 0,
+            "total": 900,
+            "rate": 0.0
+          },
+          "changed_with_query": {
+            "count": 212,
+            "total": 2700,
+            "rate": 0.07851851851851852
+          },
+          "mean_query_tv": 0.03933586457407267,
+          "changed_with_reversal": {
+            "count": 247,
+            "total": 1350,
+            "rate": 0.18296296296296297
+          },
+          "correct_both_orders": {
+            "count": 364,
+            "total": 1350,
+            "rate": 0.2696296296296296
+          }
+        },
+        "correct": 886,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.9929492316613866
+      },
+      "final": {
+        "kind": "true_transformer",
+        "step": 3122,
+        "checkpoint_sha256": "bf96d260434a8c91775cd6dc4050466d7aa3d4f6211852c3033b98a3afc3d40d",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 819,
+            "prompts": 1800,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.749859961971983
+          },
+          "3_brief": {
+            "correct": 906,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.9462210516780953
+          },
+          "3_full": {
+            "correct": 894,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.935136668771606
+          },
+          "4_brief": {
+            "correct": 922,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 2.068874334474255
+          },
+          "3_cycled": {
+            "correct": 907,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.945571024412143
+          }
+        },
+        "middle": {
+          "count": 300,
+          "total": 900,
+          "rate": 0.3333333333333333
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 97,
+            "total": 2700,
+            "rate": 0.035925925925925924
+          },
+          "cycled_correct": {
+            "count": 907,
+            "total": 2700,
+            "rate": 0.3359259259259259
+          },
+          "correct_before_and_after": {
+            "count": 17,
+            "total": 2700,
+            "rate": 0.006296296296296296
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 906,
+            "total": 2700,
+            "rate": 0.33555555555555555
+          },
+          "candidate": {
+            "count": 2695,
+            "total": 2700,
+            "rate": 0.9981481481481481
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1794,
+              "total": 2700,
+              "rate": 0.6644444444444444
+            },
+            "scenes_by_mistakes": [
+              0,
+              0,
+              5,
+              24,
+              395,
+              24,
+              2
+            ],
+            "missed_once": {
+              "count": 0,
+              "total": 450,
+              "rate": 0.0
+            },
+            "missed_multiple": {
+              "count": 450,
+              "total": 450,
+              "rate": 1.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 576,
+                "total": 900,
+                "rate": 0.64
+              },
+              "4": {
+                "count": 614,
+                "total": 900,
+                "rate": 0.6822222222222222
+              },
+              "5": {
+                "count": 604,
+                "total": 900,
+                "rate": 0.6711111111111111
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 187,
+                  "total": 300,
+                  "rate": 0.6233333333333333
+                },
+                "4": {
+                  "count": 201,
+                  "total": 300,
+                  "rate": 0.67
+                },
+                "5": {
+                  "count": 198,
+                  "total": 300,
+                  "rate": 0.66
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 190,
+                  "total": 300,
+                  "rate": 0.6333333333333333
+                },
+                "4": {
+                  "count": 206,
+                  "total": 300,
+                  "rate": 0.6866666666666666
+                },
+                "5": {
+                  "count": 204,
+                  "total": 300,
+                  "rate": 0.68
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 199,
+                  "total": 300,
+                  "rate": 0.6633333333333333
+                },
+                "4": {
+                  "count": 207,
+                  "total": 300,
+                  "rate": 0.69
+                },
+                "5": {
+                  "count": 202,
+                  "total": 300,
+                  "rate": 0.6733333333333333
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 95,
+                "total": 144,
+                "rate": 0.6597222222222222
+              },
+              "Jo": {
+                "count": 83,
+                "total": 130,
+                "rate": 0.6384615384615384
+              },
+              "Mia": {
+                "count": 91,
+                "total": 142,
+                "rate": 0.6408450704225352
+              },
+              "Leo": {
+                "count": 79,
+                "total": 138,
+                "rate": 0.572463768115942
+              },
+              "Zara": {
+                "count": 78,
+                "total": 110,
+                "rate": 0.7090909090909091
+              },
+              "Finn": {
+                "count": 97,
+                "total": 138,
+                "rate": 0.7028985507246377
+              },
+              "Pia": {
+                "count": 93,
+                "total": 134,
+                "rate": 0.6940298507462687
+              },
+              "Kai": {
+                "count": 112,
+                "total": 164,
+                "rate": 0.6829268292682927
+              },
+              "Ivy": {
+                "count": 94,
+                "total": 142,
+                "rate": 0.6619718309859155
+              },
+              "Max": {
+                "count": 89,
+                "total": 128,
+                "rate": 0.6953125
+              },
+              "Ravi": {
+                "count": 85,
+                "total": 142,
+                "rate": 0.5985915492957746
+              },
+              "Ben": {
+                "count": 68,
+                "total": 98,
+                "rate": 0.6938775510204082
+              },
+              "Lina": {
+                "count": 87,
+                "total": 120,
+                "rate": 0.725
+              },
+              "Anya": {
+                "count": 115,
+                "total": 166,
+                "rate": 0.6927710843373494
+              },
+              "Hugo": {
+                "count": 94,
+                "total": 130,
+                "rate": 0.7230769230769231
+              },
+              "Eli": {
+                "count": 102,
+                "total": 152,
+                "rate": 0.6710526315789473
+              },
+              "Omar": {
+                "count": 79,
+                "total": 124,
+                "rate": 0.6370967741935484
+              },
+              "Nina": {
+                "count": 93,
+                "total": 144,
+                "rate": 0.6458333333333334
+              },
+              "Tom": {
+                "count": 80,
+                "total": 118,
+                "rate": 0.6779661016949152
+              },
+              "Rose": {
+                "count": 80,
+                "total": 136,
+                "rate": 0.5882352941176471
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 1982,
+            "total": 2700,
+            "rate": 0.7340740740740741
+          },
+          "selection": [
+            {
+              "count": 930,
+              "total": 2700,
+              "rate": 0.34444444444444444
+            },
+            {
+              "count": 903,
+              "total": 2700,
+              "rate": 0.33444444444444443
+            },
+            {
+              "count": 862,
+              "total": 2700,
+              "rate": 0.31925925925925924
+            },
+            {
+              "count": 5,
+              "total": 2700,
+              "rate": 0.001851851851851852
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 314,
+              "total": 900,
+              "rate": 0.3488888888888889
+            },
+            {
+              "count": 300,
+              "total": 900,
+              "rate": 0.3333333333333333
+            },
+            {
+              "count": 292,
+              "total": 900,
+              "rate": 0.3244444444444444
+            }
+          ],
+          "target_by_selection": [
+            [
+              314,
+              297,
+              287,
+              2
+            ],
+            [
+              315,
+              300,
+              283,
+              2
+            ],
+            [
+              301,
+              306,
+              292,
+              1
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 814,
+            "total": 900,
+            "rate": 0.9044444444444445
+          },
+          "three_distinct_answers": {
+            "count": 3,
+            "total": 900,
+            "rate": 0.0033333333333333335
+          },
+          "changed_with_query": {
+            "count": 175,
+            "total": 2700,
+            "rate": 0.06481481481481481
+          },
+          "mean_query_tv": 0.03470619864552434,
+          "changed_with_reversal": {
+            "count": 223,
+            "total": 1350,
+            "rate": 0.16518518518518518
+          },
+          "correct_both_orders": {
+            "count": 379,
+            "total": 1350,
+            "rate": 0.28074074074074074
+          }
+        },
+        "correct": 906,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.9462210516780953
+      }
+    },
+    {
+      "kind": "semi_nonnegative",
+      "seed": 101,
+      "parameters": 402173,
+      "spec": {
+        "kind": "semi_nonnegative",
+        "seed": 101,
+        "data_seed": 101,
+        "shape": {
+          "dim": 64,
+          "layers": 8,
+          "heads": 4,
+          "length": 128
+        },
+        "vocab": 61,
+        "batch": 64,
+        "examples_per_pass": 99900,
+        "inputs_per_pass": 2097576,
+        "row_sha256": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+        "passes": 2,
+        "steps": 3122,
+        "peak_lr": 0.003,
+        "warmup": 100,
+        "qk_heads": [],
+        "vo_tied": false,
+        "strict": false,
+        "attention_density": null,
+        "parameters": 402173,
+        "bank_sha256": null,
+        "initial_sha256": "050b51113331a7183f41946070a558268e73fda6742c915dfde73ef48a14a037",
+        "sources": {
+          "phase0_binding.py": "d83e500171905203164decf1f95529b3a093b07a5a8ecdc1ce2bbbba5bb7c2ff",
+          "phase0_model.py": "fbfe033016eb89267e4cb1a00264716c3ff70f6cd7353ba8d462530032e0608b",
+          "varied_run.py": "02bda06d5d7b480d85d3366782bf4b5167cc266e260b3187f20ea2dca5a732d3",
+          "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+          "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+          "varied_owners.py": "5279a2bd891a67b2f8b65f16aa9cb1de49f8e4bb427e4a525db16ed17e45bacf",
+          "binding.py": "5852ebb40846778fc934621016a0078447d8f2b11782a7b89a24a2f39e830a18",
+          "phase05_binding.py": "c66044404c6078f6b33b30dd30047896be5b8fe9c1bff87f780a0ad9a0ed14a0"
+        },
+        "torch": "2.8.0",
+        "threads": 1
+      },
+      "primary": 0.0,
+      "binding_pass": false,
+      "evaluation_sources": {
+        "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+        "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+      },
+      "half": {
+        "kind": "semi_nonnegative",
+        "step": 1561,
+        "checkpoint_sha256": "88cd5404f8fd7a4eb9e3dbaa1f21a76256e95d3f778ab9debee2074ef36e6de2",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 895,
+            "prompts": 1800,
+            "scenes": 1,
+            "n_scenes": 450,
+            "ce": 1.0842043306988502
+          },
+          "3_brief": {
+            "correct": 907,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.6083596443150552
+          },
+          "3_full": {
+            "correct": 901,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.5750238326228534
+          },
+          "4_brief": {
+            "correct": 908,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.9235035740882889
+          },
+          "3_cycled": {
+            "correct": 891,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.6033917922543242
+          }
+        },
+        "middle": {
+          "count": 334,
+          "total": 900,
+          "rate": 0.3711111111111111
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 72,
+            "total": 2700,
+            "rate": 0.02666666666666667
+          },
+          "cycled_correct": {
+            "count": 891,
+            "total": 2700,
+            "rate": 0.33
+          },
+          "correct_before_and_after": {
+            "count": 11,
+            "total": 2700,
+            "rate": 0.004074074074074074
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 907,
+            "total": 2700,
+            "rate": 0.3359259259259259
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1793,
+              "total": 2700,
+              "rate": 0.664074074074074
+            },
+            "scenes_by_mistakes": [
+              0,
+              0,
+              3,
+              21,
+              408,
+              16,
+              2
+            ],
+            "missed_once": {
+              "count": 0,
+              "total": 450,
+              "rate": 0.0
+            },
+            "missed_multiple": {
+              "count": 450,
+              "total": 450,
+              "rate": 1.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 580,
+                "total": 900,
+                "rate": 0.6444444444444445
+              },
+              "4": {
+                "count": 596,
+                "total": 900,
+                "rate": 0.6622222222222223
+              },
+              "5": {
+                "count": 617,
+                "total": 900,
+                "rate": 0.6855555555555556
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 185,
+                  "total": 300,
+                  "rate": 0.6166666666666667
+                },
+                "4": {
+                  "count": 183,
+                  "total": 300,
+                  "rate": 0.61
+                },
+                "5": {
+                  "count": 200,
+                  "total": 300,
+                  "rate": 0.6666666666666666
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 177,
+                  "total": 300,
+                  "rate": 0.59
+                },
+                "4": {
+                  "count": 196,
+                  "total": 300,
+                  "rate": 0.6533333333333333
+                },
+                "5": {
+                  "count": 193,
+                  "total": 300,
+                  "rate": 0.6433333333333333
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 218,
+                  "total": 300,
+                  "rate": 0.7266666666666667
+                },
+                "4": {
+                  "count": 217,
+                  "total": 300,
+                  "rate": 0.7233333333333334
+                },
+                "5": {
+                  "count": 224,
+                  "total": 300,
+                  "rate": 0.7466666666666667
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 89,
+                "total": 144,
+                "rate": 0.6180555555555556
+              },
+              "Jo": {
+                "count": 97,
+                "total": 130,
+                "rate": 0.7461538461538462
+              },
+              "Mia": {
+                "count": 90,
+                "total": 142,
+                "rate": 0.6338028169014085
+              },
+              "Leo": {
+                "count": 89,
+                "total": 138,
+                "rate": 0.644927536231884
+              },
+              "Zara": {
+                "count": 79,
+                "total": 110,
+                "rate": 0.7181818181818181
+              },
+              "Finn": {
+                "count": 85,
+                "total": 138,
+                "rate": 0.6159420289855072
+              },
+              "Pia": {
+                "count": 95,
+                "total": 134,
+                "rate": 0.7089552238805971
+              },
+              "Kai": {
+                "count": 111,
+                "total": 164,
+                "rate": 0.676829268292683
+              },
+              "Ivy": {
+                "count": 101,
+                "total": 142,
+                "rate": 0.7112676056338029
+              },
+              "Max": {
+                "count": 81,
+                "total": 128,
+                "rate": 0.6328125
+              },
+              "Ravi": {
+                "count": 85,
+                "total": 142,
+                "rate": 0.5985915492957746
+              },
+              "Ben": {
+                "count": 62,
+                "total": 98,
+                "rate": 0.6326530612244898
+              },
+              "Lina": {
+                "count": 70,
+                "total": 120,
+                "rate": 0.5833333333333334
+              },
+              "Anya": {
+                "count": 111,
+                "total": 166,
+                "rate": 0.6686746987951807
+              },
+              "Hugo": {
+                "count": 83,
+                "total": 130,
+                "rate": 0.6384615384615384
+              },
+              "Eli": {
+                "count": 115,
+                "total": 152,
+                "rate": 0.756578947368421
+              },
+              "Omar": {
+                "count": 88,
+                "total": 124,
+                "rate": 0.7096774193548387
+              },
+              "Nina": {
+                "count": 90,
+                "total": 144,
+                "rate": 0.625
+              },
+              "Tom": {
+                "count": 80,
+                "total": 118,
+                "rate": 0.6779661016949152
+              },
+              "Rose": {
+                "count": 92,
+                "total": 136,
+                "rate": 0.6764705882352942
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 2043,
+            "total": 2700,
+            "rate": 0.7566666666666667
+          },
+          "selection": [
+            {
+              "count": 991,
+              "total": 2700,
+              "rate": 0.36703703703703705
+            },
+            {
+              "count": 995,
+              "total": 2700,
+              "rate": 0.3685185185185185
+            },
+            {
+              "count": 714,
+              "total": 2700,
+              "rate": 0.2644444444444444
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 332,
+              "total": 900,
+              "rate": 0.3688888888888889
+            },
+            {
+              "count": 334,
+              "total": 900,
+              "rate": 0.3711111111111111
+            },
+            {
+              "count": 241,
+              "total": 900,
+              "rate": 0.2677777777777778
+            }
+          ],
+          "target_by_selection": [
+            [
+              332,
+              333,
+              235,
+              0
+            ],
+            [
+              328,
+              334,
+              238,
+              0
+            ],
+            [
+              331,
+              328,
+              241,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 824,
+            "total": 900,
+            "rate": 0.9155555555555556
+          },
+          "three_distinct_answers": {
+            "count": 0,
+            "total": 900,
+            "rate": 0.0
+          },
+          "changed_with_query": {
+            "count": 152,
+            "total": 2700,
+            "rate": 0.056296296296296296
+          },
+          "mean_query_tv": 0.03677008515435159,
+          "changed_with_reversal": {
+            "count": 324,
+            "total": 1350,
+            "rate": 0.24
+          },
+          "correct_both_orders": {
+            "count": 346,
+            "total": 1350,
+            "rate": 0.2562962962962963
+          }
+        },
+        "correct": 907,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.6083596443150552
+      },
+      "final": {
+        "kind": "semi_nonnegative",
+        "step": 3122,
+        "checkpoint_sha256": "f276e79437d7f0f1127fe41341f6d24082c0b4a911684f8c7d32658427c44819",
+        "split": "val",
+        "evaluation_sources": {
+          "phase05_binding_report.py": "c6853209ecbe2916b844da01f59b92a0d905bd0cc1e24648ac77e8f1ebc2dbad",
+          "phase0_binding_errors.py": "828dcf04b8e9ef3e4ded775e9430ef93556139154c03392a0156f7a56ed92e5f"
+        },
+        "hashes": {
+          "2_brief": "640e11224d29a950ef1c8339265627376d44556f4061cf71a8c8f0982bcef33f",
+          "3_brief": "5e1c2a83bc5ed37ad6b41a37814d914cb3f3dc5b3cef82f4b166da630ea6b8ca",
+          "3_full": "ace9815a7f5af942af90b8dec4120ab1283c84bed9cd67add54ebe3306eba803",
+          "4_brief": "7ec71705752faf08985dcd86b30f1f25415a70d177998b51fe425c9fc97429b8",
+          "3_cycled": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "primary": 0.0,
+        "scores": {
+          "2_brief": {
+            "correct": 900,
+            "prompts": 1800,
+            "scenes": 2,
+            "n_scenes": 450,
+            "ce": 0.9343786378614801
+          },
+          "3_brief": {
+            "correct": 902,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4619697124584714
+          },
+          "3_full": {
+            "correct": 897,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.457004681212544
+          },
+          "4_brief": {
+            "correct": 908,
+            "prompts": 3600,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.7369643722810157
+          },
+          "3_cycled": {
+            "correct": 897,
+            "prompts": 2700,
+            "scenes": 0,
+            "n_scenes": 450,
+            "ce": 1.4585972515931156
+          }
+        },
+        "middle": {
+          "count": 319,
+          "total": 900,
+          "rate": 0.35444444444444445
+        },
+        "actor_intervention": {
+          "changed_answer": {
+            "count": 56,
+            "total": 2700,
+            "rate": 0.02074074074074074
+          },
+          "cycled_correct": {
+            "count": 897,
+            "total": 2700,
+            "rate": 0.3322222222222222
+          },
+          "correct_before_and_after": {
+            "count": 5,
+            "total": 2700,
+            "rate": 0.001851851851851852
+          },
+          "scenes_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "scenes_before_and_after": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "cycled_rows_sha256": "fd94b0a1d416efeb3e481477c0f152cb6a44b2796998b67967f88b1f54bffe88"
+        },
+        "diagnostics": {
+          "scenes": {
+            "count": 0,
+            "total": 450,
+            "rate": 0.0
+          },
+          "prompts": {
+            "count": 902,
+            "total": 2700,
+            "rate": 0.3340740740740741
+          },
+          "candidate": {
+            "count": 2700,
+            "total": 2700,
+            "rate": 1.0
+          },
+          "errors": {
+            "prompt_errors": {
+              "count": 1798,
+              "total": 2700,
+              "rate": 0.6659259259259259
+            },
+            "scenes_by_mistakes": [
+              0,
+              0,
+              1,
+              19,
+              411,
+              19,
+              0
+            ],
+            "missed_once": {
+              "count": 0,
+              "total": 450,
+              "rate": 0.0
+            },
+            "missed_multiple": {
+              "count": 450,
+              "total": 450,
+              "rate": 1.0
+            },
+            "by_distance": {
+              "3": {
+                "count": 596,
+                "total": 900,
+                "rate": 0.6622222222222223
+              },
+              "4": {
+                "count": 599,
+                "total": 900,
+                "rate": 0.6655555555555556
+              },
+              "5": {
+                "count": 603,
+                "total": 900,
+                "rate": 0.67
+              }
+            },
+            "by_slot_and_distance": {
+              "1": {
+                "3": {
+                  "count": 194,
+                  "total": 300,
+                  "rate": 0.6466666666666666
+                },
+                "4": {
+                  "count": 184,
+                  "total": 300,
+                  "rate": 0.6133333333333333
+                },
+                "5": {
+                  "count": 203,
+                  "total": 300,
+                  "rate": 0.6766666666666666
+                }
+              },
+              "2": {
+                "3": {
+                  "count": 186,
+                  "total": 300,
+                  "rate": 0.62
+                },
+                "4": {
+                  "count": 208,
+                  "total": 300,
+                  "rate": 0.6933333333333334
+                },
+                "5": {
+                  "count": 187,
+                  "total": 300,
+                  "rate": 0.6233333333333333
+                }
+              },
+              "3": {
+                "3": {
+                  "count": 216,
+                  "total": 300,
+                  "rate": 0.72
+                },
+                "4": {
+                  "count": 207,
+                  "total": 300,
+                  "rate": 0.69
+                },
+                "5": {
+                  "count": 213,
+                  "total": 300,
+                  "rate": 0.71
+                }
+              }
+            },
+            "by_name": {
+              "Ada": {
+                "count": 99,
+                "total": 144,
+                "rate": 0.6875
+              },
+              "Jo": {
+                "count": 99,
+                "total": 130,
+                "rate": 0.7615384615384615
+              },
+              "Mia": {
+                "count": 102,
+                "total": 142,
+                "rate": 0.7183098591549296
+              },
+              "Leo": {
+                "count": 87,
+                "total": 138,
+                "rate": 0.6304347826086957
+              },
+              "Zara": {
+                "count": 75,
+                "total": 110,
+                "rate": 0.6818181818181818
+              },
+              "Finn": {
+                "count": 93,
+                "total": 138,
+                "rate": 0.6739130434782609
+              },
+              "Pia": {
+                "count": 90,
+                "total": 134,
+                "rate": 0.6716417910447762
+              },
+              "Kai": {
+                "count": 114,
+                "total": 164,
+                "rate": 0.6951219512195121
+              },
+              "Ivy": {
+                "count": 106,
+                "total": 142,
+                "rate": 0.7464788732394366
+              },
+              "Max": {
+                "count": 85,
+                "total": 128,
+                "rate": 0.6640625
+              },
+              "Ravi": {
+                "count": 86,
+                "total": 142,
+                "rate": 0.6056338028169014
+              },
+              "Ben": {
+                "count": 64,
+                "total": 98,
+                "rate": 0.6530612244897959
+              },
+              "Lina": {
+                "count": 70,
+                "total": 120,
+                "rate": 0.5833333333333334
+              },
+              "Anya": {
+                "count": 93,
+                "total": 166,
+                "rate": 0.5602409638554217
+              },
+              "Hugo": {
+                "count": 84,
+                "total": 130,
+                "rate": 0.6461538461538462
+              },
+              "Eli": {
+                "count": 108,
+                "total": 152,
+                "rate": 0.7105263157894737
+              },
+              "Omar": {
+                "count": 89,
+                "total": 124,
+                "rate": 0.717741935483871
+              },
+              "Nina": {
+                "count": 86,
+                "total": 144,
+                "rate": 0.5972222222222222
+              },
+              "Tom": {
+                "count": 80,
+                "total": 118,
+                "rate": 0.6779661016949152
+              },
+              "Rose": {
+                "count": 88,
+                "total": 136,
+                "rate": 0.6470588235294118
+              }
+            }
+          },
+          "all_candidates_in_top_three": {
+            "count": 2439,
+            "total": 2700,
+            "rate": 0.9033333333333333
+          },
+          "selection": [
+            {
+              "count": 952,
+              "total": 2700,
+              "rate": 0.35259259259259257
+            },
+            {
+              "count": 960,
+              "total": 2700,
+              "rate": 0.35555555555555557
+            },
+            {
+              "count": 788,
+              "total": 2700,
+              "rate": 0.29185185185185186
+            },
+            {
+              "count": 0,
+              "total": 2700,
+              "rate": 0.0
+            }
+          ],
+          "accuracy_by_target_slot": [
+            {
+              "count": 319,
+              "total": 900,
+              "rate": 0.35444444444444445
+            },
+            {
+              "count": 319,
+              "total": 900,
+              "rate": 0.35444444444444445
+            },
+            {
+              "count": 264,
+              "total": 900,
+              "rate": 0.29333333333333333
+            }
+          ],
+          "target_by_selection": [
+            [
+              319,
+              320,
+              261,
+              0
+            ],
+            [
+              318,
+              319,
+              263,
+              0
+            ],
+            [
+              315,
+              321,
+              264,
+              0
+            ]
+          ],
+          "same_answer_all_three": {
+            "count": 830,
+            "total": 900,
+            "rate": 0.9222222222222223
+          },
+          "three_distinct_answers": {
+            "count": 0,
+            "total": 900,
+            "rate": 0.0
+          },
+          "changed_with_query": {
+            "count": 140,
+            "total": 2700,
+            "rate": 0.05185185185185185
+          },
+          "mean_query_tv": 0.034075342849578055,
+          "changed_with_reversal": {
+            "count": 216,
+            "total": 1350,
+            "rate": 0.16
+          },
+          "correct_both_orders": {
+            "count": 381,
+            "total": 1350,
+            "rate": 0.2822222222222222
+          }
+        },
+        "correct": 902,
+        "prompts": 2700,
+        "scenes": 0,
+        "n_scenes": 450,
+        "ce": 1.4619697124584714
+      }
+    }
+  ],
+  "interim": [],
+  "factorial": {
+    "qk_effect_vo_free": 0.36,
+    "qk_effect_vo_tied": 0.5822222222222222,
+    "vo_effect_qk_free": -0.26888888888888896,
+    "vo_effect_qk_tied": -0.046666666666666745,
+    "interaction": 0.2222222222222222
+  }
+}

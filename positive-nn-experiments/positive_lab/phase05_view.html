@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 0.5 · Language and retrieval</title>
+<style>
+:root{--paper:#fbfaf6;--ink:#142c32;--muted:#475e63;--line:#cdd7d4;--semi:#006d63;--control:#744d9b;--warn:#9d451d}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.54 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1060px,92%);margin:auto;padding:38px 0 56px}
+.top,.controls,nav,.key{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top{justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:14px}
+nav a,.brand{font-size:13px;font-weight:650;text-decoration:none;color:var(--ink)}
+a:hover{text-decoration:underline}.brand,.eyebrow{letter-spacing:.13em;text-transform:uppercase}
+.eyebrow{font:650 12px/1.3 system-ui;color:var(--semi)}
+h1,h2,h3,p{margin:0} h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.11}
+h1{font-size:clamp(34px,4.7vw,57px);margin:16px 0 12px;max-width:900px}
+header{padding:38px 0 28px}header p{font-size:18px;max-width:840px}
+h2{font-size:clamp(28px,3.3vw,38px);margin:8px 0 13px}
+h3{font-size:18px;margin:24px 0 5px}
+section{padding:30px 0 35px;border-top:1px solid var(--ink)}
+p{color:var(--muted);max-width:840px}strong,.pass{color:var(--semi)}.miss{color:var(--warn)}
+.controls{justify-content:space-between;margin:19px 0 10px}
+select{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1px solid #8ca5a2;border-radius:5px;padding:8px}
+label,summary{font-size:14px;font-weight:650}
+summary{cursor:pointer;color:var(--semi);padding:13px 0}
+details{border-top:1px solid var(--line);margin-top:18px}
+.key,.note{font-size:14px;color:var(--muted)}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--semi);border-radius:10px}
+.key span:last-child:before{background:var(--control);border-radius:0}
+.scroll{width:100%;overflow:auto;margin:10px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tbody tr:hover{background:#edf2ee}
+.pair{display:grid;grid-template-columns:70px 1fr 68px 76px 74px;align-items:center;text-align:right;font-size:15px;gap:14px;min-height:45px}
+.pair .seed,.barrow span:first-child{text-align:left}
+.pair .semi{color:var(--semi)}.pair .tf{color:var(--control)}
+.rail,.bar{height:20px;position:relative;display:flex;align-items:center}
+.rail:before,.bar:before{content:'';width:100%;height:1px;background:var(--line)}
+.rail>i,.mark,.bar>i,.bar>b{position:absolute}
+.rail>i{background:#78908e;height:2px}
+.mark{width:12px;height:12px;margin-left:-6px;background:var(--semi);border-radius:50%}
+.mark.tf{border-radius:0;background:var(--control)}
+.cap{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);min-height:36px}
+.range{display:flex;justify-content:space-between}
+#mean{border-top:1px solid var(--line);padding:14px 0 5px;font-weight:600}
+.barrow{display:grid;grid-template-columns:minmax(115px,152px) 1fr 100px 60px;align-items:center;column-gap:10px;text-align:right;min-height:36px;font-size:14px}
+.bar>i{left:0;background:#60777f;height:13px}.bar>i.cleared{background:var(--semi)}
+.bar>b{width:2px;background:var(--warn);height:23px}
+footer{border-top:1px solid var(--ink);padding-top:18px}
+@media(max-width:630px){main{padding-top:18px}header{padding-top:24px}header p{font-size:16px}.pair{grid-template-columns:40px 1fr 48px 54px 56px;gap:6px;font-size:13px}
+.cap{font-size:11px}.barrow{grid-template-columns:98px 1fr 74px 30px;font-size:12px;column-gap:6px}.controls{gap:8px}.key,.note{font-size:13px}th,td{padding:7px}.scroll{border-right:1px solid var(--line)}}
+@media print{body{background:white}nav,select{display:none}.scroll{overflow:visible}table,th{font-size:10px}tr,.pair,.barrow{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<div class="top"><span class="brand">Positive Lab &nbsp; / &nbsp; Phase 0.5</span>
+<nav><a href="#language">Language</a><a href="#readout">Readout</a><a href="#retrieval">Retrieval</a></nav></div>
+<header><div class="eyebrow">Width 64 &nbsp; · &nbsp; 8 layers &nbsp; · &nbsp; Validation only</div>
+<h1 id="headline"></h1><p id="lede"></p></header>
+<section id="language"><div class="eyebrow">A &nbsp; / &nbsp; Three paired seeds</div>
+<h2>How well does each model predict text?</h2>
+<p>Both models have 922,688 parameters. Each saw the same 10,001,748 v1 targets in the same order. The v2 scores measure transfer before training on v2. Lower perplexity is better.</p>
+<div class="controls"><label>Perplexity &nbsp; <select id="metric"><option value="prose">v1 prose</option><option value="v1">v1 overall</option><option value="v2_prose">v2 prose</option><option value="v2">v2 overall</option><option value="exercises">v1 exercises</option></select></label>
+<div class="key"><span>Semi-nonnegative</span><span>Transformer</span></div></div>
+<div id="pairs" aria-live="polite"></div>
+<p id="mean"></p>
+<p class="note">Each line joins models trained with the same seed. The change is Semi relative to Transformer. The summary uses the geometric mean of the three perplexities.</p>
+<h3>Does the answer change with the facts?</h3>
+<p>Swapping in a passage of the same length tests whether the passage helps. The harder check requires generating both different answers when the question stays fixed. A v2 family requires every changed answer to be correct.</p>
+<div id="swaps"></div>
+<details><summary>See each language gate and the revised attention rule</summary>
+<p class="note">The v1 language limits are 55 overall and 30 on prose, plus beating the bigram. Deep attention needs median VO rank above 5 and loss increases above 0.25 and 0.15 nats after replacing layers 2–8 and 3–8 respectively. Phase 0 used the minimum rank. Seed 101 informed the revised rule. State rank must exceed 10, eight-token gain must reach 0.020 and prose gain must be positive. Passage accuracy and answer log probability must both improve.</p>
+<div id="gates"></div></details>
+<details><summary>Does sparse activity produce a more selective intervention?</summary><div id="sparse"></div>
+<p class="note">Semi had fewer effective contributors and higher selectivity in every pair. Removing selected units did not show a consistent causal advantage. The adjusted effect is the extra loss on target nouns relative to other nouns after removing four final-layer units and subtracting a matched control. Larger positive effects indicate more specific influence. ReLU and the constraint on output weights vary together.</p></details>
+</section>
+<section id="readout"><div class="eyebrow">B &nbsp; / &nbsp; One seed per condition</div>
+<h2>Which readout changes help?</h2>
+<p>Each strict architecture was trained with a learned log-count bias or frozen zero bias and either 0% or 3% label smoothing. Rows are ranked by overall v1 loss within each model. All validation scores use ordinary cross-entropy.</p>
+<p style="margin-top:10px"><strong>All eight conditions missed the language and context gates.</strong> Smoothing helped most. With smoothing, freezing the bias lowered overall v1 perplexity but raised it on v2 in both architectures.</p>
+<div class="controls"><label>Compare &nbsp; <select id="split"><option value="ppl">Perplexity</option><option value="answers">Prompt and answer loss</option><option value="context">State and context</option></select></label></div>
+<div id="read" aria-live="polite"></div><p id="readnote" class="note"></p>
+<details><summary>See freeze, smoothing and interaction effects</summary><div id="effects"></div>
+<p class="note">The first two effects average the change in loss across the other factor. Negative favors the intervention. The interaction is the smoothing effect with zero bias minus the smoothing effect with learned bias. All values are in nats per token.</p></details>
+</section>
+<section id="retrieval"><div class="eyebrow">C &nbsp; / &nbsp; Eight independent training runs</div>
+<h2>Who owns which object?</h2>
+<p>These models learned a separate retrieval task from scratch. A complete scene requires six correct answers across three owners and both clause orders. The gate is 361 of 450 scenes at the end of training.</p>
+<p style="margin-top:10px"><strong>Both models that tied Q/K in every head passed.</strong> With the same parameter count, Q/K alone solved 437 scenes and V/O alone solved 154. This comparison used a single seed.</p>
+<div class="controls"><label>Outcome &nbsp; <select id="outcome"><option value="scenes">Final scenes</option><option value="half">Halfway scenes</option><option value="middle">Middle owner</option><option value="both">Before and after cycling names</option><option value="four">Four-owner scenes</option></select></label></div>
+<div id="bars" aria-live="polite"></div><p class="note" id="unit"></p>
+<details><summary>What changes when projections are tied?</summary>
+<p class="note">Asymmetric uses separate matrices. CP ties Q/K and V/O. The two hybrids tie Q/K on only the indicated heads. Every strict arm starts from a shared tensor bank with 0.05 attention density. All eight arms get the same 3,122 updates. Tying changes initialization and parameter count. This is a single-seed comparison.</p><div id="tasks"></div></details>
+</section>
+<footer><p class="note">These are screening decisions. Each track can advance independently. The new models remain at width 64. No new 50M training was launched.</p></footer>
+</main>
+<script>
+const d=/*DATA*/;
+const get=id=>document.getElementById(id), A=d.A, B=d.B, C=d.C, semi="semi_nonnegative", tf="true_transformer";
+const fmt=(x,n=2)=>Number(x).toFixed(n), sign=(x,n=2)=>(x>0?'+':'')+fmt(x,n), pct=x=>sign(100*x)+'%';
+const name=r=>d.names[r.kind], id=r=>name(r)+' '+r.seed;
+const grid=(dest,columns,rows)=>get(dest).innerHTML='<div class="scroll" tabindex="0"><table><thead><tr>'+columns.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const fail=r=>Object.entries(r.gates).filter(([k,v])=>!v).map(([k])=>k).join(', ')||'<strong>Pass</strong>';
+get('headline').textContent=A.eligible[semi]?'Semi clears the language checks for a v2 pilot.':'Hold the v2 language pilot for review.';
+const swaps=A.stats[semi].swaps;
+get('lede').textContent='Semi’s v1 prose perplexity averaged '+fmt(100*Math.abs(A.relative_ppl.prose))+'% '+(A.relative_ppl.prose<0?'below':'above')+' the Transformer’s. It solved only '+Math.min(...swaps)+'–'+Math.max(...swaps)+' of 139 answer-swap pairs per seed. Width scaling and 50M training stay on hold.';
+function pairs(){
+ const k=get('metric').value, vals=A.rows.map(r=>r.ppl[k]), min=Math.min(...vals), max=Math.max(...vals);
+ const pad=Math.max(.05,(max-min)*.14), lo=Math.floor((min-pad)*10)/10,hi=Math.ceil((max+pad)*10)/10;
+ const pos=x=>100*(x-lo)/(hi-lo);
+ get('pairs').innerHTML='<div class="pair cap"><span class="seed">Seed</span><div class="range"><span>'+fmt(lo,1)+'</span><span>'+fmt(hi,1)+'</span></div><span>Semi</span><span>Trans.</span><span>Change</span></div>'+A.paired_ce.map(({seed})=>{
+  const [s,t]=[semi,tf].map(kind=>A.rows.find(r=>r.kind===kind&&r.seed===seed).ppl[k]);
+  return '<div class="pair"><span class="seed">'+seed+'</span><div class="rail" aria-hidden="true"><i style="left:'+pos(Math.min(s,t))+'%;width:'+Math.abs(pos(s)-pos(t))+'%"></i><span class="mark" style="left:'+pos(s)+'%"></span><span class="mark tf" style="left:'+pos(t)+'%"></span></div><span class="semi">'+fmt(s)+'</span><span class="tf">'+fmt(t)+'</span><span>'+pct(s/t-1)+'</span></div>'
+ }).join('');
+ get('mean').textContent='Mean of three seeds · '+fmt(A.stats[semi].ppl[k])+' vs '+fmt(A.stats[tf].ppl[k])+'  ('+pct(A.relative_ppl[k])+')';
+}
+pairs();get('metric').onchange=pairs;
+grid('swaps',['Model','Intact /2909','Shuffled','Gain (pp)','Δ log p','Both /139','v2 exact /636','Families /306'],A.rows.map(r=>[id(r),r.matched.full_hits,r.matched.control_hits,sign(r.matched.delta*100),sign(r.matched.logp_gain,3),r.swaps.both_correct,r.qa.exact_hits,r.qa.whole_exact_hits]));
+grid('gates',['Model','Median VO','Min VO','Δ 2–8','Δ 3–8','L8 rank','Gain 8','Prose gain','Misses'],A.rows.map(r=>[id(r),fmt(r.median_rank),fmt(r.min_deep_vo_rank),fmt(r.delta_ce,3),fmt(r.delta_ce_l3,3),fmt(r.state_rank),fmt(r.gain8,4),fmt(r.prose_gain8,4),fail(r)]));
+grid('sparse',['Mean across seeds','Effective units of 256','Selectivity','Adjusted effect (nats)'],Object.entries(A.features).map(([k,r])=>[d.names[k],fmt(r.effective),sign(r.selectivity,3),sign(r.adjusted,4)]));
+const rows=Object.values(B).flatMap(x=>x.rows);
+function compare(){
+ const pages={
+  ppl:[['v1','Prose','Exercises','v2','v2 prose','Gate misses'],r=>[...['v1','prose','exercises','v2','v2_prose'].map(k=>fmt(r.ppl[k])),fail(r)],'Lower is better. The language gate also requires v1 prose below 30 and overall below 55.'],
+  answers:[['v1 prompt','Answer','v2 prompt','Answer'],r=>['v1','v2'].flatMap(k=>['prompt','answer'].map(m=>fmt(r.answers[k][m].ce,3))),'Lower is better. v1 covers 3,246 exercises, v2 covers 636 social and comprehension questions. Answers include the end token.'],
+  context:[['Median VO','L8 rank','Top energy','Gain 8','Prose gain'],r=>[fmt(r.median_rank),fmt(r.state_rank),fmt(100*r.state_top_energy,1)+'%',fmt(r.gain8,4),fmt(r.prose_gain8,4)],'Higher rank and positive context gains are desirable. Top energy measures concentration in the leading direction.']
+ };
+ const [cols,values,note]=pages[get('split').value];
+ grid('read',['Model','Bias','Smooth',...cols],rows.map(r=>[name(r),r.bias==='no_bias'?'Zero':'Log',Math.round(r.smoothing*100)+'%',...values(r)]));
+ get('readnote').textContent=note;
+}
+compare();get('split').onchange=compare;
+grid('effects',['Model','Effect','v1','Prose','Exercise','Rare','v2','v2 prose'],Object.entries(B).flatMap(([k,g])=>['freeze','smooth','interaction'].map(f=>[d.names[k],f,...['v1','prose','exercises','rare','v2','v2_prose'].map(m=>sign(g.effects[m][f],3))])));
+function bars(){
+ const k=get('outcome').value,n=({middle:900,both:2700})[k]||450,final=k==='scenes';
+ get('bars').innerHTML=[...C.rows].sort((a,b)=>b[k]-a[k]).map(r=>'<div class="barrow"><span>'+name(r)+'</span><div class="bar" aria-hidden="true"><i class="'+(final&&r.passed?'cleared':'')+'" style="width:'+100*r[k]/n+'%"></i>'+(final?'<b style="left:'+100*361/n+'%"></b>':'')+'</div><span>'+r[k]+' / '+n+'</span><span class="'+(r.passed?'pass':'miss')+'">'+(final?(r.passed?'Pass':'Fail'):'')+'</span></div>').join('');
+ get('unit').textContent=final?'The vertical mark is the 361-scene threshold. Each bar begins at zero.':({half:'After 1,561 steps on the same schedule. These scores are secondary.',middle:'Correct prompts that ask for the second owner.',both:'Prompts correct in both the original and cycled scene.',four:'Four owners require eight correct answers. Training included two or three owners.'})[k];
+}
+bars();get('outcome').onchange=bars;
+grid('tasks',['Model','Parameters','Half','Final','Correct /2700','Middle /900','Cycled pair /2700','Four /450'],C.rows.map(r=>[name(r),r.parameters.toLocaleString('en-US'),r.half,r.scenes,r.correct,r.middle,r.both,r.four]));
+</script>
+</html>

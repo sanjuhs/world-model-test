@@ -1,0 +1,7178 @@
+{
+  "inputs": {
+    "split": "val",
+    "tokenizer": "6f2518ad826b94eb69b4fbdd05a7a1641c7ccaf1253b9f9b648d62488d726c6d",
+    "manifest": "ff7915f9411ccf6f61f5527cd457896b8d04ba34e9309b8a0326e9e62ca82dfd",
+    "validation": {
+      "val_1.jsonl": "c74cf8d0f96ceed73f22e6522f3521e9889d0a8563141ffeb4b546d0021aa3a7",
+      "val_1.bin": "2717d4fe3eccab3fe6fb2e00af96a9752f0b74d1713070b96c1e387424f5967f",
+      "val_2.jsonl": "601b344353d9b016532bcac35fbea7bd7d4d368c162011464ab38c9e17434b86",
+      "val_2.bin": "ed4c3cecd8e16292a23ed5b526136b28e16d75aaf94eba5281575d3cad01ef8d",
+      "val_3.jsonl": "e04b85f8ccd69df5eae8165a6d3589469b57ae132e18cfaacdf2ef9ba464ccfc",
+      "val_3.bin": "813876281631bca0b7c6456ba0b42114aedafc97d9112e5bf78c2c05a91b9467",
+      "val_4.jsonl": "51a3fec4bf557e5a427ccf0921347ad3273e3590bf6040303c06cd6058c7097b",
+      "val_4.bin": "bf260447b8780870d685af9ad1645285c26c746a08c4364bf1f932e9aa926e01"
+    },
+    "sources": {
+      "phase2_qa.py": "fe5b4b98d1a8260e69e5dc0706cbe1b7c422d209c02a21efe7fa9140b70ff597",
+      "phase2_train.py": "04eb9671a665df51d9878cec67386ecf2ba61b76ff21687f33085cf1e8b6fe9e",
+      "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+      "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+      "tied_lm.py": "386a738f1410d4557e46e1c44a3e29bc7aa8f41f9c741bb43c89432946701c6c",
+      "loader.py": "b7fe7e50606f56df1163a8962fb0112204d1e8d0b31f8de22d5124ef09692751"
+    },
+    "torch": "2.8.0",
+    "tokenizers": "0.22.2",
+    "analysis": {
+      "phase1_qa_errors.py": "a8c74b3858c73bef7b5d87da8ce89a182e80895ca9f52e9dd7a599a98246f608",
+      "phase1_train.py": "19604e4bb111b29b001876a094c33c999abf25399952f68fc0e1f46122ccca4d",
+      "phase05_score.py": "80df448eda8c11954e47953048f1715066a398deaf659fa2e59179af23d3e1ed"
+    }
+  },
+  "spec": {
+    "training": "v1",
+    "kind": "semi_nonnegative",
+    "seed": 303,
+    "sha256": "16e9bfe70b80b944b463668b28d60fdb21fc5a598c6eefcae5c6e7457606ad74",
+    "detail": "v1_semi_nonnegative_303.json",
+    "prior_sha256": "c7da372a9a50daa0053f439579e42f315fa194eebde706daa25c5cc8eef33524"
+  },
+  "groups": [
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-01b353d06c9409b4355c1172",
+      "ids": [
+        "cmp-268dc03fe5572e32f009f38b",
+        "cmp-6b9ce6a1190a9c8a218df69a"
+      ],
+      "answers": [
+        " The ball.",
+        " The feather."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-02243cd22b120f18e0f3a9fb",
+      "ids": [
+        "cmp-ed86822f67a9733b1b3e04ad",
+        "cmp-34b05af9b47a609aa4e4ea69"
+      ],
+      "answers": [
+        " Eliott.",
+        " Sofia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-034d7e3b3f8aa2889d7393cb",
+      "ids": [
+        "cmp-ae6a07e22e82716e993709f5",
+        "cmp-794dfabebfd339c64bdf5e4c"
+      ],
+      "answers": [
+        " Gold.",
+        " Silver."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-05398574b1d850d93d16b878",
+      "ids": [
+        "cmp-39b1026098cdf3b0e890fd70",
+        "cmp-ff1fcb6fe08773f6f9f978f7"
+      ],
+      "answers": [
+        " The feather.",
+        " The pencil."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-0c03549c894e8fb5d4bd3208",
+      "ids": [
+        "cmp-7963a5caa4a459a015ea436f",
+        "cmp-745b6bafc8ec110478990805"
+      ],
+      "answers": [
+        " The cupboard.",
+        " The drawer."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-0d704bbec4a5e32e1b969cda",
+      "ids": [
+        "cmp-c63feb2f7ea6e1dfd06ec10f",
+        "cmp-027f6002b294e92787fa3f41"
+      ],
+      "answers": [
+        " The playground.",
+        " The tower."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-0ec58716e7a2b792bb59b52b",
+      "ids": [
+        "cmp-a5d66a48e5f6328e56239aa7",
+        "cmp-f0808f35acdec96192f3ccef"
+      ],
+      "answers": [
+        " Maya.",
+        " Nora."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-0fb207cbe6a1fbd82d11be95",
+      "ids": [
+        "cmp-4fd911cee285fb495e6e0831",
+        "cmp-131903e2680a7162b263994c"
+      ],
+      "answers": [
+        " The mask.",
+        " The stone."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-1079d6780a5bd333c5d3a61f",
+      "ids": [
+        "cmp-ab5880c5d4da7b9169cf1fab",
+        "cmp-32813b75aae6ed9cdd6c920b"
+      ],
+      "answers": [
+        " The brush.",
+        " The clip."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-1135b8edf57a7eccbb7a125f",
+      "ids": [
+        "cmp-8a957ac6c47a12b3f6c710e2",
+        "cmp-07d9edf0da324d7c8567b3e2"
+      ],
+      "answers": [
+        " The block.",
+        " The sock."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-12b9ef86b5e7a904201f7927",
+      "ids": [
+        "cmp-5039e3dd4506b298e2106492",
+        "cmp-22e79d56ae1c3915b05a9c94"
+      ],
+      "answers": [
+        " Elsa.",
+        " Mia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-14826e278ae0c7882f905b83",
+      "ids": [
+        "cmp-d2371274012693660287b014",
+        "cmp-8813807c75a01d90b0357b0d"
+      ],
+      "answers": [
+        " Ben.",
+        " Pia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-14ed2c83ed4524e6cef13309",
+      "ids": [
+        "cmp-63f5a175bf25e7a393247536",
+        "cmp-e99ae38c43183cd4769c36c6"
+      ],
+      "answers": [
+        " The card.",
+        " The coin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-1957cdf36063345847204329",
+      "ids": [
+        "cmp-bc5677adcd98a6a4f54b618b",
+        "cmp-eb41f3e10d9b9c006130dc7a"
+      ],
+      "answers": [
+        " The barn.",
+        " The hill."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-1c97aa87a42a8631cf754455",
+      "ids": [
+        "cmp-f7b188f8a6b0555532f068db",
+        "cmp-e80151f74befc8289145ba5d"
+      ],
+      "answers": [
+        " Alex.",
+        " Leo."
+      ],
+      "greedy": [
+        1,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "trade",
+      "family": "cmp-20b6e7a505e14d4ba6a7c7e9",
+      "ids": [
+        "cmp-0444970dacd0fd1942f56771",
+        "cmp-bdc2ade434da1e17de5f814a"
+      ],
+      "answers": [
+        " The badge.",
+        " The cube."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-22b9f1df826f9eea0e9e5b74",
+      "ids": [
+        "cmp-981485bb9b315ba635ff2988",
+        "cmp-19c26f1204546fddea7ef37c"
+      ],
+      "answers": [
+        " The clip.",
+        " The mask."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-236262953a91d35ec05c1324",
+      "ids": [
+        "cmp-c2be2604d26ebae4eead4c5a",
+        "cmp-f0908465e055477fdd4037d2"
+      ],
+      "answers": [
+        " The book.",
+        " The medal."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pack",
+      "family": "cmp-2365dfa663f28211f23c6616",
+      "ids": [
+        "cmp-b823759bb244532ac8a4f4cf",
+        "cmp-b6766215ee05f34575784f84"
+      ],
+      "answers": [
+        " The library.",
+        " The school."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-23ae3044e270268e84a9c5e1",
+      "ids": [
+        "cmp-745934fb37ab63d5186f010c",
+        "cmp-aeb694a9e57fb0c73967248c"
+      ],
+      "answers": [
+        " Lily.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-25cd26e522bbc6a44518abcb",
+      "ids": [
+        "cmp-f9d6f5d8a1df30fabf948780",
+        "cmp-23e51e735570632e7c0a6ca0"
+      ],
+      "answers": [
+        " The fair.",
+        " The tent."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-274e799255103461f4c7d7dd",
+      "ids": [
+        "cmp-c895dfe1e48590eda0a1401b",
+        "cmp-6b0facbbdf32580adb709fd3"
+      ],
+      "answers": [
+        " The badge.",
+        " The flower."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-2845c724574e7653de0d95bf",
+      "ids": [
+        "cmp-3a1d387902b27b3b3836af39",
+        "cmp-6e31113cbeaf1bfcd6f63bbb"
+      ],
+      "answers": [
+        " The basket.",
+        " The box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pack",
+      "family": "cmp-2ae97c33bae21951a612add5",
+      "ids": [
+        "cmp-544d5a36f7cd696492fc2887",
+        "cmp-a8db83e588f48877de461438"
+      ],
+      "answers": [
+        " The flute.",
+        " The medal."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-2c34193bedaa8bc14a5124e1",
+      "ids": [
+        "cmp-53597a8bbdf679811a6f98f4",
+        "cmp-1dedf91c1d14baaced69d754"
+      ],
+      "answers": [
+        " To play a tune.",
+        " To read a story."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-2f08c6c073edf02ac4a56866",
+      "ids": [
+        "cmp-5bc15926440cb7f84ceaec51",
+        "cmp-65a8b19e53ada807adeda3f9"
+      ],
+      "answers": [
+        " Alice.",
+        " Dan."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-3096d41c77379eddb3fec0f7",
+      "ids": [
+        "cmp-2396a9ab1f0613de6c155049",
+        "cmp-1b85a42df92549867cc88ddb"
+      ],
+      "answers": [
+        " The bead.",
+        " The medal."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-3587fd0c1fa80f48b78590fa",
+      "ids": [
+        "cmp-c5d9690ae2670ed2f6cf70da",
+        "cmp-99df205551c67b320088c6e1"
+      ],
+      "answers": [
+        " The chest.",
+        " The cupboard."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-35ee6dafa04bbfd1784bc5dd",
+      "ids": [
+        "cmp-7fd68d1a180fc1e8f07c76d0",
+        "cmp-4f0315bed42a4134be9f2487"
+      ],
+      "answers": [
+        " The school.",
+        " The station."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-38dea596151cb492ccc3a7bf",
+      "ids": [
+        "cmp-a202c9702689b9147c7479d1",
+        "cmp-09f98aa33ceb449d007bc927"
+      ],
+      "answers": [
+        " Ivan.",
+        " Jai."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-395208c45bb19c43f63a8592",
+      "ids": [
+        "cmp-1962a27e27bad6d5f44709cb",
+        "cmp-49f9b04bfe3fe345d2da7c18"
+      ],
+      "answers": [
+        " The fountain.",
+        " The school."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-39aca57cddc7c2c73d4f9f58",
+      "ids": [
+        "cmp-bcdc2082e658c121a61f3df1",
+        "cmp-b1fd727f27b36557c25232ba"
+      ],
+      "answers": [
+        " The barn.",
+        " The river."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-39e8a57d2e293b8388445371",
+      "ids": [
+        "cmp-47d91cd084e95c1f3adc3b74",
+        "cmp-97641fce44967059739c6354"
+      ],
+      "answers": [
+        " The coin.",
+        " The flag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-3af92d95468e15646be66206",
+      "ids": [
+        "cmp-2b67e094c9590ae1d31a015c",
+        "cmp-e28143e3cccca693ccaf389b"
+      ],
+      "answers": [
+        " The fountain.",
+        " The tent."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-412e872e07bf2ae287a490a0",
+      "ids": [
+        "cmp-6d04e40f0b386aba8a85583d",
+        "cmp-216f44a08d3a4959eda9436d"
+      ],
+      "answers": [
+        " Ava.",
+        " Lia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-45eda229461609bcdba4bef9",
+      "ids": [
+        "cmp-e00606a063398ab83f6e7e57",
+        "cmp-a65d1323bcc479b60ab84cd8"
+      ],
+      "answers": [
+        " The camp.",
+        " The village."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-4604b70615142dbc09119db1",
+      "ids": [
+        "cmp-f720d9821432746c1b7bca5e",
+        "cmp-ae752e1aec8bd9efa30dab90"
+      ],
+      "answers": [
+        " Orange.",
+        " Red."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-46648aa0fc3ee38516d00fa4",
+      "ids": [
+        "cmp-16f5c16b9f4feb050022e3db",
+        "cmp-ce877f9efbb466684148875b"
+      ],
+      "answers": [
+        " The barn.",
+        " The pool."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-47196b2682e7adf8fc495f4d",
+      "ids": [
+        "cmp-9111052f7c682c79d2237781",
+        "cmp-d7d002535995db2284cf5456"
+      ],
+      "answers": [
+        " Anya.",
+        " Theo."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-473d93928e6e585ac19e0a8d",
+      "ids": [
+        "cmp-8a96d11a27e22bba218db4e4",
+        "cmp-0394c693bc31481e69878aad"
+      ],
+      "answers": [
+        " Gus.",
+        " Joy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-4c5ad923ca4ec912cabc906f",
+      "ids": [
+        "cmp-55fec3d458d64528c06d99ce",
+        "cmp-d25ecec13ef33040754eca44"
+      ],
+      "answers": [
+        " The box.",
+        " The bucket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-4c8d87b21d4cf7c94c3dfadf",
+      "ids": [
+        "cmp-65b503dec65a030ae8d73b5c",
+        "cmp-472f8f74e373f9e757eb0626"
+      ],
+      "answers": [
+        " John.",
+        " Jude."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-4f78d73f48432efd7e592532",
+      "ids": [
+        "cmp-7bd9e3a33d56884c6aa24c71",
+        "cmp-cb89aa02cf1f63204bf14a4c"
+      ],
+      "answers": [
+        " To copy a pattern.",
+        " To pick a team."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-4fa61d0c0f9433184e66effe",
+      "ids": [
+        "cmp-90163ce0cb5627f117a04d37",
+        "cmp-ea32d9404851adea7fceaee1"
+      ],
+      "answers": [
+        " To pick a team.",
+        " To solve a puzzle."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-5136351f8dbeed7d1176d627",
+      "ids": [
+        "cmp-72998681db2101952f208c4e",
+        "cmp-f772ce801db8eaf2dd7a9699"
+      ],
+      "answers": [
+        " The library.",
+        " The school."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-5230c608ce3ea9bcd6d42895",
+      "ids": [
+        "cmp-7a1daa990fa9fad1ab0ae3cb",
+        "cmp-03df21ef3a5d3629e7a264bc"
+      ],
+      "answers": [
+        " The bag.",
+        " The crate."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pack",
+      "family": "cmp-54c9a3b3fa82086e6f0afa19",
+      "ids": [
+        "cmp-a411ae87c34315f93d7d6875",
+        "cmp-366e87b53a7fe9a7f4c0b724"
+      ],
+      "answers": [
+        " The barn.",
+        " The pond."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "carry",
+      "family": "cmp-55244451a2c45f2515d0699f",
+      "ids": [
+        "cmp-610760b69d3f08dbf9c687c3",
+        "cmp-75ffe9de99c02fdb5dfe2317"
+      ],
+      "answers": [
+        " The key.",
+        " The scarf."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-55c631f1d860dfeb22508833",
+      "ids": [
+        "cmp-0912c832790f1203077f22cb",
+        "cmp-fbc1da144c3749edbb2df84e"
+      ],
+      "answers": [
+        " The flute.",
+        " The medal."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-56074f439b42b77257dce3b9",
+      "ids": [
+        "cmp-5781b30af9d604cae86ee581",
+        "cmp-77c305cc4b6ab12bcdbfc2f8"
+      ],
+      "answers": [
+        " Jack.",
+        " Leo."
+      ],
+      "greedy": [
+        1,
+        1
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-5a4d9f7c474503216f4d8ed9",
+      "ids": [
+        "cmp-2d50f5ab3e7a0c06639b9346",
+        "cmp-c86f69b976febdbdf8463a03"
+      ],
+      "answers": [
+        " The shell.",
+        " The ticket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-5bcffed3e0c1853133e5150d",
+      "ids": [
+        "cmp-4bc670e7cde88fb5f00e97a4",
+        "cmp-ecccd66a9d91ae12b812ab01"
+      ],
+      "answers": [
+        " Finn.",
+        " Liam."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-5d4b80d8019e2aa8838d5c18",
+      "ids": [
+        "cmp-3ba84a4077241dd34247cc55",
+        "cmp-9b42945c4b7ccd63e6e5d158"
+      ],
+      "answers": [
+        " Gail.",
+        " Mabel."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-5daebc4298a038944c33661f",
+      "ids": [
+        "cmp-50de48cbd6173ce39eb50f48",
+        "cmp-113f362948cee375e9e907ff"
+      ],
+      "answers": [
+        " Lia.",
+        " Nell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-5ee2bda9107ecfe1b79d5788",
+      "ids": [
+        "cmp-b6cb2dfd605fec61b08c3a42",
+        "cmp-72ea11240793795c0f0fc41f"
+      ],
+      "answers": [
+        " The box.",
+        " The bucket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-5ee5ddcc918755fc433b5c95",
+      "ids": [
+        "cmp-eadd7675ecbd7c0e5b2a2fd2",
+        "cmp-ff4d4b1d0d6a53f8bb8b6a77"
+      ],
+      "answers": [
+        " Anya.",
+        " Rosa."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-61b885c8793222728746f4e5",
+      "ids": [
+        "cmp-9541340aefc587e7bb34c7c6",
+        "cmp-c17860c2ca590a8f84aa2298"
+      ],
+      "answers": [
+        " Jade.",
+        " Liam."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-6219f830a540f149d862dea3",
+      "ids": [
+        "cmp-d01f2246d1e76bc6b395ac76",
+        "cmp-9f4b68ecc14a3761c0fe2fe0"
+      ],
+      "answers": [
+        " Finn.",
+        " Paul."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-6469e2fa2beb51b491ce0ff9",
+      "ids": [
+        "cmp-b1b1c0066cba8c60b4fd5593",
+        "cmp-7e5a74c3c1b07b96006e3c38"
+      ],
+      "answers": [
+        " The book.",
+        " The flute."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-6b207cbef0a8235825b736d6",
+      "ids": [
+        "cmp-c0e9b82f35860a2608b6460d",
+        "cmp-ea44283063d539f213d97d87"
+      ],
+      "answers": [
+        " The block.",
+        " The mask."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-6d3a1a454618138bb975aa27",
+      "ids": [
+        "cmp-97320e051cdb8268ef180624",
+        "cmp-6f915d2f4b28ebf1e71bf6cf"
+      ],
+      "answers": [
+        " To play a tune.",
+        " To read a story."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pack",
+      "family": "cmp-6def2236dcf00d40b03dff96",
+      "ids": [
+        "cmp-b61ed45295f19b87615e72fc",
+        "cmp-2001a8b39406c297806645b9"
+      ],
+      "answers": [
+        " The coin.",
+        " The letter."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-6e4e6e713bcc79c288e8a918",
+      "ids": [
+        "cmp-d65bdb4b807a2d9c795fe604",
+        "cmp-04ec899b0f5851b31723ad57"
+      ],
+      "answers": [
+        " Black.",
+        " Yellow."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-6ed41722bf08ddc84354700d",
+      "ids": [
+        "cmp-9bd458f170a24f9508d930ed",
+        "cmp-6cf2b5ba582b1a9f876704f1"
+      ],
+      "answers": [
+        " Lola.",
+        " Pia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-7145aed302c3019626992d73",
+      "ids": [
+        "cmp-bc8aa14a48c289659e9bf826",
+        "cmp-3ec68adbd51bdc3f5aef1179"
+      ],
+      "answers": [
+        " The hall.",
+        " The river."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-714f1b237bf32a8c65613dda",
+      "ids": [
+        "cmp-ae63740b0b47026a67e845c3",
+        "cmp-53e9ed5abf63d7383af52e7c"
+      ],
+      "answers": [
+        " Ava.",
+        " Noah."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-7194fafd99ff4275377a4749",
+      "ids": [
+        "cmp-2a45c3e7adbe3d517a8aa23d",
+        "cmp-5058ca68f8afbf0b112e1f48"
+      ],
+      "answers": [
+        " To copy a pattern.",
+        " To pick a team."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-737646202bc1d4729e5a3fd3",
+      "ids": [
+        "cmp-dd956d4b8cd753b5a64d7add",
+        "cmp-fdae855dc1981f6d417b7d13"
+      ],
+      "answers": [
+        " The fork.",
+        " The glove."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-73ccff496b95e09fe800c810",
+      "ids": [
+        "cmp-428802acacbb3ff5faac2990",
+        "cmp-3d3a39776429d0e2490c41d6"
+      ],
+      "answers": [
+        " The basket.",
+        " The box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-73d6545cd5f0b522ea3d7942",
+      "ids": [
+        "cmp-bccb31011d0f03722b40fadb",
+        "cmp-5a6f2450c2e0104ab18a0934"
+      ],
+      "answers": [
+        " The bin.",
+        " The suitcase."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-742a779fc52768c204947bff",
+      "ids": [
+        "cmp-2e2f0fd7238e4b4086351376",
+        "cmp-f257801024ccfe97ae2bb729"
+      ],
+      "answers": [
+        " Maya.",
+        " Zara."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-748c449db55604d322c6e082",
+      "ids": [
+        "cmp-2bbc8a55ffad648bd8b6e444",
+        "cmp-a1a12368e40bb0da79dc1dfa"
+      ],
+      "answers": [
+        " Arlo.",
+        " Theo."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-7794eff7189cbfe666ca7757",
+      "ids": [
+        "cmp-db2c44ad9ce3a55c64debfb8",
+        "cmp-4bd7335e8d3bad5f54325c6d"
+      ],
+      "answers": [
+        " Eva.",
+        " Remy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-785d0a7cb49649b024b8dd91",
+      "ids": [
+        "cmp-49f8b3792994d4eaf7f17ccd",
+        "cmp-2e436e91384f14a5f04f9344"
+      ],
+      "answers": [
+        " The picture.",
+        " The sticker."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pack",
+      "family": "cmp-79d2e7f8d0aaee72003b4667",
+      "ids": [
+        "cmp-76ae3ed436a4d4cac97ad2d0",
+        "cmp-74a67d4cd3412b82ea65e6bf"
+      ],
+      "answers": [
+        " The fork.",
+        " The pencil."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-7b0c532394a5cd75a5020719",
+      "ids": [
+        "cmp-c2ad276fb6c683160d2cbe95",
+        "cmp-563351d61e4229ebea9faa5b"
+      ],
+      "answers": [
+        " The park.",
+        " The woods."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-7c423632113613cc14739028",
+      "ids": [
+        "cmp-ac4d79c5d168feaf831d3e18",
+        "cmp-ff5f3b28a38c31ad86c067ba"
+      ],
+      "answers": [
+        " Gus.",
+        " Joy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-7d58811f69dd9ba0dde8cfbc",
+      "ids": [
+        "cmp-bc09b1b126b23e0c3fb70daa",
+        "cmp-82c9437083f410913be35087"
+      ],
+      "answers": [
+        " Lia.",
+        " Pia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-7eef10d9d1d8e61cae4115bb",
+      "ids": [
+        "cmp-8ace97cabb4868fb7aa05b29",
+        "cmp-dd373065c94266f555c72075"
+      ],
+      "answers": [
+        " Alex.",
+        " Alice."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-8389e56850512ea3bff0f466",
+      "ids": [
+        "cmp-83efec1df6a078800dba0ba9",
+        "cmp-71b63ca864d2631e109dc18b"
+      ],
+      "answers": [
+        " Gail.",
+        " Gus."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-83a96ba7b254fa2db56f7a5f",
+      "ids": [
+        "cmp-07629ab12eeddcfb87c356c3",
+        "cmp-0ce1f9ce9cccf33507f897df"
+      ],
+      "answers": [
+        " Julia.",
+        " Lily."
+      ],
+      "greedy": [
+        0,
+        0
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-85bada5b90ef8a45ef5b4f0a",
+      "ids": [
+        "cmp-0b8bda4ceee2daec4e76405d",
+        "cmp-25ed7b533faa30dac7a90080"
+      ],
+      "answers": [
+        " The mitten.",
+        " The stamp."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "carry",
+      "family": "cmp-86967e120fd213dae83c2e75",
+      "ids": [
+        "cmp-8f7a937d8ebfc9bd26131344",
+        "cmp-b47af9b3d97dc58394ffcf4a"
+      ],
+      "answers": [
+        " The bridge.",
+        " The orchard."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-899d1607cb72cf941eb78baf",
+      "ids": [
+        "cmp-70ae1c543b0b35dedf6346d8",
+        "cmp-45c9273eed70486ce5ae6173"
+      ],
+      "answers": [
+        " Joe.",
+        " Ron."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-8bf6ead41960a2ef2d61102f",
+      "ids": [
+        "cmp-ec22b74502c41f4e1bf11b8b",
+        "cmp-5544cd2dae262d0721fbcdeb"
+      ],
+      "answers": [
+        " The cube.",
+        " The shell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-8d86a8ab6691178a5139976d",
+      "ids": [
+        "cmp-01d0964c92bd314512202936",
+        "cmp-7debce030dc31cdf78f2e076"
+      ],
+      "answers": [
+        " The book.",
+        " The flute."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "carry",
+      "family": "cmp-8da6655f352f023266f9ca73",
+      "ids": [
+        "cmp-a7b241212062e350ceec8ee8",
+        "cmp-0c93502ae866471b35d5a626"
+      ],
+      "answers": [
+        " The school.",
+        " The station."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-920d710d9659ed1e96033620",
+      "ids": [
+        "cmp-5b543590d2b33d1584af8216",
+        "cmp-d7dccea8a30f68fc1051ffff"
+      ],
+      "answers": [
+        " The ball.",
+        " The crayon."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-9501094213df7de194a675f6",
+      "ids": [
+        "cmp-9d51d5d40083efdbf8cd46a2",
+        "cmp-af159b3020e7621e0399b342"
+      ],
+      "answers": [
+        " The gate.",
+        " The orchard."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-9578b20b8fc608f6b2fcc8bb",
+      "ids": [
+        "cmp-6cd964fab93808cd1872967e",
+        "cmp-653c6ec69c3dc0dbac0f82ac"
+      ],
+      "answers": [
+        " The beach.",
+        " The pool."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-964f3ec252be7a40253a39aa",
+      "ids": [
+        "cmp-6fc5fa2fd157d8862329f2bd",
+        "cmp-e16f948c655366a0257191b8"
+      ],
+      "answers": [
+        " Lia.",
+        " Lola."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "carry",
+      "family": "cmp-96d42445f2c9e84ef3196c81",
+      "ids": [
+        "cmp-3bc17fc2ec61e05e593c1f1c",
+        "cmp-ec458082ee2d3798d7edacb3"
+      ],
+      "answers": [
+        " The badge.",
+        " The pebble."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-98009e31596d33839d7e123e",
+      "ids": [
+        "cmp-4b3e07ea380b739230ba3209",
+        "cmp-7b00096cf1d9ac35cfc66af1"
+      ],
+      "answers": [
+        " Alice.",
+        " Lia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-98568cf0b7d3f2c4d71f4d1e",
+      "ids": [
+        "cmp-5e9dc2e1211472dfd7d0f5c2",
+        "cmp-7eb638512e25411dcb90309c"
+      ],
+      "answers": [
+        " The hill.",
+        " The river."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-9a4bb135b8192f896b3f5296",
+      "ids": [
+        "cmp-f19a77192ee57c6bf27c4f50",
+        "cmp-94ac51ae1e74eb3faf4960c2"
+      ],
+      "answers": [
+        " Joe.",
+        " Kay."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-9db1c906b656ea02f19d0e8e",
+      "ids": [
+        "cmp-4867009450795a06b3af8687",
+        "cmp-32d8b1522b3a1ce22c72a040"
+      ],
+      "answers": [
+        " The pebble.",
+        " The ticket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-9ddd59893ad8447ee91921be",
+      "ids": [
+        "cmp-50656eaf0f54c9f23c4e439a",
+        "cmp-edddcff79ef2f2c99e1d1610"
+      ],
+      "answers": [
+        " John.",
+        " Noah."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-a2931998a60a4773340a47ee",
+      "ids": [
+        "cmp-341c208e723ca58a0d7d4a58",
+        "cmp-703502f06e47a9748a0eae92"
+      ],
+      "answers": [
+        " The basket.",
+        " The box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-a3a0859ad2b643a00e9c7bba",
+      "ids": [
+        "cmp-9a74c685359695cf4cdffbec",
+        "cmp-67884208fc1880632b02b9c2"
+      ],
+      "answers": [
+        " The backpack.",
+        " The suitcase."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-a5d2a8e8c129f6e89bfc2cca",
+      "ids": [
+        "cmp-4e848e7d4617ecacb669e201",
+        "cmp-f2089610057e4de8aecb37e2"
+      ],
+      "answers": [
+        " The backpack.",
+        " The bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-a64dd5a6c43ea90c5da35165",
+      "ids": [
+        "cmp-4569401a58ff2e9f017d2645",
+        "cmp-28f21694e6273b0da18896e9"
+      ],
+      "answers": [
+        " The key.",
+        " The scarf."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-a701cf2b3334b12f154359c0",
+      "ids": [
+        "cmp-713d6df9bd1dfd578b91616a",
+        "cmp-f3a1db9e54f4dd0755f2ad73"
+      ],
+      "answers": [
+        " Ivan.",
+        " Jai."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pack",
+      "family": "cmp-aa59e606fa902d0d7fc69509",
+      "ids": [
+        "cmp-f203cce0bcbdc6be137d89d3",
+        "cmp-0ab308f91c65ce1a22d85433"
+      ],
+      "answers": [
+        " The book.",
+        " The pin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-ab4742f8dac1c998e2915899",
+      "ids": [
+        "cmp-440d10ac1b4f74a0f19b0027",
+        "cmp-c9be8e5c81af12004fb426c2"
+      ],
+      "answers": [
+        " Joy.",
+        " Luis."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-ad3bd7f526ba781d6f6a836b",
+      "ids": [
+        "cmp-67c238ce2dd90661ca6e6cc3",
+        "cmp-62fae101408dd2ac04035131"
+      ],
+      "answers": [
+        " To eat a snack.",
+        " To play a tune."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-ae9e67acf5c5e14159237471",
+      "ids": [
+        "cmp-26d2d0b383ddf059a2606f86",
+        "cmp-7308da1cbf20db5966aaae2b"
+      ],
+      "answers": [
+        " Lola.",
+        " Nell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-b0672b675f786af9ca16a7c6",
+      "ids": [
+        "cmp-6f288d29774f4cd4f053d76b",
+        "cmp-a89b2c0843c09e5adf41c25c"
+      ],
+      "answers": [
+        " The basket.",
+        " The bucket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-b3c4038c52a6c377187f599b",
+      "ids": [
+        "cmp-dffb62abea9f2befb2354464",
+        "cmp-f2d8a7dcfc71b358e565bde1"
+      ],
+      "answers": [
+        " Eliott.",
+        " Hana."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-b7796266790cde71f1d69e16",
+      "ids": [
+        "cmp-534ab17051e48bda3a6207c7",
+        "cmp-6567172ed43a775d588edd23"
+      ],
+      "answers": [
+        " Liam.",
+        " Ravi."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-b803024a9fc420a4c7c49d00",
+      "ids": [
+        "cmp-f7885ba2046ec2ce6ef33f84",
+        "cmp-9b626d6ceb6c8334c058798b"
+      ],
+      "answers": [
+        " Max.",
+        " Nico."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-b9c6d3c8bed84d578c7658ad",
+      "ids": [
+        "cmp-8447206c98faa9d004877781",
+        "cmp-17cf3d325c6fccfbc05f486a"
+      ],
+      "answers": [
+        " The backpack.",
+        " The bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-bb95d3be222b78a9d41419ef",
+      "ids": [
+        "cmp-f0c218afb70a8e4c526aa9b0",
+        "cmp-d244e5a0b05b135d04c3f2dc"
+      ],
+      "answers": [
+        " Eli.",
+        " Eliott."
+      ],
+      "greedy": [
+        0,
+        0
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-befcc5aca21a6793f5635d6f",
+      "ids": [
+        "cmp-98a78cc9d62474d681d0b327",
+        "cmp-79a2fa2251b28089bf152bbf"
+      ],
+      "answers": [
+        " The fountain.",
+        " The library."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-bf9b38ce700c5179f97545ed",
+      "ids": [
+        "cmp-e206fec74aab55c1bef3ba68",
+        "cmp-982c7b54c398f6d7885125ba"
+      ],
+      "answers": [
+        " The playground.",
+        " The tower."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "move_again",
+      "family": "cmp-c356ea45b5c3c9eb1519791d",
+      "ids": [
+        "cmp-1bb10794d75b8e8c4d027839",
+        "cmp-219ad44b7f48767ad12b611f"
+      ],
+      "answers": [
+        " The clip.",
+        " The mitten."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-c5b6da624ed5ba33f2213da0",
+      "ids": [
+        "cmp-c889c7def05885abde09a9ab",
+        "cmp-3305f2271c83428eb6d9c4fb"
+      ],
+      "answers": [
+        " The barn.",
+        " The dock."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "hiding_game",
+      "family": "cmp-c7d97af0327f28d9ba9a03b3",
+      "ids": [
+        "cmp-9d0d4ba4f7a8d48789f0722c",
+        "cmp-711bc7689f6a4bccd201b715"
+      ],
+      "answers": [
+        " The flower.",
+        " The shell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-c80d28e6ff012c61992d22f7",
+      "ids": [
+        "cmp-51246a5de1d864edc46c0e47",
+        "cmp-1b01836460f2c654b9b7efc3"
+      ],
+      "answers": [
+        " Nico.",
+        " Zara."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-c849fab604511fede2f142a3",
+      "ids": [
+        "cmp-b8178c1811a167cc34e35e9a",
+        "cmp-f5bb5268bd4f3898918a8a4c"
+      ],
+      "answers": [
+        " The badge.",
+        " The flower."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-c8727a3e3ddc0c320b305ccd",
+      "ids": [
+        "cmp-72475511a9343865a0169081",
+        "cmp-e5a1bb9f703c8e59a13863f1"
+      ],
+      "answers": [
+        " The bag.",
+        " The trunk."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "move_again",
+      "family": "cmp-c937fdbe3d1ccd07d5f64141",
+      "ids": [
+        "cmp-e25f0e7751f35d90204fc12c",
+        "cmp-0b667fceedaf5315032fab28"
+      ],
+      "answers": [
+        " The barn.",
+        " The dock."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-ca0856c4ef59baf9c01bbe68",
+      "ids": [
+        "cmp-195613d2458ad7ca8f010115",
+        "cmp-f838c2535412452eaf789ace"
+      ],
+      "answers": [
+        " Oscar.",
+        " Tess."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-cb53e2a1029f398911126c59",
+      "ids": [
+        "cmp-d4e97c867149b1efd784cca2",
+        "cmp-db3d1c5ea65152958d3c2db9"
+      ],
+      "answers": [
+        " Hana.",
+        " Joy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-cc1904e559093b2c300de7c7",
+      "ids": [
+        "cmp-c611fc00e39f923440a8736b",
+        "cmp-981f2a2ff5db39743ba92621"
+      ],
+      "answers": [
+        " The museum.",
+        " The tent."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-cd668b1eca78f4ebd4376288",
+      "ids": [
+        "cmp-03c58935b864e5bd7ee4bbb3",
+        "cmp-30a091bbc91a596d4b048ae6"
+      ],
+      "answers": [
+        " The flute.",
+        " The leaf."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-d120a799e9b43b7f6ef9da00",
+      "ids": [
+        "cmp-c1fb7e8e9a7c664d8b68db58",
+        "cmp-96bb021d3d201efd26310d63"
+      ],
+      "answers": [
+        " The doll.",
+        " The pin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-d48e6294a34cb4d1a866f0fe",
+      "ids": [
+        "cmp-8740f4f9892b00ed3cb37c38",
+        "cmp-5d1288b8b325189158541280"
+      ],
+      "answers": [
+        " The cupboard.",
+        " The drawer."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-d523776f59dd07f524e5afc6",
+      "ids": [
+        "cmp-36a1c60c884ceb0bc6457b2d",
+        "cmp-2acb77b0d537270bc7258529"
+      ],
+      "answers": [
+        " The hill.",
+        " The pool."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-d696a054463a33a815f566fc",
+      "ids": [
+        "cmp-3ef939076373502082d458dc",
+        "cmp-055691a69fb8ca9f27c6ead2"
+      ],
+      "answers": [
+        " Green.",
+        " Red."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "errands",
+      "family": "cmp-d797059398d083ad957ee401",
+      "ids": [
+        "cmp-d7305060d6d931c63ffbfea5",
+        "cmp-a2293e0c0a1090ca686db672"
+      ],
+      "answers": [
+        " To practice a dance.",
+        " To write a poem."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-da8ae238425eaf4e778887cc",
+      "ids": [
+        "cmp-25781fce5a8d37c29013fb7b",
+        "cmp-18fdfc77c3697ac1e2282040"
+      ],
+      "answers": [
+        " Jack.",
+        " Jude."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-dc82a135e05a3375cbec7a05",
+      "ids": [
+        "cmp-30825adb09e60077bbcc9f6e",
+        "cmp-497791d0e7544917a88f01cb"
+      ],
+      "answers": [
+        " The gate.",
+        " The orchard."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "presents",
+      "family": "cmp-dd1ad14e389aa7651d26e5dd",
+      "ids": [
+        "cmp-78546416034e69acc9efa560",
+        "cmp-37096756d198ee01ebba5efa"
+      ],
+      "answers": [
+        " Kay.",
+        " Omar."
+      ],
+      "greedy": [
+        1,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-dd4b10c1250f4ab2731570ef",
+      "ids": [
+        "cmp-4b38153333069849fa6b8f1b",
+        "cmp-05fc3b1a1061b2526d77c735"
+      ],
+      "answers": [
+        " The bridge.",
+        " The tower."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-dd80a62689ee0405617987b3",
+      "ids": [
+        "cmp-69af694ae280206934e9f2f2",
+        "cmp-b3a5b07c17a4b41a00c83225"
+      ],
+      "answers": [
+        " Arlo.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "little_jobs",
+      "family": "cmp-dda805a15c27f705788c34eb",
+      "ids": [
+        "cmp-50a58ae21dc14f6a66dab4e4",
+        "cmp-8814c60b9bcd7375e1d8ea99"
+      ],
+      "answers": [
+        " Elsa.",
+        " Zara."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-dfde487c9b42fefbc1d43a87",
+      "ids": [
+        "cmp-8e769fafcbb0a5f757e10e1e",
+        "cmp-8f0bceeec1dcb2aacd992838"
+      ],
+      "answers": [
+        " The fair.",
+        " The school."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-e0f6e1fc0f01778e11383c9e",
+      "ids": [
+        "cmp-c70a55ca75b4b7a89a37f76a",
+        "cmp-8368b4e2326ce253fde713fc"
+      ],
+      "answers": [
+        " The clip.",
+        " The sock."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-e19b86295f456bac17fcec79",
+      "ids": [
+        "cmp-eda87bbae2487c25031da214",
+        "cmp-0701147ef66c99d82134c54b"
+      ],
+      "answers": [
+        " Ava.",
+        " Ben."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-e4413030fe0f94ae1f3b0b01",
+      "ids": [
+        "cmp-f3823488bf16581a61b05ae6",
+        "cmp-64cefa96e1cb62b21bcc8a72"
+      ],
+      "answers": [
+        " Nico.",
+        " Yuri."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "pass",
+      "family": "cmp-e4b0282f30adc9ba5d75df69",
+      "ids": [
+        "cmp-d7489e2031aa099bb0e89b06",
+        "cmp-b65f8548680e38634c1f1937"
+      ],
+      "answers": [
+        " The spoon.",
+        " The ticket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "at_play",
+      "family": "cmp-e4bede02980f6024e6ff4fa7",
+      "ids": [
+        "cmp-87cdc33517c67674f953db43",
+        "cmp-ba52eb476df8f192d848697b"
+      ],
+      "answers": [
+        " Alice.",
+        " Pia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "put_away",
+      "family": "cmp-e6c3d0aef7685a3696e4731c",
+      "ids": [
+        "cmp-04ddc1beeede4ca679142fc4",
+        "cmp-b99ec640cf4b867f7479dcb0"
+      ],
+      "answers": [
+        " The doll.",
+        " The flute."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-e8ad887b64f79b26c4dbdd78",
+      "ids": [
+        "cmp-900e4fb3aa03187e452a0208",
+        "cmp-dd6dd733b0e2f18fc82b372a"
+      ],
+      "answers": [
+        " The crayon.",
+        " The glove."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "art_show",
+      "family": "cmp-e98bcc3041db028b41b98aa6",
+      "ids": [
+        "cmp-a1a04771e9a96b8b66c2f1ad",
+        "cmp-f0453af260c058944272874c"
+      ],
+      "answers": [
+        " Black.",
+        " Yellow."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-ef336188b17102485a924a46",
+      "ids": [
+        "cmp-d3caf1843bb3ef7e746686ff",
+        "cmp-ee6253e2dda04facf6162f11"
+      ],
+      "answers": [
+        " The dock.",
+        " The pool."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-f21a3ed724f6387146bbd9fc",
+      "ids": [
+        "cmp-8e5d0f68ebc5974ba22ba864",
+        "cmp-27cb9857d26f6802e5736522"
+      ],
+      "answers": [
+        " The fountain.",
+        " The library."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "job_site",
+      "family": "cmp-f2fc6329a3b26c9363c485f0",
+      "ids": [
+        "cmp-c138a1beb434e9f961ad2d46",
+        "cmp-25b276d84f2b608a6385d9f1"
+      ],
+      "answers": [
+        " To practice a dance.",
+        " To write a poem."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "lost_and_found",
+      "family": "cmp-f6e313d898db2fc0c72258c9",
+      "ids": [
+        "cmp-1b4c4c85bae34017c0b63edc",
+        "cmp-54f3cb5c2e01a7471ae22178"
+      ],
+      "answers": [
+        " The key.",
+        " The scarf."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-f7d6a66e732fdc8ba7d51a6b",
+      "ids": [
+        "cmp-a3e731f7ba6e1bbd13155ad2",
+        "cmp-555111c6a95ddeea63614f48"
+      ],
+      "answers": [
+        " The coin.",
+        " The flute."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "relay",
+      "family": "cmp-f8b7a8a412b3d765e2652f72",
+      "ids": [
+        "cmp-3b74603306ed3fa321298a42",
+        "cmp-d680fa7a393c59a15567d3e9"
+      ],
+      "answers": [
+        " The dock.",
+        " The hall."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-fc6a240bf9c016e453580cf8",
+      "ids": [
+        "cmp-2672ea4a8aa04e8ba6f7e021",
+        "cmp-f156738fe3509bc0d5a1c1dd"
+      ],
+      "answers": [
+        " The park.",
+        " The woods."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "comprehension",
+      "task": "day_trip",
+      "family": "cmp-fdb8d3ce275c05d9c8d3e7d6",
+      "ids": [
+        "cmp-fc13c36cd061c74a14be9488",
+        "cmp-1de55dea2c39f9c91033989f"
+      ],
+      "answers": [
+        " The farm.",
+        " The orchard."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-028dc6d7891a27d4f81225d6",
+      "ids": [
+        "soc-772d3519d46f40981148e94d",
+        "soc-07bf7d96b761c7b805cc9372"
+      ],
+      "answers": [
+        " the brown bin.",
+        " the green bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-02a069fe74a9c1e3768f0f37",
+      "ids": [
+        "soc-f5499bf8ea2a3b37c0030d2d",
+        "soc-363cfe123fb81af6618ed833"
+      ],
+      "answers": [
+        " melons.",
+        " peas."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-05095b778d5b6552881d474f",
+      "ids": [
+        "soc-22661c910ed8d4c6ed061373",
+        "soc-c5f132f1e01d0631db450d87",
+        "soc-2d5b96b2a4b8deaa6dd840d1",
+        "soc-e3f1735ee4f633682d845a3b"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        null,
+        0,
+        0,
+        0
+      ],
+      "choice": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-051e7bd95d9289d26844a76e",
+      "ids": [
+        "soc-a409432145ccf53fa36772da",
+        "soc-f6079508671d81c645c554a4"
+      ],
+      "answers": [
+        " Elsa.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-05885a1f12eb156592f6a969",
+      "ids": [
+        "soc-e66fc15998242c49596cc2ca",
+        "soc-271123523247f52493219acc"
+      ],
+      "answers": [
+        " Ron felt cold.",
+        " Ron needed more light."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-06b83920095cbe89c45afcda",
+      "ids": [
+        "soc-01a9805a2354bfeacf9226ff",
+        "soc-94011adeba1ad3011bb43eaa"
+      ],
+      "answers": [
+        " the gold bin.",
+        " the red bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-08b589014de3c00cd49af594",
+      "ids": [
+        "soc-1aa73b7b30614a08518e2bc1",
+        "soc-4865eef67d8719e7010e3925"
+      ],
+      "answers": [
+        " the green bin.",
+        " the pink bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-0a3e1802f483eb775125cea2",
+      "ids": [
+        "soc-d746cceca513b08e78572a13",
+        "soc-7d3ac06a9f1309d3c2ea7d52"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-0ebf2062efc013de21eb4cec",
+      "ids": [
+        "soc-b2c608cb231b5c916addd4f7",
+        "soc-7610e1104ebab096037b2dac"
+      ],
+      "answers": [
+        " Dora wanted to cool down.",
+        " Dora wanted to see it float."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-0efce3fac28820220a434173",
+      "ids": [
+        "soc-85b5879db434a812404e05b1",
+        "soc-91f5c6e829cd144fbaed32b1"
+      ],
+      "answers": [
+        " Gail.",
+        " Zack."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-0f968e1b7beb1c06a2b677e1",
+      "ids": [
+        "soc-b87c799ecb73598938f3d9ca",
+        "soc-42a0df2d8db43a1ebe68bc62"
+      ],
+      "answers": [
+        " Amos wanted a place to sleep.",
+        " Amos wanted to read after dark."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-11aaf3a83d77bca0361a1acc",
+      "ids": [
+        "soc-eec725fdf6a7c1b714dabf34",
+        "soc-433066ff9efab06d5ba56331"
+      ],
+      "answers": [
+        " the black bin.",
+        " the white bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-14fb1fd31b1d1ad78f86e3d3",
+      "ids": [
+        "soc-d8485279ed0b7b97a127bd2e",
+        "soc-22b40fef46ad932f44100487"
+      ],
+      "answers": [
+        " Nell wanted fresh air.",
+        " Nell wanted to block the bright light."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-1598bc950eb7cc34d1b9de0f",
+      "ids": [
+        "soc-c8763c6a3d57dc3ce29b83d1",
+        "soc-95683a8439fc1a472ad0b449"
+      ],
+      "answers": [
+        " bananas.",
+        " beans."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-15b602ddd3a2d642c9b18ca0",
+      "ids": [
+        "soc-e132a763b51896766d62f797",
+        "soc-6ea6eaff624f60e722ca4d9b"
+      ],
+      "answers": [
+        " the black bin.",
+        " the pink bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-161e9107320a539fdd3da6fa",
+      "ids": [
+        "soc-e47582837e1fb1b1c4b24e55",
+        "soc-cc238b1fed30cc12433c5fd7"
+      ],
+      "answers": [
+        " the green bag.",
+        " the pink bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-16224767d6b46cb3d225a67d",
+      "ids": [
+        "soc-e2b56463c2c10df52dbf18a7",
+        "soc-412ff34f0a578122c3982717"
+      ],
+      "answers": [
+        " the blue bin.",
+        " the yellow bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-168fe2be08afc62f3e3fe56c",
+      "ids": [
+        "soc-a77a70d6eed964ab75067a91",
+        "soc-dd651ca8fe0d34289e093c1c"
+      ],
+      "answers": [
+        " dates.",
+        " figs."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-18fd34ceb1921020294bf0b8",
+      "ids": [
+        "soc-2e8dac429121cfc0396653e2",
+        "soc-992f95ef037a84ce2c8c00de"
+      ],
+      "answers": [
+        " carrots.",
+        " cherries."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-19786b71e30dab6f318d7916",
+      "ids": [
+        "soc-387db3ced8990c54a63ad99c",
+        "soc-c1fe9d610560ad3f469b41c0"
+      ],
+      "answers": [
+        " the blue bag.",
+        " the brown bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-1c2bb158fa3c30638cec7ed0",
+      "ids": [
+        "soc-ff4fb153b257be65c03b43fb",
+        "soc-66beb98aa3ce661acec7a4a1"
+      ],
+      "answers": [
+        " the black box.",
+        " the brown box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-1c732b1227c60a201f775a7f",
+      "ids": [
+        "soc-77c339bad75648bf8b9f1c58",
+        "soc-f895aaa15abd649ef0d4b0bf"
+      ],
+      "answers": [
+        " Ron wanted to send a message.",
+        " Ron wanted to spot it in a crowd."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-1ca6401eff8006bfb6ca8042",
+      "ids": [
+        "soc-6c45b04c0eab6f696a1b6082",
+        "soc-2569f51af03d191e832c6ec0"
+      ],
+      "answers": [
+        " Ivan.",
+        " Ron."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-1d8c7fe219561dd2ec3fdef1",
+      "ids": [
+        "soc-c923a7f663f191d858e895d5",
+        "soc-6d7c837a9cb828beb1c0dbef"
+      ],
+      "answers": [
+        " Amos.",
+        " Nell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-21f2db4e6191719e0ce2ac57",
+      "ids": [
+        "soc-163209932404926bf505232b",
+        "soc-0f30600da6f57554b2a883a9"
+      ],
+      "answers": [
+        " muffins.",
+        " pears."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-23f7876e47299df72ed80342",
+      "ids": [
+        "soc-992222d2a123ba7e5ed5bb7d",
+        "soc-9c70daf642ef0fa6f69b4f02"
+      ],
+      "answers": [
+        " the purple basket.",
+        " the red basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-2463ccff0b97c18c477a0468",
+      "ids": [
+        "soc-ad5423b955aee34e89ee1ee6",
+        "soc-794895257a1aa21a488f3c81"
+      ],
+      "answers": [
+        " apples.",
+        " carrots."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-256dde53f7faf4a3892a9fcc",
+      "ids": [
+        "soc-640473e0839b3112c9988b78",
+        "soc-675a1ae9f7a4b9cee57635a3"
+      ],
+      "answers": [
+        " apples.",
+        " cakes."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-26012c82910fb911ed3f9f9b",
+      "ids": [
+        "soc-f914fd03506a7cff04284d3f",
+        "soc-0866f61d119049ac172bd137"
+      ],
+      "answers": [
+        " Zack wanted a place to sleep.",
+        " Zack wanted to read after dark."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-284c6fad560f0ec44591cbd5",
+      "ids": [
+        "soc-03a9e6b7e24109de0a2ed625",
+        "soc-e94e7502e4cc74edde6089ce"
+      ],
+      "answers": [
+        " beans.",
+        " cookies."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-2af9e23565688b3bd7ca1d23",
+      "ids": [
+        "soc-8044fda0681bc5a6d6596b02",
+        "soc-708f5dbae95ed9040f8b4c92"
+      ],
+      "answers": [
+        " melons.",
+        " plums."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-2fda2e471a3fdf517cdb33ef",
+      "ids": [
+        "soc-a58d2bfd18fb67d21943ffad",
+        "soc-1d4bc1de4ebd385bc13ec769",
+        "soc-3996df070e2f71deb2a204d2",
+        "soc-fdf51464cc122f32ee33c1df"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "choice": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-31ece0b39faa10434afa3eee",
+      "ids": [
+        "soc-d764d7c8294567256ed41cfe",
+        "soc-20ed2bf617c903ef3fe9b819"
+      ],
+      "answers": [
+        " Dora.",
+        " Ivan."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-3473be331c6b0a255f1c2b23",
+      "ids": [
+        "soc-f32e2fbe615a09726ddece91",
+        "soc-94f66eb569dbeed3cb97af56"
+      ],
+      "answers": [
+        " the black bag.",
+        " the green bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-35403e77b1d82d50eb51e927",
+      "ids": [
+        "soc-639845ad056d767ac70246dd",
+        "soc-e833b6f6e6e4404e4430daa8"
+      ],
+      "answers": [
+        " Amos.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-35b293b97ba71057a03c40b7",
+      "ids": [
+        "soc-98a7c588faf491f48e320490",
+        "soc-40c88cb0ccf68504989601f8"
+      ],
+      "answers": [
+        " Gail.",
+        " Ivan."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-35fee06782b540f2fbc15fc1",
+      "ids": [
+        "soc-80e60ae8789cc730564bfaf4",
+        "soc-90d14a8b8c78df384287cc6a"
+      ],
+      "answers": [
+        " Nell wanted a place to sleep.",
+        " Nell wanted to read after dark."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-3f8abfd0aa8897b46a777961",
+      "ids": [
+        "soc-864d2f5d6cabe6eddc38b8d0",
+        "soc-a8717bab4ac3970a3f7b2a54"
+      ],
+      "answers": [
+        " Dora.",
+        " Gail."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-4066b8248dda2fb76cfd4f34",
+      "ids": [
+        "soc-c2894499d67537b9e144abdb",
+        "soc-7ee4eaf88e16aced7773e426"
+      ],
+      "answers": [
+        " Mabel.",
+        " Zack."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-4229f9f872d1b967778ebb0d",
+      "ids": [
+        "soc-440bd4385fcb01065afe06a1",
+        "soc-2361e3dbcb2685c8c37c7531"
+      ],
+      "answers": [
+        " glad.",
+        " sad."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-430b5e4307928a8236498841",
+      "ids": [
+        "soc-f8a47e4295d6a484f71f01a5",
+        "soc-22f0287378c8c78e38910d0e"
+      ],
+      "answers": [
+        " the gold basket.",
+        " the pink basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-432a1bdaf137cc88d3d341c7",
+      "ids": [
+        "soc-23a2ca8f3a7e6bdffa26b049",
+        "soc-465b94c739240c030726f921"
+      ],
+      "answers": [
+        " dates.",
+        " oranges."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-4339a5228bcbee57707e7763",
+      "ids": [
+        "soc-c162940d5a422478c6195311",
+        "soc-697e47ad884d6d3514dda8fb"
+      ],
+      "answers": [
+        " proud.",
+        " worried."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-459f984df3835c6685816e64",
+      "ids": [
+        "soc-87653c32b9d3d070aec689cb",
+        "soc-fd5af7d3f600b79e37d72d7b"
+      ],
+      "answers": [
+        " Gail.",
+        " Ron."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-4758b088290a2c49d475a658",
+      "ids": [
+        "soc-59e9f2b0a49ed4f02c707eb9",
+        "soc-18ad99f4e627530bbc78d5be"
+      ],
+      "answers": [
+        " melons.",
+        " oranges."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-4887c7a1b53212fecc69b545",
+      "ids": [
+        "soc-cb47a29636a035d6b653fc64",
+        "soc-0ee8039e01aeee18ebaabe06",
+        "soc-1feed6e4c9d526e15f1c96d4",
+        "soc-f8c9935f014eb9b43cc8d23b"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        0,
+        0,
+        null,
+        0
+      ],
+      "choice": [
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-48c95a1b807cff2d05420730",
+      "ids": [
+        "soc-a446c9d0578dbc52d1168cd3",
+        "soc-ca7ebd17a3fcb96f0fa8b179"
+      ],
+      "answers": [
+        " excited.",
+        " nervous."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-4b468f02a495fefe6f0f05ab",
+      "ids": [
+        "soc-85360099d8248e47da71dd36",
+        "soc-d5c9043ca780e43e50aff493"
+      ],
+      "answers": [
+        " the red box.",
+        " the white box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-4bb7e0e9832632fde9292ec5",
+      "ids": [
+        "soc-2d74f4cc22e613f1b2701bcb",
+        "soc-e388ca02a39c1d9d510e4f3a"
+      ],
+      "answers": [
+        " glad.",
+        " sad."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-4c001cfcc62597a4392bffa1",
+      "ids": [
+        "soc-690988f6a11b648643dc0f41",
+        "soc-0475ac23c4bf7b7be2c43c95",
+        "soc-c3107c3eb9ca42258a42ae22",
+        "soc-1411b2473b2f479f5304aed1"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-4e33add1fb832b442e11f59f",
+      "ids": [
+        "soc-75988e5dfe8b39266281187a",
+        "soc-e9e2a0e19ead1412eb3c1232"
+      ],
+      "answers": [
+        " Ron wanted a place to sleep.",
+        " Ron wanted to read after dark."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-4f854184bd78faf52938c13c",
+      "ids": [
+        "soc-b1f17b125fdf0befb6e36904",
+        "soc-b8e3ff0dd4e6327a8e178ac4"
+      ],
+      "answers": [
+        " Nia wanted to remember the way home.",
+        " Nia wanted to thank a friend."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-50e31c81170617f93f34eae3",
+      "ids": [
+        "soc-649892802e851452b390c52d",
+        "soc-d5c65bba7f588b0e8d5ed055",
+        "soc-a187056ec8967845ded9db90",
+        "soc-886e56cd53199f76b4fc054d"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": [
+        3,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-51f959c7c735ec4db9121a80",
+      "ids": [
+        "soc-df08d8569aad83d94a817fff",
+        "soc-c7c98765f87ae844e929395d"
+      ],
+      "answers": [
+        " the black basket.",
+        " the blue basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-567dc0243431966a33756782",
+      "ids": [
+        "soc-3b04b8fa744f25f3b933eb29",
+        "soc-fa59cacd72857cfa3a96c160"
+      ],
+      "answers": [
+        " angry.",
+        " relieved."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-58efa827fc0e6fb53b4ea6dc",
+      "ids": [
+        "soc-16d20771f0a561223420e33f",
+        "soc-d7649480f1eb13a8be9ca31a"
+      ],
+      "answers": [
+        " Mabel expected a hungry friend.",
+        " Mabel needed room for a book."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-594c3e13c3e889ba2af27e7c",
+      "ids": [
+        "soc-9626188e160a6569863aa80d",
+        "soc-d65d9b6adc3376d3b3608883"
+      ],
+      "answers": [
+        " Ivan.",
+        " Zack."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-5989f0234dc61d97b5fbe4dc",
+      "ids": [
+        "soc-21746c5fb01bfd56894dd977",
+        "soc-28e77d58a2605a67874f8ca2"
+      ],
+      "answers": [
+        " the black bag.",
+        " the blue bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-59ae9f8ad77351ad72730e9a",
+      "ids": [
+        "soc-93c4b0a736ee3f66e023df8b",
+        "soc-afc49b703defdb96ca24fa06"
+      ],
+      "answers": [
+        " the gold box.",
+        " the yellow box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-59d3ad4518bcc250e17bad43",
+      "ids": [
+        "soc-2fe7ad894140283ff9f6da66",
+        "soc-83d9c4be900261542696846a"
+      ],
+      "answers": [
+        " bananas.",
+        " grapes."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-59f16a4b15a7a2e3967573b3",
+      "ids": [
+        "soc-838266d958cf87d4e23a8fa7",
+        "soc-9cdb17ba0bab922ce3bb4f06"
+      ],
+      "answers": [
+        " proud.",
+        " worried."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-59f524e42c85c3752e80e329",
+      "ids": [
+        "soc-fde14579a2d284f9d377c962",
+        "soc-9acde1441e45653a38d287b0"
+      ],
+      "answers": [
+        " the black box.",
+        " the red box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-5ec4e4d1d14418bc2450ebc0",
+      "ids": [
+        "soc-628417941b5e253074af74ff",
+        "soc-9ae2533a0ab70e4acfff7dbf"
+      ],
+      "answers": [
+        " grateful.",
+        " lonely."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-609621640bcff7206a8d81c2",
+      "ids": [
+        "soc-84740d00c74f452fb4cb7537",
+        "soc-55b31085ddc374c129d53f0f"
+      ],
+      "answers": [
+        " the pink bin.",
+        " the purple bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-616b0a5889a2c7c6210c7d97",
+      "ids": [
+        "soc-d9cbe87bbad3a71c5863fa8e",
+        "soc-2bd3d10405b54d1b8f246ff3"
+      ],
+      "answers": [
+        " the purple bin.",
+        " the red bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-6348117d060ae5a3661bb3e9",
+      "ids": [
+        "soc-bfd1c5b37273d0a6c5848f68",
+        "soc-ca08683d08508d4bb22e2921"
+      ],
+      "answers": [
+        " the green basket.",
+        " the purple basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-64a6c1997cacc443f9a2465e",
+      "ids": [
+        "soc-cc486620bc4a688f90ac50b5",
+        "soc-e37af25db47bf966cb297e0e"
+      ],
+      "answers": [
+        " the pink box.",
+        " the yellow box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-64e04538b0b70279f51186ce",
+      "ids": [
+        "soc-738e7f1ddb92c854db83136d",
+        "soc-6462ef91a5a2b55af6c9d459"
+      ],
+      "answers": [
+        " figs.",
+        " pears."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-6607f78e79861358f96a2e0e",
+      "ids": [
+        "soc-68315bbf360a5940834e8710",
+        "soc-f12760e5019191d729852811"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-68bf400553f3bd5d69eaed66",
+      "ids": [
+        "soc-9358e31f427b1cd9c486887f",
+        "soc-994372484600acf12c02dc9e"
+      ],
+      "answers": [
+        " glad.",
+        " sad."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-6fa9a4b6489860fe51828597",
+      "ids": [
+        "soc-4ee88987f5b79d9feffddcb1",
+        "soc-67a649a0aec5b4670b9add0d"
+      ],
+      "answers": [
+        " Ivan wanted to catch the bus.",
+        " Ivan wanted to greet a visitor."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-70692fa314e9c43799205a37",
+      "ids": [
+        "soc-68b94e06cb8b60175076b44b",
+        "soc-e26af28d56cffd1a473f92bd"
+      ],
+      "answers": [
+        " the green basket.",
+        " the pink basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-72a2a75c2ecdd452066fc6da",
+      "ids": [
+        "soc-71daacd8790c88f984a71cc6",
+        "soc-7451231bc9a8cbf4f3792d6d"
+      ],
+      "answers": [
+        " bananas.",
+        " pears."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-730eb8ee3b4e375e07b5e3ca",
+      "ids": [
+        "soc-8774b035a7f77b766a7f3751",
+        "soc-69afb819109ff2071170f4c8"
+      ],
+      "answers": [
+        " bananas.",
+        " rolls."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-74316dc4aac36b1a98b964a3",
+      "ids": [
+        "soc-8b163f0f3891525f2bb85502",
+        "soc-f81b7e36813d91ca0cd45cdf"
+      ],
+      "answers": [
+        " glad.",
+        " sad."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-77a9c7b47a9c8eaaeac05548",
+      "ids": [
+        "soc-41403aeaec8d78f041867a23",
+        "soc-66639c172038e93b5635686a"
+      ],
+      "answers": [
+        " berries.",
+        " cakes."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-78f9f6c3f83f3b6b9179a498",
+      "ids": [
+        "soc-52de789d71a5c7e23690b5c1",
+        "soc-fcef73da14f8fd15b6f219b8"
+      ],
+      "answers": [
+        " apples.",
+        " grapes."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-7b9059cefddc9b9b1adf4a17",
+      "ids": [
+        "soc-2ff56ba1353e03398819df96",
+        "soc-9e0f4c5c209e4e77b0348e95"
+      ],
+      "answers": [
+        " Ivan.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-7c46f10a39965afbc342524e",
+      "ids": [
+        "soc-0d88d9561a828046fd25bb22",
+        "soc-8c62fe432c2d06dc4ef740a6"
+      ],
+      "answers": [
+        " apples.",
+        " lemons."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-8086cadef670b15b98166efa",
+      "ids": [
+        "soc-ffbef23962328ff7459d9bbb",
+        "soc-98c84d6d199ca9bc38a5523b",
+        "soc-1862ae48b82f4c99742b45e4",
+        "soc-5fe451e23ae2dc43847fecd7"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "choice": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-80b5eec058ce5868704a56f1",
+      "ids": [
+        "soc-8b391c98af90724c46c98d42",
+        "soc-2b4a2fa90c6356c7b5334cb3"
+      ],
+      "answers": [
+        " grapes.",
+        " plums."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-81b1aa2089438c5d9fc81240",
+      "ids": [
+        "soc-c1e604bca143c4f985aceee0",
+        "soc-2db78fd0ac7f14b50c7e9f24"
+      ],
+      "answers": [
+        " the pink basket.",
+        " the red basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-8364783761f7751e6406e6b2",
+      "ids": [
+        "soc-ce16867fa1707817ca2e5587",
+        "soc-bf7db1bb8bfa90d7d741f5c3"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-855be6b31a0e7f675037946d",
+      "ids": [
+        "soc-6856eb1d605b82c13d94ad9b",
+        "soc-9aa6c2bad5032ccba2e89320"
+      ],
+      "answers": [
+        " the brown basket.",
+        " the purple basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-8ba03ba877588c4da0d6bb74",
+      "ids": [
+        "soc-55a94d5514a51a1480ef5b7b",
+        "soc-8c14ea1593a4708a64aebe53"
+      ],
+      "answers": [
+        " beans.",
+        " plums."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-8bcab3454fc1ad6b9590b663",
+      "ids": [
+        "soc-e059cb7abf823ed66f0e6390",
+        "soc-35c900cd27a13289840a2287"
+      ],
+      "answers": [
+        " glad.",
+        " sad."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-8c8ea94be8580bdebd20c614",
+      "ids": [
+        "soc-d4caf9b5af2c8bf4f7cad5b7",
+        "soc-b107b22d77713e6eada8ac5b"
+      ],
+      "answers": [
+        " the purple basket.",
+        " the red basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-8e16de9f9f799117265b942f",
+      "ids": [
+        "soc-bebb628a3279f106e24ec329",
+        "soc-a521172a1b1a5e03cd02a665"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-8edb36100e32e553ee0809a4",
+      "ids": [
+        "soc-894149c0680a4cc809b3683d",
+        "soc-607735704800a9c6e78f3a0a",
+        "soc-4d83f4c5176f39e63b9eb495",
+        "soc-34bd4577c2d3889c736eafd6"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "choice": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-917c558aba088811a2049b26",
+      "ids": [
+        "soc-abf95ee121c29af5a09bd490",
+        "soc-e4dadd4a24db260bf92043a6"
+      ],
+      "answers": [
+        " Gail.",
+        " Mabel."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-9458fe9c5dd80c361fa575db",
+      "ids": [
+        "soc-1767ebb5d5169e702034f222",
+        "soc-38864df508ed78fc5ee5fa6c"
+      ],
+      "answers": [
+        " Dora wanted a place to sleep.",
+        " Dora wanted to read after dark."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-97afe572790915c523c180e4",
+      "ids": [
+        "soc-2e017c783748fe617212e97b",
+        "soc-8ba0a86fa1426a4c2403fcbb"
+      ],
+      "answers": [
+        " Gail.",
+        " Nell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-9926fc69cda2c18773f1491b",
+      "ids": [
+        "soc-36705b85021b665de2f704a3",
+        "soc-47235d403865929e441ca94c"
+      ],
+      "answers": [
+        " Gail.",
+        " Ron."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-9a6c5bd1a92ba0334114b406",
+      "ids": [
+        "soc-13a76f60dc18ab5d8804854a",
+        "soc-5e5195fd87e2197659e7bb9e"
+      ],
+      "answers": [
+        " the black bag.",
+        " the green bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-9af56f18283724959a8ca9da",
+      "ids": [
+        "soc-3bd6d8b9801bfe68fa6a01c8",
+        "soc-00138dfc440023bcff2d2d8a"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-9bbcb422e2fcdf22017d45b2",
+      "ids": [
+        "soc-4f598ffa9cb9a076b6227580",
+        "soc-6784a00d07e3f34350039644"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-a0aed98205fb5630ef63545e",
+      "ids": [
+        "soc-9bd47d4e8607054cf6a62c72",
+        "soc-d7e7e34c8c97980e335e2d96"
+      ],
+      "answers": [
+        " Zack needed some fruit.",
+        " Zack wanted to borrow a story."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-a3e922d13291b94530442f9a",
+      "ids": [
+        "soc-d061ed07c9621f6c791aa081",
+        "soc-0ad3bb1b49b482bef125fbee"
+      ],
+      "answers": [
+        " Nia wanted to send a message.",
+        " Nia wanted to spot it in a crowd."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-a4ac638dbb8cd3a32d938337",
+      "ids": [
+        "soc-5b6b054656f49bdeb68150c0",
+        "soc-8b8f1980d7ff8018fab7a0b7"
+      ],
+      "answers": [
+        " apples.",
+        " plums."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-a7cea1742d385aa4a8e3bd3e",
+      "ids": [
+        "soc-7fadf9445770cf5f1239696c",
+        "soc-878ee6e854692b9cd3ecbbb5"
+      ],
+      "answers": [
+        " Mabel wanted to cool down.",
+        " Mabel wanted to see it float."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-aadff833e06303da3bb90473",
+      "ids": [
+        "soc-5774c798005bcdb2437f95d4",
+        "soc-cbf8f0190553b67060631991"
+      ],
+      "answers": [
+        " Gail wanted to send a message.",
+        " Gail wanted to spot it in a crowd."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-ac28256c956ae8a594e505c4",
+      "ids": [
+        "soc-bff8ea88881bdaf00b02e4b6",
+        "soc-2fe8aa1043191962ffde350e"
+      ],
+      "answers": [
+        " grapes.",
+        " peas."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-ad0416e4831b147625828358",
+      "ids": [
+        "soc-a873116c24636d98ff4d5f8a",
+        "soc-c8a20ee43a9c5138edd17a23"
+      ],
+      "answers": [
+        " Ivan.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-adbace43b7b5158a42760f74",
+      "ids": [
+        "soc-20373aa11c0cc52fce0bdc79",
+        "soc-e2491db7b9bb7fcd09cde39a"
+      ],
+      "answers": [
+        " Amos felt cold.",
+        " Amos needed more light."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-adf8ad3e983e2098903d9d97",
+      "ids": [
+        "soc-5e423c8fe121b57b642a68f9",
+        "soc-237e52f5cccfec04801c6e0f"
+      ],
+      "answers": [
+        " Amos.",
+        " Mabel."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-ae401bc87de2ac34a5a1381e",
+      "ids": [
+        "soc-c46aa6e51a7360a7f5bc0e06",
+        "soc-baf1af040d68da4631846250"
+      ],
+      "answers": [
+        " grateful.",
+        " lonely."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-afc5e186ecff1fb80cf91ad4",
+      "ids": [
+        "soc-6104f1b481a761cc61d1e30a",
+        "soc-197e0791e78c0c27ef5d4834"
+      ],
+      "answers": [
+        " the blue box.",
+        " the yellow box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-b70e6dea226934f527c7075f",
+      "ids": [
+        "soc-b6c75da6447b3b2e86728cd8",
+        "soc-e1242df58457a8862f7ef645",
+        "soc-14307c4ea8dbd103f56e0b5e",
+        "soc-cc3addf7463964cea8932cc1"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "choice": [
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-bccbb588db4a74365b98b848",
+      "ids": [
+        "soc-7f1f2469fc14c675dfa0fd0a",
+        "soc-112f7fd6594e161cdd214235"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-be600a99262c2ba1de012224",
+      "ids": [
+        "soc-49fdf3e48fa82c3676879c2c",
+        "soc-3d374c40a59baeea09b518d5"
+      ],
+      "answers": [
+        " Ivan.",
+        " Nia."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-bec3a5983b7bfc0ae81164c3",
+      "ids": [
+        "soc-d633bce8e531278d0520900f",
+        "soc-83a01a044e27fdb1be864c6f"
+      ],
+      "answers": [
+        " excited.",
+        " nervous."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-c02f02377c567a323fc4559e",
+      "ids": [
+        "soc-69c27c208c396768c0d51130",
+        "soc-84be9af98fadfeea93621ef6"
+      ],
+      "answers": [
+        " cookies.",
+        " oranges."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-c22dd1069a0781cceffefbbb",
+      "ids": [
+        "soc-2d4fe38cede75b4992050603",
+        "soc-19b46e0e9105b44c9f9bc6f4"
+      ],
+      "answers": [
+        " cookies.",
+        " peas."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-c363a7dcfdd8d9c21b1e6898",
+      "ids": [
+        "soc-d48b6939f9a0d523a26036dc",
+        "soc-3e7ec2ebc06e2971d8f1b584",
+        "soc-d5fc51923eed78b1664a22d0",
+        "soc-4a88bf51d6a42e1c205ab6bd"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "choice": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-c40c44f2c148130856f8fced",
+      "ids": [
+        "soc-558c73548851bc068f0349be",
+        "soc-9c418976899ae77b148e7b2b"
+      ],
+      "answers": [
+        " calm.",
+        " surprised."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-c425294519c4be047c9ce767",
+      "ids": [
+        "soc-3edba0d3a210cc062b1c29c3",
+        "soc-d77a1c741bf1b8b0c128d178"
+      ],
+      "answers": [
+        " the black box.",
+        " the gold box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-c57cd33d0fcd993558167ace",
+      "ids": [
+        "soc-fd7a0d0c7390855a42dfc778",
+        "soc-e8d285fc7631d404d544598b"
+      ],
+      "answers": [
+        " grateful.",
+        " lonely."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-c7d1324aeea00751dd5d02c5",
+      "ids": [
+        "soc-590957eae48ce9ebf35ca2c4",
+        "soc-d90f2b8c4af93213af56058e"
+      ],
+      "answers": [
+        " proud.",
+        " worried."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-c87522b5755f9bd51644d6d1",
+      "ids": [
+        "soc-c42735b89cdecefd684f834e",
+        "soc-16a0c96d87e84eb2b34cf061"
+      ],
+      "answers": [
+        " the black basket.",
+        " the brown basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-c9aa211e3fd18a4bcf9c676a",
+      "ids": [
+        "soc-a8454fa637b351851a989d1e",
+        "soc-bb2769d8d5f1fcdecc6ca74a"
+      ],
+      "answers": [
+        " the purple basket.",
+        " the red basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-cc3d11a4dfd16e85351da8b7",
+      "ids": [
+        "soc-ec37ffd90ea9a0e6c95083b3",
+        "soc-342a2604dd7a94c4e37f3e65"
+      ],
+      "answers": [
+        " cookies.",
+        " pears."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-cce54fe192d400060d7110ce",
+      "ids": [
+        "soc-c8b06bfbf5834d4faa037be4",
+        "soc-76d5bbba4747709dcdbfde72",
+        "soc-40ca030069eb2c167260c203",
+        "soc-c3d14d5ab1f3e8dd3adac799"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-ce3d6e35b7fad2298ab9dc21",
+      "ids": [
+        "soc-6528e6aa5354b564e4256255",
+        "soc-f4159d2290b392daf7d524ab"
+      ],
+      "answers": [
+        " the red bin.",
+        " the white bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-d204f722f0b86848747b82cd",
+      "ids": [
+        "soc-e172035db93118c312da1861",
+        "soc-7313ee214a8a0a38983c9842"
+      ],
+      "answers": [
+        " melons.",
+        " peas."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-d2b6c573b2ae7c7cc4b2488f",
+      "ids": [
+        "soc-97d8bcd14bd52096730f877c",
+        "soc-920800c24f06f780e8709979",
+        "soc-44c246fd78aa62f1c8b7c2ca",
+        "soc-6c6edb118da1adab70bc029e"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": [
+        3,
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-d34d7f8b6bea51d716d86d80",
+      "ids": [
+        "soc-bd2b910eefa82a4762ad3aa7",
+        "soc-dbd9ffc5778d93ede104cde7"
+      ],
+      "answers": [
+        " Gail.",
+        " Nell."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-d376bdca8d0b7bd29899b637",
+      "ids": [
+        "soc-ea43c9b9c82d56325746e035",
+        "soc-bc1a529a1a987f7a04aad863"
+      ],
+      "answers": [
+        " figs.",
+        " peas."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-d39f689964ec61dca17c39d8",
+      "ids": [
+        "soc-8149ca98bec978522bdba03a",
+        "soc-9f79ca223fbd2bea48e7757d"
+      ],
+      "answers": [
+        " the blue bin.",
+        " the gold bin."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-d50a5cd3804b869aff66d807",
+      "ids": [
+        "soc-dd04cabbdcc500332c40b515",
+        "soc-815b897d0166e288273e589e"
+      ],
+      "answers": [
+        " Elsa wanted to cool down.",
+        " Elsa wanted to see it float."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-d64bb5b0296a5974bc9d77dc",
+      "ids": [
+        "soc-05dd767ad4d3936962358791",
+        "soc-3ee2a1c342916d83ac56b2d1"
+      ],
+      "answers": [
+        " bananas.",
+        " grapes."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-d6e21212a3f849714bcda743",
+      "ids": [
+        "soc-403819236437d6d85e775fd0",
+        "soc-15f753585c1fc20ecae84115"
+      ],
+      "answers": [
+        " curious.",
+        " shy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-d899a97e24496d645c5e53d2",
+      "ids": [
+        "soc-cd39352e1411612ecf14d58e",
+        "soc-f31b32c05940c2c99162ca38"
+      ],
+      "answers": [
+        " the black box.",
+        " the yellow box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-da3f402372c16142af78c177",
+      "ids": [
+        "soc-b47f94325f90019090e094b4",
+        "soc-703ace409729c77873c9ca34"
+      ],
+      "answers": [
+        " Dora.",
+        " Gail."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-db0b24397598f69545310ae2",
+      "ids": [
+        "soc-86d09243ab98dd702e41e3cd",
+        "soc-3fd80463e9483505875cc5d8"
+      ],
+      "answers": [
+        " Amos felt cold.",
+        " Amos needed more light."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-dc4bcb41f5635752cafa6c11",
+      "ids": [
+        "soc-eac84d7bd20a8aefdbfcef18",
+        "soc-45b726f85eebd07dbf9df076"
+      ],
+      "answers": [
+        " Elsa needed some fruit.",
+        " Elsa wanted to borrow a story."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-dd13778b590db800c5ed7705",
+      "ids": [
+        "soc-f3d2f38e16a02301e542f83f",
+        "soc-6327e9ea4373d552f7eefa06"
+      ],
+      "answers": [
+        " Ivan expected a hungry friend.",
+        " Ivan needed room for a book."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-dff7aac4c978cbd9468e5a27",
+      "ids": [
+        "soc-10badc686f83260188a7d922",
+        "soc-2a6bf18dd4d85f0d5de24dd7"
+      ],
+      "answers": [
+        " peaches.",
+        " plums."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-e4ab9aa4a432f1d9dd05eff1",
+      "ids": [
+        "soc-688a2fd62665ec0f9023e4b3",
+        "soc-02c46e200b1469a276826811"
+      ],
+      "answers": [
+        " Zack expected a hungry friend.",
+        " Zack needed room for a book."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-e656633cfd11d56c4780bb6d",
+      "ids": [
+        "soc-e301060670e8befe55ec63c9",
+        "soc-e433770b2f9408d3a0b41d4a"
+      ],
+      "answers": [
+        " the brown bag.",
+        " the pink bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "taste",
+      "family": "soc-e71e6b16ff2e6ae57bdfddde",
+      "ids": [
+        "soc-2761ac0f3b3903ddcf95c39b",
+        "soc-8736f702f4a78d5d572a2137"
+      ],
+      "answers": [
+        " dates.",
+        " lemons."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-e7742ac8bd399b917ce4a495",
+      "ids": [
+        "soc-a05fbe6be38b7c2989cf6fbf",
+        "soc-5d756ba6aa8e15e963794bc0"
+      ],
+      "answers": [
+        " Amos.",
+        " Dora."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-e9481d5e220312ffbc2d00b5",
+      "ids": [
+        "soc-d95d17d7003371a0ea185fae",
+        "soc-a303d5a4f67473a51dffa8d2"
+      ],
+      "answers": [
+        " Amos.",
+        " Dora."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-ea29e1d891aca370e01c4cd5",
+      "ids": [
+        "soc-c827b094caa046f5f7344ea6",
+        "soc-4e7b5e0b99965e59caccb12a"
+      ],
+      "answers": [
+        " Gail.",
+        " Ivan."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "motive",
+      "family": "soc-eeebaebf0706eb5716241238",
+      "ids": [
+        "soc-c04545b5f9f55a5b28f87dc7",
+        "soc-a52ed7b9ea2fb32397afffbf"
+      ],
+      "answers": [
+        " Nell wanted to give the dog some water.",
+        " Nell wanted to grow a flower."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-f2bf13562128f23393653728",
+      "ids": [
+        "soc-33df3ea9e6e45718fdd596ef",
+        "soc-554a9646e17ddddbb64c16cb"
+      ],
+      "answers": [
+        " the blue basket.",
+        " the white basket."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "speaker",
+      "family": "soc-f3e679fccf6553e572f0dc5c",
+      "ids": [
+        "soc-12a669bd45a93b4b6d1a2538",
+        "soc-86d73e73a7df7b8dbca358f7"
+      ],
+      "answers": [
+        " Elsa.",
+        " Zack."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-f5357c081a6e3d81194ca979",
+      "ids": [
+        "soc-43a21e00351a0d0f53b34843",
+        "soc-febf45c39c04d16cb33923f9"
+      ],
+      "answers": [
+        " the brown bag.",
+        " the red bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-f69157ee1e151ce8c033e56e",
+      "ids": [
+        "soc-0731e3691eaf84cb26885e74",
+        "soc-66be82741ba5e4f3bc1806d3"
+      ],
+      "answers": [
+        " disappointed.",
+        " happy."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-f6d8edcbb90d23717d1fe76e",
+      "ids": [
+        "soc-c0b8a861540678e1c0886bd8",
+        "soc-96d9ff3ca250aa8e9f3d3a21"
+      ],
+      "answers": [
+        " proud.",
+        " worried."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "statement",
+      "family": "soc-f9a9d67321a96e3f1eed8c43",
+      "ids": [
+        "soc-b78e4e69a7970bad067a5ceb",
+        "soc-cb259105d52feefdf9fce6c1",
+        "soc-d0fdde4ce4a5ec09e7ffffce",
+        "soc-ba7ec4465124657554820b7a"
+      ],
+      "answers": [
+        " lie.",
+        " mistake.",
+        " truth.",
+        " unknown."
+      ],
+      "greedy": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "choice": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "source": "social",
+      "task": "belief",
+      "family": "soc-f9d7d741eb4be0c70345b868",
+      "ids": [
+        "soc-e18b12648fe496dbfab1ea04",
+        "soc-7acf23b476d66ff4ca38fb0a"
+      ],
+      "answers": [
+        " the green bag.",
+        " the pink bag."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        1
+      ]
+    },
+    {
+      "source": "social",
+      "task": "emotion",
+      "family": "soc-fb5162567277802a7519eb09",
+      "ids": [
+        "soc-dabdc04c54158798e29ff2a7",
+        "soc-fcb6249cf3e5b55909561113"
+      ],
+      "answers": [
+        " grateful.",
+        " lonely."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        1,
+        0
+      ]
+    },
+    {
+      "source": "social",
+      "task": "reality",
+      "family": "soc-fd5b1426b958b16a53885289",
+      "ids": [
+        "soc-0d692ed5e85dfe875f059b1b",
+        "soc-8f19de4e04c308d31ec64dcf"
+      ],
+      "answers": [
+        " the black box.",
+        " the green box."
+      ],
+      "greedy": [
+        null,
+        null
+      ],
+      "choice": [
+        0,
+        0
+      ]
+    }
+  ],
+  "summary": {
+    "all": {
+      "n": 636,
+      "groups": 306,
+      "hits": 303,
+      "choice": 0.47641509433962265,
+      "whole_hits": 5,
+      "whole": 0.016339869281045753,
+      "exact_hits": 10,
+      "exact": 0.015723270440251572,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.4811320754716981,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.4811320754716981,
+      "change": 0.046296296296296294,
+      "contrast": 0.03494714054993621
+    },
+    "comprehension": {
+      "n": 306,
+      "groups": 153,
+      "hits": 151,
+      "choice": 0.4934640522875817,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 3,
+      "exact": 0.00980392156862745,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.013071895424836602,
+      "contrast": 0.006923568978605794
+    },
+    "comprehension_easy": {
+      "n": 218,
+      "groups": 109,
+      "hits": 107,
+      "choice": 0.4908256880733945,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 3,
+      "exact": 0.013761467889908258,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.01834862385321101,
+      "contrast": 0.004075470741529422
+    },
+    "comprehension_hard": {
+      "n": 88,
+      "groups": 44,
+      "hits": 44,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.013979085065908625
+    },
+    "easy": {
+      "n": 424,
+      "groups": 212,
+      "hits": 210,
+      "choice": 0.49528301886792453,
+      "whole_hits": 4,
+      "whole": 0.018867924528301886,
+      "exact_hits": 3,
+      "exact": 0.007075471698113208,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.04716981132075472,
+      "contrast": 0.05260292066488014
+    },
+    "hard": {
+      "n": 212,
+      "groups": 94,
+      "hits": 93,
+      "choice": 0.4386792452830189,
+      "whole_hits": 1,
+      "whole": 0.010638297872340425,
+      "exact_hits": 7,
+      "exact": 0.0330188679245283,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.44339622641509435,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.44339622641509435,
+      "change": 0.044326241134751775,
+      "contrast": -0.0048722784327033
+    },
+    "level_1": {
+      "n": 246,
+      "groups": 123,
+      "hits": 120,
+      "choice": 0.4878048780487805,
+      "whole_hits": 1,
+      "whole": 0.008130081300813009,
+      "exact_hits": 3,
+      "exact": 0.012195121951219513,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.04065040650406504,
+      "contrast": 0.0032719803413887184
+    },
+    "level_2": {
+      "n": 178,
+      "groups": 89,
+      "hits": 90,
+      "choice": 0.5056179775280899,
+      "whole_hits": 3,
+      "whole": 0.033707865168539325,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.056179775280898875,
+      "contrast": 0.12077938875240199
+    },
+    "level_3": {
+      "n": 128,
+      "groups": 64,
+      "hits": 64,
+      "choice": 0.5,
+      "whole_hits": 1,
+      "whole": 0.015625,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.03125,
+      "contrast": 0.004140690047734097
+    },
+    "level_4": {
+      "n": 84,
+      "groups": 30,
+      "hits": 29,
+      "choice": 0.34523809523809523,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 7,
+      "exact": 0.08333333333333333,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.35714285714285715,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.35714285714285715,
+      "change": 0.07222222222222222,
+      "contrast": -0.02409994452430308
+    },
+    "social": {
+      "n": 330,
+      "groups": 153,
+      "hits": 152,
+      "choice": 0.46060606060606063,
+      "whole_hits": 5,
+      "whole": 0.032679738562091505,
+      "exact_hits": 7,
+      "exact": 0.021212121212121213,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.4636363636363636,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.4636363636363636,
+      "change": 0.07952069716775599,
+      "contrast": 0.06297071212126662
+    },
+    "social_easy": {
+      "n": 206,
+      "groups": 103,
+      "hits": 103,
+      "choice": 0.5,
+      "whole_hits": 4,
+      "whole": 0.038834951456310676,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.07766990291262135,
+      "contrast": 0.10395721233133867
+    },
+    "social_hard": {
+      "n": 124,
+      "groups": 50,
+      "hits": 49,
+      "choice": 0.3951612903225806,
+      "whole_hits": 1,
+      "whole": 0.02,
+      "exact_hits": 7,
+      "exact": 0.056451612903225805,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.4032258064516129,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.4032258064516129,
+      "change": 0.08333333333333333,
+      "contrast": -0.021461478311481794
+    },
+    "task_art_show": {
+      "n": 22,
+      "groups": 11,
+      "hits": 11,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.08745287228686555
+    },
+    "task_at_play": {
+      "n": 42,
+      "groups": 21,
+      "hits": 21,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.03194957509584215
+    },
+    "task_belief": {
+      "n": 38,
+      "groups": 19,
+      "hits": 19,
+      "choice": 0.5,
+      "whole_hits": 1,
+      "whole": 0.05263157894736842,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.10526315789473684,
+      "contrast": -0.03216102881886304
+    },
+    "task_carry": {
+      "n": 8,
+      "groups": 4,
+      "hits": 4,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.04826210685769183
+    },
+    "task_day_trip": {
+      "n": 36,
+      "groups": 18,
+      "hits": 18,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": -0.009104119700471832
+    },
+    "task_emotion": {
+      "n": 52,
+      "groups": 26,
+      "hits": 26,
+      "choice": 0.5,
+      "whole_hits": 2,
+      "whole": 0.07692307692307693,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.15384615384615385,
+      "contrast": 0.1599661355481098
+    },
+    "task_errands": {
+      "n": 16,
+      "groups": 8,
+      "hits": 8,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.0060387769854060025
+    },
+    "task_hiding_game": {
+      "n": 16,
+      "groups": 8,
+      "hits": 8,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.010554601998933322
+    },
+    "task_job_site": {
+      "n": 18,
+      "groups": 9,
+      "hits": 9,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.0728424781878453
+    },
+    "task_little_jobs": {
+      "n": 28,
+      "groups": 14,
+      "hits": 13,
+      "choice": 0.4642857142857143,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 3,
+      "exact": 0.10714285714285714,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.07142857142857142,
+      "contrast": -0.035653963996732534
+    },
+    "task_lost_and_found": {
+      "n": 24,
+      "groups": 12,
+      "hits": 12,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": -0.06196431051421314
+    },
+    "task_motive": {
+      "n": 46,
+      "groups": 23,
+      "hits": 24,
+      "choice": 0.5217391304347826,
+      "whole_hits": 1,
+      "whole": 0.043478260869565216,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.043478260869565216,
+      "contrast": 0.26460660638986155
+    },
+    "task_move_again": {
+      "n": 4,
+      "groups": 2,
+      "hits": 2,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.00826588217751123
+    },
+    "task_pack": {
+      "n": 12,
+      "groups": 6,
+      "hits": 6,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": -0.02222247212315172
+    },
+    "task_pass": {
+      "n": 14,
+      "groups": 7,
+      "hits": 7,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.012036085093963525
+    },
+    "task_presents": {
+      "n": 18,
+      "groups": 9,
+      "hits": 9,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.022383049196630762
+    },
+    "task_put_away": {
+      "n": 32,
+      "groups": 16,
+      "hits": 15,
+      "choice": 0.46875,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0625,
+      "contrast": -0.0042487027105835296
+    },
+    "task_reality": {
+      "n": 38,
+      "groups": 19,
+      "hits": 19,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.004027116661745822
+    },
+    "task_relay": {
+      "n": 14,
+      "groups": 7,
+      "hits": 7,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": -0.037079632209497504
+    },
+    "task_speaker": {
+      "n": 48,
+      "groups": 24,
+      "hits": 23,
+      "choice": 0.4791666666666667,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.041666666666666664,
+      "contrast": -0.07421231915623139
+    },
+    "task_statement": {
+      "n": 48,
+      "groups": 12,
+      "hits": 11,
+      "choice": 0.22916666666666666,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 7,
+      "exact": 0.14583333333333334,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.25,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.25,
+      "change": 0.18055555555555555,
+      "contrast": -0.04487746538240521
+    },
+    "task_taste": {
+      "n": 60,
+      "groups": 30,
+      "hits": 30,
+      "choice": 0.5,
+      "whole_hits": 1,
+      "whole": 0.03333333333333333,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.06666666666666667,
+      "contrast": 0.07478723528865885
+    },
+    "task_trade": {
+      "n": 2,
+      "groups": 1,
+      "hits": 1,
+      "choice": 0.5,
+      "whole_hits": 0,
+      "whole": 0.0,
+      "exact_hits": 0,
+      "exact": 0.0,
+      "whole_exact_hits": 0,
+      "whole_exact": 0.0,
+      "question_choice": 0.5,
+      "question_exact": 0.0,
+      "blind_ceiling": 0.5,
+      "change": 0.0,
+      "contrast": 0.010246694087982178
+    }
+  }
+}

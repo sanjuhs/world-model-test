@@ -1,0 +1,175 @@
+{
+  "kind": "B",
+  "seed": 101,
+  "width": 32,
+  "depth": 2,
+  "stage": 1,
+  "parameters": 279041,
+  "targets": 12027,
+  "start_slice": {
+    "targets": 5138,
+    "prose_targets": 1916,
+    "next_token_accuracy": 0.0,
+    "layers": [
+      {
+        "layer": 1,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 1.0,
+        "effective": 54.737165191543234,
+        "attention_rms": 0.9999997921145688,
+        "update_rms": 0.7285277433048738
+      },
+      {
+        "layer": 2,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 1.0,
+        "effective": 56.783794496278084,
+        "attention_rms": 0.9999999435739587,
+        "update_rms": 0.3219886583409907,
+        "ce": 9.410755340112884,
+        "ppl": 12219.097065633274,
+        "prose_ce": 9.243024407946242,
+        "exercises_ce": 9.510498501513036
+      }
+    ]
+  },
+  "steps": 18,
+  "history": [
+    {
+      "step": 1,
+      "tokens": 74,
+      "loss": 9.826460838317871,
+      "final_ce": 9.65499210357666,
+      "grad": 3.9960694313049316,
+      "seconds": 0.0564172500744462,
+      "validation": {
+        "targets": 5138,
+        "prose_targets": 1916,
+        "next_token_accuracy": 0.0,
+        "layers": [
+          {
+            "layer": 1,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 1.0,
+            "effective": 54.81329185424565,
+            "attention_rms": 0.999999795084361,
+            "update_rms": 0.7283633223723138
+          },
+          {
+            "layer": 2,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 1.0,
+            "effective": 57.07840687803993,
+            "attention_rms": 0.9999999673322922,
+            "update_rms": 0.31878583740669836,
+            "ce": 9.317349550834468,
+            "ppl": 11129.444699920115,
+            "prose_ce": 9.16858114031511,
+            "exercises_ce": 9.405816426860257
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tokens": 12027,
+      "loss": 7.755688190460205,
+      "final_ce": 7.575067520141602,
+      "grad": 2.4890129566192627,
+      "seconds": 0.3881607090588659,
+      "validation": {
+        "targets": 5138,
+        "prose_targets": 1916,
+        "next_token_accuracy": 0.05644219540677306,
+        "layers": [
+          {
+            "layer": 1,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 1.0,
+            "effective": 53.9738741659928,
+            "attention_rms": 0.9999998871479142,
+            "update_rms": 0.7218175611334364
+          },
+          {
+            "layer": 2,
+            "units": 64,
+            "silent": 0,
+            "firing_rate": 1.0,
+            "effective": 53.32014867042193,
+            "attention_rms": 0.9999999643625006,
+            "update_rms": 0.2921518951689678,
+            "ce": 7.735471256979248,
+            "ppl": 2288.0867270928948,
+            "prose_ce": 7.571439165660882,
+            "exercises_ce": 7.833014859389548
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "targets": 12026,
+    "prose_targets": 5211,
+    "next_token_accuracy": 0.056377847996008645,
+    "layers": [
+      {
+        "layer": 1,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 1.0,
+        "effective": 53.96093581089562,
+        "attention_rms": 0.9999998902473536,
+        "update_rms": 0.7207137382533682,
+        "ce": 8.508277729389057,
+        "ppl": 4955.620814294531,
+        "prose_ce": 8.333603382568125,
+        "exercises_ce": 8.641840168315527
+      },
+      {
+        "layer": 2,
+        "units": 64,
+        "silent": 0,
+        "firing_rate": 1.0,
+        "effective": 53.32155701130483,
+        "attention_rms": 0.9999999638387248,
+        "update_rms": 0.292152337055909,
+        "ce": 7.686102403532581,
+        "ppl": 2177.8695417936715,
+        "prose_ce": 7.529763019146697,
+        "exercises_ce": 7.805645254894992
+      }
+    ]
+  },
+  "elapsed": 0.5881696669384837,
+  "settings": {
+    "kinds": [
+      "C",
+      "B",
+      "signed",
+      "A"
+    ],
+    "seeds": [
+      101
+    ],
+    "stages": 4,
+    "limit": 12000,
+    "width": 32,
+    "fixed_depth": 0,
+    "threads": 2,
+    "batch": 24,
+    "lr": 0.003,
+    "final_only": false,
+    "tag": "growth_smoke",
+    "deadline": null
+  },
+  "sha256": {
+    "progression.py": "1ae2a2c9a2a77a449508d723f089d37b38e7e9524291f0bb6e11878e990b3b3e",
+    "network.py": "97c493a7ae665dab9cf836a6266528401870bc9a5e080ac5b927a9238d98007e",
+    "manifest.json": "9347769d9138870a98943a8de08c7f8c17afc842cb030b6cab41c5d63c4ac37b"
+  }
+}

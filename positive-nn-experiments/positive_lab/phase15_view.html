@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passage swaps · Positive Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f4;color:#132e36;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,92%);margin:auto;padding:30px 0 50px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+header,.row,.controls,.ctrl,.score{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.row,.controls,.score{justify-content:space-between}
+header{padding:0 0 15px;border-bottom:1px solid;font-size:13px;font-weight:650;letter-spacing:.05em}h1{font-size:clamp(36px,4.6vw,56px);margin:28px 0 12px}h2{font-size:clamp(26px,3vw,34px);margin:10px 0 22px}h3,label{font-size:14px}
+p{max-width:880px;color:#3c545b}.note,small{font-size:14px;color:#465d63}.over{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:#036558}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-space:nowrap;margin:16px 0 10px}th,td{padding:10px 8px;border-bottom:1px solid #c9d5d1}th{font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child{font-weight:650}
+th:last-child,td:last-child{padding-right:0}section{border-top:1px solid #17343a;margin-top:26px;padding-top:22px}
+.controls{margin-bottom:24px}select,button{background:white;border:1px solid #8ca5a2;min-height:38px;border-radius:4px;font:600 14px system-ui;padding:6px 10px;color:inherit;max-width:100%}button{cursor:pointer}button:hover{background:#e0f0eb}button:disabled{opacity:.4;cursor:default}.ctrl{gap:7px;max-width:100%}
+#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{background:white;border:1px solid #c4d3d0;padding:19px;border-radius:5px}
+article p{font:19px/1.48 Georgia,serif;color:#182f37;margin:10px 0 15px}mark{color:inherit;background:#fae5b2}article strong{color:#075f54}article div.line{margin-top:13px;padding-top:11px;border-top:1px solid #d7dfdd}.result{font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.yes{color:#006350}.no{color:#933f1a}.score{font-size:14px;gap:6px}.answer{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:4px}.verdict{font-size:13px;white-space:nowrap;font-weight:650}
+#controlsNote{margin-top:20px}.help{margin-top:10px}summary{cursor:pointer;color:#036558;font-weight:600;font-size:14px}
+@media(max-width:740px){#cases{grid-template-columns:1fr}main{padding-top:16px}.controls,.ctrl{gap:8px}.scroll{border-right:1px solid #c9d5d1}article{padding:14px}h1{margin-top:20px}td,th{padding:8px}article p{font-size:18px}select{font-size:13px}label{max-width:100%}}
+</style>
+<main><header><span>POSITIVE LAB &nbsp; / &nbsp; PHASE 1.5</span><span>Signed ReLU &nbsp; · &nbsp; Seed 101 &nbsp; · &nbsp; Validation</span></header>
+<h1>When the facts change, does the answer?</h1>
+<p>Three models saw the same 10,000,536 training targets. Each question below stays fixed while a passage edit changes the correct answer. A family counts only if the model generates every answer exactly.</p>
+<div class="scroll"><table><thead><tr><th>Training objective</th><th>Prose PPL ↓</th><th>Exact /636</th><th>Families /306</th><th>Choice families /306</th><th>v1 pairs /139</th><th>Screen</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">To qualify for replication a model must solve at least four families and four original v1 passage pairs, with prose perplexity at or below the control. Choice measures which candidate the model prefers when scored against the other family answers.</p>
+<section><div class="controls">
+<div class="ctrl"><label for="filter">Show</label><select id="filter"><option value="all">All families</option><option value="gains">New complete successes</option><option value="rank">Choice success only</option><option value="repeat">All three repeat an answer</option><option value="speaker">Speaker questions</option><option value="four">Four versions</option></select></div>
+<div class="ctrl"><button id="prev" aria-label="Previous family">←</button><select id="picker" aria-label="Choose a question family"></select><button id="next" aria-label="Next family">→</button></div>
+</div><div id="heading" class="over"></div><h2 id="question"></h2><div id="cases" aria-live="polite"></div>
+<p class="note" id="controlsNote">Gold highlights differing whitespace-separated words when passages align. Answers are unrestricted greedy generations. An ellipsis marks the 16-token cutoff. The empty symbol means the model ended without visible text. Exact matching includes punctuation and the end token.</p>
+<details class="help"><summary>How to read the percentages</summary><p class="note">Each percentage is the probability of the preferred candidate after normalizing across only this family’s answer strings, including the end marker. The model sees the passage and question. It receives no candidate list. A different answer outside that list may win in free generation.</p></details></section></main>
+<script>
+(()=>{
+const data=/*RESULTS*/;
+const el=id=>document.getElementById(id),names=['Ordinary loss','10× answer loss','Contrastive loss'];
+const add=(root,tag,text,cls='')=>{const x=document.createElement(tag);x.textContent=text;x.className=cls;root.append(x);return x};
+data.summary.forEach((r,i)=>{const row=add(el('results'),'tr',''),ok=r.families>=4&&r.pairs>=4&&r.prose<=data.summary[0].prose;
+ [names[i],r.prose.toFixed(3),r.exact,r.families,r.choice,r.pairs,i===0?'Control':ok?'Pass':'Hold'].forEach((v,j)=>add(row,'td',v,j===6&&i?(ok?'yes':'no'):''))});
+let list=[],idx=0;
+function select(){
+ const mode=el('filter').value;
+ list=data.groups.filter(g=>{const solved=m=>m.hit.every(Boolean);
+ return mode==='all'||(mode==='gains'&&!solved(g.models[0])&&g.models.slice(1).some(solved))||(mode==='rank'&&g.models.some(m=>!solved(m)&&m.picks.every((v,i)=>v===i)))||(mode==='repeat'&&g.models.every(m=>m.repeated))||(mode==='speaker'&&g.task==='speaker')||(mode==='four'&&g.answers.length===4)});
+ idx=0;el('picker').replaceChildren();list.forEach((g,i)=>el('picker').add(new Option((i+1)+' / '+list.length+' · '+g.task,i)));
+ el('picker').disabled=list.length===0;show()
+}
+function show(){
+ el('cases').replaceChildren();el('prev').disabled=el('next').disabled=list.length<2;
+ if(!list.length){el('heading').textContent='0 families';el('question').textContent='No families match this filter.';return}
+ el('picker').value=String(idx);
+ const g=list[idx],tokens=g.passages.map(p=>p.split(' ')),aligned=tokens.every(t=>t.length===tokens[0].length);
+ el('heading').textContent=g.task+' · '+g.answers.length+' versions';el('question').textContent=g.question;
+ g.passages.forEach((p,i)=>{
+  const article=add(el('cases'),'article','');add(article,'div','Passage '+String.fromCharCode(65+i),'over');
+  const words=add(article,'p','');
+  tokens[i].forEach((word,j)=>{if(j)words.append(' ');if(aligned&&tokens.some(t=>t[j]!==word))add(words,'mark',word);else words.append(word)});
+  add(article,'strong','Expected  ·  '+g.answers[i]);
+  g.models.forEach((m,k)=>{
+    const line=add(article,'div','','line');add(line,'h3',names[k]);const result=add(line,'div','','answer');
+    add(result,'span',m.output[i],'result');add(result,'span',m.hit[i]?'✓ Exact':'✕ Miss','verdict '+(m.hit[i]?'yes':'no'));
+    const pick=m.picks[i],lp=m.logp[i],s=pick===null?'Tie':g.answers[pick]+'  ·  '+(100/lp.reduce((a,x)=>a+Math.exp(x-lp[pick]),0)).toFixed(1)+'%';
+    add(line,'small','Top candidate  ·  '+s)
+  })
+ })
+}
+el('filter').onchange=select;el('picker').onchange=e=>{idx=Number(e.target.value);show()};
+el('prev').onclick=()=>{idx=(idx+list.length-1)%list.length;show()};el('next').onclick=()=>{idx=(idx+1)%list.length;show()};select();
+})();
+</script></html>

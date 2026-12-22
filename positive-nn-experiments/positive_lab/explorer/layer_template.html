@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Inside model B · Positive networks</title>
+<style>
+:root{color-scheme:light dark;--page:#f7f6f1;--paper:#fffefa;--ink:#172d30;--muted:#546869;--fine:#d3dbd6;--track:#ebece7;--a:#056c60;--pale:#d8ede4;--b:#ab451b;--b-pale:#fbe6d8;--navy:#405fa2;--on:#f9fffb;--fill:#183e3d}
+@media(prefers-color-scheme:dark){:root{--page:#111c1f;--paper:#172529;--ink:#ecf5ee;--muted:#b0c2bd;--fine:#3e5152;--track:#24383c;--a:#76d4b9;--pale:#21433c;--b:#ffa979;--b-pale:#4d3329;--navy:#94b4ff;--on:#122427;--fill:#9de0cb}}
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}
+main{max-width:1160px;margin:auto;padding:25px 36px 56px}
+h1{font:500 clamp(30px,4.2vw,48px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:19px 0 8px}
+h2{font-size:18px;letter-spacing:-.025em;font-weight:650}
+h3{font-size:15px;font-weight:650}
+p{max-width:87ch}
+a{color:var(--a);text-underline-offset:3px}
+.sub,small,footer,caption{font-size:13px;color:var(--muted)}
+#lead{font-size:16px;color:var(--muted)}
+.band,.line,.controls,.switch,.row,footer,.labels{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.band,.line,footer,.labels{justify-content:space-between}
+.band,.kicker{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+.band{border-bottom:1px solid var(--fine);padding-bottom:12px}
+.band span:first-child,.good{color:var(--a)}
+.warn{color:var(--b)}
+label,.label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+button,input,select{border:1px solid var(--fine);color:var(--ink);font:500 14px/1.35 system-ui;background:var(--paper);max-width:100%;min-height:38px;padding:8px 12px;border-radius:7px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--a)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+button[aria-pressed=true]{background:var(--fill);color:var(--on);border-color:transparent}
+input{width:80px}
+.controls{gap:14px 18px;align-items:flex-end;justify-content:space-between;margin:19px 0}
+.switch{gap:4px}
+#period button,#form button{padding-inline:10px}
+#sentence{font:500 clamp(26px,3.5vw,36px)/1.25 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+#sentence b{color:var(--a);font-weight:550}
+#question{border-top:1px solid var(--fine);padding:17px 0 14px;gap:10px 24px}
+#context{font-size:13px;color:var(--muted);margin-top:6px}
+#reading{display:grid;grid-template-columns:1.3fr 1.2fr 1.35fr;gap:20px;background:var(--paper);border:1px solid var(--fine);border-radius:13px;padding:15px 19px}
+#reading>div:not(:first-child){padding-left:22px;border-left:1px solid var(--fine)}
+.answer{font:500 25px/1.3 Georgia,serif;display:block;margin:2px 0;overflow-wrap:anywhere}
+#reading small{display:block}
+#instrument{margin:23px 0 12px}
+#tokens{margin-top:9px}
+#tokens button{padding:6px 10px;min-height:33px}
+#tokens button:first-child{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+#tokens .label{margin-right:3px}
+#plot{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:23px;margin-top:14px;align-items:start}
+#chart,#control{min-width:0}
+#chart{display:grid;grid-template-columns:48px 1fr;gap:4px 8px}
+#ticks{display:grid;grid-template-columns:repeat(8,1fr);color:var(--muted);font-size:11px;align-items:center;text-align:left}
+#layerlist{display:grid;grid-template-rows:repeat(8,1fr);gap:5px}
+#layerlist button{padding:1px 3px;border:0;border-radius:5px;background:transparent;color:var(--muted);min-height:30px;font:500 13px ui-monospace,Menlo,monospace}
+#layerlist button[aria-pressed=true]{background:var(--pale);color:var(--a);font-weight:700}
+#layerlist button:hover{background:var(--track);color:var(--ink)}
+#map{min-width:0;position:relative}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block;cursor:crosshair}
+#legend{grid-column:2;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+#gradient{height:8px;border-radius:2px;display:inline-block;width:90px;background:linear-gradient(to right,var(--track),var(--a))}
+#explain{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:7px}
+#control{padding:16px 17px 15px;border-radius:13px;background:var(--paper);border:1px solid var(--fine);align-self:stretch}
+#control .line{gap:9px;margin:10px 0}
+#control input{width:72px;padding:6px}
+#control select{width:64px;padding:6px}
+#control .switch{margin:11px 0 13px}
+#control button{padding:7px 9px;font-size:13px}
+#control .smallaction{color:var(--a);background:transparent;text-decoration:underline;border:0;padding:5px;text-underline-offset:3px}
+#control .sub{margin:5px 0}
+#amplitude{font:500 20px/1.3 ui-monospace,Menlo,monospace;letter-spacing:-.03em}
+#impact{font-size:14px;margin:10px 0 4px;border-top:1px solid var(--fine);padding-top:10px}
+#readouts{margin-top:23px;padding-top:17px;border-top:1px solid var(--fine)}
+#readouts h2{margin-bottom:5px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}
+td,th{padding:8px;border-bottom:1px solid var(--fine);overflow-wrap:anywhere}
+th{font-weight:600;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+caption{text-align:left;padding:7px 0 12px}
+tr.current{background:var(--pale);color:var(--ink)}
+.numeric{font-family:ui-monospace,Menlo,monospace;letter-spacing:-.035em}
+details{padding:15px 0;border-bottom:1px solid var(--fine)}
+summary{font-weight:600}
+details p{font-size:14px;color:var(--muted);margin:9px 0}
+#params{justify-content:flex-start;gap:15px;margin-bottom:10px}
+#paramValue{font:500 20px ui-monospace,Menlo,monospace;color:var(--a)}
+#weightsout{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+footer{margin-top:19px;gap:12px}
+[hidden]{display:none!important}
+@media(max-width:950px){main{padding:22px}.controls{justify-content:flex-start;gap:12px 18px}#plot{grid-template-columns:minmax(0,1fr) 263px;gap:14px}#control{padding:14px}#control button{padding-inline:7px}}
+@media(max-width:800px){#plot{grid-template-columns:1fr}#control{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;align-items:start}#control .line{justify-content:flex-start}#reading{gap:12px;padding:13px}#reading>div:not(:first-child){padding-left:12px}.answer{font-size:22px}#reading .kicker{font-size:10px}}
+@media(max-width:610px){main{padding:17px}.controls{gap:10px}#reading{grid-template-columns:1fr 1fr}#reading>div:last-child{grid-column:1/-1;padding:10px 0 0;border-top:1px solid var(--fine);border-left:0}#reading small{font-size:12px}#reading .answer{font-size:21px}#control{display:block}#chart{grid-template-columns:34px 1fr;gap:5px}#legend{grid-column:1/-1}#ticks{font-size:10px}#control .line{gap:16px}#control button{padding-inline:12px}td,th{padding:7px 3px;font-size:12px}#readouts .extra{display:none}#tokens{gap:4px}#tokens button{padding:6px 7px;font-size:13px}.sub,small,footer{font-size:12px}.band{font-size:10px}#lead{font-size:15px}#gradient{width:62px}}
+@media(max-width:390px){main{padding:13px}.controls{gap:9px 12px}button,input,select{font-size:13px;padding:7px 8px}#control button{padding-inline:7px}.controls label:nth-child(2){max-width:155px}td,th{font-size:11px}#reading .answer{font-size:20px}#reading .kicker{letter-spacing:0}#chart{grid-template-columns:29px 1fr}#layerlist button{font-size:12px}}
+@media(pointer:coarse){button,input,select,#layerlist button,#tokens button{min-height:44px}#tokens button,#layerlist button{min-width:44px}#chart{grid-template-columns:44px 1fr}select,input{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="band"><span>Positive networks &nbsp;/&nbsp; Model B</span><span>788,481 parameters &nbsp;·&nbsp; Offline</span></header>
+<h1>Inside eight nonnegative layers</h1>
+<p id="lead">Choose a sentence, inspect the model’s activations and change one of them to see what happens.</p>
+<div class="controls">
+<label>Subject<select id="noun"></select></label>
+<div class="label">Number<div class="switch" id="form" role="group" aria-label="Subject number"><button data-val="0">Singular</button><button data-val="1">Plural</button></div></div>
+<label>Location<select id="suffix"></select></label>
+<label>Seed<select id="seed"><option>101</option><option>202</option><option>303</option></select></label>
+<div class="label">Checkpoint<div class="switch" id="period" role="group" aria-label="Checkpoint"><button data-val="0">Pretrained</button><button data-val="1">After lesson</button></div></div>
+</div>
+<section id="question"><h2 id="sentence"></h2><p id="context"></p></section>
+<div id="reading" role="status">
+<div><div class="kicker">Between two verbs</div><strong class="answer" id="choice"></strong><small id="conditional"></small></div>
+<div><div class="kicker">Top token overall</div><strong class="answer" id="top"></strong><small id="topshare"></small></div>
+<div><div class="kicker">Both checkpoints</div><strong class="answer" id="both"></strong><small>Pretrained → after the lesson, unedited</small></div>
+</div>
+<section id="instrument">
+<div class="line"><h2>Feedforward activations</h2><small id="where"></small></div>
+<div class="row" id="tokens" role="group" aria-label="Token to inspect"></div>
+<div id="plot">
+<div id="chart">
+<div class="kicker" style="align-self:center;font-size:10px">Layer</div>
+<div id="ticks"><span>1</span><span>17</span><span>33</span><span>49</span><span>65</span><span>81</span><span>97</span><span>113</span></div>
+<div id="layerlist" aria-label="Layer to inspect" role="group"></div>
+<div id="map"><canvas id="heat" aria-label="Activation intensity by feedforward unit and layer. Use the adjacent Layer and Unit controls to select a value."></canvas></div>
+<div id="legend" class="line"><span class="row">0 <span id="gradient"></span> 1 or more</span><span>128 units per layer · square root scale</span></div>
+<p id="explain">Units compete in groups of eight. Select a cell to change it at this token. Switching prompts or checkpoints keeps that cell selected and clears the edit.</p>
+</div>
+<div id="control">
+<div>
+<h3>Change one activation</h3>
+<div class="line"><label>Layer<select id="layer"></select></label><label>Unit<input type="number" min="1" max="128" step="1" id="unit" value="1"></label><button class="smallaction" id="largest">Strongest</button></div>
+<div class="switch" id="scale" role="group" aria-label="Activation multiplier"><button data-val="0">Silence</button><button data-val="1">Original</button><button data-val="2">Double</button></div>
+</div><div>
+<p class="sub" id="location"></p>
+<div id="amplitude"></div>
+<p id="impact" role="status"></p>
+<p class="sub" id="scope"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="readouts">
+<h2>What each layer predicts</h2>
+<table>
+<caption>The same output weights read the last token after each layer. Probabilities use all 4,096 tokens. The highlighted row is the layer selected above.</caption>
+<thead><tr><th>Layer</th><th>Top token</th><th class="extra">Top probability</th><th>“is”</th><th>“are”</th><th>Choice</th></tr></thead><tbody id="exits"></tbody>
+</table>
+</section>
+<details>
+<summary>Compare this unit across both forms of the subject</summary>
+<table><caption id="sensitivity"></caption>
+<thead><tr><th>Subject</th><th>Checkpoint</th><th>Input</th><th>Activation</th><th>Verb</th></tr></thead><tbody id="paired"></tbody></table>
+<p>Input is the weighted sum immediately before the competition. A difference between these sentences can reflect a word, its spelling or its frequency. The same unit number in a different seed may have a different role.</p>
+</details>
+<details>
+<summary>Compare the four versions of this sentence</summary>
+<table><caption>The lesson rewards the verb matching the first noun. All four choices must be right for the group to count. These predictions use untouched activations.</caption>
+<thead><tr><th>Subject</th><th>Last noun</th><th>Expected</th><th>Pretrained</th><th>After lesson</th></tr></thead><tbody id="quartet"></tbody></table>
+</details>
+<details>
+<summary>Where the selected token attends</summary>
+<table><caption id="attnlabel"></caption><thead><tr><th>Token</th><th>Head 1</th><th>Head 2</th></tr></thead><tbody id="attn"></tbody></table>
+</details>
+<details>
+<summary>Inspect any of the 788,481 learned parameters</summary>
+<div class="controls" id="params">
+<label>Tensor<select id="matrix"></select></label>
+<label id="wlayerlabel">Layer<select id="wlayer"></select></label>
+<label id="rowlabel"><span id="wrowname">Row</span><input type="number" id="wrow" min="1" value="1"></label>
+<label id="collabel"><span id="wcolname">Column</span><input type="number" id="wcol" min="1" value="1"></label>
+<button id="connect">Use selected unit</button>
+</div>
+<div id="weightsout"><span id="paramValue"></span><span id="paramMeta" class="sub"></span></div>
+<p id="paramExplain"></p>
+<p>All indices here start at one. Weights stay fixed during edits. The temperature is the learned multiplier on the normalized output scores.</p>
+</details>
+<details>
+<summary>Training and interpretation</summary>
+<p>Each of the three seeds starts from a separate model trained once on 10,001,748 tokens. The model grew from two to eight layers. “After lesson” uses a separate copy trained for 160 more steps on 1,280 grammar prompts repeated four times. Each lesson scored the next verb alone.</p>
+<p>Across the three seeds, the adapted model got all four choices right in 599 of 600 groups with familiar subjects and new locations. It succeeded in only 88 of 360 groups with both nouns new to the lesson. Its average loss on ordinary validation stories also rose sharply. The sentence pattern always puts the subject first.</p>
+<p>The model uses nonnegative weights, attention and hidden states. Each feedforward activation is its squared input divided by 0.5 plus the group’s sum of squares. This page changes one value after that division. A weight stays nonnegative even when competition causes another unit to contribute less. This experiment cannot assign a single meaning to a neuron.</p>
+<p>The top token can be punctuation or a fragment of a word. “Is” and “are” may both have very low probabilities. The two-verb choice compares those two alone. A change in their logit difference is a diagnostic measured in nats.</p>
+<p>The browser matched the saved model’s verb choice on all 19,968 unedited inputs across six checkpoints. Five of 39,936 individual verb ranks differed in the full vocabulary. The largest discrepancy in either verb’s raw score was below 0.000035. Near ties can change order with numerical rounding.</p>
+</details>
+<footer><span>22 December 2026 · Local language study</span><div class="row"><a href="NAME_EXPLORER.html">Redirect a name</a><span>·</span><a href="WORD_EXPLORER.html">Inspect a word</a></div></footer>
+<noscript>Enable JavaScript to run these saved models offline.</noscript>
+</main>
+<script type="application/json" id="pack">__BUNDLE__</script>
+<script>
+__ENGINE__
+__UI__
+</script>
+</body>
+</html>
