@@ -2,14 +2,16 @@
 
 Experimental codebase, curricula, unit tests, interactive offline explorers, and verified validation reports for strictly nonnegative, completely positive (CP), and semi-nonnegative language models.
 
-## Public Model Weights (Hugging Face)
+## Public Hugging Face Artifacts (Weights & Datasets)
 
-All **876 `.pt` checkpoints (`3.71 GiB`)** are publicly hosted on Hugging Face with full SHA-256 verification:
+Both the full model checkpoints and the full `corpus_v1` / `corpus_v2` datasets are publicly hosted side by side on Hugging Face with SHA-256 verification:
 
-- **Public Repo:** https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints
-- **Manifest:** https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/blob/main/checkpoints_manifest.json
+| Artifact | Public Hugging Face Repo | Contents | Manifest |
+|---|---|---|---|
+| **Model Checkpoints** | https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints | **876** `.pt` files (`3.71 GiB`) | [`checkpoints_manifest.json`](https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/blob/main/checkpoints_manifest.json) |
+| **Datasets & Curricula** | https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora | **112** files (`1.28 GiB`) — `corpus_v1` + `corpus_v2` | [`datasets_manifest.json`](https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora/blob/main/datasets_manifest.json) |
 
-### Restore Checkpoints Locally or in the Cloud
+### Restore Datasets & Checkpoints Locally or in the Cloud
 
 Run from inside `positive-nn-experiments/`:
 
@@ -18,15 +20,25 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install torch==2.8.0 tokenizers==0.22.2 numpy==2.2.6 huggingface_hub
 
-# Download all 876 checkpoints directly into their expected paths
+# Download full corpus_v1 + corpus_v2 datasets directly into place
+hf download sanjuhs/positive-nn-experiments-corpora \
+  --repo-type dataset \
+  --local-dir .
+
+# Download all 876 model checkpoints directly into their expected paths
 hf download sanjuhs/positive-nn-experiments-checkpoints \
   --repo-type model \
   --local-dir .
 ```
 
-To fetch only a subset (e.g. Phase 1 & Phase 1.5):
+To fetch a lighter subset (e.g. without `corpus_v2/cache/` and only Phase 1 & Phase 1.5 weights):
 
 ```bash
+hf download sanjuhs/positive-nn-experiments-corpora \
+  --repo-type dataset \
+  --exclude "corpus_v2/cache/**" \
+  --local-dir .
+
 hf download sanjuhs/positive-nn-experiments-checkpoints \
   --repo-type model \
   --include "positive_lab/runs/phase1/**" \

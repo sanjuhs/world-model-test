@@ -2,19 +2,21 @@
 
 Research workspace investigating strictly nonnegative, completely positive (CP), and semi-nonnegative causal Transformer language models — focusing on language modeling quality, sparse interpretable representations, and entity-value binding.
 
-## Public Model Checkpoints (Hugging Face)
+## Public Hugging Face Artifacts (Weights & Datasets)
 
-All **876 PyTorch model checkpoints (`3.71 GiB`)** across the entire experimental suite (overnight runs, Colab L4 smoke/full runs, Phase 2 legacy scaling, Phase 0, Phase 0.5, Phase 1, Phase 1.5, and the balanced speaker diagnostic) are hosted publicly on Hugging Face:
+All model weights and training/evaluation corpora for this experiment are hosted publicly side by side on Hugging Face, preserving exact relative paths under `positive-nn-experiments/` with full SHA-256 manifests:
 
-- **Hugging Face Model Repository:** https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints
-- **SHA-256 Manifest:** https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/blob/main/checkpoints_manifest.json
-
-Every `.pt` checkpoint is stored at its exact relative path under `positive-nn-experiments/`, so downloading the repository directly into `positive-nn-experiments/` restores every checkpoint in place for exact replay, scoring, or cloud continuation.
+| Artifact | Public Hugging Face Repo | Contents | SHA-256 Manifest |
+|---|---|---|---|
+| **Model Checkpoints** | https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints | **876** `.pt` checkpoints (`3.71 GiB`) across overnight, Colab L4, Phase 2 legacy, Phase 0, 0.5, 1, 1.5, and balanced diagnostic | [`checkpoints_manifest.json`](https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/blob/main/checkpoints_manifest.json) |
+| **Datasets & Curricula** | https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora | **112** files (`1.28 GiB`) covering full `corpus_v1` (10M + binding/flex/social challenge/source) and `corpus_v2` (40M + sources + verification cache) | [`datasets_manifest.json`](https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora/blob/main/datasets_manifest.json) |
 
 ## Cloud Environment Replication
 
+Run the following commands on any fresh cloud machine to restore the complete workspace (code + datasets + all 876 checkpoints) in place:
+
 ```bash
-# 1. Clone code, reports, dashboards, and corpus provenance manifests
+# 1. Clone code, reports, dashboards, and provenance manifests
 git clone https://github.com/sanjuhs/world-model-test.git
 cd world-model-test/positive-nn-experiments
 
@@ -24,24 +26,33 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install torch==2.8.0 tokenizers==0.22.2 numpy==2.2.6 huggingface_hub
 
-# 3. Restore all 876 model checkpoints (3.71 GiB) directly into place
+# 3. Restore all datasets (corpus_v1 + corpus_v2, 1.28 GiB) directly into place
+hf download sanjuhs/positive-nn-experiments-corpora \
+  --repo-type dataset \
+  --local-dir .
+
+# 4. Restore all 876 model checkpoints (3.71 GiB) directly into place
 hf download sanjuhs/positive-nn-experiments-checkpoints \
   --repo-type model \
   --local-dir .
 ```
 
-To restore only a specific phase on a smaller cloud instance:
+To restore a lighter subset on a smaller cloud disk:
 
 ```bash
-# Example: Phase 1 and Phase 1.5 checkpoints only
+# Skip the 472 MiB TinyStories range-verification cache in corpus_v2
+hf download sanjuhs/positive-nn-experiments-corpora \
+  --repo-type dataset \
+  --exclude "corpus_v2/cache/**" \
+  --local-dir .
+
+# Fetch Phase 1 and Phase 1.5 checkpoints only
 hf download sanjuhs/positive-nn-experiments-checkpoints \
   --repo-type model \
   --include "positive_lab/runs/phase1/**" \
   --include "positive_lab/runs/phase15/**" \
   --local-dir .
 ```
-
-If you also need the packed local training/validation corpora (`corpus_v1/` and `corpus_v2/`, excluded from GitHub because they are ~1.3 GB and regenerable with verified SHA-256 manifests in `corpus_v1/data/manifest.json` and `corpus_v2/data/manifest.json`), rebuild them from `positive-nn-experiments/`:
 
 ```bash
 # Verify automated test suites
