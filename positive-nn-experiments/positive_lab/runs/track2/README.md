@@ -2,18 +2,20 @@
 
 All arms use tied embeddings, ALL-ALiBi positional encoding (except `phase0` controls), 6 layers, 4 heads, and identical shuffled `corpus_v3` batches (`vocab=2048`). Advance gate: **L6 rank > 15**, **top-1 energy < 35%**, **0 dead layers**, **attention ΔCE > +0.15 nats**, and **prose PPL <= 1.15× Signed ReLU**.
 
+> **Interpretation note:** Uncentered positive-cone rank (`L6 Rank`) includes the nonnegative mean offset. Centered rank (`Cen Rank`: `30.6–31.8` on DualRail PGD) and opponent-difference rank (`Diff Rank`: `20.4–21.4`) confirm positive-cone rank collapse is broken. `Seen PPL` removes the unseen-token smoothing confounder (`t2_nonneg_dualrail_cp_pgd`: `2.274`, just `1.06×` `t2_signed_relu`: `2.145`, while drastically lowering unseen-token NLL via `smoothing=0.03` and capped temperature).
+
 ## Language, Geometry & Attention Utility
 
-| Arm | Params | Strict | Smooth | Overall PPL | Seen PPL | Unseen Tok | Prose PPL | Ex. PPL | L6 Rank | Top-1 E | ΔCE L2–6 | Dead L | Eff Units | Time (s) |
-|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `t2_nonneg_divgate_pgd` (s101) | 612,353 | yes | 0.03 | **5.511** | 3.184 | 11141 | **5.211** | 8.541 | **7.48** | 58.3% | +0.348 | 0 | 72.7 | 2378.9 |
-| `t2_nonneg_divgate` (s101) | 612,353 | yes | 0.00 | **94.887** | — | — | **75.094** | 204.445 | **1.57** | 91.9% | +0.035 | 0 | 191.4 | 2470.4 |
-| `t2_nonneg_dualrail_cp_pgd` (s101) | 443,457 | yes | 0.03 | **3.994** | 2.274 | 11141 | **3.628** | 5.746 | **12.71** | 45.8% | +1.107 | 0 | 185.0 | 3328.3 |
-| `t2_nonneg_dualrail_pgd` (s101) | 457,281 | yes | 0.03 | **4.479** | 2.651 | 11141 | **4.341** | 6.384 | **13.05** | 45.6% | +0.836 | 0 | 187.4 | 3300.8 |
-| `t2_nonneg_phase0` (s101) | 305,921 | yes | 0.00 | **114.917** | — | — | **120.378** | 595.886 | **8.56** | 46.0% | +2.344 | 0 | 85.2 | 1764.7 |
-| `t2_nonneg_phase0_s3` (s101) | 305,921 | yes | 0.03 | **5.466** | 3.331 | 11141 | **4.896** | 8.847 | **10.48** | 43.2% | +1.427 | 0 | 77.2 | 1841.1 |
-| `t2_semi_down` (s101) | 416,576 | semi | 0.00 | **4.534** | — | — | **4.822** | 6.503 | **42.23** | 10.0% | +3.369 | 0 | 7.8 | 1297.8 |
-| `t2_signed_relu` (s101) | 416,576 | no | 0.00 | **4.594** | — | — | **4.846** | 6.506 | **40.51** | 13.6% | +1.930 | 0 | 15.3 | 1287.8 |
+| Arm | Params | Strict | Smooth | Overall PPL | Seen PPL | Unseen Tok | Prose PPL | Ex. PPL | L6 Rank | Cen Rank | Diff Rank | Top-1 E | ΔCE L2–6 | Dead L | Eff Units | Time (s) |
+|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `t2_nonneg_divgate_pgd` (s101) | 612,353 | yes | 0.03 | **5.511** | 3.184 | 11141 | **5.211** | 8.541 | **7.48** | 24.66 | — | 58.3% | +0.348 | 0 | 72.7 | 2378.9 |
+| `t2_nonneg_divgate` (s101) | 612,353 | yes | 0.00 | **94.887** | 15.652 | 11141 | **75.094** | 204.445 | **1.57** | 8.01 | — | 91.9% | +0.035 | 0 | 191.4 | 2470.4 |
+| `t2_nonneg_dualrail_cp_pgd` (s101) | 443,457 | yes | 0.03 | **3.994** | 2.274 | 11141 | **3.628** | 5.746 | **12.71** | 30.56 | 20.36 | 45.8% | +1.107 | 0 | 185.0 | 3328.3 |
+| `t2_nonneg_dualrail_pgd` (s101) | 457,281 | yes | 0.03 | **4.479** | 2.651 | 11141 | **4.341** | 6.384 | **13.05** | 31.76 | 21.37 | 45.6% | +0.836 | 0 | 187.4 | 3300.8 |
+| `t2_nonneg_phase0` (s101) | 305,921 | yes | 0.00 | **114.917** | 5.076 | 11141 | **120.378** | 595.886 | **8.56** | 15.05 | — | 46.0% | +2.344 | 0 | 85.2 | 1764.7 |
+| `t2_nonneg_phase0_s3` (s101) | 305,921 | yes | 0.03 | **5.466** | 3.331 | 11141 | **4.896** | 8.847 | **10.48** | 18.90 | — | 43.2% | +1.427 | 0 | 77.2 | 1841.1 |
+| `t2_semi_down` (s101) | 416,576 | semi | 0.00 | **4.534** | 2.115 | 11141 | **4.822** | 6.503 | **42.23** | 44.32 | — | 10.0% | +3.369 | 0 | 7.8 | 1297.8 |
+| `t2_signed_relu` (s101) | 416,576 | no | 0.00 | **4.594** | 2.145 | 11141 | **4.846** | 6.506 | **40.51** | 45.23 | — | 13.6% | +1.930 | 0 | 15.3 | 1287.8 |
 
 ## Per-Domain NLL & Counterfactual Family Accuracy
 

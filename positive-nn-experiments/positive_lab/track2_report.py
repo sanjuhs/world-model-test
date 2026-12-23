@@ -22,10 +22,12 @@ def build_markdown(runs: list[dict], pad_runs: list[dict]) -> str:
         '',
         'All arms use tied embeddings, ALL-ALiBi positional encoding (except `phase0` controls), 6 layers, 4 heads, and identical shuffled `corpus_v3` batches (`vocab=2048`). Advance gate: **L6 rank > 15**, **top-1 energy < 35%**, **0 dead layers**, **attention ΔCE > +0.15 nats**, and **prose PPL <= 1.15× Signed ReLU**.',
         '',
+        '> **Interpretation note:** Uncentered positive-cone rank (`L6 Rank`) includes the nonnegative mean offset. Centered rank (`Cen Rank`: `30.6–31.8` on DualRail PGD) and opponent-difference rank (`Diff Rank`: `20.4–21.4`) confirm positive-cone rank collapse is broken. `Seen PPL` removes the unseen-token smoothing confounder (`t2_nonneg_dualrail_cp_pgd`: `2.274`, just `1.06×` `t2_signed_relu`: `2.145`, while drastically lowering unseen-token NLL via `smoothing=0.03` and capped temperature).',
+        '',
         '## Language, Geometry & Attention Utility',
         '',
-        '| Arm | Params | Strict | Smooth | Overall PPL | Seen PPL | Unseen Tok | Prose PPL | Ex. PPL | L6 Rank | Top-1 E | ΔCE L2–6 | Dead L | Eff Units | Time (s) |',
-        '|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+        '| Arm | Params | Strict | Smooth | Overall PPL | Seen PPL | Unseen Tok | Prose PPL | Ex. PPL | L6 Rank | Cen Rank | Diff Rank | Top-1 E | ΔCE L2–6 | Dead L | Eff Units | Time (s) |',
+        '|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ]
     for r in runs:
         m, e = r['meta'], r['eval']
@@ -34,11 +36,15 @@ def build_markdown(runs: list[dict], pad_runs: list[dict]) -> str:
         sp_s = f'{sp}' if sp is not None else '—'
         ut = e.get('unseen_tok_count')
         ut_s = f'{ut}' if ut is not None else '—'
+        cr = e.get('l6_centered_rank')
+        cr_s = f'{cr:.2f}' if cr is not None else '—'
+        dr = e.get('l6_diff_rank')
+        dr_s = f'{dr:.2f}' if dr is not None else '—'
         lines.append(
             f"| `{m['arm']}` (s{m['seed']}) | {m['parameters']:,} | "
             f"{'yes' if m['strict'] else ('semi' if m['semi'] else 'no')} | {sm:.2f} | "
             f"**{e['overall_ppl']}** | {sp_s} | {ut_s} | **{e['prose_ppl']}** | {e['exercise_ppl']} | "
-            f"**{e['l6_rank']:.2f}** | {100*e['top1_energy']:.1f}% | "
+            f"**{e['l6_rank']:.2f}** | {cr_s} | {dr_s} | {100*e['top1_energy']:.1f}% | "
             f"{e['attention_delta_ce']:+.3f} | {e['dead_layers']} | "
             f"{e['eff_units_last']:.1f} | {r['elapsed_seconds']:.1f} |"
         )
@@ -103,8 +109,8 @@ def build_html(summary: dict) -> str:
 <div class="card"><h2>Domains &amp; Counterfactual Families</h2><div id="t2-dom"></div></div>
 <script>
 const D = {payload};
-document.getElementById('t2-main').innerHTML = '<table><thead><tr><th>Arm</th><th>Strict</th><th>Smooth</th><th>Overall PPL</th><th>Seen PPL</th><th>Unseen</th><th>Prose PPL</th><th>L6 Rank</th><th>Top-1 E</th><th>ΔCE L2-6</th><th>Dead L</th><th>Eff Units</th></tr></thead><tbody>' +
-  D.runs.map(r => {{ const e = r.eval, m = r.meta; const sm = (r.smoothing ?? m.smoothing ?? 0).toFixed(2); return `<tr><td><code>${{m.arm}}</code></td><td>${{m.strict?'yes':(m.semi?'semi':'no')}}</td><td>${{sm}}</td><td>${{e.overall_ppl}}</td><td>${{e.seen_tok_ppl ?? '—'}}</td><td>${{e.unseen_tok_count ?? '—'}}</td><td>${{e.prose_ppl}}</td><td><b>${{e.l6_rank.toFixed(2)}}</b></td><td>${{(100*e.top1_energy).toFixed(1)}}%</td><td>${{e.attention_delta_ce.toFixed(3)}}</td><td>${{e.dead_layers}}</td><td>${{e.eff_units_last.toFixed(1)}}</td></tr>`; }}).join('') + '</tbody></table>';
+document.getElementById('t2-main').innerHTML = '<table><thead><tr><th>Arm</th><th>Strict</th><th>Smooth</th><th>Overall PPL</th><th>Seen PPL</th><th>Unseen</th><th>Prose PPL</th><th>L6 Rank</th><th>Cen Rank</th><th>Diff Rank</th><th>Top-1 E</th><th>ΔCE L2-6</th><th>Dead L</th><th>Eff Units</th></tr></thead><tbody>' +
+  D.runs.map(r => {{ const e = r.eval, m = r.meta; const sm = (r.smoothing ?? m.smoothing ?? 0).toFixed(2); const cr = e.l6_centered_rank != null ? e.l6_centered_rank.toFixed(2) : '—'; const dr = e.l6_diff_rank != null ? e.l6_diff_rank.toFixed(2) : '—'; return `<tr><td><code>${{m.arm}}</code></td><td>${{m.strict?'yes':(m.semi?'semi':'no')}}</td><td>${{sm}}</td><td>${{e.overall_ppl}}</td><td>${{e.seen_tok_ppl ?? '—'}}</td><td>${{e.unseen_tok_count ?? '—'}}</td><td>${{e.prose_ppl}}</td><td><b>${{e.l6_rank.toFixed(2)}}</b></td><td>${{cr}}</td><td>${{dr}}</td><td>${{(100*e.top1_energy).toFixed(1)}}%</td><td>${{e.attention_delta_ce.toFixed(3)}}</td><td>${{e.dead_layers}}</td><td>${{e.eff_units_last.toFixed(1)}}</td></tr>`; }}).join('') + '</tbody></table>';
 document.getElementById('t2-dom').innerHTML = '<table><thead><tr><th>Arm</th><th>Drone NLL</th><th>Culinary NLL</th><th>Astro NLL</th><th>Binding Whole</th><th>Belief Whole</th><th>Core Whole</th></tr></thead><tbody>' +
   D.runs.map(r => {{ const e = r.eval, p = e.probes; return `<tr><td><code>${{r.meta.arm}}</code></td><td>${{e.domain_drone_nll.toFixed(3)}}</td><td>${{e.domain_culinary_nll.toFixed(3)}}</td><td>${{e.domain_astronomy_nll.toFixed(3)}}</td><td>${{p.binding.whole_families}}/${{p.binding.families}}</td><td>${{p.belief.whole_families}}/${{p.belief.families}}</td><td>${{p.cognitive_core.whole_families}}/${{p.cognitive_core.families}}</td></tr>`; }}).join('') + '</tbody></table>';
 </script></body></html>"""

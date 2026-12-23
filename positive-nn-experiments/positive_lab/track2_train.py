@@ -124,6 +124,10 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
     seen_ce = unseen_ce = 0.0
     seen_toks = unseen_toks = 0
     state_gram = None
+    state_sum = None
+    state_n = 0
+    diff_gram = None
+    d_rail = getattr(net, 'd_rail', None)
     silent_sum = None
     eff_units_sum = 0.0
     eff_units_n = 0
@@ -156,10 +160,17 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
             unseen_ce += float(pt_v[~is_seen].sum())
             unseen_toks += int((~is_seen).sum())
 
-        # Final-layer state Gram (valid tokens).
+        # Final-layer state Gram, mean, and opponent-difference Gram (valid tokens).
         st = states[-1][valid].double()
         g = st.T @ st
         state_gram = g if state_gram is None else state_gram + g
+        ss = st.sum(0)
+        state_sum = ss if state_sum is None else state_sum + ss
+        state_n += int(st.size(0))
+        if d_rail is not None:
+            d_vec = st[:, :d_rail] - st[:, d_rail:]
+            dg = d_vec.T @ d_vec
+            diff_gram = dg if diff_gram is None else diff_gram + dg
 
         # MLP health across all layers.
         if silent_sum is None:
@@ -183,6 +194,10 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
         total_abl_ce += float(F.cross_entropy(lg_abl, by[valid], reduction='sum'))
 
     geom = health.geometry(state_gram)
+    mean_st = state_sum / max(1, state_n)
+    cov = state_gram - torch.outer(mean_st, mean_st) * state_n
+    cen_geom = health.geometry(cov)
+    diff_geom = health.geometry(diff_gram) if diff_gram is not None else None
     dead_by_layer = [int((~s).sum()) for s in silent_sum]
     dead_layers = sum(1 for i, d in enumerate(dead_by_layer) if d == int(silent_sum[i].numel()))
 
@@ -261,6 +276,10 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
         source_nll={s: nll_of(s) for s in sorted(src_toks)},
         l6_rank=round(geom['rank'], 3),
         top1_energy=round(geom['top_energy'], 4),
+        l6_centered_rank=round(cen_geom['rank'], 3),
+        l6_centered_top1=round(cen_geom['top_energy'], 4),
+        l6_diff_rank=round(diff_geom['rank'], 3) if diff_geom is not None else None,
+        l6_diff_top1=round(diff_geom['top_energy'], 4) if diff_geom is not None else None,
         dead_by_layer=dead_by_layer,
         dead_layers=dead_layers,
         eff_units_last=round(eff_units_sum / max(1, eff_units_n), 2),
