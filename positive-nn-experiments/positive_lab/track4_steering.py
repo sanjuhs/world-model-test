@@ -38,7 +38,16 @@ def apply_positive_steering(net, state: torch.Tensor, vec: torch.Tensor, alpha: 
 
 
 @torch.inference_mode()
-def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, torch.Tensor], torch.Tensor]:
+def _rms_norm_vec(net, v: torch.Tensor) -> torch.Tensor:
+    if hasattr(net, 'd_rail'):
+        d_r = net.d_rail
+        vp, vn = t2a._joint_rms(v[:d_r].unsqueeze(0), v[d_r:].unsqueeze(0))
+        return torch.cat([vp.squeeze(0), vn.squeeze(0)], dim=-1)
+    return rms(v.unsqueeze(0)).squeeze(0)
+
+
+@torch.inference_mode()
+def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor], torch.Tensor]:
     by_cls = defaultdict(list)
     for r, ids in train_recs:
         if r['source'] == 'belief' and r['prompt']:
@@ -46,7 +55,7 @@ def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, 
             if lbl in LABELS and len(by_cls[lbl]) < per_class:
                 by_cls[lbl].append((r, ids))
 
-    protos = {}
+    raw_means = {}
     for lbl in LABELS:
         vecs = []
         for s0 in range(0, len(by_cls[lbl]), 32):
@@ -56,13 +65,21 @@ def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, 
             for idx_r, (r, _ids) in enumerate(chunk):
                 plen = r['answer_start_tok']
                 vecs.append(states[-1][idx_r, plen].double())
-        mean_v = torch.stack(vecs, 0).mean(0).clamp_min(0.0).float()
-        protos[lbl] = unit(mean_v)
+        raw_means[lbl] = torch.stack(vecs, 0).mean(0).clamp_min(0.0).float()
+
+    protos_raw = {lbl: _rms_norm_vec(net, raw_means[lbl]) for lbl in LABELS}
+    protos_excess = {}
+    for lbl in LABELS:
+        others = torch.stack([raw_means[o] for o in LABELS if o != lbl], 0).mean(0)
+        ex = F.relu(raw_means[lbl] - others)
+        if float(ex.norm()) < 1e-8:
+            ex = raw_means[lbl]
+        protos_excess[lbl] = _rms_norm_vec(net, ex)
 
     torch.manual_seed(4042)
-    dim = next(iter(protos.values())).numel()
-    v_rand = unit(torch.rand(dim).clamp_min(1e-6))
-    return protos, v_rand
+    dim = next(iter(protos_raw.values())).numel()
+    v_rand = _rms_norm_vec(net, torch.rand(dim).clamp_min(1e-6))
+    return protos_excess, protos_raw, v_rand
 
 
 @torch.inference_mode()
@@ -114,21 +131,8 @@ def eval_steer(net, tok: Tokenizer, bel_val, vec: torch.Tensor, target_lbl: str,
     )
 
 
-def run_steering(ckpt: Path, name: str, alphas: list[float]) -> dict:
-    OUT.mkdir(parents=True, exist_ok=True)
-    tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
-    ck = torch.load(ckpt, map_location='cpu', weights_only=False)
-    meta = ck['meta']
-    net, _ = t2a.build_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=int(meta.get('layers', 6)))
-    net.load_state_dict(ck['weights'])
-    net.eval()
-
-    train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
-    val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
-    bel_val = [(r, ids) for r, ids in val_recs if r['source'] == 'belief' and r['prompt']]
-    protos, v_rand = extract_prototypes(net, train_recs, per_class=32)
-
-    strict = bool(meta.get('strict', False))
+def _sweep(net, tok, bel_val, protos: dict[str, torch.Tensor], v_rand: torch.Tensor,
+           alphas: list[float], strict: bool, tag: str, name: str) -> list[dict]:
     rows = []
     for alpha in alphas:
         by_target = {}
@@ -140,9 +144,42 @@ def run_steering(ckpt: Path, name: str, alphas: list[float]) -> dict:
         mean_rand = round(sum(by_target[l]['random_control']['flip_rate'] for l in LABELS) / len(LABELS), 4)
         mean_valid = round(sum(by_target[l]['steered']['valid_label_rate'] for l in LABELS) / len(LABELS), 4)
         rows.append(dict(alpha=alpha, mean_flip_rate=mean_flip, mean_random_flip=mean_rand, mean_valid_label_rate=mean_valid, targets=by_target))
-        print(f'[STEER {name}] alpha={alpha:.2f} flip={mean_flip:.3f} rand={mean_rand:.3f} valid={mean_valid:.3f}', flush=True)
+        print(f'[STEER {name} {tag}] alpha={alpha:.2f} flip={mean_flip:.3f} rand={mean_rand:.3f} valid={mean_valid:.3f}', flush=True)
+    return rows
 
-    out_obj = dict(name=name, ckpt=str(ckpt), meta=meta, strict=strict, rows=rows)
+
+def run_steering(ckpt: Path, name: str, alphas: list[float]) -> dict:
+    OUT.mkdir(parents=True, exist_ok=True)
+    tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
+    ck = torch.load(ckpt, map_location='cpu', weights_only=False)
+    meta = ck['meta']
+    from . import track4_scale_growth as t4c
+    if meta['arm'] in t4c.ARMS:
+        net, _ = t4c.build_scale_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ)
+    else:
+        net, _ = t2a.build_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=int(meta.get('layers', 6)))
+    net.load_state_dict(ck['weights'])
+    net.eval()
+
+    train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
+    val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
+    bel_val = [(r, ids) for r, ids in val_recs if r['source'] == 'belief' and r['prompt']]
+    protos_excess, protos_raw, v_rand = extract_prototypes(net, train_recs, per_class=32)
+
+    strict = bool(meta.get('strict', False))
+    rows_excess = _sweep(net, tok, bel_val, protos_excess, v_rand, alphas, strict, 'excess', name)
+    rows_raw = _sweep(net, tok, bel_val, protos_raw, v_rand, alphas, strict, 'raw', name)
+
+    out_obj = dict(
+        name=name,
+        ckpt=str(ckpt),
+        meta=meta,
+        strict=strict,
+        norm='rms',
+        rows=rows_excess,
+        rows_excess=rows_excess,
+        rows_raw=rows_raw,
+    )
     write_json(OUT / f'{name}.json', out_obj)
     return out_obj
 
@@ -151,7 +188,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--ckpt', type=str, required=True)
     parser.add_argument('--name', type=str, required=True)
-    parser.add_argument('--alphas', type=str, default='0.0,0.25,0.5,1.0,1.5,2.0')
+    parser.add_argument('--alphas', type=str, default='0.0,0.25,0.5,1.0,2.0,4.0')
     args = parser.parse_args()
     torch.set_num_threads(1)
     alphas = [float(x) for x in args.alphas.split(',') if x.strip()]

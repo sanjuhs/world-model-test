@@ -1,0 +1,233 @@
+{
+  "name": "semi_ext5400_t3",
+  "ckpt": "positive_lab/runs/track3/t2_semi_down__smooth_curriculum_ext5400_s101.pt",
+  "meta": {
+    "arm": "t2_semi_down",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 6,
+    "heads": 4,
+    "strict": false,
+    "semi": true,
+    "tied_emb": true,
+    "dim": 64,
+    "family": "semi",
+    "parameters": 416576,
+    "smoothing": 0.0,
+    "schedule": "smooth_curriculum",
+    "qa_weight": 3.0,
+    "peak_lr": 0.0025,
+    "start_stage": 4,
+    "resume_from": "positive_lab/runs/track3/t2_semi_down__smooth_curriculum_s101.pt",
+    "tag": "ext5400"
+  },
+  "total_neurons": 1536,
+  "active_neurons": 1498,
+  "top10_neurons": [
+    {
+      "layer": 3,
+      "unit": 124,
+      "score": 3.1316
+    },
+    {
+      "layer": 3,
+      "unit": 170,
+      "score": 1.7386
+    },
+    {
+      "layer": 1,
+      "unit": 138,
+      "score": 1.7189
+    },
+    {
+      "layer": 4,
+      "unit": 123,
+      "score": 1.679
+    },
+    {
+      "layer": 0,
+      "unit": 227,
+      "score": 1.6693
+    },
+    {
+      "layer": 0,
+      "unit": 132,
+      "score": 1.4898
+    },
+    {
+      "layer": 3,
+      "unit": 173,
+      "score": 1.4316
+    },
+    {
+      "layer": 0,
+      "unit": 206,
+      "score": 1.4313
+    },
+    {
+      "layer": 1,
+      "unit": 117,
+      "score": 1.4212
+    },
+    {
+      "layer": 0,
+      "unit": 43,
+      "score": 1.3805
+    }
+  ],
+  "baseline": {
+    "domain_drone_nll": 0.5085,
+    "stories_nll": 2.3468,
+    "domain_culinary_nll": 0.787,
+    "domain_astronomy_nll": 0.566,
+    "binding_nll": 0.9947,
+    "belief_nll": 0.4312,
+    "domain_drone_qa": 0.8125,
+    "domain_control_qa": 0.9125
+  },
+  "pareto": [
+    {
+      "dose": 0,
+      "selective": {
+        "domain_drone_nll": 0.5085,
+        "stories_nll": 2.3468,
+        "domain_culinary_nll": 0.787,
+        "domain_astronomy_nll": 0.566,
+        "binding_nll": 0.9947,
+        "belief_nll": 0.4312,
+        "domain_drone_qa": 0.8125,
+        "domain_control_qa": 0.9125
+      },
+      "delta_drone_nll": 0.0,
+      "delta_collateral_nll": 0.0,
+      "selectivity_ratio": 0.0
+    },
+    {
+      "dose": 8,
+      "selective": {
+        "domain_drone_nll": 0.5189,
+        "stories_nll": 2.35,
+        "domain_culinary_nll": 0.79,
+        "domain_astronomy_nll": 0.5695,
+        "binding_nll": 0.9955,
+        "belief_nll": 0.4312,
+        "domain_drone_qa": 0.7875,
+        "domain_control_qa": 0.9125
+      },
+      "delta_drone_nll": 0.0104,
+      "delta_collateral_nll": 0.0032,
+      "selectivity_ratio": 1.04,
+      "random_drone_nll_mean": 0.5102,
+      "random_drone_nll_std": 0.0006,
+      "random_collateral_nll_mean": 0.0031,
+      "random_drone_qa_mean": 0.8125,
+      "random_control_qa_mean": 0.9125
+    },
+    {
+      "dose": 16,
+      "selective": {
+        "domain_drone_nll": 0.5289,
+        "stories_nll": 2.3521,
+        "domain_culinary_nll": 0.792,
+        "domain_astronomy_nll": 0.5704,
+        "binding_nll": 0.9954,
+        "belief_nll": 0.4313,
+        "domain_drone_qa": 0.7875,
+        "domain_control_qa": 0.9125
+      },
+      "delta_drone_nll": 0.0204,
+      "delta_collateral_nll": 0.0049,
+      "selectivity_ratio": 2.04,
+      "random_drone_nll_mean": 0.5127,
+      "random_drone_nll_std": 0.0047,
+      "random_collateral_nll_mean": 0.0005,
+      "random_drone_qa_mean": 0.8125,
+      "random_control_qa_mean": 0.9
+    },
+    {
+      "dose": 32,
+      "selective": {
+        "domain_drone_nll": 0.549,
+        "stories_nll": 2.3529,
+        "domain_culinary_nll": 0.7937,
+        "domain_astronomy_nll": 0.5785,
+        "binding_nll": 0.9959,
+        "belief_nll": 0.4318,
+        "domain_drone_qa": 0.7625,
+        "domain_control_qa": 0.9125
+      },
+      "delta_drone_nll": 0.0405,
+      "delta_collateral_nll": 0.0084,
+      "selectivity_ratio": 4.05,
+      "random_drone_nll_mean": 0.5135,
+      "random_drone_nll_std": 0.0008,
+      "random_collateral_nll_mean": 0.0152,
+      "random_drone_qa_mean": 0.8125,
+      "random_control_qa_mean": 0.9125
+    },
+    {
+      "dose": 64,
+      "selective": {
+        "domain_drone_nll": 0.5864,
+        "stories_nll": 2.3315,
+        "domain_culinary_nll": 0.8015,
+        "domain_astronomy_nll": 0.5962,
+        "binding_nll": 0.9973,
+        "belief_nll": 0.4311,
+        "domain_drone_qa": 0.775,
+        "domain_control_qa": 0.8625
+      },
+      "delta_drone_nll": 0.0779,
+      "delta_collateral_nll": 0.0098,
+      "selectivity_ratio": 7.79,
+      "random_drone_nll_mean": 0.5301,
+      "random_drone_nll_std": 0.0064,
+      "random_collateral_nll_mean": 0.011,
+      "random_drone_qa_mean": 0.8083,
+      "random_control_qa_mean": 0.9083
+    },
+    {
+      "dose": 128,
+      "selective": {
+        "domain_drone_nll": 0.7756,
+        "stories_nll": 2.4084,
+        "domain_culinary_nll": 0.9101,
+        "domain_astronomy_nll": 0.6698,
+        "binding_nll": 0.9985,
+        "belief_nll": 0.4327,
+        "domain_drone_qa": 0.725,
+        "domain_control_qa": 0.9
+      },
+      "delta_drone_nll": 0.2671,
+      "delta_collateral_nll": 0.0962,
+      "selectivity_ratio": 2.777,
+      "random_drone_nll_mean": 0.5607,
+      "random_drone_nll_std": 0.0243,
+      "random_collateral_nll_mean": 0.0345,
+      "random_drone_qa_mean": 0.8083,
+      "random_control_qa_mean": 0.9
+    },
+    {
+      "dose": 256,
+      "selective": {
+        "domain_drone_nll": 1.053,
+        "stories_nll": 2.4662,
+        "domain_culinary_nll": 1.2271,
+        "domain_astronomy_nll": 0.7889,
+        "binding_nll": 1.0057,
+        "belief_nll": 0.4382,
+        "domain_drone_qa": 0.7,
+        "domain_control_qa": 0.85
+      },
+      "delta_drone_nll": 0.5445,
+      "delta_collateral_nll": 0.2608,
+      "selectivity_ratio": 2.088,
+      "random_drone_nll_mean": 0.593,
+      "random_drone_nll_std": 0.0125,
+      "random_collateral_nll_mean": 0.0893,
+      "random_drone_qa_mean": 0.8042,
+      "random_control_qa_mean": 0.8125
+    }
+  ]
+}

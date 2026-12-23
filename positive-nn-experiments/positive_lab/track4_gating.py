@@ -247,7 +247,11 @@ def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3) -
     OUT.mkdir(parents=True, exist_ok=True)
     ck = torch.load(ckpt, map_location='cpu', weights_only=False)
     meta = ck['meta']
-    net, _ = t2a.build_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=int(meta.get('layers', 6)))
+    from . import track4_scale_growth as t4c
+    if meta['arm'] in t4c.ARMS:
+        net, _ = t4c.build_scale_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ)
+    else:
+        net, _ = t2a.build_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=int(meta.get('layers', 6)))
     net.load_state_dict(ck['weights'])
     net.eval()
 
