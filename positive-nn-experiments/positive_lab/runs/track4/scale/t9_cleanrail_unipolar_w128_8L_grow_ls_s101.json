@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "arm": "t9_cleanrail_unipolar_w128_8L_grow_ls",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 8,
+    "heads": 8,
+    "strict": true,
+    "semi": false,
+    "tied_emb": true,
+    "grow_ls": true,
+    "smoothing": 0.01,
+    "dim": 256,
+    "d_rail": 128,
+    "mlp_mode": "unipolar",
+    "attn_scale": 12.0,
+    "cmr_gamma": 4.0,
+    "mlp_gamma": 6.0,
+    "read_eps": 0.5,
+    "family": "strict_cleanrail_unipolar_w128_8L_grow_ls",
+    "parameters": 3022849,
+    "device": "cuda",
+    "start_stage": 1
+  },
+  "steps": 4500,
+  "batch_size": 48,
+  "smoothing": 0.01,
+  "qa_weight": 2.0,
+  "peak_lr": 0.003,
+  "tokens_seen": 9659556,
+  "elapsed_seconds": 2883.38,
+  "unlock_events": [
+    {
+      "step": 562,
+      "from_stage": 1,
+      "to_stage": 2,
+      "qa_ema": 0.7905,
+      "reason": "competence"
+    },
+    {
+      "step": 1124,
+      "from_stage": 2,
+      "to_stage": 3,
+      "qa_ema": 0.5992,
+      "reason": "competence"
+    },
+    {
+      "step": 1686,
+      "from_stage": 3,
+      "to_stage": 4,
+      "qa_ema": 0.5631,
+      "reason": "competence"
+    }
+  ],
+  "growth_events": [
+    {
+      "step": 901,
+      "from_layers": 2,
+      "to_layers": 4,
+      "pre_ce": 0.8062,
+      "post_ce": 0.8035,
+      "seconds": 221.61
+    },
+    {
+      "step": 1891,
+      "from_layers": 4,
+      "to_layers": 6,
+      "pre_ce": 0.6741,
+      "post_ce": 0.6763,
+      "seconds": 678.14
+    },
+    {
+      "step": 2926,
+      "from_layers": 6,
+      "to_layers": 8,
+      "pre_ce": 0.6967,
+      "post_ce": 0.6988,
+      "seconds": 1384.41
+    }
+  ],
+  "history": [
+    {
+      "step": 1,
+      "active_layers": 2,
+      "lang_ce": 23.3883,
+      "qa_ce": 24.5364,
+      "lr": 1.7e-05,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tokens": 1855,
+      "seconds": 1.73
+    },
+    {
+      "step": 100,
+      "active_layers": 2,
+      "lang_ce": 13.5109,
+      "qa_ce": 9.5615,
+      "lr": 0.001667,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tokens": 182400,
+      "seconds": 25.38
+    },
+    {
+      "step": 450,
+      "active_layers": 2,
+      "lang_ce": 1.3168,
+      "qa_ce": 1.198,
+      "lr": 0.002974,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tokens": 823083,
+      "seconds": 110.27
+    },
+    {
+      "step": 900,
+      "active_layers": 2,
+      "lang_ce": 0.8595,
+      "qa_ce": 0.8233,
+      "lr": 0.002819,
+      "stage_probs": [
+        0.35,
+        0.65,
+        0.0,
+        0.0
+      ],
+      "tokens": 1680384,
+      "seconds": 221.25
+    },
+    {
+      "step": 1350,
+      "active_layers": 4,
+      "lang_ce": 0.7806,
+      "qa_ce": 0.6725,
+      "lr": 0.00254,
+      "stage_probs": [
+        0.229,
+        0.328,
+        0.442,
+        0.0
+      ],
+      "tokens": 2587380,
+      "seconds": 427.9
+    },
+    {
+      "step": 1800,
+      "active_layers": 4,
+      "lang_ce": 0.7497,
+      "qa_ce": 0.6034,
+      "lr": 0.002167,
+      "stage_probs": [
+        0.18,
+        0.209,
+        0.428,
+        0.183
+      ],
+      "tokens": 3532000,
+      "seconds": 636.18
+    },
+    {
+      "step": 2250,
+      "active_layers": 6,
+      "lang_ce": 0.7009,
+      "qa_ce": 0.5286,
+      "lr": 0.001738,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 4547070,
+      "seconds": 923.39
+    },
+    {
+      "step": 2700,
+      "active_layers": 6,
+      "lang_ce": 0.6758,
+      "qa_ce": 0.4724,
+      "lr": 0.001301,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 5567428,
+      "seconds": 1230.46
+    },
+    {
+      "step": 3150,
+      "active_layers": 8,
+      "lang_ce": 0.6594,
+      "qa_ce": 0.433,
+      "lr": 0.0009,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 6592238,
+      "seconds": 1586.61
+    },
+    {
+      "step": 3600,
+      "active_layers": 8,
+      "lang_ce": 0.6532,
+      "qa_ce": 0.3795,
+      "lr": 0.000579,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 7614986,
+      "seconds": 1991.33
+    },
+    {
+      "step": 4050,
+      "active_layers": 8,
+      "lang_ce": 0.6443,
+      "qa_ce": 0.3429,
+      "lr": 0.000372,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 8636089,
+      "seconds": 2395.94
+    },
+    {
+      "step": 4500,
+      "active_layers": 8,
+      "lang_ce": 0.6381,
+      "qa_ce": 0.3306,
+      "lr": 0.0003,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 9659556,
+      "seconds": 2801.34
+    }
+  ],
+  "eval": {
+    "overall_ppl": 4.435,
+    "seen_tok_ppl": 2.402,
+    "seen_tok_nll": 0.8762,
+    "unseen_tok_count": 11141,
+    "unseen_tok_nll": 9.7562,
+    "prose_ppl": 4.463,
+    "exercise_ppl": 6.374,
+    "overall_nll": 1.4895,
+    "attention_delta_ce": 1.9609,
+    "domain_drone_nll": 0.4996,
+    "domain_culinary_nll": 0.9959,
+    "domain_astronomy_nll": 0.5211,
+    "source_nll": {
+      "belief": 0.3722,
+      "binding": 1.0377,
+      "cognitive_core": 5.6918,
+      "domain_astronomy": 0.5211,
+      "domain_culinary": 0.9959,
+      "domain_drone": 0.4996,
+      "math_skills": 0.7411,
+      "stories": 1.4957
+    },
+    "l6_rank": 21.669,
+    "top1_energy": 0.419,
+    "l6_centered_rank": 60.654,
+    "l6_centered_top1": 0.1001,
+    "l6_diff_rank": 32.214,
+    "l6_diff_top1": 0.2745,
+    "dead_by_layer": [
+      0,
+      0,
+      0,
+      63,
+      0,
+      53,
+      0,
+      56
+    ],
+    "dead_layers": 0,
+    "eff_units_last": 5.5,
+    "probes": {
+      "binding": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 161,
+        "exact_rate": 0.5031
+      },
+      "belief": {
+        "families": 48,
+        "whole_families": 1,
+        "whole_rate": 0.0208,
+        "prompts": 192,
+        "exact": 144,
+        "exact_rate": 0.75
+      },
+      "cognitive_core": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 160,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "math_skills": {
+        "prompts": 80,
+        "exact": 9,
+        "exact_rate": 0.1125
+      },
+      "domain_drone_qa": {
+        "prompts": 80,
+        "exact": 69,
+        "exact_rate": 0.8625
+      },
+      "domain_control_qa": {
+        "prompts": 80,
+        "exact": 71,
+        "exact_rate": 0.8875
+      },
+      "binding_s12": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 161,
+        "exact_rate": 0.5031
+      },
+      "binding_s34": {
+        "families": 80,
+        "whole_families": 1,
+        "whole_rate": 0.0125,
+        "prompts": 320,
+        "exact": 162,
+        "exact_rate": 0.5062
+      }
+    }
+  },
+  "early_exits": {
+    "L2": {
+      "overall_ppl": 4.571,
+      "seen_tok_ppl": 2.625,
+      "domain_drone_nll": 0.5404,
+      "domain_drone_qa": 0.8625
+    },
+    "L4": {
+      "overall_ppl": 4.274,
+      "seen_tok_ppl": 2.411,
+      "domain_drone_nll": 0.5051,
+      "domain_drone_qa": 0.8625
+    },
+    "L6": {
+      "overall_ppl": 4.266,
+      "seen_tok_ppl": 2.376,
+      "domain_drone_nll": 0.4947,
+      "domain_drone_qa": 0.8625
+    },
+    "L8": {
+      "overall_ppl": 4.435,
+      "seen_tok_ppl": 2.402,
+      "domain_drone_nll": 0.4996,
+      "domain_drone_qa": 0.8625
+    }
+  },
+  "torch": "2.14.1+cu130"
+}
