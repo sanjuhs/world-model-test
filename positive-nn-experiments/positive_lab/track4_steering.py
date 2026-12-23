@@ -17,6 +17,7 @@ from tokenizers import Tokenizer
 from curriculum import corpus_v3 as c3
 from . import track2_architectures as t2a
 from . import track2_train as t2t
+from .gpu_utils import configure_runtime, model_device, resolve_device
 from .network import rms, unit
 from .progression import RUNS, write_json
 
@@ -48,6 +49,7 @@ def _rms_norm_vec(net, v: torch.Tensor) -> torch.Tensor:
 
 @torch.inference_mode()
 def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor], torch.Tensor]:
+    dev = model_device(net)
     by_cls = defaultdict(list)
     for r, ids in train_recs:
         if r['source'] == 'belief' and r['prompt']:
@@ -60,7 +62,7 @@ def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, 
         vecs = []
         for s0 in range(0, len(by_cls[lbl]), 32):
             chunk = by_cls[lbl][s0:s0 + 32]
-            bx, _ = t2t.collate_records(chunk)
+            bx, _ = t2t.collate_records(chunk, device=dev)
             states, _ = t2t.encode_with_means(net, bx)
             for idx_r, (r, _ids) in enumerate(chunk):
                 plen = r['answer_start_tok']
@@ -78,30 +80,34 @@ def extract_prototypes(net, train_recs, per_class: int = 32) -> tuple[dict[str, 
 
     torch.manual_seed(4042)
     dim = next(iter(protos_raw.values())).numel()
-    v_rand = _rms_norm_vec(net, torch.rand(dim).clamp_min(1e-6))
+    v_rand = _rms_norm_vec(net, torch.rand(dim).clamp_min(1e-6).to(dev))
     return protos_excess, protos_raw, v_rand
 
 
 @torch.inference_mode()
 def eval_steer(net, tok: Tokenizer, bel_val, vec: torch.Tensor, target_lbl: str, alpha: float, strict: bool) -> dict:
+    dev = model_device(net)
+    vec = vec.to(dev)
     valid_labels = {f'{l}.' for l in LABELS}
     flips = non_target = valid_hits = tot = 0
     for s0 in range(0, len(bel_val), 64):
         chunk = bel_val[s0:s0 + 64]
         max_ans = max(len(ids) - r['answer_start_tok'] for r, ids in chunk)
         max_p = max(r['answer_start_tok'] for r, _ in chunk)
-        buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long)
+        buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long, device=dev)
         p_lens = []
         for idx_r, (r, ids) in enumerate(chunk):
             plen = r['answer_start_tok']
             buf[idx_r, 0] = c3.BOS
-            buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long)
+            buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long, device=dev)
             p_lens.append(1 + plen)
-        idx_t = torch.arange(len(chunk))
-        preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long)
+        p_lens_t = torch.tensor(p_lens, dtype=torch.long, device=dev)
+        idx_t = torch.arange(len(chunk), device=dev)
+        preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long, device=dev)
+        max_p_len = max(p_lens)
         for k in range(max_ans):
-            lens_t = torch.tensor([pl + k for pl in p_lens])
-            st_k, _ = t2t.encode_with_means(net, buf[:, :int(lens_t.max())])
+            lens_t = p_lens_t + k
+            st_k, _ = t2t.encode_with_means(net, buf[:, :max_p_len + k])
             last = st_k[-1][idx_t, lens_t - 1]
             if k == 0:
                 last = apply_positive_steering(net, last, vec, alpha)
@@ -112,10 +118,10 @@ def eval_steer(net, tok: Tokenizer, bel_val, vec: torch.Tensor, target_lbl: str,
                 raise ValueError('Negative steered logits on strict model!')
             nxt = lg.argmax(-1)
             preds[:, k] = nxt
-            for idx_r in range(len(chunk)):
-                buf[idx_r, p_lens[idx_r] + k] = nxt[idx_r]
+            buf[idx_t, lens_t] = nxt
+        preds_cpu = preds.cpu().tolist()
         for idx_r, (r, ids) in enumerate(chunk):
-            txt = tok.decode(preds[idx_r, :len(ids) - r['answer_start_tok']].tolist()).strip()
+            txt = tok.decode(preds_cpu[idx_r][:len(ids) - r['answer_start_tok']]).strip()
             tot += 1
             if txt in valid_labels:
                 valid_hits += 1
@@ -148,7 +154,9 @@ def _sweep(net, tok, bel_val, protos: dict[str, torch.Tensor], v_rand: torch.Ten
     return rows
 
 
-def run_steering(ckpt: Path, name: str, alphas: list[float]) -> dict:
+def run_steering(ckpt: Path, name: str, alphas: list[float], device: str = 'auto') -> dict:
+    dev = resolve_device(device)
+    configure_runtime(dev)
     OUT.mkdir(parents=True, exist_ok=True)
     tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
     ck = torch.load(ckpt, map_location='cpu', weights_only=False)
@@ -159,6 +167,7 @@ def run_steering(ckpt: Path, name: str, alphas: list[float]) -> dict:
     else:
         net, _ = t2a.build_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=int(meta.get('layers', 6)))
     net.load_state_dict(ck['weights'])
+    net.to(dev)
     net.eval()
 
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
@@ -189,10 +198,10 @@ def main() -> None:
     parser.add_argument('--ckpt', type=str, required=True)
     parser.add_argument('--name', type=str, required=True)
     parser.add_argument('--alphas', type=str, default='0.0,0.25,0.5,1.0,2.0,4.0')
+    parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
-    torch.set_num_threads(1)
     alphas = [float(x) for x in args.alphas.split(',') if x.strip()]
-    run_steering(Path(args.ckpt), args.name, alphas)
+    run_steering(Path(args.ckpt), args.name, alphas, device=args.device)
 
 
 if __name__ == '__main__':

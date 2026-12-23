@@ -23,6 +23,7 @@ from curriculum import corpus_v3 as c3
 from . import track2_architectures as t2a
 from . import track2_train as t2t
 from . import track3_curriculum as t3
+from .gpu_utils import configure_runtime, model_device, resolve_device, save_checkpoint
 from .network import rms
 from .progression import RUNS, write_json
 from .track1_binding import ODD_HEADS
@@ -37,6 +38,15 @@ ARMS = (
     't6_semi_w128_8L_grow_ls',
     't6_dualrail_cp_w64_topk_grow_ls',
     't6_dualrail_cp_w64_divwta_grow_ls',
+    't7_signed_w128_8L_grow_ls',
+    't7_semi_w128_12L_grow_ls',
+    't7_semi_w256_8L_grow_ls',
+    't7_semi_w256_12L_grow_ls',
+    't7_dualrail_cp_w64_8L_divwta_grow_ls',
+    't7_dualrail_cp_w96_8L_divwta_grow_ls',
+    't7_dualrail_cp_w96_8L_divwta32_grow_ls',
+    't7_dualrail_cp_w128_8L_divwta_grow_ls',
+    't7_dualrail_cp_w128_12L_divwta_grow_ls',
 )
 
 
@@ -85,6 +95,75 @@ def build_scale_arm(arm: str, seed: int, vocab: int = c3.VOCAB, length: int = c3
         meta.update(dim=128, d_rail=64, layers=6, heads=4, strict=True, grow_ls=True,
                     smoothing=0.03, mlp_sparsity='divwta', mlp_group=16,
                     family='strict_dualrail_cp_w64_divwta_grow_ls')
+    elif arm == 't7_signed_w128_8L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=128, layers=8, heads=4, length=length,
+                           strict=False, semi=False, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=128, layers=8, heads=4, strict=False, semi=False, grow_ls=True,
+                    family='signed_w128_8L_grow_ls')
+    elif arm == 't7_semi_w128_12L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=128, layers=12, heads=4, length=length,
+                           strict=False, semi=True, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=128, layers=12, heads=4, semi=True, grow_ls=True,
+                    family='semi_w128_12L_grow_ls')
+    elif arm == 't7_semi_w256_8L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=256, layers=8, heads=8, length=length,
+                           strict=False, semi=True, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=256, layers=8, heads=8, semi=True, grow_ls=True,
+                    family='semi_w256_8L_grow_ls')
+    elif arm == 't7_semi_w256_12L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=256, layers=12, heads=8, length=length,
+                           strict=False, semi=True, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=256, layers=12, heads=8, semi=True, grow_ls=True,
+                    family='semi_w256_12L_grow_ls')
+    elif arm == 't7_dualrail_cp_w64_8L_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=64, layers=8, heads=4, d_ff_rail=160,
+                                length=length, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                                mlp_sparsity='divwta', mlp_group=16,
+                                attn_scale=22.0, sim_eps=0.02, compete_eps=0.02)
+        meta.update(dim=128, d_rail=64, layers=8, heads=4, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=16,
+                    attn_scale=22.0, sim_eps=0.02, compete_eps=0.02,
+                    family='strict_dualrail_cp_w64_8L_divwta_grow_ls')
+    elif arm == 't7_dualrail_cp_w96_8L_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=96, layers=8, heads=6, d_ff_rail=256,
+                                length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                mlp_sparsity='divwta', mlp_group=16,
+                                attn_scale=22.0, sim_eps=0.02, compete_eps=0.02)
+        meta.update(dim=192, d_rail=96, layers=8, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=16,
+                    attn_scale=22.0, sim_eps=0.02, compete_eps=0.02,
+                    family='strict_dualrail_cp_w96_8L_divwta_grow_ls')
+    elif arm == 't7_dualrail_cp_w96_8L_divwta32_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=96, layers=8, heads=6, d_ff_rail=256,
+                                length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                mlp_sparsity='divwta', mlp_group=32,
+                                attn_scale=22.0, sim_eps=0.02, compete_eps=0.02)
+        meta.update(dim=192, d_rail=96, layers=8, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=32,
+                    attn_scale=22.0, sim_eps=0.02, compete_eps=0.02,
+                    family='strict_dualrail_cp_w96_8L_divwta32_grow_ls')
+    elif arm == 't7_dualrail_cp_w128_8L_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=128, layers=8, heads=8, d_ff_rail=320,
+                                length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                mlp_sparsity='divwta', mlp_group=32,
+                                attn_scale=22.0, sim_eps=0.02, compete_eps=0.02)
+        meta.update(dim=256, d_rail=128, layers=8, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=32,
+                    attn_scale=22.0, sim_eps=0.02, compete_eps=0.02,
+                    family='strict_dualrail_cp_w128_8L_divwta_grow_ls')
+    elif arm == 't7_dualrail_cp_w128_12L_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=128, layers=12, heads=8, d_ff_rail=320,
+                                length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                mlp_sparsity='divwta', mlp_group=32,
+                                attn_scale=22.0, sim_eps=0.02, compete_eps=0.02)
+        meta.update(dim=256, d_rail=128, layers=12, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=32,
+                    attn_scale=22.0, sim_eps=0.02, compete_eps=0.02,
+                    family='strict_dualrail_cp_w128_12L_divwta_grow_ls')
     else:
         raise ValueError(arm)
     meta['parameters'] = sum(p.numel() for p in net.parameters())
@@ -150,14 +229,19 @@ def _exit_weights(active_layers: int) -> list[tuple[int, float]]:
         return [(1, 0.15), (active_layers - 1, 1.0)]
     if active_layers <= 6:
         return [(1, 0.15), (3, 0.20), (active_layers - 1, 1.0)]
-    return [(1, 0.12), (3, 0.16), (5, 0.20), (active_layers - 1, 1.0)]
+    if active_layers <= 8:
+        return [(1, 0.12), (3, 0.16), (5, 0.20), (active_layers - 1, 1.0)]
+    if active_layers <= 10:
+        return [(1, 0.10), (3, 0.12), (5, 0.14), (7, 0.18), (active_layers - 1, 1.0)]
+    return [(1, 0.08), (3, 0.10), (5, 0.12), (7, 0.14), (9, 0.18), (active_layers - 1, 1.0)]
 
 
 def decoupled_layerskip_step(net, opt: torch.optim.Optimizer, batch: list[tuple[dict, list[int]]],
                              active_layers: int, use_layerskip: bool, smoothing: float = 0.0,
                              qa_weight: float = 2.0, layer_scales: list[float] | None = None) -> tuple[float, float]:
     """Single-forward decoupled update with optional LayerSkip auxiliary exit supervision."""
-    bx, by_lang, by_qa = t3.split_lang_qa_targets(batch)
+    dev = model_device(net)
+    bx, by_lang, by_qa = t3.split_lang_qa_targets(batch, device=dev)
     v_lang = by_lang != -100
     v_qa = by_qa != -100
     exits = _exit_weights(active_layers) if use_layerskip else [(active_layers - 1, 1.0)]
@@ -165,7 +249,7 @@ def decoupled_layerskip_step(net, opt: torch.optim.Optimizer, batch: list[tuple[
     opt.zero_grad(set_to_none=True)
     states = encode_partial(net, bx, active_layers, layer_scales=layer_scales)
 
-    loss_lang = torch.zeros(())
+    loss_lang = torch.zeros((), device=dev)
     loss_lang_main = 0.0
     for idx_e, w in exits:
         lg = net.logits(states[idx_e][v_lang])
@@ -180,7 +264,7 @@ def decoupled_layerskip_step(net, opt: torch.optim.Optimizer, batch: list[tuple[
 
     loss_qa_main = 0.0
     if v_qa.any():
-        loss_qa = torch.zeros(())
+        loss_qa = torch.zeros((), device=dev)
         for idx_e, w in exits:
             lg = net.logits(states[idx_e][v_qa])
             lq = F.cross_entropy(lg, by_qa[v_qa], label_smoothing=smoothing)
@@ -205,8 +289,10 @@ def decoupled_layerskip_step(net, opt: torch.optim.Optimizer, batch: list[tuple[
 
 @torch.inference_mode()
 def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -> dict:
-    """Evaluate even-depth exits (L2, L4, L6[, L8]) on val_recs."""
+    """Evaluate even-depth exits (L2, L4, L6[, L8, ...]) on val_recs."""
     net.eval()
+    dev = model_device(net)
+    seen_mask = seen_mask.to(dev)
     drone_qa = sorted([x for x in val_recs if x[0]['source'] == 'domain_drone' and x[0]['prompt']],
                       key=lambda x: x[0]['family_id'])[:80]
     out = {}
@@ -215,7 +301,7 @@ def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -
         tot_n = seen_n = drone_n = 0
         for s0 in range(0, len(val_recs), 64):
             chunk = val_recs[s0:s0 + 64]
-            bx, by = t2t.collate_records(chunk)
+            bx, by = t2t.collate_records(chunk, device=dev)
             st = encode_partial(net, bx, L)[-1]
             if strict and float(st.min()) < 0.0:
                 raise ValueError(f'Negative state at exit L{L}')
@@ -243,24 +329,26 @@ def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -
             chunk = drone_qa[s0:s0 + 64]
             max_ans = max(len(ids) - r['answer_start_tok'] for r, ids in chunk)
             max_p = max(r['answer_start_tok'] for r, _ in chunk)
-            buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long)
+            buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long, device=dev)
             p_lens = []
             for idx_r, (r, ids) in enumerate(chunk):
                 plen = r['answer_start_tok']
                 buf[idx_r, 0] = c3.BOS
-                buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long)
+                buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long, device=dev)
                 p_lens.append(1 + plen)
-            idx_t = torch.arange(len(chunk))
-            preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long)
+            p_lens_t = torch.tensor(p_lens, dtype=torch.long, device=dev)
+            idx_t = torch.arange(len(chunk), device=dev)
+            preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long, device=dev)
+            max_p_len = max(p_lens)
             for k in range(max_ans):
-                lens_t = torch.tensor([pl + k for pl in p_lens])
-                st_k = encode_partial(net, buf[:, :int(lens_t.max())], L)[-1]
+                lens_t = p_lens_t + k
+                st_k = encode_partial(net, buf[:, :max_p_len + k], L)[-1]
                 nxt = net.logits(st_k[idx_t, lens_t - 1]).argmax(-1)
                 preds[:, k] = nxt
-                for idx_r in range(len(chunk)):
-                    buf[idx_r, p_lens[idx_r] + k] = nxt[idx_r]
+                buf[idx_t, lens_t] = nxt
+            preds_cpu = preds.cpu().tolist()
             for idx_r, (r, ids) in enumerate(chunk):
-                hits += int(preds[idx_r, :len(ids) - r['answer_start_tok']].tolist() == list(ids[r['answer_start_tok']:]))
+                hits += int(preds_cpu[idx_r][:len(ids) - r['answer_start_tok']] == list(ids[r['answer_start_tok']:]))
 
         out[f'L{L}'] = dict(
             overall_ppl=round(math.exp(tot_ce / max(1, tot_n)), 3),
@@ -274,6 +362,18 @@ def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -
 def _active_for_step(step: int, total: int, grow_ls: bool, target_layers: int = 6) -> int:
     if not grow_ls:
         return target_layers
+    if target_layers == 12:
+        if step <= int(0.14 * total):
+            return 2
+        if step <= int(0.28 * total):
+            return 4
+        if step <= int(0.44 * total):
+            return 6
+        if step <= int(0.60 * total):
+            return 8
+        if step <= int(0.76 * total):
+            return 10
+        return 12
     if target_layers == 8:
         if step <= int(0.20 * total):
             return 2
@@ -292,11 +392,14 @@ def _active_for_step(step: int, total: int, grow_ls: bool, target_layers: int = 
 def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float = 2.0,
                   out_dir: Path | None = None, resume_from: str | Path | None = None,
                   lr: float | None = None, start_stage: int = 1, tag: str = '',
-                  batch_mode: str = 'standard') -> dict:
+                  batch_mode: str = 'standard', smoothing: float | None = None,
+                  device: str = 'auto') -> dict:
     if start_stage not in (1, 2, 3, 4):
         raise ValueError(f'Invalid start_stage: {start_stage}')
     if batch_mode not in ('standard', 'reasoning_boost'):
         raise ValueError(f'Unknown batch_mode: {batch_mode}')
+    dev = resolve_device(device)
+    configure_runtime(dev)
     target_dir = OUT if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
     stem = f'{arm}_{tag}_s{seed}' if tag else f'{arm}_s{seed}'
@@ -327,10 +430,20 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         net.load_state_dict(ck['weights'])
         t2a.assert_effective_nonneg(net)
         print(f'[resume] {stem} loaded {resume_from}', flush=True)
-    smoothing = float(meta['smoothing'])
+    net.to(dev)
+    meta['device'] = str(dev)
+    smoothing_val = float(meta['smoothing']) if smoothing is None else float(smoothing)
+    meta['smoothing'] = smoothing_val
     grow_ls = bool(meta['grow_ls'])
     target_layers = int(meta['layers'])
-    default_lr = 0.0030 if meta['dim'] >= 192 else (0.0035 if meta['dim'] == 128 and not meta['strict'] else 0.004)
+    if meta['dim'] >= 256 and not meta['strict']:
+        default_lr = 0.0025
+    elif meta['dim'] >= 192 or (meta['strict'] and meta.get('d_rail', 0) >= 96):
+        default_lr = 0.0030
+    elif meta['dim'] == 128 and not meta['strict']:
+        default_lr = 0.0035
+    else:
+        default_lr = 0.004
     peak_lr = default_lr if lr is None else float(lr)
     meta['start_stage'] = start_stage
     if batch_mode != 'standard':
@@ -355,7 +468,8 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
     start = time.monotonic()
     ll_sum = lq_sum = 0.0
     n_log = toks_seen = 0
-    log_steps = {1, 100, 300, 600, 900, 1200, steps}
+    step_gap = max(200, steps // 10)
+    log_steps = {1, 100, steps} | set(range(step_gap, steps, step_gap))
 
     for step in range(1, steps + 1):
         new_active = target_layers if resume_from is not None else _active_for_step(step, steps, grow_ls, target_layers)
@@ -363,16 +477,16 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         chunk = pool.sample_paired_batch(probs, step, rng, batch_mode=batch_mode)
 
         if new_active > active:
-            bx_chk, by_chk = t2t.collate_records(chunk)
+            bx_chk, by_chk = t2t.collate_records(chunk, device=dev)
             v_chk = by_chk != -100
             with torch.inference_mode():
-                pre_loss = float(F.cross_entropy(net.logits(encode_partial(net, bx_chk, active, layer_scales)[-1][v_chk]), by_chk[v_chk], label_smoothing=smoothing))
+                pre_loss = float(F.cross_entropy(net.logits(encode_partial(net, bx_chk, active, layer_scales)[-1][v_chk]), by_chk[v_chk], label_smoothing=smoothing_val))
                 grow_layers_(net, active, new_active)
                 if isinstance(net, TiedTrack1LM) and not net.strict:
                     for idx_g in range(active, new_active):
                         layer_scales[idx_g] = 0.08
                         grow_step_at[idx_g] = step
-                post_loss = float(F.cross_entropy(net.logits(encode_partial(net, bx_chk, new_active, layer_scales)[-1][v_chk]), by_chk[v_chk], label_smoothing=smoothing))
+                post_loss = float(F.cross_entropy(net.logits(encode_partial(net, bx_chk, new_active, layer_scales)[-1][v_chk]), by_chk[v_chk], label_smoothing=smoothing_val))
             ev = dict(step=step, from_layers=active, to_layers=new_active,
                       pre_ce=round(pre_loss, 4), post_ce=round(post_loss, 4),
                       seconds=round(time.monotonic() - start, 2))
@@ -390,7 +504,7 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         cur_lr = t3.lr_at(step, steps, peak_lr)
         opt.param_groups[0]['lr'] = cur_lr
         ll_val, lq_val = decoupled_layerskip_step(
-            net, opt, chunk, active, grow_ls, smoothing=smoothing, qa_weight=qa_weight,
+            net, opt, chunk, active, grow_ls, smoothing=smoothing_val, qa_weight=qa_weight,
             layer_scales=layer_scales if (isinstance(net, TiedTrack1LM) and not net.strict) else None,
         )
         ctrl.update_ema(lq_val)
@@ -416,12 +530,12 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
     exits = evaluate_early_exits(net, val_recs, seen_mask, meta['strict'])
     elapsed = round(time.monotonic() - start, 2)
     out_obj = dict(
-        meta=meta, steps=steps, batch_size=t3.BATCH, smoothing=smoothing, qa_weight=qa_weight,
+        meta=meta, steps=steps, batch_size=t3.BATCH, smoothing=smoothing_val, qa_weight=qa_weight,
         peak_lr=peak_lr, tokens_seen=toks_seen, elapsed_seconds=elapsed,
         unlock_events=ctrl.unlock_events, growth_events=growth_events,
         history=history, eval=eval_res, early_exits=exits, torch=str(torch.__version__),
     )
-    torch.save(dict(meta=meta, weights=net.state_dict()), pt_path)
+    save_checkpoint(pt_path, meta, net)
     write_json(res_path, out_obj)
     pr = eval_res['probes']
     print(f'[DONE T4C {stem}] ppl={eval_res["overall_ppl"]} seen={eval_res["seen_tok_ppl"]} '
@@ -444,14 +558,15 @@ def main() -> None:
     parser.add_argument('--start-stage', type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument('--tag', type=str, default='')
     parser.add_argument('--batch-mode', choices=('standard', 'reasoning_boost'), default='standard')
+    parser.add_argument('--smoothing', type=float, default=None)
+    parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
     default_steps = 1500 if args.arm in ('t4_semi_w128_grow_ls', 't6_semi_w192_grow_ls', 't6_semi_w128_8L_grow_ls') else 1200
     steps = default_steps if args.steps is None else args.steps
-    torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
     run_scale_arm(args.arm, seed=args.seed, steps=steps, qa_weight=args.qa_weight,
                   resume_from=args.resume_from, lr=args.lr, start_stage=args.start_stage,
-                  tag=args.tag, batch_mode=args.batch_mode)
+                  tag=args.tag, batch_mode=args.batch_mode, smoothing=args.smoothing,
+                  device=args.device)
 
 
 if __name__ == '__main__':

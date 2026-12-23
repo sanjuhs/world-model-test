@@ -522,7 +522,8 @@ class PGDDualRailBlock(nn.Module):
     """Fast sparse-disjoint PGD dual-rail block with rational opponent attention & divisive competition."""
 
     def __init__(self, d_rail: int, heads: int, d_ff_rail: int, tied: tuple[int, ...] = (),
-                 mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16):
+                 mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16,
+                 attn_scale: float = 14.0, sim_eps: float = 0.05, compete_eps: float = 0.05):
         super().__init__()
         if mlp_sparsity not in ('none', 'topk', 'divwta'):
             raise ValueError(f'Unknown mlp_sparsity: {mlp_sparsity}')
@@ -533,6 +534,9 @@ class PGDDualRailBlock(nn.Module):
         self.mlp_sparsity = mlp_sparsity
         self.mlp_topk = mlp_topk
         self.mlp_group = mlp_group
+        self.attn_scale = float(attn_scale)
+        self.sim_eps = float(sim_eps)
+        self.compete_eps = float(compete_eps)
         self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
         n_free = heads - len(self.tied)
         if n_free > 0:
@@ -578,7 +582,7 @@ class PGDDualRailBlock(nn.Module):
         self.mlp_gate.clamp_(0.05, 1.0)
 
     def _compete(self, p: torch.Tensor, n: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        denom = 0.05 + p * p + n * n
+        denom = self.compete_eps + p * p + n * n
         return (p * p * p) / denom, (n * n * n) / denom
 
     def _mlp_activate(self, zp: torch.Tensor, zn: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -593,6 +597,8 @@ class PGDDualRailBlock(nn.Module):
             return h_sp[..., :d], h_sp[..., d:]
         if self.mlp_sparsity == 'divwta':
             h_cat = torch.cat([hp, hn], dim=-1)
+            if h_cat.size(-1) % self.mlp_group != 0:
+                raise ValueError(f'divwta width {h_cat.size(-1)} not divisible by mlp_group {self.mlp_group}')
             g = h_cat.reshape(*h_cat.shape[:-1], -1, self.mlp_group)
             g4 = g.square().square()
             h_sp = ((g4 * g) / (1e-6 + g4.sum(dim=-1, keepdim=True))).reshape_as(h_cat)
@@ -622,8 +628,8 @@ class PGDDualRailBlock(nn.Module):
         kp, kn = _joint_unit(split(kp), split(kn))
         agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
         oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
-        sim = (0.05 + agree) / (0.10 + agree + oppose)
-        a = (14.0 * sim).exp() * prior[:, :t, :t]
+        sim = (self.sim_eps + agree) / (2.0 * self.sim_eps + agree + oppose)
+        a = (self.attn_scale * sim).exp() * prior[:, :t, :t]
         a = a / a.sum(-1, keepdim=True)
 
         mp = merge(a @ split(vp))
@@ -654,7 +660,8 @@ class PGDDualRailLM(nn.Module):
     def __init__(self, kind: str, vocab: int, d_rail: int = 48, layers: int = 6, heads: int = 4,
                  d_ff_rail: int = 128, length: int = 128, tied: tuple[int, ...] = (),
                  strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0,
-                 mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16):
+                 mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16,
+                 attn_scale: float = 14.0, sim_eps: float = 0.05, compete_eps: float = 0.05):
         super().__init__()
         self.kind = kind
         self.d_rail = d_rail
@@ -671,12 +678,16 @@ class PGDDualRailLM(nn.Module):
         self.mlp_sparsity = mlp_sparsity
         self.mlp_topk = mlp_topk
         self.mlp_group = mlp_group
+        self.attn_scale = float(attn_scale)
+        self.sim_eps = float(sim_eps)
+        self.compete_eps = float(compete_eps)
         self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
         self.temperature = nn.Parameter(torch.ones(()))
         self.bias = nn.Parameter(torch.zeros(vocab))
         self.layers = nn.ModuleList(
             PGDDualRailBlock(d_rail, heads, d_ff_rail, tied=self.tied,
-                             mlp_sparsity=mlp_sparsity, mlp_topk=mlp_topk, mlp_group=mlp_group)
+                             mlp_sparsity=mlp_sparsity, mlp_topk=mlp_topk, mlp_group=mlp_group,
+                             attn_scale=attn_scale, sim_eps=sim_eps, compete_eps=compete_eps)
             for _ in range(layers)
         )
         self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)

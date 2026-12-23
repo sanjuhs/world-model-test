@@ -20,6 +20,7 @@ from torch.nn import functional as F
 from curriculum import corpus_v3 as c3
 from . import track2_architectures as t2a
 from . import track2_train as t2t
+from .gpu_utils import configure_runtime, model_device, resolve_device
 from .network import rms, unit
 from .progression import RUNS, write_json
 from .track1c_crack import TiedTrack1LM
@@ -109,8 +110,10 @@ def encode_with_mlp_mask(net, ids: torch.Tensor, mlp_masks: list[torch.Tensor] |
             kp, kn = t2a._joint_unit(split(kp), split(kn))
             agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
             oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
-            sim = (0.05 + agree) / (0.10 + agree + oppose)
-            a = (14.0 * sim).exp() * net.prior[:, :t, :t]
+            se = getattr(layer, 'sim_eps', 0.05)
+            asc = getattr(layer, 'attn_scale', 14.0)
+            sim = (se + agree) / (2.0 * se + agree + oppose)
+            a = (asc * sim).exp() * net.prior[:, :t, :t]
             a = a / a.sum(-1, keepdim=True)
             mp = merge(a @ split(vp))
             mn = merge(a @ split(vn))
@@ -138,6 +141,7 @@ def encode_with_mlp_mask(net, ids: torch.Tensor, mlp_masks: list[torch.Tensor] |
 
 @torch.inference_mode()
 def score_drone_neurons(net, train_recs, n_drone: int = 128, n_ctrl: int = 256) -> tuple[list[tuple[int, int, float]], list[tuple[int, int]], list[int]]:
+    dev = model_device(net)
     rng = random.Random(4041)
     drone = [r for r in train_recs if r[0]['source'] == 'domain_drone']
     ctrl = [r for r in train_recs if r[0]['source'] in ('stories', 'domain_culinary', 'domain_astronomy', 'binding', 'belief')]
@@ -150,15 +154,15 @@ def score_drone_neurons(net, train_recs, n_drone: int = 128, n_ctrl: int = 256) 
         sums = None
         tot = 0
         for s0 in range(0, len(recs), 64):
-            bx, by = t2t.collate_records(recs[s0:s0 + 64])
+            bx, by = t2t.collate_records(recs[s0:s0 + 64], device=dev)
             valid = by != -100
             _, hs = encode_with_mlp_mask(net, bx, None)
             if sums is None:
-                sums = [torch.zeros(h.size(-1), dtype=torch.float64) for h in hs]
+                sums = [torch.zeros(h.size(-1), dtype=torch.float64, device=dev) for h in hs]
             for i, h in enumerate(hs):
                 sums[i] += h[valid].double().sum(0)
             tot += int(valid.sum())
-        return [s / max(1, tot) for s in sums]
+        return [(s / max(1, tot)).cpu() for s in sums]
 
     mu_d = mean_h(drone_s)
     mu_c = mean_h(ctrl_s)
@@ -176,8 +180,9 @@ def score_drone_neurons(net, train_recs, n_drone: int = 128, n_ctrl: int = 256) 
     return ranked, active, widths
 
 
-def build_masks(coords: list[tuple[int, int]], widths: list[int]) -> list[torch.Tensor]:
-    masks = [torch.ones(w) for w in widths]
+def build_masks(coords: list[tuple[int, int]], widths: list[int],
+                device: torch.device | None = None) -> list[torch.Tensor]:
+    masks = [torch.ones(w, device=device) for w in widths]
     for l_idx, j in coords:
         masks[l_idx][j] = 0.0
     return masks
@@ -187,40 +192,44 @@ def build_masks(coords: list[tuple[int, int]], widths: list[int]) -> list[torch.
 def _qa_exact(net, recs, mlp_masks) -> float:
     if not recs:
         return 0.0
+    dev = model_device(net)
     hits = 0
     for s0 in range(0, len(recs), 64):
         chunk = recs[s0:s0 + 64]
         max_ans = max(len(ids) - r['answer_start_tok'] for r, ids in chunk)
         max_p = max(r['answer_start_tok'] for r, _ in chunk)
-        buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long)
+        buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long, device=dev)
         p_lens = []
         for idx_r, (r, ids) in enumerate(chunk):
             plen = r['answer_start_tok']
             buf[idx_r, 0] = c3.BOS
-            buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long)
+            buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long, device=dev)
             p_lens.append(1 + plen)
-        idx_t = torch.arange(len(chunk))
-        preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long)
+        p_lens_t = torch.tensor(p_lens, dtype=torch.long, device=dev)
+        idx_t = torch.arange(len(chunk), device=dev)
+        preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long, device=dev)
+        max_p_len = max(p_lens)
         for k in range(max_ans):
-            lens_t = torch.tensor([pl + k for pl in p_lens])
-            st_k, _ = encode_with_mlp_mask(net, buf[:, :int(lens_t.max())], mlp_masks)
+            lens_t = p_lens_t + k
+            st_k, _ = encode_with_mlp_mask(net, buf[:, :max_p_len + k], mlp_masks)
             nxt = net.logits(st_k[-1][idx_t, lens_t - 1]).argmax(-1)
             preds[:, k] = nxt
-            for idx_r in range(len(chunk)):
-                buf[idx_r, p_lens[idx_r] + k] = nxt[idx_r]
+            buf[idx_t, lens_t] = nxt
+        preds_cpu = preds.cpu().tolist()
         for idx_r, (r, ids) in enumerate(chunk):
             ans_true = ids[r['answer_start_tok']:]
-            hits += int(preds[idx_r, :len(ans_true)].tolist() == list(ans_true))
+            hits += int(preds_cpu[idx_r][:len(ans_true)] == list(ans_true))
     return round(hits / len(recs), 4)
 
 
 @torch.inference_mode()
 def evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, mlp_masks) -> dict:
+    dev = model_device(net)
     src_loss = defaultdict(float)
     src_toks = defaultdict(int)
     for s0 in range(0, len(eval_recs), 64):
         chunk = eval_recs[s0:s0 + 64]
-        bx, by = t2t.collate_records(chunk)
+        bx, by = t2t.collate_records(chunk, device=dev)
         states, _ = encode_with_mlp_mask(net, bx, mlp_masks)
         logits = net.logits(states[-1])
         pt = F.cross_entropy(logits.reshape(-1, c3.VOCAB), by.reshape(-1),
@@ -243,7 +252,10 @@ def evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, mlp_masks) -> dict:
     )
 
 
-def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3) -> dict:
+def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3,
+               device: str = 'auto') -> dict:
+    dev = resolve_device(device)
+    configure_runtime(dev)
     OUT.mkdir(parents=True, exist_ok=True)
     ck = torch.load(ckpt, map_location='cpu', weights_only=False)
     meta = ck['meta']
@@ -253,6 +265,7 @@ def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3) -
     else:
         net, _ = t2a.build_arm(meta['arm'], int(meta['seed']), vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=int(meta.get('layers', 6)))
     net.load_state_dict(ck['weights'])
+    net.to(dev)
     net.eval()
 
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
@@ -279,7 +292,7 @@ def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3) -
             continue
         k_eff = min(k, len(ranked))
         sel_coords = [(l, j) for l, j, _ in ranked[:k_eff]]
-        sel_m = evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, build_masks(sel_coords, widths))
+        sel_m = evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, build_masks(sel_coords, widths, device=dev))
         d_drone = sel_m['domain_drone_nll'] - base['domain_drone_nll']
         d_coll = (
             (sel_m['stories_nll'] - base['stories_nll'])
@@ -292,7 +305,7 @@ def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3) -
         for rs in range(random_seeds):
             rrng = random.Random(9000 + rs * 101 + k)
             rc = rrng.sample(active, min(k_eff, len(active)))
-            rand_runs.append(evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, build_masks(rc, widths)))
+            rand_runs.append(evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, build_masks(rc, widths, device=dev)))
         r_drone = [r['domain_drone_nll'] for r in rand_runs]
         r_coll = [((r['stories_nll'] - base['stories_nll']) + (r['domain_culinary_nll'] - base['domain_culinary_nll']) + (r['domain_astronomy_nll'] - base['domain_astronomy_nll'])) / 3.0 for r in rand_runs]
         r_d_mean = sum(r_drone) / len(r_drone)
@@ -336,10 +349,10 @@ def main() -> None:
     parser.add_argument('--name', type=str, required=True)
     parser.add_argument('--doses', type=str, default='0,8,16,32,64,128,256')
     parser.add_argument('--random-seeds', type=int, default=3)
+    parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
-    torch.set_num_threads(1)
     doses = [int(x) for x in args.doses.split(',') if x.strip()]
-    run_gating(Path(args.ckpt), args.name, doses, random_seeds=args.random_seeds)
+    run_gating(Path(args.ckpt), args.name, doses, random_seeds=args.random_seeds, device=args.device)
 
 
 if __name__ == '__main__':

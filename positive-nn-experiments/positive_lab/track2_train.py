@@ -23,6 +23,7 @@ from tokenizers import Tokenizer
 from curriculum import corpus_v3 as c3
 from . import phase0_health as health
 from . import track2_architectures as t2a
+from .gpu_utils import configure_runtime, model_device, resolve_device, save_checkpoint
 from .network import rms
 from .progression import RUNS, write_json
 from .track1c_crack import TiedTrack1LM
@@ -34,7 +35,7 @@ WARMUP = 180
 PEAK_LR = 0.004
 
 
-def collate_records(batch: list[tuple[dict, list[int]]]):
+def collate_records(batch: list[tuple[dict, list[int]]], device: torch.device | None = None):
     max_t = max(len(ids) for _, ids in batch)
     bsz = len(batch)
     x = torch.full((bsz, max_t), c3.PAD, dtype=torch.long)
@@ -45,6 +46,8 @@ def collate_records(batch: list[tuple[dict, list[int]]]):
         if L > 1:
             x[r, 1:L] = torch.tensor(ids[:-1], dtype=torch.long)
         y[r, :L] = torch.tensor(ids, dtype=torch.long)
+    if device is not None:
+        return x.to(device), y.to(device)
     return x, y
 
 
@@ -97,9 +100,10 @@ def encode_with_means(net, ids: torch.Tensor, means: dict | None = None):
 def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool,
                   seen_tok_ids: set[int] | None = None) -> dict:
     net.eval()
+    dev = model_device(net)
     seen_mask = None
     if seen_tok_ids is not None:
-        seen_mask = torch.zeros(net.vocab, dtype=torch.bool)
+        seen_mask = torch.zeros(net.vocab, dtype=torch.bool, device=dev)
         for tid in seen_tok_ids:
             if 0 <= tid < net.vocab:
                 seen_mask[tid] = True
@@ -108,6 +112,8 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
     sums = {}
     n_cal = 0
     for bx, by in train_cal_batches:
+        bx = bx.to(dev)
+        by = by.to(dev)
         valid = by != -100
         _, traces = encode_with_means(net, bx)
         for i in range(1, len(net.layers)):
@@ -134,7 +140,7 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
 
     for start in range(0, len(val_recs), 64):
         chunk = val_recs[start:start + 64]
-        bx, by = collate_records(chunk)
+        bx, by = collate_records(chunk, device=dev)
         states, traces = encode_with_means(net, bx)
         valid = by != -100
         logits = net.logits(states[-1])
@@ -174,7 +180,7 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
 
         # MLP health across all layers.
         if silent_sum is None:
-            silent_sum = [torch.zeros(traces[i][0].size(-1), dtype=torch.bool) for i in range(len(net.layers))]
+            silent_sum = [torch.zeros(traces[i][0].size(-1), dtype=torch.bool, device=dev) for i in range(len(net.layers))]
         for i in range(len(net.layers)):
             h_v = traces[i][0][valid]
             silent_sum[i] |= (h_v > 1e-6).any(dim=0)
@@ -193,11 +199,11 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
         lg_abl = net.logits(st_abl[-1][valid])
         total_abl_ce += float(F.cross_entropy(lg_abl, by[valid], reduction='sum'))
 
-    geom = health.geometry(state_gram)
+    geom = health.geometry(state_gram.cpu())
     mean_st = state_sum / max(1, state_n)
     cov = state_gram - torch.outer(mean_st, mean_st) * state_n
-    cen_geom = health.geometry(cov)
-    diff_geom = health.geometry(diff_gram) if diff_gram is not None else None
+    cen_geom = health.geometry(cov.cpu())
+    diff_geom = health.geometry(diff_gram.cpu()) if diff_gram is not None else None
     dead_by_layer = [int((~s).sum()) for s in silent_sum]
     dead_layers = sum(1 for i, d in enumerate(dead_by_layer) if d == int(silent_sum[i].numel()))
 
@@ -228,25 +234,27 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
             # Greedy decode answer span right after prompt.
             max_ans = max(len(ids) - r['answer_start_tok'] for r, ids in chunk)
             max_p = max(r['answer_start_tok'] for r, _ in chunk)
-            buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long)
+            buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long, device=dev)
             p_lens = []
             for idx_r, (r, ids) in enumerate(chunk):
                 plen = r['answer_start_tok']
                 buf[idx_r, 0] = c3.BOS
-                buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long)
+                buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long, device=dev)
                 p_lens.append(1 + plen)
-            idx_t = torch.arange(len(chunk))
-            preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long)
+            p_lens_t = torch.tensor(p_lens, dtype=torch.long, device=dev)
+            idx_t = torch.arange(len(chunk), device=dev)
+            preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long, device=dev)
+            max_p_len = max(p_lens)
             for k in range(max_ans):
-                lens_t = torch.tensor([pl + k for pl in p_lens])
-                st_k, _ = encode_with_means(net, buf[:, :int(lens_t.max())])
+                lens_t = p_lens_t + k
+                st_k, _ = encode_with_means(net, buf[:, :max_p_len + k])
                 nxt = net.logits(st_k[-1][idx_t, lens_t - 1]).argmax(-1)
                 preds[:, k] = nxt
-                for idx_r in range(len(chunk)):
-                    buf[idx_r, p_lens[idx_r] + k] = nxt[idx_r]
+                buf[idx_t, lens_t] = nxt
+            preds_cpu = preds.cpu().tolist()
             for idx_r, (r, ids) in enumerate(chunk):
                 ans_true = ids[r['answer_start_tok']:]
-                ans_pred = preds[idx_r, :len(ans_true)].tolist()
+                ans_pred = preds_cpu[idx_r][:len(ans_true)]
                 hits_by_fam[r['family_id']].append(ans_pred == list(ans_true))
         whole = sum(1 for v in hits_by_fam.values() if all(v))
         exact = sum(sum(v) for v in hits_by_fam.values())
@@ -287,7 +295,10 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
     )
 
 
-def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = None) -> dict:
+def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = None,
+            device: str = 'auto') -> dict:
+    dev = resolve_device(device)
+    configure_runtime(dev)
     OUT.mkdir(parents=True, exist_ok=True)
     res_path = OUT / f'{arm}_s{seed}.json'
     pt_path = OUT / f'{arm}_s{seed}.pt'
@@ -303,6 +314,8 @@ def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = N
     rng.shuffle(train_recs)
 
     net, meta = t2a.build_arm(arm, seed, vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=6)
+    net.to(dev)
+    meta['device'] = str(dev)
     if smoothing is None:
         smoothing = float(meta.get('smoothing', 0.0))
     meta['smoothing'] = smoothing
@@ -322,7 +335,7 @@ def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = N
             cursor = 0
         chunk = train_recs[cursor:cursor + BATCH]
         cursor += BATCH
-        bx, by = collate_records(chunk)
+        bx, by = collate_records(chunk, device=dev)
 
         warmup = min(WARMUP, max(1, steps // 10))
         prog = max(0, step - warmup) / max(1, steps - warmup)
@@ -362,7 +375,7 @@ def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = N
         eval=eval_res,
         torch=str(torch.__version__),
     )
-    torch.save(dict(meta=meta, weights=net.state_dict()), pt_path)
+    save_checkpoint(pt_path, meta, net)
     write_json(res_path, out_obj)
     print(f'[DONE {arm} s{seed}] ppl={eval_res["overall_ppl"]} seen_ppl={eval_res["seen_tok_ppl"]} '
           f'unseen={eval_res["unseen_tok_count"]} prose={eval_res["prose_ppl"]} '
@@ -379,11 +392,10 @@ def main() -> None:
     parser.add_argument('--seed', type=int, default=101)
     parser.add_argument('--steps', type=int, default=STEPS)
     parser.add_argument('--smoothing', type=float, default=None)
+    parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
 
-    torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
-    run_arm(args.arm, args.seed, args.steps, smoothing=args.smoothing)
+    run_arm(args.arm, args.seed, args.steps, smoothing=args.smoothing, device=args.device)
 
 
 if __name__ == '__main__':

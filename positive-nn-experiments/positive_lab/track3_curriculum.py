@@ -23,6 +23,7 @@ from tokenizers import Tokenizer
 from curriculum import corpus_v3 as c3
 from . import track2_architectures as t2a
 from . import track2_train as t2t
+from .gpu_utils import configure_runtime, model_device, resolve_device, save_checkpoint
 from .progression import RUNS, write_json
 
 OUT = RUNS / 'track3'
@@ -220,9 +221,9 @@ class CurriculumController:
         return tuple((1.0 - t) * p + t * q for p, q in zip(self.prev_probs, target))  # type: ignore[return-value]
 
 
-def split_lang_qa_targets(batch: list[tuple[dict, list[int]]]):
+def split_lang_qa_targets(batch: list[tuple[dict, list[int]]], device: torch.device | None = None):
     """Collate batch and split token targets into language/prompt vs QA answer spans (including <eos>)."""
-    bx, by_all = t2t.collate_records(batch)
+    bx, by_all = t2t.collate_records(batch, device=device)
     by_lang = by_all.clone()
     by_qa = torch.full_like(by_all, -100)
     for r_idx, (rec, ids) in enumerate(batch):
@@ -237,7 +238,8 @@ def split_lang_qa_targets(batch: list[tuple[dict, list[int]]]):
 def decoupled_v3_step(net, opt: torch.optim.Optimizer, batch: list[tuple[dict, list[int]]],
                       smoothing: float = 0.0, qa_weight: float = QA_WEIGHT) -> tuple[float, float, bool, bool]:
     """Exact single-forward decoupled gradient clipping across language/prompt and QA answer spans."""
-    bx, by_lang, by_qa = split_lang_qa_targets(batch)
+    dev = model_device(net)
+    bx, by_lang, by_qa = split_lang_qa_targets(batch, device=dev)
     v_lang = by_lang != -100
     v_qa = by_qa != -100
 
@@ -273,6 +275,7 @@ def decoupled_v3_step(net, opt: torch.optim.Optimizer, batch: list[tuple[dict, l
 
 @torch.inference_mode()
 def _greedy_exact_records(net, recs: list[tuple[dict, list[int]]]) -> list[bool]:
+    dev = model_device(net)
     hits: list[bool] = []
     for s0 in range(0, len(recs), 64):
         chunk = recs[s0:s0 + 64]
@@ -280,25 +283,27 @@ def _greedy_exact_records(net, recs: list[tuple[dict, list[int]]]) -> list[bool]
             continue
         max_ans = max(len(ids) - r['answer_start_tok'] for r, ids in chunk)
         max_p = max(r['answer_start_tok'] for r, _ in chunk)
-        buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long)
+        buf = torch.full((len(chunk), max_p + 1 + max_ans), c3.PAD, dtype=torch.long, device=dev)
         p_lens = []
         for idx_r, (r, ids) in enumerate(chunk):
             plen = r['answer_start_tok']
             buf[idx_r, 0] = c3.BOS
-            buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long)
+            buf[idx_r, 1:1 + plen] = torch.tensor(ids[:plen], dtype=torch.long, device=dev)
             p_lens.append(1 + plen)
-        idx_t = torch.arange(len(chunk))
-        preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long)
+        p_lens_t = torch.tensor(p_lens, dtype=torch.long, device=dev)
+        idx_t = torch.arange(len(chunk), device=dev)
+        preds = torch.full((len(chunk), max_ans), c3.PAD, dtype=torch.long, device=dev)
+        max_p_len = max(p_lens)
         for k in range(max_ans):
-            lens_t = torch.tensor([pl + k for pl in p_lens])
-            st_k, _ = t2t.encode_with_means(net, buf[:, :int(lens_t.max())])
+            lens_t = p_lens_t + k
+            st_k, _ = t2t.encode_with_means(net, buf[:, :max_p_len + k])
             nxt = net.logits(st_k[-1][idx_t, lens_t - 1]).argmax(-1)
             preds[:, k] = nxt
-            for idx_r in range(len(chunk)):
-                buf[idx_r, p_lens[idx_r] + k] = nxt[idx_r]
+            buf[idx_t, lens_t] = nxt
+        preds_cpu = preds.cpu().tolist()
         for idx_r, (r, ids) in enumerate(chunk):
             ans_true = ids[r['answer_start_tok']:]
-            ans_pred = preds[idx_r, :len(ans_true)].tolist()
+            ans_pred = preds_cpu[idx_r][:len(ans_true)]
             hits.append(ans_pred == list(ans_true))
     return hits
 
@@ -362,13 +367,15 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
                    qa_weight: float = QA_WEIGHT, smoothing: float | None = None,
                    out_dir: Path | None = None, resume_from: str | Path | None = None,
                    lr: float = PEAK_LR, start_stage: int = 1, tag: str = '',
-                   batch_mode: str = 'standard') -> dict:
+                   batch_mode: str = 'standard', device: str = 'auto') -> dict:
     if schedule not in SCHEDULES:
         raise ValueError(f'Unknown schedule: {schedule}')
     if start_stage not in (1, 2, 3, 4):
         raise ValueError(f'Invalid start_stage: {start_stage}')
     if batch_mode not in ('standard', 'reasoning_boost'):
         raise ValueError(f'Unknown batch_mode: {batch_mode}')
+    dev = resolve_device(device)
+    configure_runtime(dev)
     target_dir = OUT if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
     stem = f'{arm}__{schedule}_{tag}_s{seed}' if tag else f'{arm}__{schedule}_s{seed}'
@@ -394,6 +401,8 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
         net.load_state_dict(ck['weights'])
         t2a.assert_effective_nonneg(net)
         print(f'[resume] {stem} loaded {resume_from}', flush=True)
+    net.to(dev)
+    meta['device'] = str(dev)
     if smoothing is None:
         smoothing = float(meta.get('smoothing', 0.0))
     meta['smoothing'] = smoothing
@@ -419,7 +428,8 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
     start = time.monotonic()
     ll_sum = lq_sum = 0.0
     n_log = lang_clips = qa_clips = toks_seen = 0
-    log_steps = {1, 100, 500, 1000, 1500, 2000, 2500, steps}
+    step_gap = max(200, steps // 10)
+    log_steps = {1, 100, steps} | set(range(step_gap, steps, step_gap))
 
     for step in range(1, steps + 1):
         cur_lr = lr_at(step, steps, lr)
@@ -432,7 +442,7 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
                 cursor = 0
             chunk = flat_recs[cursor:cursor + BATCH]
             cursor += BATCH
-            bx, by = t2t.collate_records(chunk)
+            bx, by = t2t.collate_records(chunk, device=dev)
             opt.zero_grad(set_to_none=True)
             valid = by != -100
             logits = net.logits(net.encode(bx)[0][-1][valid])
@@ -492,7 +502,7 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
         eval=eval_res,
         torch=str(torch.__version__),
     )
-    torch.save(dict(meta=meta, weights=net.state_dict()), pt_path)
+    save_checkpoint(pt_path, meta, net)
     write_json(res_path, out_obj)
     pr = eval_res['probes']
     print(f'[DONE T3 {stem}] ppl={eval_res["overall_ppl"]} seen={eval_res["seen_tok_ppl"]} '
@@ -517,14 +527,14 @@ def main() -> None:
     parser.add_argument('--start-stage', type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument('--tag', type=str, default='')
     parser.add_argument('--batch-mode', choices=('standard', 'reasoning_boost'), default='standard')
+    parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
 
-    torch.set_num_threads(1)
-    torch.set_num_interop_threads(1)
     run_experiment(args.arm, args.schedule, seed=args.seed, steps=args.steps,
                    qa_weight=args.qa_weight, smoothing=args.smoothing,
                    resume_from=args.resume_from, lr=args.lr,
-                   start_stage=args.start_stage, tag=args.tag, batch_mode=args.batch_mode)
+                   start_stage=args.start_stage, tag=args.tag, batch_mode=args.batch_mode,
+                   device=args.device)
 
 
 if __name__ == '__main__':
