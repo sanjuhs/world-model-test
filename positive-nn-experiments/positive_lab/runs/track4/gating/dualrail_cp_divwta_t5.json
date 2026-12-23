@@ -1,0 +1,213 @@
+{
+  "name": "dualrail_cp_divwta_t5",
+  "ckpt": "positive_lab/runs/track3/t5_dualrail_cp_divwta__smooth_curriculum_s101.pt",
+  "meta": {
+    "arm": "t5_dualrail_cp_divwta",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 6,
+    "heads": 4,
+    "strict": true,
+    "semi": false,
+    "tied_emb": true,
+    "dim": 96,
+    "d_rail": 48,
+    "family": "strict_dualrail_cp_divwta",
+    "smoothing": 0.03,
+    "mlp_sparsity": "divwta",
+    "mlp_group": 16,
+    "parameters": 443457,
+    "schedule": "smooth_curriculum",
+    "qa_weight": 2.0,
+    "peak_lr": 0.004,
+    "start_stage": 1
+  },
+  "total_neurons": 1536,
+  "active_neurons": 1536,
+  "top10_neurons": [
+    {
+      "layer": 5,
+      "unit": 194,
+      "score": 2.9935
+    },
+    {
+      "layer": 4,
+      "unit": 21,
+      "score": 2.1465
+    },
+    {
+      "layer": 5,
+      "unit": 11,
+      "score": 2.0247
+    },
+    {
+      "layer": 5,
+      "unit": 185,
+      "score": 1.8345
+    },
+    {
+      "layer": 5,
+      "unit": 230,
+      "score": 1.7689
+    },
+    {
+      "layer": 4,
+      "unit": 65,
+      "score": 1.7686
+    },
+    {
+      "layer": 0,
+      "unit": 87,
+      "score": 1.6945
+    },
+    {
+      "layer": 5,
+      "unit": 146,
+      "score": 1.6841
+    },
+    {
+      "layer": 5,
+      "unit": 165,
+      "score": 1.6593
+    },
+    {
+      "layer": 4,
+      "unit": 136,
+      "score": 1.6075
+    }
+  ],
+  "baseline": {
+    "domain_drone_nll": 0.631,
+    "stories_nll": 2.0088,
+    "domain_culinary_nll": 0.9835,
+    "domain_astronomy_nll": 0.6478,
+    "binding_nll": 1.1057,
+    "belief_nll": 0.6214,
+    "domain_drone_qa": 0.525,
+    "domain_control_qa": 0.4125
+  },
+  "pareto": [
+    {
+      "dose": 0,
+      "selective": {
+        "domain_drone_nll": 0.631,
+        "stories_nll": 2.0088,
+        "domain_culinary_nll": 0.9835,
+        "domain_astronomy_nll": 0.6478,
+        "binding_nll": 1.1057,
+        "belief_nll": 0.6214,
+        "domain_drone_qa": 0.525,
+        "domain_control_qa": 0.4125
+      },
+      "delta_drone_nll": 0.0,
+      "delta_collateral_nll": 0.0,
+      "selectivity_ratio": 0.0
+    },
+    {
+      "dose": 16,
+      "selective": {
+        "domain_drone_nll": 0.6411,
+        "stories_nll": 2.0037,
+        "domain_culinary_nll": 0.9834,
+        "domain_astronomy_nll": 0.6535,
+        "binding_nll": 1.1074,
+        "belief_nll": 0.6221,
+        "domain_drone_qa": 0.55,
+        "domain_control_qa": 0.4875
+      },
+      "delta_drone_nll": 0.0101,
+      "delta_collateral_nll": 0.0002,
+      "selectivity_ratio": 1.01,
+      "random_drone_nll_mean": 0.6354,
+      "random_drone_nll_std": 0.0013,
+      "random_collateral_nll_mean": 0.0026,
+      "random_drone_qa_mean": 0.5417,
+      "random_control_qa_mean": 0.4
+    },
+    {
+      "dose": 32,
+      "selective": {
+        "domain_drone_nll": 0.6589,
+        "stories_nll": 2.0111,
+        "domain_culinary_nll": 1.0029,
+        "domain_astronomy_nll": 0.6589,
+        "binding_nll": 1.1118,
+        "belief_nll": 0.6238,
+        "domain_drone_qa": 0.525,
+        "domain_control_qa": 0.5125
+      },
+      "delta_drone_nll": 0.0279,
+      "delta_collateral_nll": 0.0109,
+      "selectivity_ratio": 2.552,
+      "random_drone_nll_mean": 0.6416,
+      "random_drone_nll_std": 0.0029,
+      "random_collateral_nll_mean": 0.0053,
+      "random_drone_qa_mean": 0.5417,
+      "random_control_qa_mean": 0.4042
+    },
+    {
+      "dose": 64,
+      "selective": {
+        "domain_drone_nll": 0.6998,
+        "stories_nll": 2.0289,
+        "domain_culinary_nll": 1.0596,
+        "domain_astronomy_nll": 0.6964,
+        "binding_nll": 1.1199,
+        "belief_nll": 0.6278,
+        "domain_drone_qa": 0.5125,
+        "domain_control_qa": 0.5125
+      },
+      "delta_drone_nll": 0.0688,
+      "delta_collateral_nll": 0.0483,
+      "selectivity_ratio": 1.425,
+      "random_drone_nll_mean": 0.6401,
+      "random_drone_nll_std": 0.0062,
+      "random_collateral_nll_mean": 0.0124,
+      "random_drone_qa_mean": 0.5333,
+      "random_control_qa_mean": 0.35
+    },
+    {
+      "dose": 128,
+      "selective": {
+        "domain_drone_nll": 0.8337,
+        "stories_nll": 2.0872,
+        "domain_culinary_nll": 1.2008,
+        "domain_astronomy_nll": 0.7992,
+        "binding_nll": 1.1482,
+        "belief_nll": 0.6524,
+        "domain_drone_qa": 0.5375,
+        "domain_control_qa": 0.45
+      },
+      "delta_drone_nll": 0.2027,
+      "delta_collateral_nll": 0.149,
+      "selectivity_ratio": 1.36,
+      "random_drone_nll_mean": 0.6646,
+      "random_drone_nll_std": 0.0064,
+      "random_collateral_nll_mean": 0.0331,
+      "random_drone_qa_mean": 0.5417,
+      "random_control_qa_mean": 0.4542
+    },
+    {
+      "dose": 256,
+      "selective": {
+        "domain_drone_nll": 1.1794,
+        "stories_nll": 2.2013,
+        "domain_culinary_nll": 1.4677,
+        "domain_astronomy_nll": 1.1002,
+        "binding_nll": 1.1998,
+        "belief_nll": 0.7282,
+        "domain_drone_qa": 0.35,
+        "domain_control_qa": 0.325
+      },
+      "delta_drone_nll": 0.5484,
+      "delta_collateral_nll": 0.3764,
+      "selectivity_ratio": 1.457,
+      "random_drone_nll_mean": 0.6942,
+      "random_drone_nll_std": 0.0219,
+      "random_collateral_nll_mean": 0.0842,
+      "random_drone_qa_mean": 0.4583,
+      "random_control_qa_mean": 0.4333
+    }
+  ]
+}

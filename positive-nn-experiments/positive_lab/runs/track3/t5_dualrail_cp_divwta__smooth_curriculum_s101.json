@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "arm": "t5_dualrail_cp_divwta",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 6,
+    "heads": 4,
+    "strict": true,
+    "semi": false,
+    "tied_emb": true,
+    "dim": 96,
+    "d_rail": 48,
+    "family": "strict_dualrail_cp_divwta",
+    "smoothing": 0.03,
+    "mlp_sparsity": "divwta",
+    "mlp_group": 16,
+    "parameters": 443457,
+    "schedule": "smooth_curriculum",
+    "qa_weight": 2.0,
+    "peak_lr": 0.004,
+    "start_stage": 1
+  },
+  "schedule": "smooth_curriculum",
+  "steps": 1800,
+  "batch_size": 48,
+  "smoothing": 0.03,
+  "qa_weight": 2.0,
+  "tokens_seen": 3728148,
+  "lang_clip_rate": 0.3694,
+  "qa_clip_rate": 1.0,
+  "unlock_events": [
+    {
+      "step": 396,
+      "from_stage": 1,
+      "to_stage": 2,
+      "qa_ema": 1.482,
+      "reason": "ceiling"
+    },
+    {
+      "step": 756,
+      "from_stage": 2,
+      "to_stage": 3,
+      "qa_ema": 1.2736,
+      "reason": "ceiling"
+    },
+    {
+      "step": 1116,
+      "from_stage": 3,
+      "to_stage": 4,
+      "qa_ema": 1.1696,
+      "reason": "ceiling"
+    }
+  ],
+  "elapsed_seconds": 4897.8,
+  "history": [
+    {
+      "step": 1,
+      "lang_ce": 9.6613,
+      "qa_ce": 9.4713,
+      "lr": 2.2e-05,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 9.4713,
+      "tokens": 1808,
+      "seconds": 10.19
+    },
+    {
+      "step": 100,
+      "lang_ce": 6.2917,
+      "qa_ce": 4.7531,
+      "lr": 0.002222,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 2.8775,
+      "tokens": 183198,
+      "seconds": 260.17
+    },
+    {
+      "step": 500,
+      "lang_ce": 1.5712,
+      "qa_ce": 1.6322,
+      "lr": 0.003664,
+      "stage_probs": [
+        0.396,
+        0.604,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 1.4513,
+      "tokens": 922525,
+      "seconds": 1353.41
+    },
+    {
+      "step": 1000,
+      "lang_ce": 1.1613,
+      "qa_ce": 1.3042,
+      "lr": 0.002165,
+      "stage_probs": [
+        0.2,
+        0.25,
+        0.55,
+        0.0
+      ],
+      "qa_ema": 1.2231,
+      "tokens": 1939599,
+      "seconds": 2696.35
+    },
+    {
+      "step": 1500,
+      "lang_ce": 1.0979,
+      "qa_ce": 1.1366,
+      "lr": 0.000696,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "qa_ema": 1.042,
+      "tokens": 3043963,
+      "seconds": 3996.11
+    },
+    {
+      "step": 1800,
+      "lang_ce": 1.0279,
+      "qa_ce": 1.0347,
+      "lr": 0.0004,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "qa_ema": 1.011,
+      "tokens": 3728148,
+      "seconds": 4798.54
+    }
+  ],
+  "eval": {
+    "overall_ppl": 4.463,
+    "seen_tok_ppl": 2.626,
+    "seen_tok_nll": 0.9653,
+    "unseen_tok_count": 11141,
+    "unseen_tok_nll": 8.6466,
+    "prose_ppl": 4.184,
+    "exercise_ppl": 6.572,
+    "overall_nll": 1.4958,
+    "attention_delta_ce": 1.372,
+    "domain_drone_nll": 0.5965,
+    "domain_culinary_nll": 1.0092,
+    "domain_astronomy_nll": 0.636,
+    "source_nll": {
+      "belief": 0.6209,
+      "binding": 1.167,
+      "cognitive_core": 5.3014,
+      "domain_astronomy": 0.636,
+      "domain_culinary": 1.0092,
+      "domain_drone": 0.5965,
+      "math_skills": 0.8216,
+      "stories": 1.4313
+    },
+    "l6_rank": 13.87,
+    "top1_energy": 0.4581,
+    "l6_centered_rank": 35.888,
+    "l6_centered_top1": 0.1191,
+    "l6_diff_rank": 24.134,
+    "l6_diff_top1": 0.1275,
+    "dead_by_layer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dead_layers": 0,
+    "eff_units_last": 61.49,
+    "probes": {
+      "binding": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 160,
+        "exact_rate": 0.5
+      },
+      "belief": {
+        "families": 48,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 192,
+        "exact": 46,
+        "exact_rate": 0.2396
+      },
+      "cognitive_core": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 160,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "math_skills": {
+        "prompts": 80,
+        "exact": 6,
+        "exact_rate": 0.075
+      },
+      "domain_drone_qa": {
+        "prompts": 80,
+        "exact": 42,
+        "exact_rate": 0.525
+      },
+      "domain_control_qa": {
+        "prompts": 80,
+        "exact": 33,
+        "exact_rate": 0.4125
+      },
+      "binding_s12": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 160,
+        "exact_rate": 0.5
+      },
+      "binding_s34": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 81,
+        "exact_rate": 0.2531
+      }
+    }
+  },
+  "torch": "2.8.0+cu128"
+}
