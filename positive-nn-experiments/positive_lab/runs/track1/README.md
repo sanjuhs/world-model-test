@@ -1,6 +1,6 @@
 # Track 1 · Binding, Role-Split Induction Attention & Syntactically Padded Speakers
 
-All runs are isolated from archived Phase 0–1.5 scripts. Gate for Track 1A/1B is **>= 361/450** complete 3-owner `brief` scenes (all 6 prompts right across both clause orders). Track 1C requires all 4 counterfactual prompts right (both owner swaps × both queried foods) with zero explicit word-equality feature.
+All runs are isolated from archived Phase 0–1.5 scripts. Track 1A/1B gate: **>= 361/450** complete 3-owner `brief` scenes (all 6 prompts right across both clause orders). Track 1C / 1C-v2 require all 4 counterfactual prompts right (both owner swaps × both queried foods) with zero explicit word-equality feature.
 
 ## Track 1A & 1B · Mixed-Length Owner Retrieval
 
@@ -36,16 +36,22 @@ All runs are isolated from archived Phase 0–1.5 scripts. Gate for Track 1A/1B 
 | `t1b_signed_rolesplit_rms` | 101 | 450 | 450 | 450 | 450 | 450 | 449 | 61 | 0 | 899 |
 | `t1b_signed_rolesplit_std` | 101 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 829 | 1 |
 
-## Track 1C · Syntactically Padded Balanced Speakers (400 4-Prompt Groups per Slice)
+## Track 1C · Syntactically Padded Balanced Speakers (v1, Untied, 3k steps)
 
-| Arm | Seed | Regime | Params | Familiar /400 | New Names /400 | OOD Pad /400 | Nonce /400 | Fam Choice | OOD Choice | L Rank | Top-1 E | Prose/QA Clip | Time (s) |
-|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `p1c_semi_rolesplit_4L_paired` | 101 | paired | 211,825 | **0** (0.0%) | 0 (0.0%) | 1 (0.2%) | 0 (0.0%) | 49.7% | 50.0% | 8.52 | 47.7% | 100% / 73% | 423.6 |
-| `p1c_signed_4L_ord` | 101 | ord | 220,017 | **1** (0.2%) | 0 (0.0%) | 2 (0.5%) | 0 (0.0%) | 50.1% | 50.4% | 10.35 | 18.4% | 4% / 0% | 158.7 |
+| Arm | Seed | Params | Familiar /400 | New Names /400 | OOD Pad /400 | Nonce /400 | Fam Choice | OOD Choice | Nonce Choice | L Rank | Top-1 E | Prose/QA Clip | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `p1c_nonneg_rolesplit_4L_paired` | 101 | 146,226 | **0** (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 49.8% | 50.7% | 49.9% | 2.93 | 78.5% | 100% / 93% | 403.7 |
+| `p1c_semi_rolesplit_4L_ord` | 101 | 211,825 | **0** (0.0%) | 0 (0.0%) | 1 (0.2%) | 0 (0.0%) | 49.9% | 50.1% | 49.9% | 8.07 | 49.8% | 26% / 0% | 227.2 |
+| `p1c_semi_rolesplit_4L_paired` | 101 | 211,825 | **0** (0.0%) | 0 (0.0%) | 1 (0.2%) | 0 (0.0%) | 49.7% | 50.0% | 49.9% | 8.52 | 47.7% | 100% / 73% | 423.6 |
+| `p1c_signed_4L_ord` | 101 | 220,017 | **1** (0.2%) | 0 (0.0%) | 2 (0.5%) | 0 (0.0%) | 50.1% | 50.4% | 50.1% | 10.35 | 18.4% | 4% / 0% | 158.7 |
+| `p1c_signed_4L_paired` | 101 | 220,017 | **0** (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 49.5% | 49.9% | 50.2% | 11.86 | 18.9% | 38% / 70% | 256.6 |
 
-### Track 1C Role Balance Check (Exact Answer Accuracy: Requester vs. Declarative)
+### Track 1C · Syntactically Padded Balanced Speakers (v1, Untied, 3k steps) — Role Balance (Requester vs. Declarative Exact Accuracy)
 
 | Arm | Seed | Fam Req / Decl | New Req / Decl | OOD Req / Decl | Nonce Req / Decl |
 |---|---:|:---:|:---:|:---:|:---:|
+| `p1c_nonneg_rolesplit_4L_paired` | 101 | 49.0% / 50.6% | 0.0% / 0.0% | 49.8% / 49.5% | 0.0% / 0.0% |
+| `p1c_semi_rolesplit_4L_ord` | 101 | 50.5% / 49.4% | 0.0% / 0.0% | 50.1% / 50.0% | 0.0% / 0.0% |
 | `p1c_semi_rolesplit_4L_paired` | 101 | 49.0% / 50.4% | 0.0% / 0.0% | 52.5% / 47.2% | 0.0% / 0.0% |
 | `p1c_signed_4L_ord` | 101 | 49.4% / 46.4% | 0.0% / 0.0% | 49.1% / 46.8% | 0.0% / 0.0% |
+| `p1c_signed_4L_paired` | 101 | 49.1% / 49.9% | 0.0% / 0.0% | 49.2% / 50.1% | 0.0% / 0.0% |
