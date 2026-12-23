@@ -12,6 +12,10 @@ All runs are isolated from archived Phase 0–1.5 scripts. Gate for Track 1A/1B 
 | `t1a_p0_8L_lr7` | 101 | 402,173 | no | no | **0** (0.0%) | 875 | 303 | 0 | 0 | 13.31 | 25.5% | 1001.6 | **FAIL** |
 | `t1a_p0_8L_scaleinv` | 101 | 402,173 | no | no | **0** (0.0%) | 900 | 315 | 0 | 0 | 5.85 | 62.8% | 912.0 | **FAIL** |
 | `t1a_tiny_2L` | 101 | 42,860 | no | no | **450** (100.0%) | 2700 | 900 | 450 | 450 | 21.45 | 10.3% | 140.4 | **PASS** |
+| `t1b_nonneg_qk_all` | 101 | 238,270 | yes | no | **445** (98.9%) | 2695 | 897 | 440 | 398 | 12.69 | 37.8% | 1137.7 | **PASS** |
+| `t1b_nonneg_rolesplit` | 101 | 254,654 | yes | no | **98** (21.8%) | 1920 | 663 | 82 | 2 | 9.87 | 48.1% | 1134.5 | **FAIL** |
+| `t1b_semi_rolesplit_rms` | 101 | 385,789 | no | yes | **450** (100.0%) | 2700 | 900 | 450 | 0 | 19.42 | 9.8% | 1034.4 | **PASS** |
+| `t1b_signed_rolesplit_rms` | 101 | 385,789 | no | no | **449** (99.8%) | 2699 | 899 | 449 | 61 | 18.20 | 10.8% | 1044.8 | **PASS** |
 
 ### Track 1A/1B Frame Breakdown (Complete Scenes /450)
 
@@ -23,6 +27,10 @@ All runs are isolated from archived Phase 0–1.5 scripts. Gate for Track 1A/1B 
 | `t1a_p0_8L_lr7` | 101 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 749 | 0 |
 | `t1a_p0_8L_scaleinv` | 101 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 845 | 1 |
 | `t1a_tiny_2L` | 101 | 450 | 450 | 450 | 450 | 450 | 450 | 450 | 0 | 900 |
+| `t1b_nonneg_qk_all` | 101 | 450 | 445 | 447 | 447 | 447 | 445 | 398 | 0 | 895 |
+| `t1b_nonneg_rolesplit` | 101 | 297 | 99 | 98 | 94 | 95 | 98 | 2 | 77 | 265 |
+| `t1b_semi_rolesplit_rms` | 101 | 450 | 450 | 450 | 450 | 450 | 450 | 0 | 0 | 900 |
+| `t1b_signed_rolesplit_rms` | 101 | 450 | 450 | 450 | 450 | 450 | 449 | 61 | 0 | 899 |
 
 ## Track 1C · Syntactically Padded Balanced Speakers (400 4-Prompt Groups per Slice)
 
