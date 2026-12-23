@@ -14,8 +14,10 @@ All runs are isolated from archived Phase 0–1.5 scripts. Gate for Track 1A/1B 
 | `t1a_tiny_2L` | 101 | 42,860 | no | no | **450** (100.0%) | 2700 | 900 | 450 | 450 | 21.45 | 10.3% | 140.4 | **PASS** |
 | `t1b_nonneg_qk_all` | 101 | 238,270 | yes | no | **445** (98.9%) | 2695 | 897 | 440 | 398 | 12.69 | 37.8% | 1137.7 | **PASS** |
 | `t1b_nonneg_rolesplit` | 101 | 254,654 | yes | no | **98** (21.8%) | 1920 | 663 | 82 | 2 | 9.87 | 48.1% | 1134.5 | **FAIL** |
+| `t1b_semi_rolesplit_alibi` | 101 | 385,789 | no | yes | **413** (91.8%) | 2656 | 875 | 407 | 309 | 17.40 | 13.2% | 829.0 | **PASS** |
 | `t1b_semi_rolesplit_rms` | 101 | 385,789 | no | yes | **450** (100.0%) | 2700 | 900 | 450 | 0 | 19.42 | 9.8% | 1034.4 | **PASS** |
 | `t1b_signed_rolesplit_rms` | 101 | 385,789 | no | no | **449** (99.8%) | 2699 | 899 | 449 | 61 | 18.20 | 10.8% | 1044.8 | **PASS** |
+| `t1b_signed_rolesplit_std` | 101 | 385,789 | no | no | **0** (0.0%) | 862 | 290 | 0 | 0 | 14.17 | 15.2% | 885.6 | **FAIL** |
 
 ### Track 1A/1B Frame Breakdown (Complete Scenes /450)
 
@@ -29,15 +31,21 @@ All runs are isolated from archived Phase 0–1.5 scripts. Gate for Track 1A/1B 
 | `t1a_tiny_2L` | 101 | 450 | 450 | 450 | 450 | 450 | 450 | 450 | 0 | 900 |
 | `t1b_nonneg_qk_all` | 101 | 450 | 445 | 447 | 447 | 447 | 445 | 398 | 0 | 895 |
 | `t1b_nonneg_rolesplit` | 101 | 297 | 99 | 98 | 94 | 95 | 98 | 2 | 77 | 265 |
+| `t1b_semi_rolesplit_alibi` | 101 | 450 | 414 | 414 | 414 | 414 | 413 | 309 | 1 | 859 |
 | `t1b_semi_rolesplit_rms` | 101 | 450 | 450 | 450 | 450 | 450 | 450 | 0 | 0 | 900 |
 | `t1b_signed_rolesplit_rms` | 101 | 450 | 450 | 450 | 450 | 450 | 449 | 61 | 0 | 899 |
+| `t1b_signed_rolesplit_std` | 101 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 829 | 1 |
 
 ## Track 1C · Syntactically Padded Balanced Speakers (400 4-Prompt Groups per Slice)
 
 | Arm | Seed | Regime | Params | Familiar /400 | New Names /400 | OOD Pad /400 | Nonce /400 | Fam Choice | OOD Choice | L Rank | Top-1 E | Prose/QA Clip | Time (s) |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `p1c_semi_rolesplit_4L_paired` | 101 | paired | 211,825 | **0** (0.0%) | 0 (0.0%) | 1 (0.2%) | 0 (0.0%) | 49.7% | 50.0% | 8.52 | 47.7% | 100% / 73% | 423.6 |
+| `p1c_signed_4L_ord` | 101 | ord | 220,017 | **1** (0.2%) | 0 (0.0%) | 2 (0.5%) | 0 (0.0%) | 50.1% | 50.4% | 10.35 | 18.4% | 4% / 0% | 158.7 |
 
 ### Track 1C Role Balance Check (Exact Answer Accuracy: Requester vs. Declarative)
 
 | Arm | Seed | Fam Req / Decl | New Req / Decl | OOD Req / Decl | Nonce Req / Decl |
 |---|---:|:---:|:---:|:---:|:---:|
+| `p1c_semi_rolesplit_4L_paired` | 101 | 49.0% / 50.4% | 0.0% / 0.0% | 52.5% / 47.2% | 0.0% / 0.0% |
+| `p1c_signed_4L_ord` | 101 | 49.4% / 46.4% | 0.0% / 0.0% | 49.1% / 46.8% | 0.0% / 0.0% |

@@ -1,0 +1,316 @@
+{
+  "meta": {
+    "arm": "t1b_semi_rolesplit_alibi",
+    "seed": 101,
+    "peak_lr": 0.003,
+    "strict": false,
+    "semi": true,
+    "tied_heads": [
+      1,
+      3
+    ],
+    "strict_past_heads": [
+      1,
+      3
+    ],
+    "attn_mode": "all_alibi",
+    "residual_mode": "rms",
+    "dim": 64,
+    "layers": 8,
+    "heads": 4,
+    "parameters": 385789
+  },
+  "steps": 3122,
+  "data_seed": 101,
+  "data_hash": "9214553697fd1abef403ac003cfa07a728515b7307954a28a66c5e72685180d1",
+  "val_hash": "950d67da4f40f72394fd1e712bd35ef4ead3c9d4fc07a4dd80cfb7e44c359eb3",
+  "elapsed_seconds": 828.96,
+  "passed_gate": true,
+  "history": [
+    {
+      "step": 1,
+      "ce": 6.7873921394348145,
+      "lr": 3e-05,
+      "seconds": 1.35
+    },
+    {
+      "step": 100,
+      "ce": 2.9753860150924836,
+      "lr": 0.003,
+      "seconds": 23.52
+    },
+    {
+      "step": 500,
+      "ce": 1.3654182401299477,
+      "lr": 0.002904129207626778,
+      "seconds": 117.43
+    },
+    {
+      "step": 1000,
+      "ce": 0.31509879120718687,
+      "lr": 0.002542487465545159,
+      "seconds": 231.58
+    },
+    {
+      "step": 1500,
+      "ce": 0.030924431116553023,
+      "lr": 0.002004528900571814,
+      "seconds": 348.66
+    },
+    {
+      "step": 1561,
+      "ce": 0.005067612285761592,
+      "lr": 0.0019334497099165937,
+      "seconds": 362.71
+    },
+    {
+      "step": 2000,
+      "ce": 0.004282519170523309,
+      "lr": 0.0014323552747915554,
+      "seconds": 515.34
+    },
+    {
+      "step": 2500,
+      "ce": 0.0015975205704162362,
+      "lr": 0.0009771062590559084,
+      "seconds": 630.79
+    },
+    {
+      "step": 3000,
+      "ce": 0.00034552489274938125,
+      "lr": 0.0007590358869197009,
+      "seconds": 745.12
+    },
+    {
+      "step": 3122,
+      "ce": 0.0001636848921350491,
+      "lr": 0.00075,
+      "seconds": 774.63
+    }
+  ],
+  "half": {
+    "scores": {
+      "2": {
+        "short": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "full": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "long": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "alternate": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "brief": {
+          "n_scenes": 450,
+          "scenes": 449,
+          "prompts": 1800,
+          "correct": 1799
+        }
+      },
+      "3": {
+        "short": {
+          "n_scenes": 450,
+          "scenes": 402,
+          "prompts": 2700,
+          "correct": 2644
+        },
+        "full": {
+          "n_scenes": 450,
+          "scenes": 401,
+          "prompts": 2700,
+          "correct": 2643
+        },
+        "long": {
+          "n_scenes": 450,
+          "scenes": 404,
+          "prompts": 2700,
+          "correct": 2646
+        },
+        "alternate": {
+          "n_scenes": 450,
+          "scenes": 402,
+          "prompts": 2700,
+          "correct": 2644
+        },
+        "brief": {
+          "n_scenes": 450,
+          "scenes": 395,
+          "prompts": 2700,
+          "correct": 2632
+        }
+      },
+      "4": {
+        "short": {
+          "n_scenes": 450,
+          "scenes": 251,
+          "prompts": 3600,
+          "correct": 3324
+        },
+        "full": {
+          "n_scenes": 450,
+          "scenes": 261,
+          "prompts": 3600,
+          "correct": 3332
+        },
+        "long": {
+          "n_scenes": 450,
+          "scenes": 261,
+          "prompts": 3600,
+          "correct": 3340
+        },
+        "alternate": {
+          "n_scenes": 450,
+          "scenes": 253,
+          "prompts": 3600,
+          "correct": 3324
+        },
+        "brief": {
+          "n_scenes": 450,
+          "scenes": 233,
+          "prompts": 3600,
+          "correct": 3285
+        }
+      }
+    },
+    "diag": {
+      "middle_correct": 876,
+      "middle_n": 900,
+      "cycle_changed": 2635,
+      "cycle_both_prompts": 2565,
+      "cycle_both_scenes": 384,
+      "same_all3_stories": 1,
+      "distinct_all3_stories": 842,
+      "total_ordered_stories": 900,
+      "final_rank": 16.85856462929258,
+      "top1_energy": 0.1528492792449834
+    }
+  },
+  "final": {
+    "scores": {
+      "2": {
+        "short": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "full": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "long": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "alternate": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        },
+        "brief": {
+          "n_scenes": 450,
+          "scenes": 450,
+          "prompts": 1800,
+          "correct": 1800
+        }
+      },
+      "3": {
+        "short": {
+          "n_scenes": 450,
+          "scenes": 414,
+          "prompts": 2700,
+          "correct": 2656
+        },
+        "full": {
+          "n_scenes": 450,
+          "scenes": 414,
+          "prompts": 2700,
+          "correct": 2658
+        },
+        "long": {
+          "n_scenes": 450,
+          "scenes": 414,
+          "prompts": 2700,
+          "correct": 2658
+        },
+        "alternate": {
+          "n_scenes": 450,
+          "scenes": 414,
+          "prompts": 2700,
+          "correct": 2657
+        },
+        "brief": {
+          "n_scenes": 450,
+          "scenes": 413,
+          "prompts": 2700,
+          "correct": 2656
+        }
+      },
+      "4": {
+        "short": {
+          "n_scenes": 450,
+          "scenes": 327,
+          "prompts": 3600,
+          "correct": 3427
+        },
+        "full": {
+          "n_scenes": 450,
+          "scenes": 328,
+          "prompts": 3600,
+          "correct": 3429
+        },
+        "long": {
+          "n_scenes": 450,
+          "scenes": 323,
+          "prompts": 3600,
+          "correct": 3426
+        },
+        "alternate": {
+          "n_scenes": 450,
+          "scenes": 325,
+          "prompts": 3600,
+          "correct": 3424
+        },
+        "brief": {
+          "n_scenes": 450,
+          "scenes": 309,
+          "prompts": 3600,
+          "correct": 3403
+        }
+      }
+    },
+    "diag": {
+      "middle_correct": 875,
+      "middle_n": 900,
+      "cycle_changed": 2664,
+      "cycle_both_prompts": 2618,
+      "cycle_both_scenes": 407,
+      "same_all3_stories": 1,
+      "distinct_all3_stories": 859,
+      "total_ordered_stories": 900,
+      "final_rank": 17.39770631815109,
+      "top1_energy": 0.132224352403634
+    }
+  },
+  "torch": "2.8.0+cu128"
+}
