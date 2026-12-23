@@ -35,6 +35,8 @@ ARMS = (
     't2_nonneg_divgate_pgd',
     't2_nonneg_dualrail_pgd',
     't2_nonneg_dualrail_cp_pgd',
+    't5_dualrail_cp_topk',
+    't5_dualrail_cp_divwta',
 )
 
 
@@ -519,12 +521,18 @@ class PGDDivGateLM(nn.Module):
 class PGDDualRailBlock(nn.Module):
     """Fast sparse-disjoint PGD dual-rail block with rational opponent attention & divisive competition."""
 
-    def __init__(self, d_rail: int, heads: int, d_ff_rail: int, tied: tuple[int, ...] = ()):
+    def __init__(self, d_rail: int, heads: int, d_ff_rail: int, tied: tuple[int, ...] = (),
+                 mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16):
         super().__init__()
+        if mlp_sparsity not in ('none', 'topk', 'divwta'):
+            raise ValueError(f'Unknown mlp_sparsity: {mlp_sparsity}')
         self.d_rail = d_rail
         self.heads = heads
         self.head_dim = d_rail // heads
         self.tied = tuple(sorted(tied))
+        self.mlp_sparsity = mlp_sparsity
+        self.mlp_topk = mlp_topk
+        self.mlp_group = mlp_group
         self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
         n_free = heads - len(self.tied)
         if n_free > 0:
@@ -573,6 +581,25 @@ class PGDDualRailBlock(nn.Module):
         denom = 0.05 + p * p + n * n
         return (p * p * p) / denom, (n * n * n) / denom
 
+    def _mlp_activate(self, zp: torch.Tensor, zn: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        hp, hn = self._compete(zp, zn)
+        if self.mlp_sparsity == 'none':
+            return hp, hn
+        if self.mlp_sparsity == 'topk':
+            h_cat = torch.cat([hp, hn], dim=-1)
+            vals, idx = torch.topk(h_cat, k=min(self.mlp_topk, h_cat.size(-1)), dim=-1)
+            h_sp = torch.zeros_like(h_cat).scatter_(-1, idx, vals)
+            d = hp.size(-1)
+            return h_sp[..., :d], h_sp[..., d:]
+        if self.mlp_sparsity == 'divwta':
+            h_cat = torch.cat([hp, hn], dim=-1)
+            g = h_cat.reshape(*h_cat.shape[:-1], -1, self.mlp_group)
+            g4 = g.square().square()
+            h_sp = ((g4 * g) / (1e-6 + g4.sum(dim=-1, keepdim=True))).reshape_as(h_cat)
+            d = hp.size(-1)
+            return h_sp[..., :d], h_sp[..., d:]
+        raise ValueError(f'Unknown mlp_sparsity: {self.mlp_sparsity}')
+
     def forward(self, xp: torch.Tensor, xn: torch.Tensor, prior: torch.Tensor,
                 mean_update: tuple[torch.Tensor, torch.Tensor] | None = None):
         b, t, dr = xp.shape
@@ -611,7 +638,7 @@ class PGDDualRailBlock(nn.Module):
 
         zp = up @ self.ups + un @ self.upc
         zn = un @ self.ups + up @ self.upc
-        hp, hn = self._compete(zp, zn)
+        hp, hn = self._mlp_activate(zp, zn)
         mp2, mn2 = _joint_rms(hp @ self.downs + hn @ self.downc, hn @ self.downs + hp @ self.downc)
 
         yp, yn = self._compete(up + self.mlp_gate * mp2, un + self.mlp_gate * mn2)
@@ -626,7 +653,8 @@ class PGDDualRailLM(nn.Module):
 
     def __init__(self, kind: str, vocab: int, d_rail: int = 48, layers: int = 6, heads: int = 4,
                  d_ff_rail: int = 128, length: int = 128, tied: tuple[int, ...] = (),
-                 strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0):
+                 strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0,
+                 mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16):
         super().__init__()
         self.kind = kind
         self.d_rail = d_rail
@@ -640,10 +668,17 @@ class PGDDualRailLM(nn.Module):
         self.temp_max = temp_max
         self.tied = tuple(sorted(tied))
         self.strict_past = tuple(sorted(strict_past))
+        self.mlp_sparsity = mlp_sparsity
+        self.mlp_topk = mlp_topk
+        self.mlp_group = mlp_group
         self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
         self.temperature = nn.Parameter(torch.ones(()))
         self.bias = nn.Parameter(torch.zeros(vocab))
-        self.layers = nn.ModuleList(PGDDualRailBlock(d_rail, heads, d_ff_rail, tied=self.tied) for _ in range(layers))
+        self.layers = nn.ModuleList(
+            PGDDualRailBlock(d_rail, heads, d_ff_rail, tied=self.tied,
+                             mlp_sparsity=mlp_sparsity, mlp_topk=mlp_topk, mlp_group=mlp_group)
+            for _ in range(layers)
+        )
         self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)
         self.constrain()
 
@@ -741,6 +776,18 @@ def build_arm(arm: str, seed: int, vocab: int = 2048, length: int = 128, layers:
         net = PGDDualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
                             length=length, tied=ODD_HEADS, strict_past=ODD_HEADS)
         meta.update(dim=96, d_rail=48, strict=True, family='strict_dualrail_cp_pgd', smoothing=0.03)
+    elif arm == 't5_dualrail_cp_topk':
+        net = PGDDualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
+                            length=length, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                            mlp_sparsity='topk', mlp_topk=24)
+        meta.update(dim=96, d_rail=48, strict=True, family='strict_dualrail_cp_topk',
+                    smoothing=0.03, mlp_sparsity='topk', mlp_topk=24)
+    elif arm == 't5_dualrail_cp_divwta':
+        net = PGDDualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
+                            length=length, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                            mlp_sparsity='divwta', mlp_group=16)
+        meta.update(dim=96, d_rail=48, strict=True, family='strict_dualrail_cp_divwta',
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=16)
     else:
         raise ValueError(arm)
 

@@ -25,12 +25,14 @@ class Track4ScaleGrowthTests(unittest.TestCase):
             net.eval()
             with torch.inference_mode():
                 st_full, _ = net.encode(x)
-                st_part = t4c.encode_partial(net, x, 6)
+                L = int(meta['layers'])
+                st_part = t4c.encode_partial(net, x, L)
                 torch.testing.assert_close(st_full[-1], st_part[-1], atol=1e-5, rtol=1e-5)
 
             if meta['grow_ls']:
-                scales = [1.0] * 6
-                for old_n, new_n in ((2, 4), (4, 6)):
+                L = int(meta['layers'])
+                scales = [1.0] * L
+                for old_n, new_n in tuple((k, k + 2) for k in range(2, L, 2)):
                     with torch.inference_mode():
                         pre = float(F.cross_entropy(net.logits(t4c.encode_partial(net, x, old_n, scales)[-1]).reshape(-1, c3.VOCAB), y.reshape(-1)))
                         t4c.grow_layers_(net, old_n, new_n)

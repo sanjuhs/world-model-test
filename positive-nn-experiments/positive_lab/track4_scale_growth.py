@@ -33,6 +33,10 @@ ARMS = (
     't4_semi_w128_6L',
     't4_semi_w128_grow_ls',
     't4_dualrail_cp_w64_grow_ls',
+    't6_semi_w192_grow_ls',
+    't6_semi_w128_8L_grow_ls',
+    't6_dualrail_cp_w64_topk_grow_ls',
+    't6_dualrail_cp_w64_divwta_grow_ls',
 )
 
 
@@ -57,6 +61,30 @@ def build_scale_arm(arm: str, seed: int, vocab: int = c3.VOCAB, length: int = c3
                                 length=length, tied=ODD_HEADS, strict_past=ODD_HEADS)
         meta.update(dim=128, d_rail=64, strict=True, grow_ls=True,
                     smoothing=0.03, family='strict_dualrail_cp_w64_grow_ls')
+    elif arm == 't6_semi_w192_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=192, layers=6, heads=6, length=length,
+                           strict=False, semi=True, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=192, layers=6, heads=6, semi=True, grow_ls=True, family='semi_w192_grow_ls')
+    elif arm == 't6_semi_w128_8L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=128, layers=8, heads=4, length=length,
+                           strict=False, semi=True, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=128, layers=8, heads=4, semi=True, grow_ls=True, family='semi_w128_8L_grow_ls')
+    elif arm == 't6_dualrail_cp_w64_topk_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=64, layers=6, heads=4, d_ff_rail=160,
+                                length=length, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                                mlp_sparsity='topk', mlp_topk=32)
+        meta.update(dim=128, d_rail=64, layers=6, heads=4, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='topk', mlp_topk=32,
+                    family='strict_dualrail_cp_w64_topk_grow_ls')
+    elif arm == 't6_dualrail_cp_w64_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=64, layers=6, heads=4, d_ff_rail=160,
+                                length=length, tied=ODD_HEADS, strict_past=ODD_HEADS,
+                                mlp_sparsity='divwta', mlp_group=16)
+        meta.update(dim=128, d_rail=64, layers=6, heads=4, strict=True, grow_ls=True,
+                    smoothing=0.03, mlp_sparsity='divwta', mlp_group=16,
+                    family='strict_dualrail_cp_w64_divwta_grow_ls')
     else:
         raise ValueError(arm)
     meta['parameters'] = sum(p.numel() for p in net.parameters())
@@ -120,7 +148,9 @@ def _exit_weights(active_layers: int) -> list[tuple[int, float]]:
         return [(active_layers - 1, 1.0)]
     if active_layers <= 4:
         return [(1, 0.15), (active_layers - 1, 1.0)]
-    return [(1, 0.15), (3, 0.20), (active_layers - 1, 1.0)]
+    if active_layers <= 6:
+        return [(1, 0.15), (3, 0.20), (active_layers - 1, 1.0)]
+    return [(1, 0.12), (3, 0.16), (5, 0.20), (active_layers - 1, 1.0)]
 
 
 def decoupled_layerskip_step(net, opt: torch.optim.Optimizer, batch: list[tuple[dict, list[int]]],
@@ -175,12 +205,12 @@ def decoupled_layerskip_step(net, opt: torch.optim.Optimizer, batch: list[tuple[
 
 @torch.inference_mode()
 def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -> dict:
-    """Evaluate exits L2, L4, and L6 on val_recs (overall PPL, seen PPL, drone NLL, drone QA)."""
+    """Evaluate even-depth exits (L2, L4, L6[, L8]) on val_recs."""
     net.eval()
     drone_qa = sorted([x for x in val_recs if x[0]['source'] == 'domain_drone' and x[0]['prompt']],
                       key=lambda x: x[0]['family_id'])[:80]
     out = {}
-    for L in (2, 4, 6):
+    for L in range(2, len(net.layers) + 1, 2):
         tot_ce = seen_ce = drone_ce = 0.0
         tot_n = seen_n = drone_n = 0
         for s0 in range(0, len(val_recs), 64):
@@ -241,21 +271,32 @@ def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -
     return out
 
 
-def _active_for_step(step: int, total: int, grow_ls: bool) -> int:
+def _active_for_step(step: int, total: int, grow_ls: bool, target_layers: int = 6) -> int:
     if not grow_ls:
-        return 6
+        return target_layers
+    if target_layers == 8:
+        if step <= int(0.20 * total):
+            return 2
+        if step <= int(0.42 * total):
+            return 4
+        if step <= int(0.65 * total):
+            return 6
+        return 8
     if step <= int(0.25 * total):
         return 2
     if step <= int(0.55 * total):
         return 4
-    return 6
+    return target_layers
 
 
 def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float = 2.0,
                   out_dir: Path | None = None, resume_from: str | Path | None = None,
-                  lr: float | None = None, start_stage: int = 1, tag: str = '') -> dict:
+                  lr: float | None = None, start_stage: int = 1, tag: str = '',
+                  batch_mode: str = 'standard') -> dict:
     if start_stage not in (1, 2, 3, 4):
         raise ValueError(f'Invalid start_stage: {start_stage}')
+    if batch_mode not in ('standard', 'reasoning_boost'):
+        raise ValueError(f'Unknown batch_mode: {batch_mode}')
     target_dir = OUT if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
     stem = f'{arm}_{tag}_s{seed}' if tag else f'{arm}_s{seed}'
@@ -288,9 +329,12 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         print(f'[resume] {stem} loaded {resume_from}', flush=True)
     smoothing = float(meta['smoothing'])
     grow_ls = bool(meta['grow_ls'])
-    default_lr = 0.0035 if meta['dim'] == 128 and not meta['strict'] else 0.004
+    target_layers = int(meta['layers'])
+    default_lr = 0.0030 if meta['dim'] >= 192 else (0.0035 if meta['dim'] == 128 and not meta['strict'] else 0.004)
     peak_lr = default_lr if lr is None else float(lr)
     meta['start_stage'] = start_stage
+    if batch_mode != 'standard':
+        meta['batch_mode'] = batch_mode
     if resume_from is not None:
         meta['resume_from'] = str(resume_from)
     if tag:
@@ -302,8 +346,8 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         ctrl.prev_probs = t3.STAGE_TARGETS[start_stage]
         ctrl.unlock_step = 0
 
-    active = 6 if resume_from is not None else _active_for_step(1, steps, grow_ls)
-    layer_scales = [1.0] * 6
+    active = target_layers if resume_from is not None else _active_for_step(1, steps, grow_ls, target_layers)
+    layer_scales = [1.0] * target_layers
     grow_step_at: dict[int, int] = {}
     ramp_len = 60
     growth_events = []
@@ -314,9 +358,9 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
     log_steps = {1, 100, 300, 600, 900, 1200, steps}
 
     for step in range(1, steps + 1):
-        new_active = 6 if resume_from is not None else _active_for_step(step, steps, grow_ls)
+        new_active = target_layers if resume_from is not None else _active_for_step(step, steps, grow_ls, target_layers)
         probs = ctrl.stage_probs(step)
-        chunk = pool.sample_paired_batch(probs, step, rng)
+        chunk = pool.sample_paired_batch(probs, step, rng, batch_mode=batch_mode)
 
         if new_active > active:
             bx_chk, by_chk = t2t.collate_records(chunk)
@@ -399,13 +443,15 @@ def main() -> None:
     parser.add_argument('--lr', type=float, default=None)
     parser.add_argument('--start-stage', type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument('--tag', type=str, default='')
+    parser.add_argument('--batch-mode', choices=('standard', 'reasoning_boost'), default='standard')
     args = parser.parse_args()
-    default_steps = 1500 if args.arm == 't4_semi_w128_grow_ls' else 1200
+    default_steps = 1500 if args.arm in ('t4_semi_w128_grow_ls', 't6_semi_w192_grow_ls', 't6_semi_w128_8L_grow_ls') else 1200
     steps = default_steps if args.steps is None else args.steps
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     run_scale_arm(args.arm, seed=args.seed, steps=steps, qa_weight=args.qa_weight,
-                  resume_from=args.resume_from, lr=args.lr, start_stage=args.start_stage, tag=args.tag)
+                  resume_from=args.resume_from, lr=args.lr, start_stage=args.start_stage,
+                  tag=args.tag, batch_mode=args.batch_mode)
 
 
 if __name__ == '__main__':

@@ -105,26 +105,36 @@ class CorpusV3FamilyPool:
         return rng.choices((1, 2, 3, 4), weights=stage_probs, k=1)[0]
 
     def sample_paired_batch(self, stage_probs: tuple[float, ...] | list[float], step: int,
-                            rng: random.Random) -> list[tuple[dict, list[int]]]:
+                            rng: random.Random, batch_mode: str = 'standard') -> list[tuple[dict, list[int]]]:
         """Return exactly 48 records with complete counterfactual families."""
         batch: list[tuple[dict, list[int]]] = []
-        for _ in range(10):
+        if batch_mode == 'standard':
+            n_stories, n_drone = 10, 5
+            n_cul = 3 if (step % 2 == 1) else 2
+            n_ast = 5 - n_cul
+            n_bind, n_belief, n_core, n_math = 3, 2, 2, 4
+        elif batch_mode == 'reasoning_boost':
+            n_stories, n_drone = 5, 4
+            n_cul = 2 if (step % 2 == 1) else 1
+            n_ast = 3 - n_cul
+            n_bind, n_belief, n_core, n_math = 5, 2, 1, 6
+        else:
+            raise ValueError(f'Unknown batch_mode: {batch_mode}')
+        for _ in range(n_stories):
             batch.extend(self._draw_items(self._pick_stage(stage_probs, rng), 'stories', 1, rng))
-        for _ in range(5):
+        for _ in range(n_drone):
             batch.extend(self._draw_items(self._pick_stage(stage_probs, rng), 'domain_drone', 1, rng))
-        n_cul = 3 if (step % 2 == 1) else 2
-        n_ast = 5 - n_cul
         for _ in range(n_cul):
             batch.extend(self._draw_items(self._pick_stage(stage_probs, rng), 'domain_culinary', 1, rng))
         for _ in range(n_ast):
             batch.extend(self._draw_items(self._pick_stage(stage_probs, rng), 'domain_astronomy', 1, rng))
-        for _ in range(3):
+        for _ in range(n_bind):
             batch.extend(self._draw_fams(self._pick_stage(stage_probs, rng), 'binding', 1, rng))
-        for _ in range(2):
+        for _ in range(n_belief):
             batch.extend(self._draw_fams(self._pick_stage(stage_probs, rng), 'belief', 1, rng))
-        for _ in range(2):
+        for _ in range(n_core):
             batch.extend(self._draw_fams(self._pick_stage(stage_probs, rng), 'cognitive_core', 1, rng))
-        for _ in range(4):
+        for _ in range(n_math):
             batch.extend(self._draw_items(self._pick_stage(stage_probs, rng), 'math_skills', 1, rng))
         assert len(batch) == BATCH, f'Expected {BATCH} records, got {len(batch)}'
         return batch
@@ -351,11 +361,14 @@ def lr_at(step: int, total: int, peak_lr: float = PEAK_LR) -> float:
 def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
                    qa_weight: float = QA_WEIGHT, smoothing: float | None = None,
                    out_dir: Path | None = None, resume_from: str | Path | None = None,
-                   lr: float = PEAK_LR, start_stage: int = 1, tag: str = '') -> dict:
+                   lr: float = PEAK_LR, start_stage: int = 1, tag: str = '',
+                   batch_mode: str = 'standard') -> dict:
     if schedule not in SCHEDULES:
         raise ValueError(f'Unknown schedule: {schedule}')
     if start_stage not in (1, 2, 3, 4):
         raise ValueError(f'Invalid start_stage: {start_stage}')
+    if batch_mode not in ('standard', 'reasoning_boost'):
+        raise ValueError(f'Unknown batch_mode: {batch_mode}')
     target_dir = OUT if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
     stem = f'{arm}__{schedule}_{tag}_s{seed}' if tag else f'{arm}__{schedule}_s{seed}'
@@ -388,6 +401,8 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
     meta['qa_weight'] = qa_weight if schedule != 'shuffled_coupled' else 1.0
     meta['peak_lr'] = lr
     meta['start_stage'] = start_stage
+    if batch_mode != 'standard':
+        meta['batch_mode'] = batch_mode
     if resume_from is not None:
         meta['resume_from'] = str(resume_from)
     if tag:
@@ -431,7 +446,7 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
             lc, qc = gn > 1.0, False
             toks_seen += int(valid.sum())
         else:
-            chunk = pool.sample_paired_batch(probs, step, rng)
+            chunk = pool.sample_paired_batch(probs, step, rng, batch_mode=batch_mode)
             ll_val, lq_val, lc, qc = decoupled_v3_step(net, opt, chunk, smoothing=smoothing, qa_weight=qa_weight)
             ctrl.update_ema(lq_val)
             toks_seen += sum(len(ids) for _, ids in chunk)
@@ -501,6 +516,7 @@ def main() -> None:
     parser.add_argument('--lr', type=float, default=PEAK_LR)
     parser.add_argument('--start-stage', type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument('--tag', type=str, default='')
+    parser.add_argument('--batch-mode', choices=('standard', 'reasoning_boost'), default='standard')
     args = parser.parse_args()
 
     torch.set_num_threads(1)
@@ -508,7 +524,7 @@ def main() -> None:
     run_experiment(args.arm, args.schedule, seed=args.seed, steps=args.steps,
                    qa_weight=args.qa_weight, smoothing=args.smoothing,
                    resume_from=args.resume_from, lr=args.lr,
-                   start_stage=args.start_stage, tag=args.tag)
+                   start_stage=args.start_stage, tag=args.tag, batch_mode=args.batch_mode)
 
 
 if __name__ == '__main__':

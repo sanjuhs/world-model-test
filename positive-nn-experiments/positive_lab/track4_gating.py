@@ -119,7 +119,7 @@ def encode_with_mlp_mask(net, ids: torch.Tensor, mlp_masks: list[torch.Tensor] |
             up, un = t2a._joint_rms(up, un)
             zp = up @ layer.ups + un @ layer.upc
             zn = un @ layer.ups + up @ layer.upc
-            hp, hn = layer._compete(zp, zn)
+            hp, hn = layer._mlp_activate(zp, zn)
             if m is not None:
                 d_r = hp.size(-1)
                 hp_m = hp * m[:d_r]
