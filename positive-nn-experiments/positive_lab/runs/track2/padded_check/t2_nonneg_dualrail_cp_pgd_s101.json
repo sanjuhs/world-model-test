@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "arm": "t2_nonneg_dualrail_cp_pgd",
+    "seed": 101,
+    "vocab": 177,
+    "length": 64,
+    "layers": 6,
+    "heads": 4,
+    "strict": true,
+    "semi": false,
+    "tied_emb": true,
+    "dim": 96,
+    "d_rail": 48,
+    "family": "strict_dualrail_cp_pgd",
+    "smoothing": 0.03,
+    "parameters": 261970
+  },
+  "steps": 4000,
+  "elapsed_seconds": 2456.28,
+  "prose_clip_rate": 0.9875,
+  "qa_clip_rate": 0.7648,
+  "history": [
+    {
+      "step": 1,
+      "prose_ce": 8.7546,
+      "qa_ce": 9.3838,
+      "seconds": 0.85
+    },
+    {
+      "step": 500,
+      "prose_ce": 2.6827,
+      "qa_ce": 2.1103,
+      "seconds": 368.48
+    },
+    {
+      "step": 1000,
+      "prose_ce": 1.5029,
+      "qa_ce": 0.9344,
+      "seconds": 674.4
+    },
+    {
+      "step": 2000,
+      "prose_ce": 1.4767,
+      "qa_ce": 0.6246,
+      "seconds": 1246.56
+    },
+    {
+      "step": 3000,
+      "prose_ce": 1.4468,
+      "qa_ce": 0.563,
+      "seconds": 1837.37
+    },
+    {
+      "step": 4000,
+      "prose_ce": 1.4121,
+      "qa_ce": 0.5326,
+      "seconds": 2417.6
+    }
+  ],
+  "scores": {
+    "familiar_padded": {
+      "groups": 400,
+      "whole_groups": 1,
+      "whole_rate": 0.0025,
+      "prompts": 1600,
+      "exact": 794,
+      "exact_rate": 0.4963,
+      "both_questions": 35,
+      "choice": 794,
+      "choice_rate": 0.4963,
+      "requester_acc": 0.4975,
+      "declarative_acc": 0.495,
+      "rank": 7.063,
+      "top1_energy": 0.5389
+    },
+    "new_names_padded": {
+      "groups": 400,
+      "whole_groups": 0,
+      "whole_rate": 0.0,
+      "prompts": 1600,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "both_questions": 0,
+      "choice": 793,
+      "choice_rate": 0.4956,
+      "requester_acc": 0.0,
+      "declarative_acc": 0.0,
+      "rank": 1.829,
+      "top1_energy": 0.8884
+    },
+    "ood_padding": {
+      "groups": 400,
+      "whole_groups": 0,
+      "whole_rate": 0.0,
+      "prompts": 1600,
+      "exact": 810,
+      "exact_rate": 0.5062,
+      "both_questions": 31,
+      "choice": 810,
+      "choice_rate": 0.5062,
+      "requester_acc": 0.51,
+      "declarative_acc": 0.5025,
+      "rank": 6.09,
+      "top1_energy": 0.6026
+    },
+    "nonce_binding": {
+      "groups": 400,
+      "whole_groups": 0,
+      "whole_rate": 0.0,
+      "prompts": 1600,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "both_questions": 0,
+      "choice": 803,
+      "choice_rate": 0.5019,
+      "requester_acc": 0.0,
+      "declarative_acc": 0.0,
+      "rank": 1.664,
+      "top1_energy": 0.8996
+    }
+  },
+  "torch": "2.8.0+cu128"
+}

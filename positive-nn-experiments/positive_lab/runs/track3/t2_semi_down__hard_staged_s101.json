@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "arm": "t2_semi_down",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 6,
+    "heads": 4,
+    "strict": false,
+    "semi": true,
+    "tied_emb": true,
+    "dim": 64,
+    "family": "semi",
+    "parameters": 416576,
+    "smoothing": 0.0,
+    "schedule": "hard_staged",
+    "qa_weight": 2.0
+  },
+  "schedule": "hard_staged",
+  "steps": 2400,
+  "batch_size": 48,
+  "smoothing": 0.0,
+  "qa_weight": 2.0,
+  "tokens_seen": 5179666,
+  "lang_clip_rate": 0.2612,
+  "qa_clip_rate": 0.5779,
+  "unlock_events": [],
+  "elapsed_seconds": 2926.22,
+  "history": [
+    {
+      "step": 1,
+      "lang_ce": 9.9778,
+      "qa_ce": 9.6435,
+      "lr": 2.2e-05,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 9.6435,
+      "tokens": 1808,
+      "seconds": 1.44
+    },
+    {
+      "step": 100,
+      "lang_ce": 3.6575,
+      "qa_ce": 2.1353,
+      "lr": 0.002222,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 1.4687,
+      "tokens": 183198,
+      "seconds": 132.88
+    },
+    {
+      "step": 500,
+      "lang_ce": 0.8638,
+      "qa_ce": 0.9455,
+      "lr": 0.003819,
+      "stage_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 0.7054,
+      "tokens": 914447,
+      "seconds": 632.01
+    },
+    {
+      "step": 1000,
+      "lang_ce": 0.7117,
+      "qa_ce": 0.5058,
+      "lr": 0.002918,
+      "stage_probs": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "qa_ema": 0.3582,
+      "tokens": 1933386,
+      "seconds": 1242.81
+    },
+    {
+      "step": 1500,
+      "lang_ce": 0.7276,
+      "qa_ce": 0.4179,
+      "lr": 0.001673,
+      "stage_probs": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "qa_ema": 0.3396,
+      "tokens": 3006288,
+      "seconds": 1829.59
+    },
+    {
+      "step": 2000,
+      "lang_ce": 0.8007,
+      "qa_ce": 0.3193,
+      "lr": 0.000681,
+      "stage_probs": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qa_ema": 0.3453,
+      "tokens": 4167511,
+      "seconds": 2408.51
+    },
+    {
+      "step": 2400,
+      "lang_ce": 0.5333,
+      "qa_ce": 0.3112,
+      "lr": 0.0004,
+      "stage_probs": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "qa_ema": 0.2996,
+      "tokens": 5179666,
+      "seconds": 2870.58
+    }
+  ],
+  "eval": {
+    "overall_ppl": 13.778,
+    "seen_tok_ppl": 5.779,
+    "seen_tok_nll": 1.7542,
+    "unseen_tok_count": 11141,
+    "unseen_tok_nll": 14.3346,
+    "prose_ppl": 35.259,
+    "exercise_ppl": 15.883,
+    "overall_nll": 2.6231,
+    "attention_delta_ce": 3.0653,
+    "domain_drone_nll": 0.5363,
+    "domain_culinary_nll": 0.8721,
+    "domain_astronomy_nll": 0.6546,
+    "source_nll": {
+      "belief": 0.4513,
+      "binding": 1.1775,
+      "cognitive_core": 7.2824,
+      "domain_astronomy": 0.6546,
+      "domain_culinary": 0.8721,
+      "domain_drone": 0.5363,
+      "math_skills": 2.9993,
+      "stories": 3.5627
+    },
+    "l6_rank": 39.518,
+    "top1_energy": 0.1119,
+    "l6_centered_rank": 41.56,
+    "l6_centered_top1": 0.0866,
+    "l6_diff_rank": null,
+    "l6_diff_top1": null,
+    "dead_by_layer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dead_layers": 0,
+    "eff_units_last": 9.93,
+    "probes": {
+      "binding": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 163,
+        "exact_rate": 0.5094
+      },
+      "belief": {
+        "families": 48,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 192,
+        "exact": 98,
+        "exact_rate": 0.5104
+      },
+      "cognitive_core": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 160,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "math_skills": {
+        "prompts": 80,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "domain_drone_qa": {
+        "prompts": 80,
+        "exact": 71,
+        "exact_rate": 0.8875
+      },
+      "domain_control_qa": {
+        "prompts": 80,
+        "exact": 62,
+        "exact_rate": 0.775
+      },
+      "binding_s12": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 163,
+        "exact_rate": 0.5094
+      },
+      "binding_s34": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 152,
+        "exact_rate": 0.475
+      }
+    }
+  },
+  "torch": "2.8.0+cu128"
+}

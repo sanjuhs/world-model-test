@@ -350,12 +350,15 @@ def lr_at(step: int, total: int, peak_lr: float = PEAK_LR) -> float:
 
 def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
                    qa_weight: float = QA_WEIGHT, smoothing: float | None = None,
-                   out_dir: Path | None = None) -> dict:
+                   out_dir: Path | None = None, resume_from: str | Path | None = None,
+                   lr: float = PEAK_LR, start_stage: int = 1, tag: str = '') -> dict:
     if schedule not in SCHEDULES:
         raise ValueError(f'Unknown schedule: {schedule}')
+    if start_stage not in (1, 2, 3, 4):
+        raise ValueError(f'Invalid start_stage: {start_stage}')
     target_dir = OUT if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
-    stem = f'{arm}__{schedule}_s{seed}'
+    stem = f'{arm}__{schedule}_{tag}_s{seed}' if tag else f'{arm}__{schedule}_s{seed}'
     res_path = target_dir / f'{stem}.json'
     pt_path = target_dir / f'{stem}.pt'
     if res_path.exists() and json.loads(res_path.read_text()).get('steps') == steps:
@@ -368,29 +371,44 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
     seen_tok_ids = {tid for _, ids in train_recs for tid in ids}
     pool = CorpusV3FamilyPool(train_recs)
     flat_recs = list(pool.flat)
-    rng = random.Random(seed + 707)
+    rng = random.Random(seed + 707 + (10000 if resume_from else 0))
     rng.shuffle(flat_recs)
     cal_batches = [t2t.collate_records(flat_recs[i:i + 48]) for i in range(0, min(len(flat_recs), 48 * 8), 48)]
 
     net, meta = t2a.build_arm(arm, seed, vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=6)
+    if resume_from is not None:
+        ck = torch.load(Path(resume_from), map_location='cpu', weights_only=False)
+        net.load_state_dict(ck['weights'])
+        t2a.assert_effective_nonneg(net)
+        print(f'[resume] {stem} loaded {resume_from}', flush=True)
     if smoothing is None:
         smoothing = float(meta.get('smoothing', 0.0))
     meta['smoothing'] = smoothing
     meta['schedule'] = schedule
     meta['qa_weight'] = qa_weight if schedule != 'shuffled_coupled' else 1.0
-    opt = torch.optim.AdamW(net.parameters(), lr=PEAK_LR, betas=(0.9, 0.95), weight_decay=0.01)
+    meta['peak_lr'] = lr
+    meta['start_stage'] = start_stage
+    if resume_from is not None:
+        meta['resume_from'] = str(resume_from)
+    if tag:
+        meta['tag'] = tag
+    opt = torch.optim.AdamW(net.parameters(), lr=lr, betas=(0.9, 0.95), weight_decay=0.01)
     ctrl = CurriculumController(schedule, steps)
+    if start_stage > 1:
+        ctrl.stage = start_stage
+        ctrl.prev_probs = STAGE_TARGETS[start_stage]
+        ctrl.unlock_step = 0
 
     cursor = 0
     history = []
     start = time.monotonic()
     ll_sum = lq_sum = 0.0
     n_log = lang_clips = qa_clips = toks_seen = 0
-    log_steps = {1, 100, 500, 1000, 1500, 2000, steps}
+    log_steps = {1, 100, 500, 1000, 1500, 2000, 2500, steps}
 
     for step in range(1, steps + 1):
-        lr = lr_at(step, steps, PEAK_LR)
-        opt.param_groups[0]['lr'] = lr
+        cur_lr = lr_at(step, steps, lr)
+        opt.param_groups[0]['lr'] = cur_lr
         probs = ctrl.stage_probs(step)
 
         if schedule == 'shuffled_coupled':
@@ -428,7 +446,7 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
                 step=step,
                 lang_ce=round(ll_sum / n_log, 4),
                 qa_ce=round(lq_sum / n_log, 4),
-                lr=round(lr, 6),
+                lr=round(cur_lr, 6),
                 stage_probs=[round(p, 3) for p in probs],
                 qa_ema=round(ctrl.qa_ema, 4) if ctrl.qa_ema is not None else None,
                 tokens=toks_seen,
@@ -479,12 +497,18 @@ def main() -> None:
     parser.add_argument('--steps', type=int, default=STEPS)
     parser.add_argument('--qa-weight', type=float, default=QA_WEIGHT)
     parser.add_argument('--smoothing', type=float, default=None)
+    parser.add_argument('--resume-from', type=str, default=None)
+    parser.add_argument('--lr', type=float, default=PEAK_LR)
+    parser.add_argument('--start-stage', type=int, choices=(1, 2, 3, 4), default=1)
+    parser.add_argument('--tag', type=str, default='')
     args = parser.parse_args()
 
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     run_experiment(args.arm, args.schedule, seed=args.seed, steps=args.steps,
-                   qa_weight=args.qa_weight, smoothing=args.smoothing)
+                   qa_weight=args.qa_weight, smoothing=args.smoothing,
+                   resume_from=args.resume_from, lr=args.lr,
+                   start_stage=args.start_stage, tag=args.tag)
 
 
 if __name__ == '__main__':

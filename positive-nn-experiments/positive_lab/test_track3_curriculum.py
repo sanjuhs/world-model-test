@@ -139,6 +139,20 @@ class Track3CurriculumTests(unittest.TestCase):
             self.assertIn('seen_tok_ppl', res['eval'])
             self.assertIn('unseen_tok_count', res['eval'])
 
+    def test_resume_tag_and_start_stage(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            base = t3.run_experiment('t2_semi_down', 'smooth_curriculum', seed=101, steps=2, out_dir=Path(td))
+            base_pt = Path(td) / 't2_semi_down__smooth_curriculum_s101.pt'
+            self.assertTrue(base_pt.exists())
+            ext = t3.run_experiment(
+                't2_semi_down', 'smooth_curriculum', seed=101, steps=2,
+                out_dir=Path(td), resume_from=base_pt, lr=0.0025, start_stage=4, tag='ext',
+            )
+            self.assertTrue((Path(td) / 't2_semi_down__smooth_curriculum_ext_s101.json').exists())
+            self.assertEqual(ext['history'][0]['stage_probs'], [0.15, 0.15, 0.25, 0.45])
+            self.assertEqual(ext['meta']['start_stage'], 4)
+            self.assertEqual(ext['meta']['tag'], 'ext')
+
 
 if __name__ == '__main__':
     unittest.main()

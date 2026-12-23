@@ -29,3 +29,9 @@ All arms use tied embeddings, ALL-ALiBi positional encoding (except `phase0` con
 | `t2_nonneg_phase0_s3` (s101) | **0.683** | 1.073 | 0.662 | 0/80 | 0/48 | 0/80 | 2.5% |
 | `t2_semi_down` (s101) | **0.456** | 0.836 | 0.527 | 0/80 | 0/48 | 0/80 | 48.8% |
 | `t2_signed_relu` (s101) | **0.482** | 0.973 | 0.536 | 0/80 | 0/48 | 0/80 | 47.2% |
+
+## Track 1C-v2 Padded Speakers Stress Check (Strict Zero-Subtraction Arms)
+
+| Arm | Steps | Fam /400 | New /400 | OOD /400 | Nonce /400 | Fam Rank | OOD Rank | New Rank | Nonce Rank | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `t2_nonneg_dualrail_cp_pgd` (s101) | 4000 | 1 | 0 | 0 | 0 | 7.06 | 6.09 | 1.83 | 1.66 | 2456.3 |
