@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "arm": "t4_semi_w128_grow_ls",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 6,
+    "heads": 4,
+    "strict": false,
+    "semi": true,
+    "tied_emb": true,
+    "grow_ls": true,
+    "smoothing": 0.0,
+    "dim": 128,
+    "family": "semi_w128_grow_ls",
+    "parameters": 1396352,
+    "start_stage": 4,
+    "resume_from": "positive_lab/runs/track4/scale/t4_semi_w128_grow_ls_s101.pt",
+    "tag": "ext2700"
+  },
+  "steps": 1200,
+  "batch_size": 48,
+  "smoothing": 0.0,
+  "qa_weight": 3.0,
+  "peak_lr": 0.002,
+  "tokens_seen": 2723701,
+  "elapsed_seconds": 3044.1,
+  "unlock_events": [],
+  "growth_events": [],
+  "history": [
+    {
+      "step": 1,
+      "active_layers": 6,
+      "lang_ce": 0.5297,
+      "qa_ce": 0.2246,
+      "lr": 1.7e-05,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 2346,
+      "seconds": 2.56
+    },
+    {
+      "step": 100,
+      "active_layers": 6,
+      "lang_ce": 0.554,
+      "qa_ce": 0.2727,
+      "lr": 0.001667,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 226248,
+      "seconds": 235.71
+    },
+    {
+      "step": 300,
+      "active_layers": 6,
+      "lang_ce": 0.5779,
+      "qa_ce": 0.3245,
+      "lr": 0.001879,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 680062,
+      "seconds": 719.16
+    },
+    {
+      "step": 600,
+      "active_layers": 6,
+      "lang_ce": 0.568,
+      "qa_ce": 0.3019,
+      "lr": 0.001256,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 1360331,
+      "seconds": 1447.74
+    },
+    {
+      "step": 900,
+      "active_layers": 6,
+      "lang_ce": 0.55,
+      "qa_ce": 0.2545,
+      "lr": 0.000521,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 2042918,
+      "seconds": 2157.44
+    },
+    {
+      "step": 1200,
+      "active_layers": 6,
+      "lang_ce": 0.5396,
+      "qa_ce": 0.2214,
+      "lr": 0.0002,
+      "stage_probs": [
+        0.15,
+        0.15,
+        0.25,
+        0.45
+      ],
+      "tokens": 2723701,
+      "seconds": 2874.54
+    }
+  ],
+  "eval": {
+    "overall_ppl": 4.575,
+    "seen_tok_ppl": 2.24,
+    "seen_tok_nll": 0.8066,
+    "unseen_tok_count": 11141,
+    "unseen_tok_nll": 11.1436,
+    "prose_ppl": 4.874,
+    "exercise_ppl": 6.503,
+    "overall_nll": 1.5205,
+    "attention_delta_ce": 2.169,
+    "domain_drone_nll": 0.4586,
+    "domain_culinary_nll": 0.9212,
+    "domain_astronomy_nll": 0.5177,
+    "source_nll": {
+      "belief": 0.4211,
+      "binding": 1.0301,
+      "cognitive_core": 5.7169,
+      "domain_astronomy": 0.5177,
+      "domain_culinary": 0.9212,
+      "domain_drone": 0.4586,
+      "math_skills": 0.7686,
+      "stories": 1.5839
+    },
+    "l6_rank": 55.295,
+    "top1_energy": 0.0887,
+    "l6_centered_rank": 58.089,
+    "l6_centered_top1": 0.081,
+    "l6_diff_rank": null,
+    "l6_diff_top1": null,
+    "dead_by_layer": [
+      5,
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dead_layers": 0,
+    "eff_units_last": 9.63,
+    "probes": {
+      "binding": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 160,
+        "exact_rate": 0.5
+      },
+      "belief": {
+        "families": 48,
+        "whole_families": 13,
+        "whole_rate": 0.2708,
+        "prompts": 192,
+        "exact": 150,
+        "exact_rate": 0.7812
+      },
+      "cognitive_core": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 160,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "math_skills": {
+        "prompts": 80,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "domain_drone_qa": {
+        "prompts": 80,
+        "exact": 77,
+        "exact_rate": 0.9625
+      },
+      "domain_control_qa": {
+        "prompts": 80,
+        "exact": 76,
+        "exact_rate": 0.95
+      },
+      "binding_s12": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 160,
+        "exact_rate": 0.5
+      },
+      "binding_s34": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 161,
+        "exact_rate": 0.5031
+      }
+    }
+  },
+  "early_exits": {
+    "L2": {
+      "overall_ppl": 4.565,
+      "seen_tok_ppl": 2.618,
+      "domain_drone_nll": 0.6291,
+      "domain_drone_qa": 0.8625
+    },
+    "L4": {
+      "overall_ppl": 4.294,
+      "seen_tok_ppl": 2.269,
+      "domain_drone_nll": 0.4882,
+      "domain_drone_qa": 0.9625
+    },
+    "L6": {
+      "overall_ppl": 4.575,
+      "seen_tok_ppl": 2.24,
+      "domain_drone_nll": 0.4586,
+      "domain_drone_qa": 0.9625
+    }
+  },
+  "torch": "2.8.0+cu128"
+}
