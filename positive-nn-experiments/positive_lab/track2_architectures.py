@@ -523,10 +523,13 @@ class PGDDualRailBlock(nn.Module):
 
     def __init__(self, d_rail: int, heads: int, d_ff_rail: int, tied: tuple[int, ...] = (),
                  mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16,
-                 attn_scale: float = 14.0, sim_eps: float = 0.05, compete_eps: float = 0.05):
+                 attn_scale: float = 14.0, sim_eps: float = 0.05, compete_eps: float = 0.05,
+                 attn_mode: str = 'rational'):
         super().__init__()
         if mlp_sparsity not in ('none', 'topk', 'divwta'):
             raise ValueError(f'Unknown mlp_sparsity: {mlp_sparsity}')
+        if attn_mode not in ('rational', 'exp_ratio'):
+            raise ValueError(f'Unknown attn_mode: {attn_mode}')
         self.d_rail = d_rail
         self.heads = heads
         self.head_dim = d_rail // heads
@@ -537,6 +540,7 @@ class PGDDualRailBlock(nn.Module):
         self.attn_scale = float(attn_scale)
         self.sim_eps = float(sim_eps)
         self.compete_eps = float(compete_eps)
+        self.attn_mode = attn_mode
         self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
         n_free = heads - len(self.tied)
         if n_free > 0:
@@ -628,9 +632,13 @@ class PGDDualRailBlock(nn.Module):
         kp, kn = _joint_unit(split(kp), split(kn))
         agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
         oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
-        sim = (self.sim_eps + agree) / (2.0 * self.sim_eps + agree + oppose)
-        a = (self.attn_scale * sim).exp() * prior[:, :t, :t]
-        a = a / a.sum(-1, keepdim=True)
+        if self.attn_mode == 'exp_ratio':
+            a = ((self.attn_scale * agree).exp() / (self.attn_scale * oppose).exp()) * prior[:, :t, :t]
+            a = a / a.sum(-1, keepdim=True).clamp_min(1e-30)
+        else:
+            sim = (self.sim_eps + agree) / (2.0 * self.sim_eps + agree + oppose)
+            a = (self.attn_scale * sim).exp() * prior[:, :t, :t]
+            a = a / a.sum(-1, keepdim=True)
 
         mp = merge(a @ split(vp))
         mn = merge(a @ split(vn))
@@ -661,8 +669,11 @@ class PGDDualRailLM(nn.Module):
                  d_ff_rail: int = 128, length: int = 128, tied: tuple[int, ...] = (),
                  strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0,
                  mlp_sparsity: str = 'none', mlp_topk: int = 24, mlp_group: int = 16,
-                 attn_scale: float = 14.0, sim_eps: float = 0.05, compete_eps: float = 0.05):
+                 attn_scale: float = 14.0, sim_eps: float = 0.05, compete_eps: float = 0.05,
+                 attn_mode: str = 'rational'):
         super().__init__()
+        if attn_mode not in ('rational', 'exp_ratio'):
+            raise ValueError(f'Unknown attn_mode: {attn_mode}')
         self.kind = kind
         self.d_rail = d_rail
         self.dim = 2 * d_rail
@@ -681,13 +692,15 @@ class PGDDualRailLM(nn.Module):
         self.attn_scale = float(attn_scale)
         self.sim_eps = float(sim_eps)
         self.compete_eps = float(compete_eps)
+        self.attn_mode = attn_mode
         self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
         self.temperature = nn.Parameter(torch.ones(()))
         self.bias = nn.Parameter(torch.zeros(vocab))
         self.layers = nn.ModuleList(
             PGDDualRailBlock(d_rail, heads, d_ff_rail, tied=self.tied,
                              mlp_sparsity=mlp_sparsity, mlp_topk=mlp_topk, mlp_group=mlp_group,
-                             attn_scale=attn_scale, sim_eps=sim_eps, compete_eps=compete_eps)
+                             attn_scale=attn_scale, sim_eps=sim_eps, compete_eps=compete_eps,
+                             attn_mode=attn_mode)
             for _ in range(layers)
         )
         self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)

@@ -112,9 +112,14 @@ def encode_with_mlp_mask(net, ids: torch.Tensor, mlp_masks: list[torch.Tensor] |
             oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
             se = getattr(layer, 'sim_eps', 0.05)
             asc = getattr(layer, 'attn_scale', 14.0)
-            sim = (se + agree) / (2.0 * se + agree + oppose)
-            a = (asc * sim).exp() * net.prior[:, :t, :t]
-            a = a / a.sum(-1, keepdim=True)
+            am = getattr(layer, 'attn_mode', 'rational')
+            if am == 'exp_ratio':
+                a = ((asc * agree).exp() / (asc * oppose).exp()) * net.prior[:, :t, :t]
+                a = a / a.sum(-1, keepdim=True).clamp_min(1e-30)
+            else:
+                sim = (se + agree) / (2.0 * se + agree + oppose)
+                a = (asc * sim).exp() * net.prior[:, :t, :t]
+                a = a / a.sum(-1, keepdim=True)
             mp = merge(a @ split(vp))
             mn = merge(a @ split(vn))
             att_p, att_n = t2a._joint_rms(mp @ layer.os + mn @ layer.oc, mn @ layer.os + mp @ layer.oc)

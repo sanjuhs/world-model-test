@@ -27,6 +27,12 @@ T7_ARMS = (
     't7_dualrail_cp_w128_12L_divwta_grow_ls',
 )
 
+T8_ARMS = (
+    't8_dualrail_exp_w96_8L_divwta32_grow_ls',
+    't8_dualrail_exp_w128_8L_divwta_grow_ls',
+    't8_dualrail_exp_w128_12L_divwta_grow_ls',
+)
+
 
 def _dummy_batch(count: int = 4) -> list[tuple[dict, list[int]]]:
     recs = []
@@ -104,13 +110,77 @@ class Track7GpuStrictTests(unittest.TestCase):
                 for k, v in loaded['weights'].items():
                     self.assertEqual(v.device.type, 'cpu', f'{arm}:{k}')
 
+    def test_exp_ratio_equivalence_and_t8_strict_invariants(self):
+        # Exact mathematical equivalence to signed cosine ALiBi softmax attention.
+        torch.manual_seed(777)
+        b, h, t, hd = 2, 4, 16, 8
+        qp, qn = t2a._joint_unit(torch.rand(b, h, t, hd), torch.rand(b, h, t, hd))
+        kp, kn = t2a._joint_unit(torch.rand(b, h, t, hd), torch.rand(b, h, t, hd))
+        prior = t2a.positive_prior(t, h, (1, 3))
+        agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
+        oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
+        a_pos = ((14.0 * agree).exp() / (14.0 * oppose).exp()) * prior[:, :t, :t]
+        a_pos = a_pos / a_pos.sum(-1, keepdim=True).clamp_min(1e-30)
+        q_s, k_s = qp - qn, kp - kn
+        log_prior = torch.where(prior > 0, prior.clamp_min(1e-30).log(), torch.full_like(prior, float('-inf')))
+        a_ref = torch.nn.functional.softmax(14.0 * (q_s @ k_s.transpose(-2, -1)) + log_prior[:, :t, :t], dim=-1)
+        self.assertLess(float((a_pos - a_ref).abs().max()), 1e-5)
+        self.assertGreaterEqual(float(a_pos.min()), 0.0)
+
+        print('\nTrack 8 parameter counts (vocab=2048):')
+        x = torch.randint(0, 64, (2, 16))
+        x_pert = x.clone()
+        x_pert[:, 12:] = (x_pert[:, 12:] + 13) % 64
+        batch = _dummy_batch(4)
+        for arm in T8_ARMS:
+            net, meta = t4c.build_scale_arm(arm, seed=101, vocab=c3.VOCAB, length=c3.MAX_SEQ)
+            net.eval()
+            print(f'  {arm:42s}: {meta["parameters"]:>10,} params (attn_mode={meta["attn_mode"]}, L={meta["layers"]})')
+            self.assertEqual(meta['attn_mode'], 'exp_ratio')
+            self.assertEqual(meta['smoothing'], 0.01)
+            self.assertEqual(meta['attn_scale'], 14.0)
+            with torch.inference_mode():
+                states, _ = t2t.encode_with_means(net, x)
+                logits = net.logits(states[-1])
+                self.assertTrue(torch.isfinite(logits).all(), arm)
+                states_p, _ = t2t.encode_with_means(net, x_pert)
+                logits_p = net.logits(states_p[-1])
+                self.assertLess(float((logits[:, :12] - logits_p[:, :12]).abs().max()), 1e-5, arm)
+                t2a.assert_effective_nonneg(net)
+                self.assertGreaterEqual(float(states[-1].min()), 0.0, arm)
+                self.assertGreaterEqual(float(logits.min()), 0.0, arm)
+                st_mask, _ = t4g.encode_with_mlp_mask(net, x, None)
+                self.assertLess(float((states[-1] - st_mask[-1]).abs().max()), 1e-5, arm)
+                v_rand = t4s._rms_norm_vec(net, torch.rand(states[-1].size(-1)).clamp_min(1e-6))
+                steered = t4s.apply_positive_steering(net, states[-1][:, -1], v_rand, 1.0)
+                self.assertGreaterEqual(float(steered.min()), 0.0, arm)
+                self.assertGreaterEqual(float(net.logits(steered).min()), 0.0, arm)
+
+            if arm == 't8_dualrail_exp_w96_8L_divwta32_grow_ls':
+                net.train()
+                opt = torch.optim.AdamW(net.parameters(), lr=0.002)
+                active = 2
+                for next_active in (4, 6, 8):
+                    t4c.grow_layers_(net, active, next_active)
+                    active = next_active
+                    ll, lq = t4c.decoupled_layerskip_step(
+                        net, opt, batch, active, True, smoothing=float(meta['smoothing']), qa_weight=2.0
+                    )
+                    self.assertTrue(torch.isfinite(torch.tensor([ll, lq])).all(), arm)
+                t2a.assert_effective_nonneg(net)
+                with tempfile.TemporaryDirectory() as td:
+                    ckpt = Path(td) / f'{arm}.pt'
+                    gpu_utils.save_checkpoint(ckpt, meta, net)
+                    loaded = torch.load(ckpt, map_location='cpu', weights_only=False)
+                    self.assertTrue(all(v.device.type == 'cpu' for v in loaded['weights'].values()))
+
     def test_cuda_smoke_if_available(self):
         if not torch.cuda.is_available():
             self.skipTest('CUDA not available on this host')
         dev = gpu_utils.resolve_device('cuda')
         gpu_utils.configure_runtime(dev)
         batch = _dummy_batch(4)
-        for arm in ('t7_dualrail_cp_w96_8L_divwta_grow_ls', 't7_signed_w128_8L_grow_ls'):
+        for arm in ('t7_dualrail_cp_w96_8L_divwta_grow_ls', 't7_signed_w128_8L_grow_ls', 't8_dualrail_exp_w96_8L_divwta32_grow_ls'):
             net, meta = t4c.build_scale_arm(arm, seed=101, vocab=c3.VOCAB, length=c3.MAX_SEQ)
             net.to(dev)
             opt = torch.optim.AdamW(net.parameters(), lr=0.002)

@@ -47,6 +47,9 @@ ARMS = (
     't7_dualrail_cp_w96_8L_divwta32_grow_ls',
     't7_dualrail_cp_w128_8L_divwta_grow_ls',
     't7_dualrail_cp_w128_12L_divwta_grow_ls',
+    't8_dualrail_exp_w96_8L_divwta32_grow_ls',
+    't8_dualrail_exp_w128_8L_divwta_grow_ls',
+    't8_dualrail_exp_w128_12L_divwta_grow_ls',
 )
 
 
@@ -164,6 +167,36 @@ def build_scale_arm(arm: str, seed: int, vocab: int = c3.VOCAB, length: int = c3
                     smoothing=0.03, mlp_sparsity='divwta', mlp_group=32,
                     attn_scale=22.0, sim_eps=0.02, compete_eps=0.02,
                     family='strict_dualrail_cp_w128_12L_divwta_grow_ls')
+    elif arm == 't8_dualrail_exp_w96_8L_divwta32_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=96, layers=8, heads=6, d_ff_rail=256,
+                                length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                mlp_sparsity='divwta', mlp_group=32,
+                                attn_scale=14.0, sim_eps=0.02, compete_eps=0.02,
+                                attn_mode='exp_ratio')
+        meta.update(dim=192, d_rail=96, layers=8, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_sparsity='divwta', mlp_group=32,
+                    attn_scale=14.0, sim_eps=0.02, compete_eps=0.02, attn_mode='exp_ratio',
+                    family='strict_dualrail_exp_w96_8L_divwta32_grow_ls')
+    elif arm == 't8_dualrail_exp_w128_8L_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=128, layers=8, heads=8, d_ff_rail=320,
+                                length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                mlp_sparsity='divwta', mlp_group=32,
+                                attn_scale=14.0, sim_eps=0.02, compete_eps=0.02,
+                                attn_mode='exp_ratio')
+        meta.update(dim=256, d_rail=128, layers=8, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_sparsity='divwta', mlp_group=32,
+                    attn_scale=14.0, sim_eps=0.02, compete_eps=0.02, attn_mode='exp_ratio',
+                    family='strict_dualrail_exp_w128_8L_divwta_grow_ls')
+    elif arm == 't8_dualrail_exp_w128_12L_divwta_grow_ls':
+        net = t2a.PGDDualRailLM(arm, vocab, d_rail=128, layers=12, heads=8, d_ff_rail=320,
+                                length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                mlp_sparsity='divwta', mlp_group=32,
+                                attn_scale=14.0, sim_eps=0.02, compete_eps=0.02,
+                                attn_mode='exp_ratio')
+        meta.update(dim=256, d_rail=128, layers=12, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_sparsity='divwta', mlp_group=32,
+                    attn_scale=14.0, sim_eps=0.02, compete_eps=0.02, attn_mode='exp_ratio',
+                    family='strict_dualrail_exp_w128_12L_divwta_grow_ls')
     else:
         raise ValueError(arm)
     meta['parameters'] = sum(p.numel() for p in net.parameters())
