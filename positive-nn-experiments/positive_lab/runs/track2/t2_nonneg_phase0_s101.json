@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "arm": "t2_nonneg_phase0",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 6,
+    "heads": 4,
+    "strict": true,
+    "semi": false,
+    "tied_emb": true,
+    "dim": 64,
+    "family": "strict_additive",
+    "parameters": 305921
+  },
+  "steps": 2200,
+  "batch_size": 48,
+  "tokens_seen": 3880611,
+  "elapsed_seconds": 1764.68,
+  "history": [
+    {
+      "step": 1,
+      "ce": 15.1526,
+      "lr": 2.2e-05,
+      "tokens": 1891,
+      "seconds": 6.07
+    },
+    {
+      "step": 100,
+      "ce": 9.6344,
+      "lr": 0.002222,
+      "tokens": 174701,
+      "seconds": 78.37
+    },
+    {
+      "step": 500,
+      "ce": 2.6009,
+      "lr": 0.003782,
+      "tokens": 880150,
+      "seconds": 379.68
+    },
+    {
+      "step": 1000,
+      "ce": 0.941,
+      "lr": 0.002724,
+      "tokens": 1761295,
+      "seconds": 791.27
+    },
+    {
+      "step": 1500,
+      "ce": 0.758,
+      "lr": 0.001365,
+      "tokens": 2646156,
+      "seconds": 1176.79
+    },
+    {
+      "step": 2000,
+      "ce": 0.7218,
+      "lr": 0.000486,
+      "tokens": 3529997,
+      "seconds": 1552.28
+    },
+    {
+      "step": 2200,
+      "ce": 0.7131,
+      "lr": 0.0004,
+      "tokens": 3880611,
+      "seconds": 1701.6
+    }
+  ],
+  "eval": {
+    "overall_ppl": 114.917,
+    "prose_ppl": 120.378,
+    "exercise_ppl": 595.886,
+    "overall_nll": 4.7442,
+    "attention_delta_ce": 2.3442,
+    "domain_drone_nll": 0.7702,
+    "domain_culinary_nll": 1.3743,
+    "domain_astronomy_nll": 0.6313,
+    "source_nll": {
+      "belief": 0.7099,
+      "binding": 1.2005,
+      "cognitive_core": 25.6393,
+      "domain_astronomy": 0.6313,
+      "domain_culinary": 1.3743,
+      "domain_drone": 0.7702,
+      "math_skills": 0.7041,
+      "stories": 4.7906
+    },
+    "l6_rank": 8.557,
+    "top1_energy": 0.4596,
+    "dead_by_layer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dead_layers": 0,
+    "eff_units_last": 85.24,
+    "probes": {
+      "binding": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 6,
+        "exact_rate": 0.0187
+      },
+      "belief": {
+        "families": 48,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 192,
+        "exact": 50,
+        "exact_rate": 0.2604
+      },
+      "cognitive_core": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 160,
+        "exact": 0,
+        "exact_rate": 0.0
+      }
+    }
+  },
+  "torch": "2.8.0+cu128"
+}

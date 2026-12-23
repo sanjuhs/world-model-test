@@ -34,7 +34,7 @@ class Track2ArchitectureTests(unittest.TestCase):
                 for h in (1, 3):
                     diag = a[:, h].diagonal(dim1=-2, dim2=-1)[:, 1:]
                     self.assertEqual(float(diag.detach().abs().max()), 0.0)
-            # Q/K tying check for divgate and dualrail_cp.
+            # Q/K tying check for divgate and dualrail_cp (softplus and PGD).
             if arm == 't2_nonneg_divgate':
                 blk = net.layers[0]
                 qc = blk.q.effective_weight().chunk(4, dim=1)
@@ -43,6 +43,14 @@ class Track2ArchitectureTests(unittest.TestCase):
                     torch.testing.assert_close(qc[h], kc[h], atol=0.0, rtol=0.0)
                 for h in (0, 2):
                     self.assertGreater(float((qc[h] - kc[h]).detach().abs().max()), 1e-4)
+            if arm == 't2_nonneg_divgate_pgd':
+                blk = net.layers[0]
+                qc = blk.q.detach().chunk(4, dim=1)
+                kc = blk._k_weight().detach().chunk(4, dim=1)
+                for h in (1, 3):
+                    torch.testing.assert_close(qc[h], kc[h], atol=0.0, rtol=0.0)
+                for h in (0, 2):
+                    self.assertGreater(float((qc[h] - kc[h]).abs().max()), 1e-4)
             if arm == 't2_nonneg_dualrail_cp':
                 blk = net.layers[0]
                 qs, qc = blk.q.effective_weights()
@@ -50,6 +58,17 @@ class Track2ArchitectureTests(unittest.TestCase):
                 for h in (1, 3):
                     torch.testing.assert_close(qs.chunk(4, dim=1)[h], ks.chunk(4, dim=1)[h], atol=0.0, rtol=0.0)
                     torch.testing.assert_close(qc.chunk(4, dim=1)[h], kc.chunk(4, dim=1)[h], atol=0.0, rtol=0.0)
+            if arm == 't2_nonneg_dualrail_cp_pgd':
+                blk = net.layers[0]
+                qs, qc = blk.qs.detach(), blk.qc.detach()
+                ks, kc = blk._k_weights()
+                ks, kc = ks.detach(), kc.detach()
+                for h in (1, 3):
+                    torch.testing.assert_close(qs.chunk(4, dim=1)[h], ks.chunk(4, dim=1)[h], atol=0.0, rtol=0.0)
+                    torch.testing.assert_close(qc.chunk(4, dim=1)[h], kc.chunk(4, dim=1)[h], atol=0.0, rtol=0.0)
+            if arm in ('t2_nonneg_dualrail_pgd', 't2_nonneg_dualrail_cp_pgd'):
+                overlap = float((net.emb_p.detach() * net.emb_n.detach()).sum(-1).mean())
+                self.assertLess(overlap, 0.05, f'{arm} dual-rail embedding overlap too high: {overlap}')
 
             # Causality check.
             other = x.clone()

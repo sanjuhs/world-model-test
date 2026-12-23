@@ -94,8 +94,16 @@ def encode_with_means(net, ids: torch.Tensor, means: dict | None = None):
 
 
 @torch.inference_mode()
-def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool) -> dict:
+def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool,
+                  seen_tok_ids: set[int] | None = None) -> dict:
     net.eval()
+    seen_mask = None
+    if seen_tok_ids is not None:
+        seen_mask = torch.zeros(net.vocab, dtype=torch.bool)
+        for tid in seen_tok_ids:
+            if 0 <= tid < net.vocab:
+                seen_mask[tid] = True
+
     # 1) Fit attention update means on calibration training batches.
     sums = {}
     n_cal = 0
@@ -113,6 +121,8 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
     src_toks = defaultdict(int)
     total_ce = total_abl_ce = 0.0
     total_toks = 0
+    seen_ce = unseen_ce = 0.0
+    seen_toks = unseen_toks = 0
     state_gram = None
     silent_sum = None
     eff_units_sum = 0.0
@@ -137,6 +147,14 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
             src_toks[rec['source']] += L
             total_ce += s_ce
             total_toks += L
+        if seen_mask is not None:
+            by_v = by[valid]
+            pt_v = per_tok[valid]
+            is_seen = seen_mask[by_v]
+            seen_ce += float(pt_v[is_seen].sum())
+            seen_toks += int(is_seen.sum())
+            unseen_ce += float(pt_v[~is_seen].sum())
+            unseen_toks += int((~is_seen).sum())
 
         # Final-layer state Gram (valid tokens).
         st = states[-1][valid].double()
@@ -229,6 +247,10 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
 
     return dict(
         overall_ppl=round(math.exp(total_ce / max(1, total_toks)), 3),
+        seen_tok_ppl=round(math.exp(seen_ce / max(1, seen_toks)), 3) if seen_toks > 0 else None,
+        seen_tok_nll=round(seen_ce / max(1, seen_toks), 4) if seen_toks > 0 else None,
+        unseen_tok_count=unseen_toks if seen_mask is not None else None,
+        unseen_tok_nll=round(unseen_ce / max(1, unseen_toks), 4) if unseen_toks > 0 else None,
         prose_ppl=ppl_of(['stories']),
         exercise_ppl=ppl_of(ex_sources),
         overall_nll=round(total_ce / max(1, total_toks), 4),
@@ -246,7 +268,7 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
     )
 
 
-def run_arm(arm: str, seed: int, steps: int = STEPS) -> dict:
+def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = None) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     res_path = OUT / f'{arm}_s{seed}.json'
     pt_path = OUT / f'{arm}_s{seed}.pt'
@@ -257,10 +279,14 @@ def run_arm(arm: str, seed: int, steps: int = STEPS) -> dict:
     tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
     val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
+    seen_tok_ids = {tid for _, ids in train_recs for tid in ids}
     rng = random.Random(seed + 303)
     rng.shuffle(train_recs)
 
     net, meta = t2a.build_arm(arm, seed, vocab=c3.VOCAB, length=c3.MAX_SEQ, layers=6)
+    if smoothing is None:
+        smoothing = float(meta.get('smoothing', 0.0))
+    meta['smoothing'] = smoothing
     opt = torch.optim.AdamW(net.parameters(), lr=PEAK_LR, betas=(0.9, 0.95), weight_decay=0.01)
 
     cal_batches = [collate_records(train_recs[i:i + 48]) for i in range(0, min(len(train_recs), 48 * 8), 48)]
@@ -286,7 +312,7 @@ def run_arm(arm: str, seed: int, steps: int = STEPS) -> dict:
         opt.zero_grad(set_to_none=True)
         valid = by != -100
         logits = net.logits(net.encode(bx)[0][-1][valid])
-        loss = F.cross_entropy(logits, by[valid])
+        loss = F.cross_entropy(logits, by[valid], label_smoothing=smoothing)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
@@ -304,12 +330,13 @@ def run_arm(arm: str, seed: int, steps: int = STEPS) -> dict:
             n_log = 0
 
     t2a.assert_effective_nonneg(net)
-    eval_res = evaluate_full(net, cal_batches, val_recs, tok, meta['strict'])
+    eval_res = evaluate_full(net, cal_batches, val_recs, tok, meta['strict'], seen_tok_ids=seen_tok_ids)
     elapsed = round(time.monotonic() - start, 2)
     out_obj = dict(
         meta=meta,
         steps=steps,
         batch_size=BATCH,
+        smoothing=smoothing,
         tokens_seen=toks_seen,
         elapsed_seconds=elapsed,
         history=history,
@@ -318,7 +345,8 @@ def run_arm(arm: str, seed: int, steps: int = STEPS) -> dict:
     )
     torch.save(dict(meta=meta, weights=net.state_dict()), pt_path)
     write_json(res_path, out_obj)
-    print(f'[DONE {arm} s{seed}] ppl={eval_res["overall_ppl"]} prose={eval_res["prose_ppl"]} '
+    print(f'[DONE {arm} s{seed}] ppl={eval_res["overall_ppl"]} seen_ppl={eval_res["seen_tok_ppl"]} '
+          f'unseen={eval_res["unseen_tok_count"]} prose={eval_res["prose_ppl"]} '
           f'rank={eval_res["l6_rank"]} top1={eval_res["top1_energy"]:.3f} '
           f'dCE={eval_res["attention_delta_ce"]:+.3f} drone={eval_res["domain_drone_nll"]} '
           f'bind={eval_res["probes"]["binding"]["whole_families"]}/{eval_res["probes"]["binding"]["families"]} '
@@ -331,11 +359,12 @@ def main() -> None:
     parser.add_argument('--arm', choices=t2a.ARMS, required=True)
     parser.add_argument('--seed', type=int, default=101)
     parser.add_argument('--steps', type=int, default=STEPS)
+    parser.add_argument('--smoothing', type=float, default=None)
     args = parser.parse_args()
 
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    run_arm(args.arm, args.seed, args.steps)
+    run_arm(args.arm, args.seed, args.steps, smoothing=args.smoothing)
 
 
 if __name__ == '__main__':

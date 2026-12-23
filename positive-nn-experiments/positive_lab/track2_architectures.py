@@ -31,6 +31,10 @@ ARMS = (
     't2_nonneg_divgate',
     't2_nonneg_dualrail',
     't2_nonneg_dualrail_cp',
+    't2_nonneg_phase0_s3',
+    't2_nonneg_divgate_pgd',
+    't2_nonneg_dualrail_pgd',
+    't2_nonneg_dualrail_cp_pgd',
 )
 
 
@@ -358,6 +362,334 @@ class DualRailLM(nn.Module):
         return self.logits(self.encode(ids)[0][-1])
 
 
+def _pgd_col_norm_(p: torch.Tensor) -> None:
+    p.clamp_(min=1e-6)
+    p.div_(p.norm(dim=0, keepdim=True).clamp_min(1e-8))
+
+
+def _disjoint_dual_weight(in_d: int, out_d: int, d_same: float = 0.08, d_cross: float = 0.04) -> tuple[nn.Parameter, nn.Parameter]:
+    """Sparse orthogonal positive initialization: w_same and w_cross occupy disjoint masks."""
+    m_same = (torch.rand(in_d, out_d) < d_same)
+    w_same = torch.rand(in_d, out_d) * m_same.float() + 1e-4
+    w_same[torch.randint(in_d, (out_d,)), torch.arange(out_d)] += 0.4
+    m_cross = (torch.rand(in_d, out_d) < d_cross) & (w_same <= 1e-3)
+    w_cross = torch.rand(in_d, out_d) * m_cross.float() + 1e-5
+    cn = torch.sqrt(w_same.square().sum(0, keepdim=True) + w_cross.square().sum(0, keepdim=True) + 1e-8)
+    return nn.Parameter((w_same / cn).contiguous()), nn.Parameter((w_cross / cn).contiguous())
+
+
+def _disjoint_dual_emb(vocab: int, d_rail: int) -> tuple[nn.Parameter, nn.Parameter]:
+    """Assign each coordinate per token row exclusively to either p or n rail at init."""
+    side = torch.rand(vocab, d_rail) < 0.5
+    sparse = torch.rand(vocab, d_rail) < 0.18
+    ep = torch.rand(vocab, d_rail) * (side & sparse).float() + 1e-5
+    en = torch.rand(vocab, d_rail) * ((~side) & sparse).float() + 1e-5
+    # Guarantee 2 strong orthogonal peaks per token.
+    rows = torch.arange(vocab)
+    p_idx = torch.randint(0, d_rail, (vocab,))
+    n_idx = (p_idx + torch.randint(1, d_rail, (vocab,))) % d_rail
+    ep[rows, p_idx] += 0.4
+    en[rows, n_idx] += 0.4
+    rn = torch.sqrt(ep.square().sum(1, keepdim=True) + en.square().sum(1, keepdim=True) + 1e-8)
+    return nn.Parameter((ep / rn).contiguous()), nn.Parameter((en / rn).contiguous())
+
+
+class PGDDivGateBlock(nn.Module):
+    """Fast PGD strictly nonnegative block: convex-replacement residual + divisive inhibition MLP."""
+
+    def __init__(self, dim: int, heads: int, d_ff: int, tied: tuple[int, ...] = ODD_HEADS, density: float = 0.06):
+        super().__init__()
+        from .network import weight
+        self.dim = dim
+        self.heads = heads
+        self.head_dim = dim // heads
+        self.tied = tuple(sorted(tied))
+        self.q = weight(dim, dim, True, density)
+        n_free = heads - len(self.tied)
+        self.free_k = weight(dim, n_free * self.head_dim, True, density) if n_free > 0 else None
+        self.v = weight(dim, dim, True, density)
+        self.o = weight(dim, dim, True, density)
+        self.keep1 = weight(dim, dim, True, density)
+        self.write1 = weight(dim, dim, True, density)
+        self.keep2 = weight(dim, dim, True, density)
+        self.write2 = weight(dim, dim, True, density)
+        self.w_up = weight(dim, d_ff, True, density)
+        self.w_inh = weight(dim, d_ff, True, density)
+        self.w_down = weight(d_ff, dim, True, density)
+
+    def _k_weight(self) -> torch.Tensor:
+        if len(self.tied) == self.heads:
+            return self.q
+        if not self.tied:
+            return self.free_k
+        free_it = iter(self.free_k.chunk(self.heads - len(self.tied), dim=1))
+        q_chunks = self.q.chunk(self.heads, dim=1)
+        return torch.cat([q_chunks[h] if h in self.tied else next(free_it) for h in range(self.heads)], dim=1)
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        for p in self.parameters():
+            if p.ndim == 2:
+                _pgd_col_norm_(p)
+
+    def forward(self, x: torch.Tensor, prior: torch.Tensor, mean_update: torch.Tensor | None = None):
+        n, t, d = x.shape
+
+        def split(y):
+            return y.view(n, t, self.heads, self.head_dim).transpose(1, 2)
+
+        def merge(y):
+            return y.transpose(1, 2).reshape(n, t, d)
+
+        q = unit(split(x @ self.q))
+        k = unit(split(x @ self._k_weight()))
+        a = (12.0 * (q @ k.transpose(-2, -1))).exp() * prior[:, :t, :t]
+        a = a / a.sum(-1, keepdim=True)
+        att_update = rms(merge(a @ split(x @ self.v)) @ self.o)
+        if mean_update is not None:
+            att_update = mean_update.expand_as(x)
+
+        keep = unit(x) @ self.keep1 + 1.0
+        write = unit(att_update) @ self.write1 + 0.1
+        u = rms((keep / (keep + write)) * x + (write / (keep + write)) * att_update)
+
+        uu = unit(u)
+        e = uu @ self.w_up
+        inh = uu @ self.w_inh
+        h = (e * e * e) / (0.05 + e * e + inh * inh)
+        mlp_out = rms(h @ self.w_down)
+
+        k2 = unit(u) @ self.keep2 + 1.0
+        w2 = unit(mlp_out) @ self.write2 + 0.1
+        y = rms((k2 / (k2 + w2)) * u + (w2 / (k2 + w2)) * mlp_out)
+        return y, (h, a, att_update, y, u, e)
+
+
+class PGDDivGateLM(nn.Module):
+    """Fast PGD single-rail zero-subtraction strictly nonnegative LM."""
+
+    def __init__(self, vocab: int, dim: int = 64, layers: int = 6, heads: int = 4,
+                 d_ff: int = 256, length: int = 128, tied: tuple[int, ...] = ODD_HEADS,
+                 strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0):
+        super().__init__()
+        from .network import weight
+        self.kind = 't2_nonneg_divgate_pgd'
+        self.dim = dim
+        self.vocab = vocab
+        self.heads = heads
+        self.length = length
+        self.strict = True
+        self.semi = False
+        self.tied_emb = True
+        self.temp_max = temp_max
+        self.tied = tuple(sorted(tied))
+        self.strict_past = tuple(sorted(strict_past))
+        self.embedding = nn.Parameter(weight(dim, vocab, True, 0.12).detach().T.contiguous())
+        self.temperature = nn.Parameter(torch.ones(()))
+        self.bias = nn.Parameter(torch.zeros(vocab))
+        self.layers = nn.ModuleList(PGDDivGateBlock(dim, heads, d_ff, tied=self.tied) for _ in range(layers))
+        self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)
+        self.constrain()
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        _pgd_col_norm_(self.embedding.T)
+        self.temperature.clamp_(0.25, self.temp_max)
+        self.bias.clamp_(min=0.0)
+        for layer in self.layers:
+            layer.constrain()
+
+    def encode(self, ids: torch.Tensor, capture_attn: bool = False, means: dict | None = None):
+        x = rms(self.embedding[ids])
+        states, traces = [], []
+        for i, layer in enumerate(self.layers):
+            mu = None if means is None else means.get(i)
+            x, trace = layer(x, self.prior, mean_update=mu)
+            states.append(x)
+            traces.append(trace)
+        return states, traces
+
+    def logits(self, state: torch.Tensor) -> torch.Tensor:
+        return (18.0 * self.temperature * unit(state)) @ self.embedding.T + self.bias
+
+    def forward(self, ids: torch.Tensor) -> torch.Tensor:
+        return self.logits(self.encode(ids)[0][-1])
+
+
+class PGDDualRailBlock(nn.Module):
+    """Fast sparse-disjoint PGD dual-rail block with rational opponent attention & divisive competition."""
+
+    def __init__(self, d_rail: int, heads: int, d_ff_rail: int, tied: tuple[int, ...] = ()):
+        super().__init__()
+        self.d_rail = d_rail
+        self.heads = heads
+        self.head_dim = d_rail // heads
+        self.tied = tuple(sorted(tied))
+        self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
+        n_free = heads - len(self.tied)
+        if n_free > 0:
+            self.fks, self.fkc = _disjoint_dual_weight(d_rail, n_free * self.head_dim)
+        self.vs, self.vc = _disjoint_dual_weight(d_rail, d_rail)
+        self.os, self.oc = _disjoint_dual_weight(d_rail, d_rail)
+        self.ups, self.upc = _disjoint_dual_weight(d_rail, d_ff_rail)
+        self.downs, self.downc = _disjoint_dual_weight(d_ff_rail, d_rail)
+        self.att_gate = nn.Parameter(torch.full((d_rail,), 0.35))
+        self.mlp_gate = nn.Parameter(torch.full((d_rail,), 0.35))
+
+    def _k_weights(self) -> tuple[torch.Tensor, torch.Tensor]:
+        if len(self.tied) == self.heads:
+            return self.qs, self.qc
+        if not self.tied:
+            return self.fks, self.fkc
+        fs_it = iter(self.fks.chunk(self.heads - len(self.tied), dim=1))
+        fc_it = iter(self.fkc.chunk(self.heads - len(self.tied), dim=1))
+        qs_c = self.qs.chunk(self.heads, dim=1)
+        qc_c = self.qc.chunk(self.heads, dim=1)
+        ks = torch.cat([qs_c[h] if h in self.tied else next(fs_it) for h in range(self.heads)], dim=1)
+        kc = torch.cat([qc_c[h] if h in self.tied else next(fc_it) for h in range(self.heads)], dim=1)
+        return ks, kc
+
+    @torch.no_grad()
+    def _norm_pair_(self, ws: torch.Tensor, wc: torch.Tensor) -> None:
+        ws.clamp_(min=1e-6)
+        wc.clamp_(min=1e-6)
+        cn = torch.sqrt(ws.square().sum(0, keepdim=True) + wc.square().sum(0, keepdim=True)).clamp_min(1e-8)
+        ws.div_(cn)
+        wc.div_(cn)
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        self._norm_pair_(self.qs, self.qc)
+        if hasattr(self, 'fks'):
+            self._norm_pair_(self.fks, self.fkc)
+        self._norm_pair_(self.vs, self.vc)
+        self._norm_pair_(self.os, self.oc)
+        self._norm_pair_(self.ups, self.upc)
+        self._norm_pair_(self.downs, self.downc)
+        self.att_gate.clamp_(0.05, 1.0)
+        self.mlp_gate.clamp_(0.05, 1.0)
+
+    def _compete(self, p: torch.Tensor, n: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        denom = 0.05 + p * p + n * n
+        return (p * p * p) / denom, (n * n * n) / denom
+
+    def forward(self, xp: torch.Tensor, xn: torch.Tensor, prior: torch.Tensor,
+                mean_update: tuple[torch.Tensor, torch.Tensor] | None = None):
+        b, t, dr = xp.shape
+
+        def split(y):
+            return y.view(b, t, self.heads, self.head_dim).transpose(1, 2)
+
+        def merge(y):
+            return y.transpose(1, 2).reshape(b, t, dr)
+
+        qp = xp @ self.qs + xn @ self.qc
+        qn = xn @ self.qs + xp @ self.qc
+        ks, kc = self._k_weights()
+        kp = xp @ ks + xn @ kc
+        kn = xn @ ks + xp @ kc
+        vp = xp @ self.vs + xn @ self.vc
+        vn = xn @ self.vs + xp @ self.vc
+
+        qp, qn = _joint_unit(split(qp), split(qn))
+        kp, kn = _joint_unit(split(kp), split(kn))
+        agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
+        oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
+        sim = (0.05 + agree) / (0.10 + agree + oppose)
+        a = (14.0 * sim).exp() * prior[:, :t, :t]
+        a = a / a.sum(-1, keepdim=True)
+
+        mp = merge(a @ split(vp))
+        mn = merge(a @ split(vn))
+        att_p, att_n = _joint_rms(mp @ self.os + mn @ self.oc, mn @ self.os + mp @ self.oc)
+        if mean_update is not None:
+            att_p = mean_update[0].expand_as(xp)
+            att_n = mean_update[1].expand_as(xn)
+
+        up, un = self._compete(xp + self.att_gate * att_p, xn + self.att_gate * att_n)
+        up, un = _joint_rms(up, un)
+
+        zp = up @ self.ups + un @ self.upc
+        zn = un @ self.ups + up @ self.upc
+        hp, hn = self._compete(zp, zn)
+        mp2, mn2 = _joint_rms(hp @ self.downs + hn @ self.downc, hn @ self.downs + hp @ self.downc)
+
+        yp, yn = self._compete(up + self.mlp_gate * mp2, un + self.mlp_gate * mn2)
+        yp, yn = _joint_rms(yp, yn)
+
+        return yp, yn, (torch.cat([hp, hn], -1), a, torch.cat([att_p, att_n], -1),
+                        torch.cat([yp, yn], -1), torch.cat([up, un], -1), torch.cat([zp, zn], -1))
+
+
+class PGDDualRailLM(nn.Module):
+    """Fast sparse-disjoint PGD dual-rail strictly nonnegative LM."""
+
+    def __init__(self, kind: str, vocab: int, d_rail: int = 48, layers: int = 6, heads: int = 4,
+                 d_ff_rail: int = 128, length: int = 128, tied: tuple[int, ...] = (),
+                 strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0):
+        super().__init__()
+        self.kind = kind
+        self.d_rail = d_rail
+        self.dim = 2 * d_rail
+        self.vocab = vocab
+        self.heads = heads
+        self.length = length
+        self.strict = True
+        self.semi = False
+        self.tied_emb = True
+        self.temp_max = temp_max
+        self.tied = tuple(sorted(tied))
+        self.strict_past = tuple(sorted(strict_past))
+        self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
+        self.temperature = nn.Parameter(torch.ones(()))
+        self.bias = nn.Parameter(torch.zeros(vocab))
+        self.layers = nn.ModuleList(PGDDualRailBlock(d_rail, heads, d_ff_rail, tied=self.tied) for _ in range(layers))
+        self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)
+        self.constrain()
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        self.emb_p.clamp_(min=1e-6)
+        self.emb_n.clamp_(min=1e-6)
+        rn = torch.sqrt(self.emb_p.square().sum(1, keepdim=True) + self.emb_n.square().sum(1, keepdim=True)).clamp_min(1e-8)
+        self.emb_p.div_(rn)
+        self.emb_n.div_(rn)
+        self.temperature.clamp_(0.25, self.temp_max)
+        self.bias.clamp_(min=0.0)
+        for layer in self.layers:
+            layer.constrain()
+
+    def encode(self, ids: torch.Tensor, capture_attn: bool = False, means: dict | None = None):
+        xp, xn = _joint_rms(self.emb_p[ids], self.emb_n[ids])
+        states, traces = [], []
+        for i, layer in enumerate(self.layers):
+            mu = None
+            if means is not None and i in means:
+                m = means[i]
+                mu = (m[..., :self.d_rail], m[..., self.d_rail:])
+            xp, xn, trace = layer(xp, xn, self.prior, mean_update=mu)
+            states.append(torch.cat([xp, xn], -1))
+            traces.append(trace)
+        return states, traces
+
+    def logits(self, state: torch.Tensor) -> torch.Tensor:
+        sp, sn = _joint_unit(state[..., :self.d_rail], state[..., self.d_rail:])
+        return (18.0 * self.temperature) * (sp @ self.emb_p.T + sn @ self.emb_n.T) + self.bias
+
+    def forward(self, ids: torch.Tensor) -> torch.Tensor:
+        return self.logits(self.encode(ids)[0][-1])
+
+
+class CappedTempTiedLM(TiedTrack1LM):
+    """TiedTrack1LM with temperature clamped to [0.25, 2.0] for smoothing-controlled comparison."""
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        super().constrain()
+        if self.strict:
+            self.temperature.clamp_(0.25, 2.0)
+
+
 def build_arm(arm: str, seed: int, vocab: int = 2048, length: int = 128, layers: int = 6):
     if arm not in ARMS:
         raise ValueError(f'Unknown Track 2 arm: {arm}')
@@ -380,10 +712,19 @@ def build_arm(arm: str, seed: int, vocab: int = 2048, length: int = 128, layers:
                            strict=True, semi=False, tied=ALL_HEADS, strict_past=ODD_HEADS,
                            tied_emb=True)
         meta.update(dim=64, strict=True, family='strict_additive')
+    elif arm == 't2_nonneg_phase0_s3':
+        net = CappedTempTiedLM(arm, vocab, dim=64, layers=layers, heads=4, length=length,
+                               strict=True, semi=False, tied=ALL_HEADS, strict_past=ODD_HEADS,
+                               tied_emb=True)
+        meta.update(dim=64, strict=True, family='strict_additive_s3', smoothing=0.03)
     elif arm == 't2_nonneg_divgate':
         net = DivGateLM(vocab, dim=64, layers=layers, heads=4, d_ff=256, length=length,
                         tied=ODD_HEADS, strict_past=ODD_HEADS)
         meta.update(dim=64, strict=True, family='strict_divgate')
+    elif arm == 't2_nonneg_divgate_pgd':
+        net = PGDDivGateLM(vocab, dim=64, layers=layers, heads=4, d_ff=256, length=length,
+                           tied=ODD_HEADS, strict_past=ODD_HEADS)
+        meta.update(dim=64, strict=True, family='strict_divgate_pgd', smoothing=0.03)
     elif arm == 't2_nonneg_dualrail':
         net = DualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
                          length=length, tied=(), strict_past=ODD_HEADS)
@@ -392,6 +733,14 @@ def build_arm(arm: str, seed: int, vocab: int = 2048, length: int = 128, layers:
         net = DualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
                          length=length, tied=ODD_HEADS, strict_past=ODD_HEADS)
         meta.update(dim=96, d_rail=48, strict=True, family='strict_dualrail_cp')
+    elif arm == 't2_nonneg_dualrail_pgd':
+        net = PGDDualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
+                            length=length, tied=(), strict_past=ODD_HEADS)
+        meta.update(dim=96, d_rail=48, strict=True, family='strict_dualrail_pgd', smoothing=0.03)
+    elif arm == 't2_nonneg_dualrail_cp_pgd':
+        net = PGDDualRailLM(arm, vocab, d_rail=48, layers=layers, heads=4, d_ff_rail=128,
+                            length=length, tied=ODD_HEADS, strict_past=ODD_HEADS)
+        meta.update(dim=96, d_rail=48, strict=True, family='strict_dualrail_cp_pgd', smoothing=0.03)
     else:
         raise ValueError(arm)
 
@@ -400,30 +749,33 @@ def build_arm(arm: str, seed: int, vocab: int = 2048, length: int = 128, layers:
 
 
 def assert_effective_nonneg(net: nn.Module) -> None:
-    """Verify every effective weight tensor (after softplus if used) is finite and >= 0."""
+    """Verify every effective weight tensor is finite and >= 0 (detached to avoid grad warnings)."""
     for mod in net.modules():
         if isinstance(mod, PosColLinear):
-            w = mod.effective_weight()
+            w = mod.effective_weight().detach()
             if not torch.isfinite(w).all() or float(w.min()) < 0.0:
                 raise ValueError('Negative or nonfinite PosColLinear weight')
         elif isinstance(mod, DualRailLinear):
             ws, wc = mod.effective_weights()
+            ws, wc = ws.detach(), wc.detach()
             if (not torch.isfinite(ws).all() or not torch.isfinite(wc).all()
                     or float(ws.min()) < 0.0 or float(wc.min()) < 0.0):
                 raise ValueError('Negative or nonfinite DualRailLinear weight')
-    if isinstance(net, TiedTrack1LM) and net.strict:
+    if isinstance(net, (PGDDivGateLM, PGDDualRailLM)) or (isinstance(net, TiedTrack1LM) and net.strict):
         for p in net.parameters():
-            if not torch.isfinite(p).all() or float(p.min()) < 0.0:
+            pd = p.detach()
+            if not torch.isfinite(pd).all() or float(pd.min()) < 0.0:
                 raise ValueError('Negative or nonfinite strict PGD parameter')
     if isinstance(net, TiedTrack1LM) and net.semi:
         for layer in net.layers:
-            if not torch.isfinite(layer.down).all() or float(layer.down.min()) < 0.0:
+            dd = layer.down.detach()
+            if not torch.isfinite(dd).all() or float(dd.min()) < 0.0:
                 raise ValueError('Negative or nonfinite semi down weight')
     if isinstance(net, DivGateLM):
-        e = net._emb()
+        e = net._emb().detach()
         if not torch.isfinite(e).all() or float(e.min()) < 0.0:
             raise ValueError('Negative DivGateLM embedding')
     if isinstance(net, DualRailLM):
         ep, en = net._emb()
-        if float(ep.min()) < 0.0 or float(en.min()) < 0.0:
+        if float(ep.detach().min()) < 0.0 or float(en.detach().min()) < 0.0:
             raise ValueError('Negative DualRailLM embedding')

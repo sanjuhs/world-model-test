@@ -15,7 +15,15 @@ from . import track2_architectures as t2a
 from .progression import RUNS, write_json
 
 OUT = RUNS / 'track2' / 'padded_check'
-ARMS = ('t2_nonneg_divgate', 't2_nonneg_dualrail_cp')
+ARMS = (
+    't2_nonneg_phase0_s3',
+    't2_nonneg_divgate',
+    't2_nonneg_divgate_pgd',
+    't2_nonneg_dualrail',
+    't2_nonneg_dualrail_cp',
+    't2_nonneg_dualrail_pgd',
+    't2_nonneg_dualrail_cp_pgd',
+)
 STEPS = 4000
 
 
@@ -28,6 +36,8 @@ def run_arm(arm: str, seed: int = 101, steps: int = STEPS) -> dict:
 
     ds = ps.build_dataset(ps.SEED)
     net, meta = t2a.build_arm(arm, seed, vocab=len(ps.VOCAB), length=tc2.MAX_LEN, layers=6)
+    smoothing = float(meta.get('smoothing', 0.0))
+    meta['smoothing'] = smoothing
     opt = torch.optim.AdamW(net.parameters(), lr=tc2.PEAK_LR, betas=(0.9, 0.95), weight_decay=0.01)
 
     rng = random.Random(seed + 4242)
@@ -55,7 +65,7 @@ def run_arm(arm: str, seed: int = 101, steps: int = STEPS) -> dict:
         g_cur += tc2.GROUPS_PER_STEP
         p_cur += tc2.PROSE_PER_STEP
 
-        lp_v, lq_v, pc, qc = tc2.decoupled_step(net, opt, qa_items, prose_items, smoothing=0.0, qa_weight=tc2.QA_WEIGHT)
+        lp_v, lq_v, pc, qc = tc2.decoupled_step(net, opt, qa_items, prose_items, smoothing=smoothing, qa_weight=tc2.QA_WEIGHT)
         lp_sum += lp_v
         lq_sum += lq_v
         prose_clips += int(pc)

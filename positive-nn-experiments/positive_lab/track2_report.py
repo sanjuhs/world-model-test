@@ -20,19 +20,24 @@ def build_markdown(runs: list[dict], pad_runs: list[dict]) -> str:
     lines = [
         '# Track 2 · Zero-Subtraction Nonnegative Architectures on `corpus_v3`',
         '',
-        'All 6 arms use tied embeddings, ALL-ALiBi positional encoding, 6 layers, 4 heads, zero label smoothing, and identical shuffled `corpus_v3` batches (`vocab=2048`). Advance gate: **L6 rank > 15**, **top-1 energy < 35%**, **0 dead layers**, **attention ΔCE > +0.15 nats**, and **prose PPL <= 1.15× Signed ReLU**.',
+        'All arms use tied embeddings, ALL-ALiBi positional encoding (except `phase0` controls), 6 layers, 4 heads, and identical shuffled `corpus_v3` batches (`vocab=2048`). Advance gate: **L6 rank > 15**, **top-1 energy < 35%**, **0 dead layers**, **attention ΔCE > +0.15 nats**, and **prose PPL <= 1.15× Signed ReLU**.',
         '',
         '## Language, Geometry & Attention Utility',
         '',
-        '| Arm | Params | Strict | Overall PPL | Prose PPL | Ex. PPL | L6 Rank | Top-1 E | ΔCE L2–6 | Dead L | Eff Units | Time (s) |',
-        '|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+        '| Arm | Params | Strict | Smooth | Overall PPL | Seen PPL | Unseen Tok | Prose PPL | Ex. PPL | L6 Rank | Top-1 E | ΔCE L2–6 | Dead L | Eff Units | Time (s) |',
+        '|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ]
     for r in runs:
         m, e = r['meta'], r['eval']
+        sm = r.get('smoothing', m.get('smoothing', 0.0))
+        sp = e.get('seen_tok_ppl')
+        sp_s = f'{sp}' if sp is not None else '—'
+        ut = e.get('unseen_tok_count')
+        ut_s = f'{ut}' if ut is not None else '—'
         lines.append(
             f"| `{m['arm']}` (s{m['seed']}) | {m['parameters']:,} | "
-            f"{'yes' if m['strict'] else ('semi' if m['semi'] else 'no')} | "
-            f"**{e['overall_ppl']}** | **{e['prose_ppl']}** | {e['exercise_ppl']} | "
+            f"{'yes' if m['strict'] else ('semi' if m['semi'] else 'no')} | {sm:.2f} | "
+            f"**{e['overall_ppl']}** | {sp_s} | {ut_s} | **{e['prose_ppl']}** | {e['exercise_ppl']} | "
             f"**{e['l6_rank']:.2f}** | {100*e['top1_energy']:.1f}% | "
             f"{e['attention_delta_ce']:+.3f} | {e['dead_layers']} | "
             f"{e['eff_units_last']:.1f} | {r['elapsed_seconds']:.1f} |"
@@ -98,8 +103,8 @@ def build_html(summary: dict) -> str:
 <div class="card"><h2>Domains &amp; Counterfactual Families</h2><div id="t2-dom"></div></div>
 <script>
 const D = {payload};
-document.getElementById('t2-main').innerHTML = '<table><thead><tr><th>Arm</th><th>Strict</th><th>Overall PPL</th><th>Prose PPL</th><th>L6 Rank</th><th>Top-1 E</th><th>ΔCE L2-6</th><th>Dead L</th><th>Eff Units</th></tr></thead><tbody>' +
-  D.runs.map(r => {{ const e = r.eval, m = r.meta; return `<tr><td><code>${{m.arm}}</code></td><td>${{m.strict?'yes':(m.semi?'semi':'no')}}</td><td>${{e.overall_ppl}}</td><td>${{e.prose_ppl}}</td><td><b>${{e.l6_rank.toFixed(2)}}</b></td><td>${{(100*e.top1_energy).toFixed(1)}}%</td><td>${{e.attention_delta_ce.toFixed(3)}}</td><td>${{e.dead_layers}}</td><td>${{e.eff_units_last.toFixed(1)}}</td></tr>`; }}).join('') + '</tbody></table>';
+document.getElementById('t2-main').innerHTML = '<table><thead><tr><th>Arm</th><th>Strict</th><th>Smooth</th><th>Overall PPL</th><th>Seen PPL</th><th>Unseen</th><th>Prose PPL</th><th>L6 Rank</th><th>Top-1 E</th><th>ΔCE L2-6</th><th>Dead L</th><th>Eff Units</th></tr></thead><tbody>' +
+  D.runs.map(r => {{ const e = r.eval, m = r.meta; const sm = (r.smoothing ?? m.smoothing ?? 0).toFixed(2); return `<tr><td><code>${{m.arm}}</code></td><td>${{m.strict?'yes':(m.semi?'semi':'no')}}</td><td>${{sm}}</td><td>${{e.overall_ppl}}</td><td>${{e.seen_tok_ppl ?? '—'}}</td><td>${{e.unseen_tok_count ?? '—'}}</td><td>${{e.prose_ppl}}</td><td><b>${{e.l6_rank.toFixed(2)}}</b></td><td>${{(100*e.top1_energy).toFixed(1)}}%</td><td>${{e.attention_delta_ce.toFixed(3)}}</td><td>${{e.dead_layers}}</td><td>${{e.eff_units_last.toFixed(1)}}</td></tr>`; }}).join('') + '</tbody></table>';
 document.getElementById('t2-dom').innerHTML = '<table><thead><tr><th>Arm</th><th>Drone NLL</th><th>Culinary NLL</th><th>Astro NLL</th><th>Binding Whole</th><th>Belief Whole</th><th>Core Whole</th></tr></thead><tbody>' +
   D.runs.map(r => {{ const e = r.eval, p = e.probes; return `<tr><td><code>${{r.meta.arm}}</code></td><td>${{e.domain_drone_nll.toFixed(3)}}</td><td>${{e.domain_culinary_nll.toFixed(3)}}</td><td>${{e.domain_astronomy_nll.toFixed(3)}}</td><td>${{p.binding.whole_families}}/${{p.binding.families}}</td><td>${{p.belief.whole_families}}/${{p.belief.families}}</td><td>${{p.cognitive_core.whole_families}}/${{p.cognitive_core.families}}</td></tr>`; }}).join('') + '</tbody></table>';
 </script></body></html>"""
