@@ -72,3 +72,21 @@ All runs are isolated from archived Phase 0–1.5 scripts. Track 1A/1B gate: **>
 | `p1c_semi_rolesplit_8L_paired` | 101 | 49.8% / 50.1% | 0.0% / 0.0% | 49.6% / 49.6% | 0.0% / 0.0% |
 | `p1c_signed_4L_ord` | 101 | 49.4% / 46.4% | 0.0% / 0.0% | 49.1% / 46.8% | 0.0% / 0.0% |
 | `p1c_signed_4L_paired` | 101 | 49.1% / 49.9% | 0.0% / 0.0% | 49.2% / 50.1% | 0.0% / 0.0% |
+
+## Track 1C-v2 · Tied Embeddings + 6L ALL-ALiBi + Decoupled Clipping (6k steps)
+
+| Arm | Seed | Params | Familiar /400 | New Names /400 | OOD Pad /400 | Nonce /400 | Fam Choice | OOD Choice | Nonce Choice | L Rank | Top-1 E | Prose/QA Clip | Time (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `t1c_v2_nonneg_qk_tied` | 101 | 184,306 | **0** (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 50.5% | 49.7% | 49.9% | 4.45 | 67.7% | 99% / 60% | 2121.3 |
+| `t1c_v2_semi_alibi_tied` | 101 | 294,961 | **91** (22.8%) | 0 (0.0%) | 42 (10.5%) | 0 (0.0%) | 58.4% | 57.3% | 49.9% | 12.73 | 25.7% | 16% / 15% | 1527.5 |
+| `t1c_v2_semi_alibi_untied` | 101 | 306,289 | **1** (0.2%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 49.0% | 50.4% | 50.2% | 13.66 | 28.2% | 15% / 17% | 1555.7 |
+| `t1c_v2_signed_alibi_tied` | 101 | 294,961 | **179** (44.8%) | 0 (0.0%) | 19 (4.8%) | 0 (0.0%) | 78.5% | 59.7% | 49.9% | 15.12 | 20.9% | 14% / 15% | 1555.5 |
+
+### Track 1C-v2 · Tied Embeddings + 6L ALL-ALiBi + Decoupled Clipping (6k steps) — Role Balance (Requester vs. Declarative Exact Accuracy)
+
+| Arm | Seed | Fam Req / Decl | New Req / Decl | OOD Req / Decl | Nonce Req / Decl |
+|---|---:|:---:|:---:|:---:|:---:|
+| `t1c_v2_nonneg_qk_tied` | 101 | 49.9% / 51.1% | 0.0% / 0.0% | 41.5% / 41.1% | 0.0% / 0.0% |
+| `t1c_v2_semi_alibi_tied` | 101 | 55.9% / 60.9% | 0.0% / 0.0% | 55.4% / 59.0% | 0.0% / 0.0% |
+| `t1c_v2_semi_alibi_untied` | 101 | 48.5% / 49.5% | 0.0% / 0.0% | 50.4% / 50.5% | 0.0% / 0.0% |
+| `t1c_v2_signed_alibi_tied` | 101 | 77.2% / 79.8% | 0.0% / 0.0% | 56.1% / 62.3% | 0.0% / 0.0% |
