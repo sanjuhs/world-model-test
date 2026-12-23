@@ -25,6 +25,8 @@ T7_ARMS = (
     't7_dualrail_cp_w96_8L_divwta32_grow_ls',
     't7_dualrail_cp_w128_8L_divwta_grow_ls',
     't7_dualrail_cp_w128_12L_divwta_grow_ls',
+    't8_signed_w256_8L_grow_ls',
+    't8_signed_w256_12L_grow_ls',
 )
 
 T8_ARMS = (
@@ -192,7 +194,7 @@ class Track7GpuStrictTests(unittest.TestCase):
             bx, _ = t2t.collate_records(batch, device=dev)
             st_ref, _ = t2t.encode_with_means(net, bx)
             st_msk, _ = t4g.encode_with_mlp_mask(net, bx, None)
-            self.assertLess(float((st_ref[-1] - st_msk[-1]).abs().max()), 1e-4, arm)
+            self.assertLess(float((st_ref[-1] - st_msk[-1]).detach().abs().max()), 1e-4, arm)
             if meta['strict']:
                 t2a.assert_effective_nonneg(net)
                 self.assertGreaterEqual(float(st_ref[-1].min()), 0.0, arm)

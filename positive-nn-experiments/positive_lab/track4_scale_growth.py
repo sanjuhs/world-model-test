@@ -50,6 +50,8 @@ ARMS = (
     't8_dualrail_exp_w96_8L_divwta32_grow_ls',
     't8_dualrail_exp_w128_8L_divwta_grow_ls',
     't8_dualrail_exp_w128_12L_divwta_grow_ls',
+    't8_signed_w256_8L_grow_ls',
+    't8_signed_w256_12L_grow_ls',
 )
 
 
@@ -197,6 +199,18 @@ def build_scale_arm(arm: str, seed: int, vocab: int = c3.VOCAB, length: int = c3
                     smoothing=0.01, mlp_sparsity='divwta', mlp_group=32,
                     attn_scale=14.0, sim_eps=0.02, compete_eps=0.02, attn_mode='exp_ratio',
                     family='strict_dualrail_exp_w128_12L_divwta_grow_ls')
+    elif arm == 't8_signed_w256_8L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=256, layers=8, heads=8, length=length,
+                           strict=False, semi=False, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=256, layers=8, heads=8, strict=False, semi=False, grow_ls=True,
+                    family='signed_w256_8L_grow_ls')
+    elif arm == 't8_signed_w256_12L_grow_ls':
+        net = TiedTrack1LM(arm, vocab, dim=256, layers=12, heads=8, length=length,
+                           strict=False, semi=False, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                           attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
+        meta.update(dim=256, layers=12, heads=8, strict=False, semi=False, grow_ls=True,
+                    family='signed_w256_12L_grow_ls')
     else:
         raise ValueError(arm)
     meta['parameters'] = sum(p.numel() for p in net.parameters())
