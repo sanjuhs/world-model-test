@@ -50,6 +50,26 @@ def _joint_unit(p: torch.Tensor, n: torch.Tensor, eps: float = 1e-6) -> tuple[to
     return p / denom, n / denom
 
 
+def _boltz_cmr(p: torch.Tensor, n: torch.Tensor, gamma: float = 4.0, cap: float = 8.0) -> tuple[torch.Tensor, torch.Tensor]:
+    """Zero-subtraction, zero-log Boltzmann opponent common-mode rejection."""
+    pr, nr = _joint_rms(p, n)
+    ep = (gamma * pr.clamp_max(cap)).exp()
+    en = (gamma * nr.clamp_max(cap)).exp()
+    den = ep + en
+    gp = ep / den
+    gn = en / den
+    return pr * (gp * gp), nr * (gn * gn)
+
+
+def _sparse_pos_weight(in_d: int, out_d: int, density: float = 0.08) -> nn.Parameter:
+    """Sparse nonnegative column-normalized weight matrix for unipolar MLP projection."""
+    mask = torch.rand(in_d, out_d) < density
+    w = torch.rand(in_d, out_d) * mask.float() + 1e-4
+    w[torch.randint(in_d, (out_d,)), torch.arange(out_d)] += 0.4
+    cn = w.norm(dim=0, keepdim=True).clamp_min(1e-8)
+    return nn.Parameter((w / cn).contiguous())
+
+
 class PosColLinear(nn.Module):
     """Smooth strictly positive column-normalized linear layer (no PGD dead weights)."""
 
@@ -739,6 +759,215 @@ class PGDDualRailLM(nn.Module):
         return self.logits(self.encode(ids)[0][-1])
 
 
+class PGDCleanRailBlock(nn.Module):
+    """Strict zero-subtraction dual-rail block with Boltzmann CMR and sparse thresholded MLP."""
+
+    def __init__(self, d_rail: int, heads: int, d_ff: int, tied: tuple[int, ...] = (),
+                 mlp_mode: str = 'unipolar', attn_scale: float = 12.0,
+                 cmr_gamma: float = 4.0, mlp_gamma: float = 6.0):
+        super().__init__()
+        if mlp_mode not in ('unipolar', 'bipolar'):
+            raise ValueError(f'Unknown mlp_mode: {mlp_mode}')
+        self.d_rail = d_rail
+        self.heads = heads
+        self.head_dim = d_rail // heads
+        self.tied = tuple(sorted(tied))
+        self.mlp_mode = mlp_mode
+        self.attn_scale = float(attn_scale)
+        self.cmr_gamma = float(cmr_gamma)
+        self.mlp_gamma = float(mlp_gamma)
+        self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
+        self.n_free = sum(1 for h in range(heads) if h not in self.tied)
+        if self.n_free > 0:
+            self.fks, self.fkc = _disjoint_dual_weight(d_rail, self.n_free * self.head_dim)
+        self.vs, self.vc = _disjoint_dual_weight(d_rail, d_rail)
+        self.os, self.oc = _disjoint_dual_weight(d_rail, d_rail)
+        self.ups, self.upc = _disjoint_dual_weight(d_rail, d_ff)
+        self.b_inh = nn.Parameter(torch.full((d_ff,), 0.25))
+        if mlp_mode == 'unipolar':
+            self.w_down = _sparse_pos_weight(d_ff, d_rail, density=0.08)
+        else:
+            self.downs, self.downc = _disjoint_dual_weight(d_ff, d_rail)
+        self.att_gate = nn.Parameter(torch.full((d_rail,), 0.50))
+        self.mlp_gate = nn.Parameter(torch.full((d_rail,), 0.35))
+
+    def _k_weights(self) -> tuple[torch.Tensor, torch.Tensor]:
+        if len(self.tied) == self.heads:
+            return self.qs, self.qc
+        if not self.tied:
+            return self.fks, self.fkc
+        fs_it = iter(self.fks.chunk(self.n_free, dim=1))
+        fc_it = iter(self.fkc.chunk(self.n_free, dim=1))
+        qs_c = self.qs.chunk(self.heads, dim=1)
+        qc_c = self.qc.chunk(self.heads, dim=1)
+        ks = torch.cat([qs_c[h] if h in self.tied else next(fs_it) for h in range(self.heads)], dim=1)
+        kc = torch.cat([qc_c[h] if h in self.tied else next(fc_it) for h in range(self.heads)], dim=1)
+        return ks, kc
+
+    @torch.no_grad()
+    def _norm_pair_(self, ws: torch.Tensor, wc: torch.Tensor) -> None:
+        ws.clamp_(min=0.0)
+        wc.clamp_(min=0.0)
+        cn = torch.sqrt(ws.square().sum(0, keepdim=True) + wc.square().sum(0, keepdim=True)).clamp_min(1e-8)
+        ws.div_(cn)
+        wc.div_(cn)
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        self._norm_pair_(self.qs, self.qc)
+        if hasattr(self, 'fks'):
+            self._norm_pair_(self.fks, self.fkc)
+        self._norm_pair_(self.vs, self.vc)
+        self._norm_pair_(self.os, self.oc)
+        self._norm_pair_(self.ups, self.upc)
+        if self.mlp_mode == 'unipolar':
+            self.w_down.clamp_(min=0.0)
+            self.w_down.div_(self.w_down.norm(dim=0, keepdim=True).clamp_min(1e-8))
+        else:
+            self._norm_pair_(self.downs, self.downc)
+        self.b_inh.clamp_(0.0, 4.0)
+        self.att_gate.clamp_(0.20, 1.0)
+        self.mlp_gate.clamp_(0.15, 1.0)
+
+    def forward(self, xp: torch.Tensor, xn: torch.Tensor, prior: torch.Tensor,
+                mean_update: tuple[torch.Tensor, torch.Tensor] | None = None,
+                layer_scale: float = 1.0, mlp_mask: torch.Tensor | None = None):
+        b, t, dr = xp.shape
+
+        def split(y):
+            return y.view(b, t, self.heads, self.head_dim).transpose(1, 2)
+
+        def merge(y):
+            return y.transpose(1, 2).reshape(b, t, dr)
+
+        qp_raw = xp @ self.qs + xn @ self.qc
+        qn_raw = xn @ self.qs + xp @ self.qc
+        ks, kc = self._k_weights()
+        kp_raw = xp @ ks + xn @ kc
+        kn_raw = xn @ ks + xp @ kc
+        vp = xp @ self.vs + xn @ self.vc
+        vn = xn @ self.vs + xp @ self.vc
+
+        qp_c, qn_c = _boltz_cmr(qp_raw, qn_raw, self.cmr_gamma)
+        kp_c, kn_c = _boltz_cmr(kp_raw, kn_raw, self.cmr_gamma)
+        qp, qn = _joint_unit(split(qp_c), split(qn_c))
+        kp, kn = _joint_unit(split(kp_c), split(kn_c))
+        agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
+        oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
+        a = ((self.attn_scale * agree).exp() / (self.attn_scale * oppose).exp()) * prior[:, :t, :t]
+        a = a / a.sum(-1, keepdim=True).clamp_min(1e-30)
+
+        mp = merge(a @ split(vp))
+        mn = merge(a @ split(vn))
+        att_p, att_n = _boltz_cmr(mp @ self.os + mn @ self.oc, mn @ self.os + mp @ self.oc, self.cmr_gamma)
+        att_p, att_n = _joint_rms(att_p, att_n)
+        if mean_update is not None:
+            att_p = mean_update[0].expand_as(xp)
+            att_n = mean_update[1].expand_as(xn)
+
+        sc = float(layer_scale)
+        up, un = _boltz_cmr(xp + (self.att_gate * sc) * att_p, xn + (self.att_gate * sc) * att_n, self.cmr_gamma)
+        up, un = _joint_rms(up, un)
+
+        ze = up @ self.ups + un @ self.upc
+        zi = un @ self.ups + up @ self.upc
+        zer, zir = _joint_rms(ze, zi)
+        zit = zir + self.b_inh
+        ee = (self.mlp_gamma * zer.clamp_max(8.0)).exp()
+        ei = (self.mlp_gamma * zit.clamp_max(8.0)).exp()
+        g_mlp = ee / (ee + ei)
+        h = zer * (g_mlp * g_mlp)
+        h_eff = h if mlp_mask is None else (h * mlp_mask)
+
+        if self.mlp_mode == 'unipolar':
+            mp2 = rms(h_eff @ self.w_down)
+            yp, yn = _boltz_cmr(up + (self.mlp_gate * sc) * mp2, un, self.cmr_gamma)
+            yp, yn = _joint_rms(yp, yn)
+        else:
+            mp2, mn2 = _boltz_cmr(h_eff @ self.downs, h_eff @ self.downc, self.cmr_gamma)
+            mp2, mn2 = _joint_rms(mp2, mn2)
+            yp, yn = _boltz_cmr(up + (self.mlp_gate * sc) * mp2, un + (self.mlp_gate * sc) * mn2, self.cmr_gamma)
+            yp, yn = _joint_rms(yp, yn)
+
+        return yp, yn, (h, a, torch.cat([att_p, att_n], -1),
+                        torch.cat([yp, yn], -1), torch.cat([up, un], -1), torch.cat([ze, zi], -1))
+
+
+class PGDCleanRailLM(nn.Module):
+    """Strict zero-subtraction, zero-log CleanRail LM with divisive opponent readout."""
+
+    def __init__(self, kind: str, vocab: int, d_rail: int = 128, layers: int = 8, heads: int = 8,
+                 d_ff: int = 512, length: int = 128, tied: tuple[int, ...] = (),
+                 strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0,
+                 mlp_mode: str = 'unipolar', read_eps: float = 0.5,
+                 attn_scale: float = 12.0, cmr_gamma: float = 4.0, mlp_gamma: float = 6.0):
+        super().__init__()
+        if mlp_mode not in ('unipolar', 'bipolar'):
+            raise ValueError(f'Unknown mlp_mode: {mlp_mode}')
+        self.kind = kind
+        self.d_rail = d_rail
+        self.dim = 2 * d_rail
+        self.vocab = vocab
+        self.heads = heads
+        self.length = length
+        self.strict = True
+        self.semi = False
+        self.tied_emb = True
+        self.temp_max = temp_max
+        self.tied = tuple(sorted(tied))
+        self.strict_past = tuple(sorted(strict_past))
+        self.mlp_mode = mlp_mode
+        self.read_eps = float(read_eps)
+        self.attn_scale = float(attn_scale)
+        self.cmr_gamma = float(cmr_gamma)
+        self.mlp_gamma = float(mlp_gamma)
+        self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
+        self.temperature = nn.Parameter(torch.ones(()))
+        self.bias = nn.Parameter(torch.zeros(vocab))
+        self.layers = nn.ModuleList(
+            PGDCleanRailBlock(d_rail, heads, d_ff, tied=self.tied,
+                              mlp_mode=mlp_mode, attn_scale=attn_scale,
+                              cmr_gamma=cmr_gamma, mlp_gamma=mlp_gamma)
+            for _ in range(layers)
+        )
+        self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)
+        self.constrain()
+
+    @torch.no_grad()
+    def constrain(self) -> None:
+        self.emb_p.clamp_(min=0.0)
+        self.emb_n.clamp_(min=0.0)
+        rn = torch.sqrt(self.emb_p.square().sum(1, keepdim=True) + self.emb_n.square().sum(1, keepdim=True)).clamp_min(1e-8)
+        self.emb_p.div_(rn)
+        self.emb_n.div_(rn)
+        self.temperature.clamp_(0.25, self.temp_max)
+        self.bias.clamp_(min=0.0)
+        for layer in self.layers:
+            layer.constrain()
+
+    def encode(self, ids: torch.Tensor, capture_attn: bool = False, means: dict | None = None):
+        xp, xn = _joint_rms(self.emb_p[ids], self.emb_n[ids])
+        states, traces = [], []
+        for i, layer in enumerate(self.layers):
+            mu = None
+            if means is not None and i in means:
+                m = means[i]
+                mu = (m[..., :self.d_rail], m[..., self.d_rail:])
+            xp, xn, trace = layer(xp, xn, self.prior, mean_update=mu)
+            states.append(torch.cat([xp, xn], -1))
+            traces.append(trace)
+        return states, traces
+
+    def logits(self, state: torch.Tensor) -> torch.Tensor:
+        sp, sn = _joint_unit(state[..., :self.d_rail], state[..., self.d_rail:])
+        agree = sp @ self.emb_p.T + sn @ self.emb_n.T
+        oppose = sp @ self.emb_n.T + sn @ self.emb_p.T
+        return (18.0 * self.temperature) * (agree / (self.read_eps + oppose)) + self.bias
+
+    def forward(self, ids: torch.Tensor) -> torch.Tensor:
+        return self.logits(self.encode(ids)[0][-1])
+
+
 class CappedTempTiedLM(TiedTrack1LM):
     """TiedTrack1LM with temperature clamped to [0.25, 2.0] for smoothing-controlled comparison."""
 
@@ -832,7 +1061,7 @@ def assert_effective_nonneg(net: nn.Module) -> None:
             if (not torch.isfinite(ws).all() or not torch.isfinite(wc).all()
                     or float(ws.min()) < 0.0 or float(wc.min()) < 0.0):
                 raise ValueError('Negative or nonfinite DualRailLinear weight')
-    if isinstance(net, (PGDDivGateLM, PGDDualRailLM)) or (isinstance(net, TiedTrack1LM) and net.strict):
+    if isinstance(net, (PGDDivGateLM, PGDDualRailLM, PGDCleanRailLM)) or (isinstance(net, TiedTrack1LM) and net.strict):
         for p in net.parameters():
             pd = p.detach()
             if not torch.isfinite(pd).all() or float(pd.min()) < 0.0:

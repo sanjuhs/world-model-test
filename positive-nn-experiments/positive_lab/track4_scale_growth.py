@@ -52,6 +52,10 @@ ARMS = (
     't8_dualrail_exp_w128_12L_divwta_grow_ls',
     't8_signed_w256_8L_grow_ls',
     't8_signed_w256_12L_grow_ls',
+    't9_cleanrail_unipolar_w128_8L_grow_ls',
+    't9_cleanrail_bipolar_w128_8L_grow_ls',
+    't9_cleanrail_unipolar_w128_12L_grow_ls',
+    't9_cleanrail_unipolar_w192_8L_grow_ls',
 )
 
 
@@ -211,6 +215,42 @@ def build_scale_arm(arm: str, seed: int, vocab: int = c3.VOCAB, length: int = c3
                            attn_mode='all_alibi', residual_mode='rms', tied_emb=True)
         meta.update(dim=256, layers=12, heads=8, strict=False, semi=False, grow_ls=True,
                     family='signed_w256_12L_grow_ls')
+    elif arm == 't9_cleanrail_unipolar_w128_8L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=128, layers=8, heads=8, d_ff=512,
+                                 length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                 mlp_mode='unipolar', attn_scale=12.0, cmr_gamma=4.0,
+                                 mlp_gamma=6.0, read_eps=0.5)
+        meta.update(dim=256, d_rail=128, layers=8, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='unipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, read_eps=0.5,
+                    family='strict_cleanrail_unipolar_w128_8L_grow_ls')
+    elif arm == 't9_cleanrail_bipolar_w128_8L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=128, layers=8, heads=8, d_ff=512,
+                                 length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                 mlp_mode='bipolar', attn_scale=12.0, cmr_gamma=4.0,
+                                 mlp_gamma=6.0, read_eps=0.5)
+        meta.update(dim=256, d_rail=128, layers=8, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='bipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, read_eps=0.5,
+                    family='strict_cleanrail_bipolar_w128_8L_grow_ls')
+    elif arm == 't9_cleanrail_unipolar_w128_12L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=128, layers=12, heads=8, d_ff=512,
+                                 length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                 mlp_mode='unipolar', attn_scale=12.0, cmr_gamma=4.0,
+                                 mlp_gamma=6.0, read_eps=0.5)
+        meta.update(dim=256, d_rail=128, layers=12, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='unipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, read_eps=0.5,
+                    family='strict_cleanrail_unipolar_w128_12L_grow_ls')
+    elif arm == 't9_cleanrail_unipolar_w192_8L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=192, layers=8, heads=6, d_ff=768,
+                                 length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                 mlp_mode='unipolar', attn_scale=12.0, cmr_gamma=4.0,
+                                 mlp_gamma=6.0, read_eps=0.5)
+        meta.update(dim=384, d_rail=192, layers=8, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='unipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, read_eps=0.5,
+                    family='strict_cleanrail_unipolar_w192_8L_grow_ls')
     else:
         raise ValueError(arm)
     meta['parameters'] = sum(p.numel() for p in net.parameters())
@@ -244,6 +284,14 @@ def encode_partial(net, ids: torch.Tensor, active_layers: int,
             xp, xn, _ = layer(xp, xn, net.prior)
             states.append(torch.cat([xp, xn], -1))
         return states
+    if isinstance(net, t2a.PGDCleanRailLM):
+        xp, xn = t2a._joint_rms(net.emb_p[ids], net.emb_n[ids])
+        states = []
+        for idx, layer in enumerate(net.layers[:active_layers]):
+            sc = 1.0 if layer_scales is None else layer_scales[idx]
+            xp, xn, _ = layer(xp, xn, net.prior, layer_scale=sc)
+            states.append(torch.cat([xp, xn], -1))
+        return states
     raise TypeError(f'Unsupported model type for encode_partial: {type(net).__name__}')
 
 
@@ -259,6 +307,9 @@ def grow_layers_(net, old_n: int, new_n: int) -> None:
         dst.load_state_dict({k: v.clone() for k, v in src.state_dict().items()})
         if isinstance(net, TiedTrack1LM) and not net.strict:
             # Semi residual scaling is controlled via layer_scales (since rms cancels weight scaling).
+            pass
+        elif isinstance(net, t2a.PGDCleanRailLM):
+            # CleanRail residual scaling is ramped smoothly via layer_scales (preserving learned gates).
             pass
         elif isinstance(net, t2a.PGDDualRailLM):
             dst.att_gate.fill_(0.08)
@@ -529,7 +580,7 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
             with torch.inference_mode():
                 pre_loss = float(F.cross_entropy(net.logits(encode_partial(net, bx_chk, active, layer_scales)[-1][v_chk]), by_chk[v_chk], label_smoothing=smoothing_val))
                 grow_layers_(net, active, new_active)
-                if isinstance(net, TiedTrack1LM) and not net.strict:
+                if (isinstance(net, TiedTrack1LM) and not net.strict) or isinstance(net, t2a.PGDCleanRailLM):
                     for idx_g in range(active, new_active):
                         layer_scales[idx_g] = 0.08
                         grow_step_at[idx_g] = step
@@ -552,7 +603,7 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         opt.param_groups[0]['lr'] = cur_lr
         ll_val, lq_val = decoupled_layerskip_step(
             net, opt, chunk, active, grow_ls, smoothing=smoothing_val, qa_weight=qa_weight,
-            layer_scales=layer_scales if (isinstance(net, TiedTrack1LM) and not net.strict) else None,
+            layer_scales=layer_scales if ((isinstance(net, TiedTrack1LM) and not net.strict) or isinstance(net, t2a.PGDCleanRailLM)) else None,
         )
         ctrl.update_ema(lq_val)
         toks_seen += sum(len(ids) for _, ids in chunk)

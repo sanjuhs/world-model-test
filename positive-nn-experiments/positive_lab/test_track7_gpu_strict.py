@@ -1,8 +1,11 @@
 """Unit tests for Track 7 scaled/sharpened strict, semi, and signed arms plus GPU portability."""
 from __future__ import annotations
 
+import ast
+import inspect
 from pathlib import Path
 import tempfile
+import textwrap
 import unittest
 
 import torch
@@ -33,6 +36,13 @@ T8_ARMS = (
     't8_dualrail_exp_w96_8L_divwta32_grow_ls',
     't8_dualrail_exp_w128_8L_divwta_grow_ls',
     't8_dualrail_exp_w128_12L_divwta_grow_ls',
+)
+
+T9_ARMS = (
+    't9_cleanrail_unipolar_w128_8L_grow_ls',
+    't9_cleanrail_bipolar_w128_8L_grow_ls',
+    't9_cleanrail_unipolar_w128_12L_grow_ls',
+    't9_cleanrail_unipolar_w192_8L_grow_ls',
 )
 
 
@@ -176,13 +186,105 @@ class Track7GpuStrictTests(unittest.TestCase):
                     loaded = torch.load(ckpt, map_location='cpu', weights_only=False)
                     self.assertTrue(all(v.device.type == 'cpu' for v in loaded['weights'].values()))
 
+    def test_t9_cleanrail_ast_audit_and_strict_invariants(self):
+        # AST audit: zero subtraction (ast.Sub), unary minus ONLY on integer literals, zero log calls.
+        forbidden_calls = {'log', 'log1p', 'log_softmax', 'log2', 'log10'}
+        for obj in (t2a._boltz_cmr, t2a.PGDCleanRailBlock, t2a.PGDCleanRailLM):
+            src = textwrap.dedent(inspect.getsource(obj))
+            tree = ast.parse(src)
+            for node in ast.walk(tree):
+                self.assertNotIsInstance(node, ast.Sub, f'Forbidden Sub in {obj.__name__}: line {getattr(node, "lineno", "?")}')
+                if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+                    self.assertIsInstance(
+                        node.operand, ast.Constant,
+                        f'Forbidden non-constant USub in {obj.__name__}: line {getattr(node, "lineno", "?")}',
+                    )
+                    self.assertIs(type(node.operand.value), int, f'Non-int USub in {obj.__name__}')
+                if isinstance(node, ast.Call):
+                    fn_name = None
+                    if isinstance(node.func, ast.Attribute):
+                        fn_name = node.func.attr
+                    elif isinstance(node.func, ast.Name):
+                        fn_name = node.func.id
+                    self.assertNotIn(fn_name, forbidden_calls, f'Forbidden {fn_name} call in {obj.__name__}')
+
+        print('\nTrack 9 parameter counts (vocab=2048):')
+        x = torch.randint(0, 64, (2, 16))
+        x_pert = x.clone()
+        x_pert[:, 12:] = (x_pert[:, 12:] + 13) % 64
+        batch = _dummy_batch(4)
+        for arm in T9_ARMS:
+            net, meta = t4c.build_scale_arm(arm, seed=101, vocab=c3.VOCAB, length=c3.MAX_SEQ)
+            net.eval()
+            print(f'  {arm:42s}: {meta["parameters"]:>10,} params (mlp_mode={meta["mlp_mode"]}, L={meta["layers"]})')
+            self.assertTrue(meta['strict'])
+            self.assertEqual(meta['smoothing'], 0.01)
+            with torch.inference_mode():
+                states, traces = t2t.encode_with_means(net, x)
+                logits = net.logits(states[-1])
+                self.assertTrue(torch.isfinite(logits).all(), arm)
+                t2a.assert_effective_nonneg(net)
+                for st, tr in zip(states, traces):
+                    h, a = tr[0], tr[1]
+                    self.assertGreaterEqual(float(st.min()), 0.0, arm)
+                    self.assertGreaterEqual(float(h.min()), 0.0, arm)
+                    self.assertGreaterEqual(float(a.min()), 0.0, arm)
+                    self.assertLess(float((a.sum(-1) - 1.0).abs().max()), 1e-4, arm)
+                self.assertGreaterEqual(float(logits.min()), 0.0, arm)
+
+                states_p, _ = t2t.encode_with_means(net, x_pert)
+                logits_p = net.logits(states_p[-1])
+                self.assertLess(float((logits[:, :12] - logits_p[:, :12]).abs().max()), 1e-5, arm)
+
+                st_mask, hs_mask = t4g.encode_with_mlp_mask(net, x, None)
+                self.assertLess(float((states[-1] - st_mask[-1]).abs().max()), 1e-5, arm)
+                # Verify explicit neuron mask alters output state (hs records pre-mask h, matching track4_gating convention).
+                widths = [h.size(-1) for h in hs_mask]
+                masks = t4g.build_masks([(0, 0), (1, 3)], widths)
+                st_zero, hs_zero = t4g.encode_with_mlp_mask(net, x, masks)
+                self.assertGreater(float((st_zero[0] - st_mask[0]).abs().max()), 1e-6, arm)
+                self.assertGreaterEqual(float(hs_zero[0].min()), 0.0, arm)
+                zero_l0 = [torch.zeros(widths[0])] + [torch.ones(w) for w in widths[1:]]
+                st_no_mlp, _ = t4g.encode_with_mlp_mask(net, x, zero_l0)
+                xp0, xn0 = t2a._joint_rms(net.emb_p[x], net.emb_n[x])
+                _, _, tr0 = net.layers[0](xp0, xn0, net.prior)
+                up0, un0 = tr0[4][..., :net.d_rail], tr0[4][..., net.d_rail:]
+                exp_p, exp_n = t2a._joint_rms(*t2a._boltz_cmr(up0, un0, net.cmr_gamma))
+                exp0 = torch.cat([exp_p, exp_n], -1)
+                self.assertLess(float((st_no_mlp[0] - exp0).abs().max()), 1e-5, arm)
+
+                v_rand = t4s._rms_norm_vec(net, torch.rand(states[-1].size(-1)).clamp_min(1e-6))
+                steered = t4s.apply_positive_steering(net, states[-1][:, -1], v_rand, 1.0)
+                self.assertGreaterEqual(float(steered.min()), 0.0, arm)
+                self.assertGreaterEqual(float(net.logits(steered).min()), 0.0, arm)
+
+            if arm in ('t9_cleanrail_unipolar_w128_8L_grow_ls', 't9_cleanrail_bipolar_w128_8L_grow_ls'):
+                net.train()
+                opt = torch.optim.AdamW(net.parameters(), lr=0.002)
+                t4c.grow_layers_(net, 2, 4)
+                lscales = [1.0, 1.0, 0.08, 0.08] + [1.0] * (meta['layers'] - 4)
+                for step_i in range(3):
+                    ll, lq = t4c.decoupled_layerskip_step(
+                        net, opt, batch, 4, True, smoothing=float(meta['smoothing']),
+                        qa_weight=2.0, layer_scales=lscales,
+                    )
+                    self.assertTrue(torch.isfinite(torch.tensor([ll, lq])).all(), f'{arm} step {step_i}')
+                    for idx_g in (2, 3):
+                        lscales[idx_g] = 0.08 + 0.92 * ((step_i + 1) / 3.0)
+                t2a.assert_effective_nonneg(net)
+
     def test_cuda_smoke_if_available(self):
         if not torch.cuda.is_available():
             self.skipTest('CUDA not available on this host')
         dev = gpu_utils.resolve_device('cuda')
         gpu_utils.configure_runtime(dev)
         batch = _dummy_batch(4)
-        for arm in ('t7_dualrail_cp_w96_8L_divwta_grow_ls', 't7_signed_w128_8L_grow_ls', 't8_dualrail_exp_w96_8L_divwta32_grow_ls'):
+        for arm in (
+            't7_dualrail_cp_w96_8L_divwta_grow_ls',
+            't7_signed_w128_8L_grow_ls',
+            't8_dualrail_exp_w96_8L_divwta32_grow_ls',
+            *T9_ARMS,
+        ):
             net, meta = t4c.build_scale_arm(arm, seed=101, vocab=c3.VOCAB, length=c3.MAX_SEQ)
             net.to(dev)
             opt = torch.optim.AdamW(net.parameters(), lr=0.002)
@@ -197,13 +299,13 @@ class Track7GpuStrictTests(unittest.TestCase):
             self.assertLess(float((st_ref[-1] - st_msk[-1]).detach().abs().max()), 1e-4, arm)
             if meta['strict']:
                 t2a.assert_effective_nonneg(net)
-                self.assertGreaterEqual(float(st_ref[-1].min()), 0.0, arm)
-                self.assertGreaterEqual(float(net.logits(st_ref[-1]).min()), 0.0, arm)
+                self.assertGreaterEqual(float(st_ref[-1].detach().min()), 0.0, arm)
+                self.assertGreaterEqual(float(net.logits(st_ref[-1]).detach().min()), 0.0, arm)
             v_rand = t4s._rms_norm_vec(net, torch.rand(st_ref[-1].size(-1), device=dev).clamp_min(1e-6))
             steered = t4s.apply_positive_steering(net, st_ref[-1][:, -1], v_rand, 1.0)
             self.assertEqual(steered.device.type, 'cuda')
             if meta['strict']:
-                self.assertGreaterEqual(float(steered.min()), 0.0)
+                self.assertGreaterEqual(float(steered.detach().min()), 0.0)
             with tempfile.TemporaryDirectory() as td:
                 ckpt = Path(td) / f'{arm}.pt'
                 gpu_utils.save_checkpoint(ckpt, meta, net)

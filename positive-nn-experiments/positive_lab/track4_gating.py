@@ -141,6 +141,16 @@ def encode_with_mlp_mask(net, ids: torch.Tensor, mlp_masks: list[torch.Tensor] |
             hs.append(torch.cat([hp, hn], -1))
         return states, hs
 
+    if isinstance(net, t2a.PGDCleanRailLM):
+        xp, xn = t2a._joint_rms(net.emb_p[ids], net.emb_n[ids])
+        states, hs = [], []
+        for i, layer in enumerate(net.layers):
+            m = None if mlp_masks is None else mlp_masks[i]
+            xp, xn, tr = layer(xp, xn, net.prior, mlp_mask=m)
+            states.append(torch.cat([xp, xn], -1))
+            hs.append(tr[0])
+        return states, hs
+
     raise TypeError(f'Unsupported model type for encode_with_mlp_mask: {type(net).__name__}')
 
 
