@@ -503,8 +503,8 @@ class CleanRailV2Block(nn.Module):
         else:
             self._norm_pair_(self.downs, self.downc)
         self.b_inh.clamp_(self.b_inh_min, 4.0)
-        self.att_gate.clamp_(0.20, 1.5)
-        self.mlp_gate.clamp_(0.15, 1.5)
+        self.att_gate.clamp_(0.20, 2.5)
+        self.mlp_gate.clamp_(0.15, 2.5)
 
     def forward(self, xp: torch.Tensor, xn: torch.Tensor,
                 cos_p: torch.Tensor, cos_n: torch.Tensor,
@@ -768,9 +768,9 @@ def grow_layers_v2_(net: nn.Module, old_n: int, new_n: int) -> None:
 # ---------------------------------------------------------------------------
 
 TIERS = {
-    '15m':  dict(d_model=256, layers=8,  heads=4,  dff_swiglu=688,  dff_topk=1024, dff_cr_b=1472, dff_cr_c=960),
-    '50m':  dict(d_model=512, layers=12, heads=8,  dff_swiglu=1376, dff_topk=2048, dff_cr_b=2944, dff_cr_c=1856),
-    '125m': dict(d_model=768, layers=12, heads=12, dff_swiglu=2048, dff_topk=3072, dff_cr_b=4096, dff_cr_c=2816),
+    '15m':  dict(d_model=256, layers=8,  heads=4,  dff_swiglu=688,  dff_topk=1024, dff_cr_b=1472, dff_cr_sb=1472, dff_cr_c=960),
+    '50m':  dict(d_model=512, layers=12, heads=8,  dff_swiglu=1376, dff_topk=2048, dff_cr_b=2944, dff_cr_sb=2560, dff_cr_c=1856),
+    '125m': dict(d_model=768, layers=12, heads=12, dff_swiglu=2048, dff_topk=3072, dff_cr_b=4096, dff_cr_sb=3584, dff_cr_c=2816),
 }
 
 FAMILIES = (
@@ -824,7 +824,7 @@ def build_t11_model(arm: str, seed: int = 101, vocab: int = 32768,
                             mlp_variant='clean_swiglu', use_triton=use_triton)
     elif fam == 'cleanrail2_sbipolar_boltz':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
-                            d_ff=cfg['dff_cr_b'], max_seq=max_seq,
+                            d_ff=cfg['dff_cr_sb'], max_seq=max_seq,
                             mlp_mode='sparse_bipolar', mlp_variant='boltz', use_triton=use_triton)
     elif fam == 'cleanrail2_sbipolar_cswiglu':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,

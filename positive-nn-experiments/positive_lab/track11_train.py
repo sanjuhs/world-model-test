@@ -172,8 +172,8 @@ def train_t11(
     grow1_step = s1_end + 1
     grow2_step = int(round(0.45 * steps))
     s2_end = int(round(0.75 * steps))
-    ls_warmup = max(20, min(200, steps // 10))
-    warmup_steps = max(20, min(150, steps // 20))
+    ls_warmup = max(20, min(400, steps // 10))
+    warmup_steps = max(20, min(300, steps // 20))
 
     w_s1 = dict(stage1_easy=0.60, general_edu=0.40)
     w_s2 = dict(general_edu=0.65, domain_medicine=0.12, domain_aerospace=0.12, domain_astrophysics=0.11)

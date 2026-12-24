@@ -41,6 +41,14 @@ TIER_TARGETS_TRAIN_TOKS = {
         'domain_astrophysics': 10_000_000,
         'stage3_reasoning': 13_000_000,
     },
+    'med250': {
+        'stage1_easy': 40_000_000,
+        'general_edu': 140_000_000,
+        'domain_medicine': 22_000_000,
+        'domain_aerospace': 22_000_000,
+        'domain_astrophysics': 16_000_000,
+        'stage3_reasoning': 18_000_000,
+    },
     '50m': {
         'stage1_easy': 150_000_000,
         'general_edu': 550_000_000,
@@ -291,7 +299,7 @@ def build_real_corpus(tier: str = 'smoke', out_dir: Path | None = None,
 
     # Slices 2-6b: FineWeb-Edu single streaming pass routed into clean general + 3 real domains + STEM reasoning.
     edu_slices = ['general_edu', 'domain_medicine', 'domain_aerospace', 'domain_astrophysics', 'stage3_reasoning']
-    scan_cap = max_edu_scan if max_edu_scan is not None else (350_000 if tier == 'smoke' else 4_000_000)
+    scan_cap = max_edu_scan if max_edu_scan is not None else (350_000 if tier == 'smoke' else (1_000_000 if tier == 'med250' else 4_000_000))
     print(f'[real_corpus] Streaming FineWeb-Edu (max_scan={scan_cap:,} docs)...', flush=True)
     seen = 0
     for txt in _stream_fineweb_edu():

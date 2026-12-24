@@ -129,7 +129,8 @@ class Track11RealCleanRailTests(unittest.TestCase):
                     for h in hs:
                         self.assertGreaterEqual(float(h.min()), 0.0)
                 mk = {0: torch.ones(net.layers[0].d_ff)}
-                mk[0][0] = 0.0
+                act_idx = int(hs[0].abs().sum(dim=(0, 1)).argmax().item())
+                mk[0][act_idx] = 0.0
                 st_m = net.encode_partial(bx, mlp_masks=mk)
                 self.assertGreater(float((st_m[0] - st[0]).abs().max()), 1e-6, f'mask {fam}')
 
