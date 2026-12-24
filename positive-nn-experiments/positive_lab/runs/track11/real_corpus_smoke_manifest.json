@@ -1,0 +1,139 @@
+{
+  "tier": "smoke",
+  "vocab_size": 32768,
+  "eos_id": 2,
+  "tokenizer": "tokenizer_32k.json",
+  "zero_leakage_hash_split": "sha256(doc)[:4] % 100 -> <96 train, 96..97 val, 98..99 test (GSM8K test -> test)",
+  "slices": [
+    "stage1_easy",
+    "general_edu",
+    "domain_medicine",
+    "domain_aerospace",
+    "domain_astrophysics",
+    "stage3_reasoning"
+  ],
+  "targets_train_tokens": {
+    "stage1_easy": 22000000,
+    "general_edu": 55000000,
+    "domain_medicine": 10000000,
+    "domain_aerospace": 10000000,
+    "domain_astrophysics": 10000000,
+    "stage3_reasoning": 13000000
+  },
+  "eval_target_tokens": 500000,
+  "total_train_tokens": 108901614,
+  "total_val_tokens": 1974765,
+  "total_test_tokens": 2099034,
+  "edu_docs_scanned": 350000,
+  "elapsed_seconds": 3195.21,
+  "shards": {
+    "test_domain_aerospace": {
+      "path": "test_domain_aerospace.bin",
+      "tokens": 195410,
+      "docs": 78,
+      "sha256": "1818666ddf6c1d64f98918e1a7e2a2bcdeab8ac821178f9347df4ed9fe2df598"
+    },
+    "test_domain_astrophysics": {
+      "path": "test_domain_astrophysics.bin",
+      "tokens": 46271,
+      "docs": 46,
+      "sha256": "3c3313b768bf08a07bde86a62d7adee83f61168267838d858dee884f1278c8b5"
+    },
+    "test_domain_medicine": {
+      "path": "test_domain_medicine.bin",
+      "tokens": 502758,
+      "docs": 269,
+      "sha256": "4a0d3d52c726fca360f71eae1287b2ffeb4906803782fc6a2ef018a0b1dc0d3b"
+    },
+    "test_general_edu": {
+      "path": "test_general_edu.bin",
+      "tokens": 502300,
+      "docs": 609,
+      "sha256": "02a247a43106812dd696cd8ab3d0e114a3e4b228f03aacb504bb1a00d04dcf1e"
+    },
+    "test_stage1_easy": {
+      "path": "test_stage1_easy.bin",
+      "tokens": 500028,
+      "docs": 2343,
+      "sha256": "341eeb72b3c4a12bb5df3f71f82ec403849b15dfeea380b584132d4ba233b3b2"
+    },
+    "test_stage3_reasoning": {
+      "path": "test_stage3_reasoning.bin",
+      "tokens": 352267,
+      "docs": 1388,
+      "sha256": "9237c0ddff542302703f70a85fac6b8152ebcbe7d4b4dbcad2deccf816adef35"
+    },
+    "train_domain_aerospace": {
+      "path": "train_domain_aerospace.bin",
+      "tokens": 8202617,
+      "docs": 3873,
+      "sha256": "783632b15c59fd3259bbdeb315bd57817c191b95f5b4ac12c4f5d6054953feb3"
+    },
+    "train_domain_astrophysics": {
+      "path": "train_domain_astrophysics.bin",
+      "tokens": 5326894,
+      "docs": 3159,
+      "sha256": "c2836aaa950f044e8610bb4e1f3ac25606b429e2d5d719753bbebb70c1a5d50d"
+    },
+    "train_domain_medicine": {
+      "path": "train_domain_medicine.bin",
+      "tokens": 10004158,
+      "docs": 6303,
+      "sha256": "63d09bf165c12feb9ae299c5ac50f61ba4503c1fd2fd81033d8120391d317da1"
+    },
+    "train_general_edu": {
+      "path": "train_general_edu.bin",
+      "tokens": 55001049,
+      "docs": 65942,
+      "sha256": "23a616ebaceb57cbcf874ed8864ac2db7d806dd2fa288df121728d720b5339c3"
+    },
+    "train_stage1_easy": {
+      "path": "train_stage1_easy.bin",
+      "tokens": 22000142,
+      "docs": 101614,
+      "sha256": "1b7e0c3be95865d98139e698ddccb510b8c9709d8899b6783beaeb03349170fa"
+    },
+    "train_stage3_reasoning": {
+      "path": "train_stage3_reasoning.bin",
+      "tokens": 8366754,
+      "docs": 10632,
+      "sha256": "2d871a6e8c5d1adda3537fb01ca65db15e9745fd24a34bf99e2c08dbbe32012e"
+    },
+    "val_domain_aerospace": {
+      "path": "val_domain_aerospace.bin",
+      "tokens": 169394,
+      "docs": 97,
+      "sha256": "844b4e777bd61db2fce803f55ecb006dc9c638a9ba5e1d80c224bda7c9026c3f"
+    },
+    "val_domain_astrophysics": {
+      "path": "val_domain_astrophysics.bin",
+      "tokens": 98065,
+      "docs": 58,
+      "sha256": "c3b9e4497dde7bba8e8d7715c8ca94e4016fe9aba19803817e8f218f6f91abe7"
+    },
+    "val_domain_medicine": {
+      "path": "val_domain_medicine.bin",
+      "tokens": 501478,
+      "docs": 320,
+      "sha256": "c742a95a6e73dda5ea4b1eea8c20faa6bfdc325bf9a25499f093613773837e25"
+    },
+    "val_general_edu": {
+      "path": "val_general_edu.bin",
+      "tokens": 506916,
+      "docs": 608,
+      "sha256": "1f0610d64ef7a9ba6d66f5ed3b4416684da2a10e6a15191a334794c3fe810e15"
+    },
+    "val_stage1_easy": {
+      "path": "val_stage1_easy.bin",
+      "tokens": 500102,
+      "docs": 2258,
+      "sha256": "6b41677d77b2a2ba504edb1bf46ae35260d3f76a19c720dec676f1400eae6822"
+    },
+    "val_stage3_reasoning": {
+      "path": "val_stage3_reasoning.bin",
+      "tokens": 198810,
+      "docs": 237,
+      "sha256": "f8f840b84e5242d473278f8bf4fc5ea199bcf90a6e964548133a18e80c3b7874"
+    }
+  }
+}
