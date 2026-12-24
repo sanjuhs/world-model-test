@@ -1,0 +1,1053 @@
+{
+  "name": "t10_cleanrail_hybrid_w128_12L_boost15000",
+  "split": "test",
+  "ckpt": "/content/world-model-test/positive-nn-experiments/positive_lab/runs/track4/scale/t10_cleanrail_hybrid_w128_12L_grow_ls_boost15000_s101.pt",
+  "meta": {
+    "arm": "t10_cleanrail_hybrid_w128_12L_grow_ls",
+    "seed": 101,
+    "vocab": 2048,
+    "length": 128,
+    "layers": 12,
+    "heads": 8,
+    "strict": true,
+    "semi": false,
+    "tied_emb": true,
+    "grow_ls": true,
+    "smoothing": 0.001,
+    "dim": 256,
+    "d_rail": 128,
+    "mlp_mode": "hybrid",
+    "mlp_modes": [
+      "unipolar",
+      "unipolar",
+      "unipolar",
+      "unipolar",
+      "unipolar",
+      "unipolar",
+      "sparse_bipolar",
+      "sparse_bipolar",
+      "sparse_bipolar",
+      "sparse_bipolar",
+      "sparse_bipolar",
+      "sparse_bipolar"
+    ],
+    "attn_scale": 12.0,
+    "cmr_gamma": 4.0,
+    "mlp_gamma": 6.0,
+    "bipolar_mlp_gamma": 7.5,
+    "bipolar_b_inh_init": 0.45,
+    "bipolar_b_inh_min": 0.25,
+    "down_density": 0.08,
+    "read_eps": 0.5,
+    "family": "strict_cleanrail_hybrid_w128_12L_grow_ls",
+    "parameters": 4664321,
+    "device": "cuda",
+    "start_stage": 4,
+    "batch_mode": "reasoning_boost",
+    "resume_from": "positive_lab/runs/track4/scale/t10_cleanrail_hybrid_w128_12L_grow_ls_boost10500_s101.pt",
+    "tag": "boost15000"
+  },
+  "train_count": 108876,
+  "test_count": 4144,
+  "eval": {
+    "overall_ppl": 4.104,
+    "seen_tok_ppl": 2.226,
+    "seen_tok_nll": 0.8002,
+    "unseen_tok_count": 10084,
+    "unseen_tok_nll": 10.5835,
+    "prose_ppl": 3.627,
+    "exercise_ppl": 6.33,
+    "overall_nll": 1.4119,
+    "attention_delta_ce": 2.7841,
+    "domain_drone_nll": 0.5104,
+    "domain_culinary_nll": 0.9486,
+    "domain_astronomy_nll": 0.5195,
+    "source_nll": {
+      "belief": 0.3602,
+      "binding": 1.023,
+      "cognitive_core": 5.7765,
+      "domain_astronomy": 0.5195,
+      "domain_culinary": 0.9486,
+      "domain_drone": 0.5104,
+      "math_skills": 0.6575,
+      "stories": 1.2884
+    },
+    "l6_rank": 28.377,
+    "top1_energy": 0.3402,
+    "l6_centered_rank": 59.6,
+    "l6_centered_top1": 0.0965,
+    "l6_diff_rank": 39.042,
+    "l6_diff_top1": 0.1677,
+    "dead_by_layer": [
+      11,
+      133,
+      130,
+      165,
+      7,
+      187,
+      6,
+      202,
+      6,
+      224,
+      39,
+      203
+    ],
+    "dead_layers": 0,
+    "eff_units_last": 6.31,
+    "probes": {
+      "binding": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 158,
+        "exact_rate": 0.4938
+      },
+      "belief": {
+        "families": 48,
+        "whole_families": 4,
+        "whole_rate": 0.0833,
+        "prompts": 192,
+        "exact": 145,
+        "exact_rate": 0.7552
+      },
+      "cognitive_core": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 160,
+        "exact": 0,
+        "exact_rate": 0.0
+      },
+      "math_skills": {
+        "prompts": 80,
+        "exact": 50,
+        "exact_rate": 0.625
+      },
+      "domain_drone_qa": {
+        "prompts": 80,
+        "exact": 71,
+        "exact_rate": 0.8875
+      },
+      "domain_control_qa": {
+        "prompts": 80,
+        "exact": 78,
+        "exact_rate": 0.975
+      },
+      "binding_s12": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 158,
+        "exact_rate": 0.4938
+      },
+      "binding_s34": {
+        "families": 80,
+        "whole_families": 0,
+        "whole_rate": 0.0,
+        "prompts": 320,
+        "exact": 163,
+        "exact_rate": 0.5094
+      }
+    }
+  },
+  "early_exits": {
+    "L2": {
+      "overall_ppl": 4.934,
+      "seen_tok_ppl": 2.897,
+      "domain_drone_nll": 0.6013,
+      "domain_drone_qa": 0.8125
+    },
+    "L4": {
+      "overall_ppl": 4.07,
+      "seen_tok_ppl": 2.373,
+      "domain_drone_nll": 0.5146,
+      "domain_drone_qa": 0.8875
+    },
+    "L6": {
+      "overall_ppl": 3.912,
+      "seen_tok_ppl": 2.238,
+      "domain_drone_nll": 0.4967,
+      "domain_drone_qa": 0.9
+    },
+    "L8": {
+      "overall_ppl": 3.877,
+      "seen_tok_ppl": 2.197,
+      "domain_drone_nll": 0.5019,
+      "domain_drone_qa": 0.875
+    },
+    "L10": {
+      "overall_ppl": 4.047,
+      "seen_tok_ppl": 2.227,
+      "domain_drone_nll": 0.4988,
+      "domain_drone_qa": 0.9
+    },
+    "L12": {
+      "overall_ppl": 4.104,
+      "seen_tok_ppl": 2.226,
+      "domain_drone_nll": 0.5104,
+      "domain_drone_qa": 0.8875
+    }
+  },
+  "gating": {
+    "total_neurons": 6144,
+    "active_neurons": 3974,
+    "top10_neurons": [
+      {
+        "layer": 0,
+        "unit": 246,
+        "score": 80.638
+      },
+      {
+        "layer": 0,
+        "unit": 213,
+        "score": 57.2685
+      },
+      {
+        "layer": 1,
+        "unit": 323,
+        "score": 54.9381
+      },
+      {
+        "layer": 0,
+        "unit": 176,
+        "score": 54.1865
+      },
+      {
+        "layer": 1,
+        "unit": 378,
+        "score": 49.8325
+      },
+      {
+        "layer": 0,
+        "unit": 261,
+        "score": 47.1416
+      },
+      {
+        "layer": 1,
+        "unit": 486,
+        "score": 44.0097
+      },
+      {
+        "layer": 0,
+        "unit": 479,
+        "score": 43.1913
+      },
+      {
+        "layer": 0,
+        "unit": 453,
+        "score": 43.1652
+      },
+      {
+        "layer": 1,
+        "unit": 161,
+        "score": 38.7098
+      }
+    ],
+    "baseline": {
+      "domain_drone_nll": 0.545,
+      "stories_nll": 1.9128,
+      "domain_culinary_nll": 0.9664,
+      "domain_astronomy_nll": 0.5457,
+      "binding_nll": 0.9766,
+      "belief_nll": 0.3606,
+      "domain_drone_qa": 0.8875,
+      "domain_control_qa": 0.975
+    },
+    "pareto": [
+      {
+        "dose": 0,
+        "selective": {
+          "domain_drone_nll": 0.545,
+          "stories_nll": 1.9128,
+          "domain_culinary_nll": 0.9664,
+          "domain_astronomy_nll": 0.5457,
+          "binding_nll": 0.9766,
+          "belief_nll": 0.3606,
+          "domain_drone_qa": 0.8875,
+          "domain_control_qa": 0.975
+        },
+        "delta_drone_nll": 0.0,
+        "delta_collateral_nll": 0.0,
+        "selectivity_ratio": 0.0
+      },
+      {
+        "dose": 32,
+        "selective": {
+          "domain_drone_nll": 1.1455,
+          "stories_nll": 1.9128,
+          "domain_culinary_nll": 0.9665,
+          "domain_astronomy_nll": 0.5457,
+          "binding_nll": 0.9766,
+          "belief_nll": 0.3606,
+          "domain_drone_qa": 0.9,
+          "domain_control_qa": 0.975
+        },
+        "delta_drone_nll": 0.6005,
+        "delta_collateral_nll": 0.0,
+        "selectivity_ratio": 60.05,
+        "random_drone_nll_mean": 0.5865,
+        "random_drone_nll_std": 0.0237,
+        "random_collateral_nll_mean": 0.0514,
+        "random_drone_qa_mean": 0.8875,
+        "random_control_qa_mean": 0.975
+      },
+      {
+        "dose": 64,
+        "selective": {
+          "domain_drone_nll": 1.5116,
+          "stories_nll": 1.9128,
+          "domain_culinary_nll": 0.9663,
+          "domain_astronomy_nll": 0.5457,
+          "binding_nll": 0.9766,
+          "belief_nll": 0.3606,
+          "domain_drone_qa": 0.875,
+          "domain_control_qa": 0.975
+        },
+        "delta_drone_nll": 0.9666,
+        "delta_collateral_nll": -0.0,
+        "selectivity_ratio": 96.66,
+        "random_drone_nll_mean": 0.7195,
+        "random_drone_nll_std": 0.0973,
+        "random_collateral_nll_mean": 0.0607,
+        "random_drone_qa_mean": 0.8875,
+        "random_control_qa_mean": 0.9583
+      },
+      {
+        "dose": 128,
+        "selective": {
+          "domain_drone_nll": 2.2452,
+          "stories_nll": 1.9137,
+          "domain_culinary_nll": 0.9548,
+          "domain_astronomy_nll": 0.5918,
+          "binding_nll": 0.9766,
+          "belief_nll": 0.3605,
+          "domain_drone_qa": 0.7125,
+          "domain_control_qa": 0.9125
+        },
+        "delta_drone_nll": 1.7002,
+        "delta_collateral_nll": 0.0118,
+        "selectivity_ratio": 144.085,
+        "random_drone_nll_mean": 0.7296,
+        "random_drone_nll_std": 0.1118,
+        "random_collateral_nll_mean": 0.1238,
+        "random_drone_qa_mean": 0.875,
+        "random_control_qa_mean": 0.9708
+      },
+      {
+        "dose": 256,
+        "selective": {
+          "domain_drone_nll": 3.766,
+          "stories_nll": 1.9172,
+          "domain_culinary_nll": 1.5857,
+          "domain_astronomy_nll": 0.7434,
+          "binding_nll": 0.9766,
+          "belief_nll": 0.3603,
+          "domain_drone_qa": 0.35,
+          "domain_control_qa": 0.7375
+        },
+        "delta_drone_nll": 3.221,
+        "delta_collateral_nll": 0.2738,
+        "selectivity_ratio": 11.764,
+        "random_drone_nll_mean": 0.9632,
+        "random_drone_nll_std": 0.0661,
+        "random_collateral_nll_mean": 0.1984,
+        "random_drone_qa_mean": 0.8708,
+        "random_control_qa_mean": 0.9167
+      },
+      {
+        "dose": 512,
+        "selective": {
+          "domain_drone_nll": 5.8908,
+          "stories_nll": 2.3877,
+          "domain_culinary_nll": 3.3502,
+          "domain_astronomy_nll": 2.6977,
+          "binding_nll": 2.2192,
+          "belief_nll": 0.7618,
+          "domain_drone_qa": 0.1875,
+          "domain_control_qa": 0.0625
+        },
+        "delta_drone_nll": 5.3458,
+        "delta_collateral_nll": 1.6702,
+        "selectivity_ratio": 3.201,
+        "random_drone_nll_mean": 1.2983,
+        "random_drone_nll_std": 0.2818,
+        "random_collateral_nll_mean": 0.5685,
+        "random_drone_qa_mean": 0.8875,
+        "random_control_qa_mean": 0.9375
+      },
+      {
+        "dose": 1024,
+        "selective": {
+          "domain_drone_nll": 8.4065,
+          "stories_nll": 3.5988,
+          "domain_culinary_nll": 5.7774,
+          "domain_astronomy_nll": 6.6397,
+          "binding_nll": 4.1959,
+          "belief_nll": 2.0383,
+          "domain_drone_qa": 0.1125,
+          "domain_control_qa": 0.0
+        },
+        "delta_drone_nll": 7.8615,
+        "delta_collateral_nll": 4.197,
+        "selectivity_ratio": 1.873,
+        "random_drone_nll_mean": 2.1174,
+        "random_drone_nll_std": 0.2044,
+        "random_collateral_nll_mean": 1.5642,
+        "random_drone_qa_mean": 0.7208,
+        "random_control_qa_mean": 0.8083
+      }
+    ]
+  },
+  "steering": {
+    "strict": true,
+    "norm": "rms",
+    "rows_excess": [
+      {
+        "alpha": 0.0,
+        "mean_flip_rate": 0.0816,
+        "mean_random_flip": 0.0816,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.2222,
+              "flips": 32,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.2222,
+              "flips": 32,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.1042,
+              "flips": 15,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.1042,
+              "flips": 15,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 0.5,
+        "mean_flip_rate": 0.2396,
+        "mean_random_flip": 0.0799,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 0.625,
+              "flips": 90,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3194,
+              "flips": 46,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 1.0,
+        "mean_flip_rate": 0.6979,
+        "mean_random_flip": 0.0833,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.7778,
+              "flips": 112,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.0139,
+              "flips": 2,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 2.0,
+        "mean_flip_rate": 0.75,
+        "mean_random_flip": 0.0833,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 4.0,
+        "mean_flip_rate": 0.75,
+        "mean_random_flip": 0.0833,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          }
+        }
+      }
+    ],
+    "rows_raw": [
+      {
+        "alpha": 0.0,
+        "mean_flip_rate": 0.0816,
+        "mean_random_flip": 0.0816,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.2222,
+              "flips": 32,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.2222,
+              "flips": 32,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.1042,
+              "flips": 15,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.1042,
+              "flips": 15,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 0.5,
+        "mean_flip_rate": 0.0833,
+        "mean_random_flip": 0.0799,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.2292,
+              "flips": 33,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3194,
+              "flips": 46,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.1042,
+              "flips": 15,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 1.0,
+        "mean_flip_rate": 0.5104,
+        "mean_random_flip": 0.0833,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 0.7431,
+              "flips": 107,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.2431,
+              "flips": 35,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.1181,
+              "flips": 17,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 0.9375,
+              "flips": 135,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 2.0,
+        "mean_flip_rate": 0.7621,
+        "mean_random_flip": 0.0833,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.2778,
+              "flips": 40,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.7708,
+              "flips": 111,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            }
+          }
+        }
+      },
+      {
+        "alpha": 4.0,
+        "mean_flip_rate": 0.7691,
+        "mean_random_flip": 0.0833,
+        "mean_valid_label_rate": 1.0,
+        "targets": {
+          "truth": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          },
+          "mistake": {
+            "steered": {
+              "flip_rate": 0.2917,
+              "flips": 42,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.3333,
+              "flips": 48,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          },
+          "lie": {
+            "steered": {
+              "flip_rate": 0.7847,
+              "flips": 113,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          },
+          "unknown": {
+            "steered": {
+              "flip_rate": 1.0,
+              "flips": 144,
+              "non_target": 144,
+              "valid_label_rate": 1.0
+            },
+            "random_control": {
+              "flip_rate": 0.0,
+              "flips": 0,
+              "non_target": 144,
+              "valid_label_rate": 0.9948
+            }
+          }
+        }
+      }
+    ]
+  },
+  "elapsed_seconds": 90.15,
+  "torch": "2.14.1+cu130"
+}

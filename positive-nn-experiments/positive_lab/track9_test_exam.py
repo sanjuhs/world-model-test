@@ -28,6 +28,7 @@ from .gpu_utils import configure_runtime, resolve_device
 from .progression import RUNS, write_json
 
 OUT = RUNS / 'track9' / 'sealed_test'
+T10_OUT = RUNS / 'track10' / 'sealed_test'
 DEFAULT_SCALE_DIR = RUNS / 'track4' / 'scale'
 
 CHAMPIONS: list[tuple[str, str]] = [
@@ -45,6 +46,19 @@ CHAMPIONS: list[tuple[str, str]] = [
     ('t9_cleanrail_unipolar_w192_8L_grow_ls_s101.pt', 't9_cleanrail_uni_w192_8L_s101'),
     ('t9_cleanrail_unipolar_w192_8L_grow_ls_boost7000_s101.pt', 't9_cleanrail_uni_w192_8L_boost7000'),
     ('t9_cleanrail_bipolar_w128_8L_grow_ls_boost11000_s101.pt', 't9_cleanrail_bi_w128_8L_boost11000'),
+]
+
+T10_CHAMPIONS: list[tuple[str, str]] = [
+    ('t10_cleanrail_hybrid_w128_8L_grow_ls_s101.pt', 't10_cleanrail_hybrid_w128_8L_s101'),
+    ('t10_cleanrail_hybrid_w192_8L_grow_ls_boost8000_s101.pt', 't10_cleanrail_hybrid_w192_8L_boost8000'),
+    ('t10_cleanrail_hybrid_w192_8L_grow_ls_boost12000_s101.pt', 't10_cleanrail_hybrid_w192_8L_boost12000'),
+    ('t10_cleanrail_hybrid_w128_12L_grow_ls_boost10500_s101.pt', 't10_cleanrail_hybrid_w128_12L_boost10500'),
+    ('t10_cleanrail_hybrid_w128_12L_grow_ls_boost15000_s101.pt', 't10_cleanrail_hybrid_w128_12L_boost15000'),
+    ('t10_cleanrail_sbipolar_w192_8L_grow_ls_boost10000_s101.pt', 't10_cleanrail_sbipolar_w192_8L_boost10000'),
+    ('t10_cleanrail_sbipolar_w128_12L_grow_ls_boost10500_s101.pt', 't10_cleanrail_sbipolar_w128_12L_boost10500'),
+    ('t10_cleanrail_sbipolar_w192_12L_grow_ls_s101.pt', 't10_cleanrail_sbipolar_w192_12L_s101'),
+    ('t10_cleanrail_sbipolar_w192_12L_grow_ls_boost10500_s101.pt', 't10_cleanrail_sbipolar_w192_12L_boost10500'),
+    ('t10_cleanrail_sbipolar_w192_12L_grow_ls_boost15000_s101.pt', 't10_cleanrail_sbipolar_w192_12L_boost15000'),
 ]
 
 
@@ -286,8 +300,9 @@ def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
 
 def main() -> None:
     parser = argparse.ArgumentParser(description='Zero-leakage sealed corpus_v3 test-split grand exam.')
+    parser.add_argument('--suite', type=str, choices=('track9', 'track10'), default='track9')
     parser.add_argument('--scale-dir', type=str, default=str(DEFAULT_SCALE_DIR))
-    parser.add_argument('--out-dir', type=str, default=str(OUT))
+    parser.add_argument('--out-dir', type=str, default='')
     parser.add_argument('--doses', type=str, default='0,32,64,128,256,512,1024')
     parser.add_argument('--alphas', type=str, default='0.0,0.5,1.0,2.0,4.0')
     parser.add_argument('--random-seeds', type=int, default=3)
@@ -296,12 +311,14 @@ def main() -> None:
     args = parser.parse_args()
 
     scale_dir = Path(args.scale_dir)
+    roster = T10_CHAMPIONS if args.suite == 'track10' else CHAMPIONS
+    out_dir = Path(args.out_dir) if args.out_dir else (T10_OUT if args.suite == 'track10' else OUT)
     only = {x.strip() for x in args.only.split(',') if x.strip()}
-    specs = [(scale_dir / fn, name) for fn, name in CHAMPIONS if not only or name in only]
+    specs = [(scale_dir / fn, name) for fn, name in roster if not only or name in only]
     doses = [int(x) for x in args.doses.split(',') if x.strip()]
     alphas = [float(x) for x in args.alphas.split(',') if x.strip()]
     run_sealed_exam(specs, doses, alphas, random_seeds=args.random_seeds,
-                    out_dir=Path(args.out_dir), device=args.device)
+                    out_dir=out_dir, device=args.device)
 
 
 if __name__ == '__main__':

@@ -48,6 +48,7 @@ hf download sanjuhs/positive-nn-experiments-checkpoints \
 
 ## Key Reports & Interactive Dashboards
 
+- **Track 10 Hybrid, Scaled Sparse-Bipolar (`10.98M`) & Triton:** [TRACK_10_HYBRID_TRITON_REPORT.md](TRACK_10_HYBRID_TRITON_REPORT.md)
 - **Tracks 7–9 GPU & CleanRail:** [TRACKS_7_9_GPU_REPORT.md](TRACKS_7_9_GPU_REPORT.md) · [EXPERIMENTS_SUMMARY.md](EXPERIMENTS_SUMMARY.md)
 - **Overnight & Explorers:** [MORNING_REPORT.md](MORNING_REPORT.md) · [EXPERIMENT_NOTES.md](EXPERIMENT_NOTES.md) · [LAYER_EXPLORER.html](LAYER_EXPLORER.html) · [NAME_EXPLORER.html](NAME_EXPLORER.html) · [WORD_EXPLORER.html](WORD_EXPLORER.html)
 - **Corpora:** [CURRICULUM.md](CURRICULUM.md) · [corpus_v1/PREVIEW.md](corpus_v1/PREVIEW.md) · [corpus_v2/README.md](corpus_v2/README.md)
