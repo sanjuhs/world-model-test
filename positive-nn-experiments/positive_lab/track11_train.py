@@ -65,7 +65,10 @@ class MemmapSlicePool:
 
 def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
                   device: torch.device, use_bf16: bool, batches_per_slice: int = 8,
-                  batch_size: int = 8) -> dict[str, float]:
+                  batch_size: int = 8, active_layers: int | None = None,
+                  layer_scales: list[float] | None = None,
+                  skip_scales: list[float] | None = None,
+                  strict: bool = False) -> dict[str, float]:
     net.eval()
     rng = random.Random(777)
     out = {}
@@ -77,7 +80,16 @@ def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
             for _ in range(batches_per_slice):
                 bx, by = pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, device)
                 with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_bf16):
-                    states = net.encode_partial(bx)
+                    if strict:
+                        states = net.encode_partial(
+                            bx, active_layers=active_layers,
+                            layer_scales=layer_scales, skip_scales=skip_scales,
+                        )
+                    else:
+                        states = net.encode_partial(
+                            bx, active_layers=active_layers,
+                            layer_scales=layer_scales,
+                        )
                 logits = net.logits(states[-1]).float()
                 loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), by.reshape(-1), reduction='sum')
                 tot_nll += float(loss.item())
@@ -261,7 +273,11 @@ def train_t11(
                                 tokens_seen=tokens_seen, elapsed_s=round(elapsed, 2)))
 
         if eval_every > 0 and (step % eval_every == 0) and step < steps:
-            vppl = _eval_val_ppl(net, val_pool, seq_s2, dev, bf16_ok, batches_per_slice=4, batch_size=batch_size)
+            vppl = _eval_val_ppl(
+                net, val_pool, seq_s2, dev, bf16_ok, batches_per_slice=4, batch_size=batch_size,
+                active_layers=active_layers, layer_scales=layer_scales,
+                skip_scales=skip_scales, strict=bool(meta['strict']),
+            )
             print(f'  [VAL {run_name} @ {step}] {vppl}', flush=True)
 
         if save_every > 0 and step % save_every == 0 and step < steps:
