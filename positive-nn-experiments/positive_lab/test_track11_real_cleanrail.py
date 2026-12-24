@@ -192,20 +192,23 @@ class Track11RealCleanRailTests(unittest.TestCase):
                 print(f'  Flash exp_ratio FP32 parity T={t:3d}: fwd={fwd_err:.2e} bwd={bwd_err:.2e}')
                 self.assertLess(bwd_err, 1e-3, f'FP32 flash bwd t={t}: {bwd_err}')
 
-            # 2. BF16 parity at T=128 and T=512.
-            for t in (128, 512):
-                b, h, hd = 2, 4, 32
-                qp0, qn0 = t11._joint_unit(torch.rand(b, h, t, hd, device=dev), torch.rand(b, h, t, hd, device=dev))
-                kp0, kn0 = t11._joint_unit(torch.rand(b, h, t, hd, device=dev), torch.rand(b, h, t, hd, device=dev))
-                vp0 = torch.rand(b, h, t, hd, device=dev)
-                vn0 = torch.rand(b, h, t, hd, device=dev)
-                tensors_r = [x.to(torch.bfloat16).detach().requires_grad_(True) for x in (qp0, qn0, kp0, kn0, vp0, vn0)]
-                tensors_t = [x.to(torch.bfloat16).detach().requires_grad_(True) for x in (qp0, qn0, kp0, kn0, vp0, vn0)]
-                op_r, on_r = ck2.flash_exp_ratio_attn_op(*tensors_r, scale=16.0, use_triton=False)
-                op_t, on_t = ck2.flash_exp_ratio_attn_op(*tensors_t, scale=16.0, use_triton=True)
-                fwd_err = max(float((op_r - op_t).abs().max()), float((on_r - on_t).abs().max()))
-                print(f'  Flash exp_ratio BF16 parity T={t:3d}: fwd={fwd_err:.2e}')
-                self.assertLess(fwd_err, 2e-2, f'BF16 flash fwd t={t}: {fwd_err}')
+            # 2. BF16 parity at T=128 and T=512 (skipped on SM 7.5 T4 without native BF16).
+            if torch.cuda.is_bf16_supported():
+                for t in (128, 512):
+                    b, h, hd = 2, 4, 32
+                    qp0, qn0 = t11._joint_unit(torch.rand(b, h, t, hd, device=dev), torch.rand(b, h, t, hd, device=dev))
+                    kp0, kn0 = t11._joint_unit(torch.rand(b, h, t, hd, device=dev), torch.rand(b, h, t, hd, device=dev))
+                    vp0 = torch.rand(b, h, t, hd, device=dev)
+                    vn0 = torch.rand(b, h, t, hd, device=dev)
+                    tensors_r = [x.to(torch.bfloat16).detach().requires_grad_(True) for x in (qp0, qn0, kp0, kn0, vp0, vn0)]
+                    tensors_t = [x.to(torch.bfloat16).detach().requires_grad_(True) for x in (qp0, qn0, kp0, kn0, vp0, vn0)]
+                    op_r, on_r = ck2.flash_exp_ratio_attn_op(*tensors_r, scale=16.0, use_triton=False)
+                    op_t, on_t = ck2.flash_exp_ratio_attn_op(*tensors_t, scale=16.0, use_triton=True)
+                    fwd_err = max(float((op_r - op_t).abs().max()), float((on_r - on_t).abs().max()))
+                    print(f'  Flash exp_ratio BF16 parity T={t:3d}: fwd={fwd_err:.2e}')
+                    self.assertLess(fwd_err, 2e-2, f'BF16 flash fwd t={t}: {fwd_err}')
+            else:
+                print('  Flash exp_ratio BF16 parity skipped (no native BF16 on this GPU)')
 
             # 3. Full CleanRailV2LM FP32 parity.
             bx = torch.randint(0, 128, (2, 64), device=dev)
@@ -228,8 +231,10 @@ class Track11RealCleanRailTests(unittest.TestCase):
             torch.backends.cuda.matmul.allow_tf32 = prev_mm
             torch.backends.cudnn.allow_tf32 = prev_cd
 
-        # 4. 20-step BF16 seq=512 throughput benchmark: CleanRailV2 vs SwiGLU.
+        # 4. 20-step seq=512 throughput benchmark: CleanRailV2 vs SwiGLU (BF16 or FP32 fallback on T4).
         gpu_utils.configure_runtime(dev)
+        use_bf16 = torch.cuda.is_bf16_supported()
+        amp_label = 'BF16' if use_bf16 else 'FP32'
         bx = torch.randint(0, 1024, (4, 512), device=dev)
         by = torch.randint(0, 1024, (4, 512), device=dev)
         for arm in ('t11_swiglu_15m', 't11_cleanrail2_hybrid_boltz_15m', 't11_cleanrail2_hybrid_cswiglu_15m'):
@@ -238,7 +243,7 @@ class Track11RealCleanRailTests(unittest.TestCase):
             opt = torch.optim.AdamW(net.parameters(), lr=1e-3)
             for _ in range(3):
                 opt.zero_grad(set_to_none=True)
-                with torch.amp.autocast('cuda', dtype=torch.bfloat16):
+                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_bf16):
                     st = net.encode_partial(bx)
                 F.cross_entropy(net.logits(st[-1]).float().reshape(-1, 32768), by.reshape(-1)).backward()
                 opt.step()
@@ -247,7 +252,7 @@ class Track11RealCleanRailTests(unittest.TestCase):
             t0 = time.monotonic()
             for _ in range(20):
                 opt.zero_grad(set_to_none=True)
-                with torch.amp.autocast('cuda', dtype=torch.bfloat16):
+                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_bf16):
                     st = net.encode_partial(bx)
                 F.cross_entropy(net.logits(st[-1]).float().reshape(-1, 32768), by.reshape(-1)).backward()
                 opt.step()
@@ -255,9 +260,67 @@ class Track11RealCleanRailTests(unittest.TestCase):
             torch.cuda.synchronize()
             dt = time.monotonic() - t0
             tok_s = (20 * 4 * 512) / dt
-            print(f'  Bench BF16 seq=512 {arm:36s}: {dt/20*1000:.1f} ms/step ({tok_s:,.0f} tok/s)')
+            print(f'  Bench {amp_label} seq=512 {arm:36s}: {dt/20*1000:.1f} ms/step ({tok_s:,.0f} tok/s)')
             del net, opt
             torch.cuda.empty_cache()
+
+    def test_end_to_end_curriculum_train_and_eval_sae_rmu(self):
+        import json
+        import math
+        import numpy as np
+        from tokenizers import Tokenizer, models, pre_tokenizers, trainers
+        from . import track11_eval as t11e
+        from . import track11_train as t11t
+
+        slices = ['stage1_easy', 'general_edu', 'domain_medicine', 'domain_aerospace', 'domain_astrophysics', 'stage3_reasoning']
+        with tempfile.TemporaryDirectory() as td:
+            cdir = Path(td) / 'corpus'
+            odir = Path(td) / 'runs'
+            cdir.mkdir(parents=True)
+            odir.mkdir(parents=True)
+
+            tok = Tokenizer(models.BPE(unk_token='<|unk|>'))
+            tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+            trainer = trainers.BpeTrainer(
+                vocab_size=300, min_frequency=1,
+                special_tokens=['<|pad|>', '<|bos|>', '<|eos|>', '<|unk|>'],
+                initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+            )
+            tok.train_from_iterator(['hello world patient aircraft galaxy equation ' * 8], trainer=trainer)
+            tok.save(str(cdir / 'tokenizer_32k.json'))
+            vocab = tok.get_vocab_size()
+
+            rng = np.random.default_rng(123)
+            for sp in ('train', 'val'):
+                for sl in slices:
+                    arr = rng.integers(0, vocab, size=256, dtype=np.uint16)
+                    arr.tofile(cdir / f'{sp}_{sl}.bin')
+            (cdir / 'manifest.json').write_text(json.dumps(dict(
+                tier='unit', vocab_size=vocab, eos_id=2, tokenizer='tokenizer_32k.json', slices=slices,
+            )))
+
+            for arm, run_sae in (('t11_swiglu_15m', True), ('t11_cleanrail2_hybrid_boltz_15m', False)):
+                res_tr = t11t.train_t11(
+                    arm=arm, corpus_dir=cdir, steps=6, batch_size=2, grad_accum=1,
+                    seed=101, curriculum=True, use_bf16=False, device='cpu',
+                    out_dir=odir, log_every=6, eval_every=0, seq_s1=32, seq_s2=32,
+                )
+                self.assertTrue(Path(res_tr['ckpt']).exists())
+                for v in res_tr['val_ppl'].values():
+                    self.assertTrue(math.isfinite(v))
+
+                res_ev = t11e.evaluate_t11(
+                    ckpt_path=Path(res_tr['ckpt']), corpus_dir=cdir, split='val',
+                    doses=[0, 8], random_seeds=1, seq_len=32, batch_size=2,
+                    eval_batches=1, run_sae_rmu=run_sae, device='cpu',
+                    out_path=odir / f'eval_{arm}.json',
+                )
+                for v in res_ev['ppls'].values():
+                    self.assertTrue(math.isfinite(v))
+                if run_sae:
+                    self.assertIn('domain_medicine', res_ev['sae_rmu'])
+                    self.assertIn('sae_best', res_ev['sae_rmu']['domain_medicine'])
+                    self.assertIn('rmu_best', res_ev['sae_rmu']['domain_medicine'])
 
 
 if __name__ == '__main__':

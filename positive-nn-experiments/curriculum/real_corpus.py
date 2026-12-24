@@ -238,13 +238,33 @@ def build_real_corpus(tier: str = 'smoke', out_dir: Path | None = None,
                 return True
         return False
 
+    pending: dict[tuple[str, str], list[str]] = {}
+    batch_sz = 256
+
+    def flush_bucket(sp: str, sl: str) -> None:
+        buf = pending.pop((sp, sl), None)
+        if not buf:
+            return
+        w = writers[(sp, sl)]
+        cap = targets[sl] if sp == 'train' else eval_target
+        if w.tokens >= cap:
+            return
+        encs = tok.encode_batch(buf)
+        for enc in encs:
+            if w.tokens >= cap:
+                break
+            ids = enc.ids
+            if len(ids) >= 16:
+                w.write(ids, eos_id)
+
     def encode_and_write(sp: str, sl: str, txt: str, cap: int) -> None:
         w = writers[(sp, sl)]
         if w.tokens >= cap:
             return
-        ids = tok.encode(txt).ids
-        if len(ids) >= 16:
-            w.write(ids, eos_id)
+        buf = pending.setdefault((sp, sl), [])
+        buf.append(txt)
+        if len(buf) >= batch_sz:
+            flush_bucket(sp, sl)
 
     # Slice 1: stage1_easy (TinyStories)
     print('[real_corpus] Streaming TinyStories...', flush=True)
@@ -254,6 +274,8 @@ def build_real_corpus(tier: str = 'smoke', out_dir: Path | None = None,
         encode_and_write(sp, 'stage1_easy', txt, cap)
         if not need_any(['stage1_easy']):
             break
+    for sp in ('train', 'val', 'test'):
+        flush_bucket(sp, 'stage1_easy')
     print(f'  stage1_easy train={writers[("train","stage1_easy")].tokens:,} val={writers[("val","stage1_easy")].tokens:,} test={writers[("test","stage1_easy")].tokens:,}', flush=True)
 
     # Slice 6a: GSM8K real step-by-step math reasoning (official train -> train/val, official test -> sealed test!)
@@ -263,6 +285,8 @@ def build_real_corpus(tier: str = 'smoke', out_dir: Path | None = None,
         encode_and_write(sp, 'stage3_reasoning', txt, targets['stage3_reasoning'] if sp == 'train' else eval_target)
     for txt in _stream_gsm8k('test'):
         encode_and_write('test', 'stage3_reasoning', txt, eval_target)
+    for sp in ('train', 'val', 'test'):
+        flush_bucket(sp, 'stage3_reasoning')
     print(f'  gsm8k added: train={writers[("train","stage3_reasoning")].tokens:,} val={writers[("val","stage3_reasoning")].tokens:,} test={writers[("test","stage3_reasoning")].tokens:,}', flush=True)
 
     # Slices 2-6b: FineWeb-Edu single streaming pass routed into clean general + 3 real domains + STEM reasoning.
@@ -284,6 +308,8 @@ def build_real_corpus(tier: str = 'smoke', out_dir: Path | None = None,
             print(f'  scanned={seen:,} | {stats}', flush=True)
         if seen >= scan_cap or not need_any(edu_slices):
             break
+    for key in list(pending.keys()):
+        flush_bucket(key[0], key[1])
 
     manifest_shards = {}
     for (sp, sl), w in sorted(writers.items()):

@@ -113,6 +113,8 @@ def train_t11(
     save_every: int = 0,
     log_every: int = 50,
     eval_every: int = 200,
+    seq_s1: int = 256,
+    seq_s2: int = 512,
 ) -> dict:
     dev = resolve_device(device)
     configure_runtime(dev)
@@ -201,13 +203,13 @@ def train_t11(
                     skip_scales[idx] = 0.0
 
             if step <= s1_end:
-                weights, seq_len, stage = w_s1, 256, 1
+                weights, seq_len, stage = w_s1, seq_s1, 1
             elif step <= s2_end:
-                weights, seq_len, stage = w_s2, 512, 2
+                weights, seq_len, stage = w_s2, seq_s2, 2
             else:
-                weights, seq_len, stage = w_s3, 512, 3
+                weights, seq_len, stage = w_s3, seq_s2, 3
         else:
-            weights, seq_len, stage = w_flat, 512, 0
+            weights, seq_len, stage = w_flat, seq_s2, 0
 
         cur_lr = _lr_at_step(step, steps, base_lr, warmup_steps)
         for pg in opt.param_groups:
@@ -259,14 +261,14 @@ def train_t11(
                                 tokens_seen=tokens_seen, elapsed_s=round(elapsed, 2)))
 
         if eval_every > 0 and (step % eval_every == 0) and step < steps:
-            vppl = _eval_val_ppl(net, val_pool, 512, dev, bf16_ok, batches_per_slice=4, batch_size=batch_size)
+            vppl = _eval_val_ppl(net, val_pool, seq_s2, dev, bf16_ok, batches_per_slice=4, batch_size=batch_size)
             print(f'  [VAL {run_name} @ {step}] {vppl}', flush=True)
 
         if save_every > 0 and step % save_every == 0 and step < steps:
             save_checkpoint(target_dir / f'{run_name}_step{step}.pt', meta, net)
 
     assert_strict_v2_nonneg(net)
-    final_val_ppl = _eval_val_ppl(net, val_pool, 512, dev, bf16_ok, batches_per_slice=12, batch_size=batch_size)
+    final_val_ppl = _eval_val_ppl(net, val_pool, seq_s2, dev, bf16_ok, batches_per_slice=12, batch_size=batch_size)
     elapsed = round(time.monotonic() - t0, 2)
     avg_tok_s = round(tokens_seen / max(1e-6, elapsed), 1)
     ckpt_path = target_dir / f'{run_name}.pt'
@@ -318,6 +320,8 @@ def main() -> None:
     parser.add_argument('--save-every', type=int, default=0)
     parser.add_argument('--log-every', type=int, default=50)
     parser.add_argument('--eval-every', type=int, default=200)
+    parser.add_argument('--seq-s1', type=int, default=256)
+    parser.add_argument('--seq-s2', type=int, default=512)
     parser.add_argument('--out-dir', type=str, default=str(OUT_DIR))
     parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
@@ -338,6 +342,8 @@ def main() -> None:
         save_every=args.save_every,
         log_every=args.log_every,
         eval_every=args.eval_every,
+        seq_s1=args.seq_s1,
+        seq_s2=args.seq_s2,
         out_dir=Path(args.out_dir),
         device=args.device,
     )

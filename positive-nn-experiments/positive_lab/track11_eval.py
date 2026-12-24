@@ -279,10 +279,10 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
     for step in range(250):
         sl = target_sl if step % 3 == 0 else 'general_edu'
         bx, _ = train_pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, dev)
-        with torch.inference_mode():
+        with torch.no_grad():
             with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
                 states = net.encode_partial(bx)
-            act = states[layer_idx].float().reshape(-1, d_model)
+            act = states[layer_idx].float().reshape(-1, d_model).detach().clone()
         recon, _ = sae(act)
         loss = F.mse_loss(recon, act)
         opt.zero_grad(set_to_none=True)
