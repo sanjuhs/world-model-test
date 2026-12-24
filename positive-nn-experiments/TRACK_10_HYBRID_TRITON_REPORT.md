@@ -108,6 +108,45 @@ All results below are from `positive_lab/runs/track10/sealed_test/summary.json` 
 
 ---
 
+## 4b. 3-Seed Sealed `test` Replication (`s101`, `s202`, `s303`)
+
+Both Track 10 `8L` champions were replicated across two additional independent seeds (`s202`, `s303`) on `Tesla T4` (`pnn_gpu_t11`) and evaluated on the exact same zero-leakage sealed `test` split (`positive_lab/runs/track10/sealed_test_multiseed/summary.json`, combined with `s101` from `runs/track10/sealed_test/summary.json`). Summary statistics report **sample `mean ± std` (`ddof=1`)**.
+
+### Individual Seeds (`s101` / `s202` / `s303`)
+
+| Model | Seed | `qa_ce` | `ppl` | `seen` | `rk` | `drNLL` | `dCE` | `eff` | `b12/b34` | `bel` | `math` | Best Gate (`ratio@k`, `Δd`, `coll`, `qa`/`cqa`) | Steer (`ex`/`raw`) | `top10` Layers |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| `hybrid_w192_8L_boost12000` | `s101` | **`0.0969`** | `4.170` | `2.116` | `31.00` | `0.4695` | `2.0908` | `5.97` | **`80/80`** | `1/48` | `38/80` | `152.82×@64` (`+1.528`, `-0.000`, `0.900`/`0.925`) | `75.9%`/`73.4%` | `{0:4, 1:6}` |
+| `hybrid_w192_8L_boost12000` | `s202` | `0.2019` | `4.517` | `2.506` | `30.52` | `0.4672` | `2.6307` | `8.74` | `0/0` | `7/48` | `12/80` | `132.14×@64` (`+1.321`, `+0.001`, `0.963`/`0.863`) | `75.0%`/`75.5%` | `{0:6, 1:4}` |
+| `hybrid_w192_8L_boost12000` | `s303` | **`0.1008`** | `4.261` | `2.387` | `30.52` | `0.5120` | `2.7514` | `6.86` | **`80/80`** | `0/48` | `22/80` | `126.94×@64` (`+1.269`, `+0.000`, `0.713`/`0.887`) | `74.5%`/`74.1%` | `{0:6, 1:4}` |
+| `sbipolar_w192_8L_boost10000` | `s101` | **`0.1047`** | `4.258` | `2.167` | `31.06` | `0.4864` | `2.0002` | `7.72` | **`80/80`** | **`20/48`** | `5/80` | `71.92×@64` (`+0.719`, `-0.000`, `0.787`/`0.975`) | `75.2%`/`75.0%` | `{0:3, 1:4, 3:1, 5:1, 7:1}` |
+| `sbipolar_w192_8L_boost10000` | `s202` | **`0.1252`** | `4.297` | `2.436` | `31.17` | `0.4860` | `1.6627` | `7.98` | **`67/59`** | `4/48` | `28/80` | `62.84×@64` (`+0.628`, `+0.000`, `0.850`/`0.762`) | `75.2%`/`74.8%` | `{0:2, 1:1, 3:2, 5:1, 6:1, 7:3}` |
+| `sbipolar_w192_8L_boost10000` | `s303` | `0.2120` | `4.540` | `2.339` | `33.81` | `0.4891` | `2.2814` | `8.25` | `0/1` | `6/48` | `33/80` | `71.58×@64` (`+0.716`, `-0.001`, `0.850`/`0.825`) | `83.3%`/`75.2%` | `{0:7, 1:2, 7:1}` |
+
+### 3-Seed Aggregate (`mean ± std`, `ddof=1`)
+
+| Metric | `hybrid_w192_8L_boost12000` (`4U+4SB`, `6.99M`) | `sbipolar_w192_8L_boost10000` (`8SB`, `7.58M`) |
+|---|---|---|
+| `overall_ppl` | `4.316 ± 0.180` | `4.365 ± 0.153` |
+| `seen_tok_ppl` | `2.336 ± 0.200` | `2.314 ± 0.136` |
+| `l6_rank` | `30.68 ± 0.28` | `32.02 ± 1.56` |
+| `domain_drone_nll` | `0.4829 ± 0.0252` | `0.4872 ± 0.0017` |
+| `attention_delta_ce` | `2.491 ± 0.352` | `1.981 ± 0.310` |
+| `eff_units_last` | `7.19 ± 1.41` | `7.98 ± 0.27` |
+| `binding_s12` / `s34` (out of 80) | `53.3 ± 46.2` / `53.3 ± 46.2` (`2/3` seeds `80/80`) | `49.0 ± 42.9` / `46.7 ± 40.9` (`2/3` seeds `59–80/80`) |
+| `belief_whole` (out of 48) | `2.7 ± 3.8` | `10.0 ± 8.7` |
+| `math_exact` (out of 80) | `24.0 ± 13.1` | `22.0 ± 14.9` |
+| **`gate_best_ratio` (`k=64`)** | **`137.30 ± 13.69×`** (`Δd=+1.373 ± 0.137`, `coll=+0.0002 ± 0.0004`) | **`68.78 ± 5.15×`** (`Δd=+0.688 ± 0.052`, `coll=-0.0002 ± 0.0004`) |
+| `steer_excess` / `raw` | `75.1% ± 0.7%` / `74.4% ± 1.1%` | `77.9% ± 4.7%` / `75.0% ± 0.2%` |
+| `top10` Localization | **`10/10` in `L0–L1` on `3/3` seeds (`100%`)** | Scattered to `L3–L7` on `3/3` seeds |
+
+**Key 3-Seed Findings:**
+1. **Rock-solid `2×` architectural modularity gap:** Hybrid (`137.30 ± 13.69×`) beats pure Sparse-Bipolar (`68.78 ± 5.15×`) by **`2.00×`** across all 3 seeds with tight variance and near-zero collateral damage (`|coll| <= 0.0007` across all 6 runs), while localizing **30/30** top-10 drone-selective neurons strictly into lower unipolar layers `L0–L1`.
+2. **Exact `qa_ce < 0.14` binding phase transition (`6/6` seeds):** Every run that crossed `qa_ce < 0.14` (`4/4`: `hybrid s101/s303`, `sbipolar s101/s202`) achieved **`59–80/80`** binding (`80/80` on both Hybrid successes); both runs plateauing above `0.20` (`hybrid s202` `0.2019`, `sbipolar s303` `0.2120`) stayed at `0–1/80`.
+3. **High variance in secondary reasoning heads:** `math` (`5–38/80`) and `belief` (`0–20/48`) vary widely by seed at `10k–12k` steps; both `80/80` Hybrid seeds achieved joint `80/80 + >126×` gating (`152.82×` and `126.94×`).
+
+---
+
 ## 5. Mechanistic Analysis
 
 1. **Emergent Modular Division of Labor (`L0–L1` Unipolar Bank vs Upper Sparse-Bipolar Layers):**  
@@ -146,5 +185,5 @@ All results below are from `positive_lab/runs/track10/sealed_test/summary.json` 
 - **No single checkpoint simultaneously holds all five crowns:** `hybrid_w192_8L_boost12000` achieves `80/80 + 152.82× + 38/80` math but only `1/48` belief; `sbipolar_w192_8L_boost10000` achieves `80/80 + 20/48` belief but `5/80` math and `71.92×` modularity. A future **Hybrid `w192_12L` (`6U+6SB`)** with tuned belief/binding weighting is the clearest next test to unify `80/80 + >150× + 50/80 math + 20/48 belief`.
 - **Excess steering ceiling:** `sbipolar_w128_12L_boost10500` (`84.4%/81.1%`) beat `signed_w256_12L_s101` (`80.4%/76.2%`) and beat `semi_w256_12L_boost7000` on raw steering (`81.1%` vs `77.3%`), while trailing `semi` slightly on excess steering (`84.4%` vs `85.6%`).
 - **`12L` binding threshold:** Pushing `12L` to `15,000` steps stopped at `q_ce≈0.199` (`bind=0–1/80`); crossing `<0.14` at depth `12` remains open.
-- **Single-seed Track 10 runs:** All Track 10 arms used `seed=101`; multi-seed replication (e.g. `s202`) on `hybrid_w192_8L_boost12000` and `sbipolar_w192_8L_boost10000` is recommended next.
+- **Multi-seed coverage:** Both `8L` champions (`hybrid_w192_8L_boost12000` and `sbipolar_w192_8L_boost10000`) are now replicated across **3 seeds (`s101`, `s202`, `s303`)** on sealed `test` (Section 4b), confirming `137.30 ± 13.69×` vs `68.78 ± 5.15×` gating and the sharp `qa_ce < 0.14` binding phase transition (`2/3` seeds clearing threshold for each arm). The `12L` Track 10 arms remain single-seed (`s101`).
 - **HF weight sync:** As in Track 9, `.pt` checkpoints remain local/Colab-derived and only non-LFS docs/summaries are synced to Hugging Face (`sanjuhs/positive-nn-experiments-checkpoints`).
