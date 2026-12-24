@@ -228,7 +228,12 @@ class Track10HybridTritonTests(unittest.TestCase):
             self.assertLess(float((ag_r.grad - ag_t.grad).abs().max()), 5e-4, f'attn gag t={t}')
             self.assertLess(float((op_r.grad - op_t.grad).abs().max()), 5e-4, f'attn gop t={t}')
 
-        # 3. Full model forward + backward gradient parity.
+        # 3. Full model forward + backward gradient parity (exact FP32 matmuls, no TF32 rounding).
+        prev_tf32_mm = torch.backends.cuda.matmul.allow_tf32
+        prev_tf32_cd = torch.backends.cudnn.allow_tf32
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        torch.set_float32_matmul_precision('highest')
         bx = torch.randint(0, 64, (4, 32), device=dev)
         by = torch.randint(0, 64, (4, 32), device=dev)
         for arm in ('t10_cleanrail_hybrid_w192_8L_grow_ls', 't10_cleanrail_sbipolar_w192_8L_grow_ls'):
@@ -256,8 +261,11 @@ class Track10HybridTritonTests(unittest.TestCase):
                     if dval > max_gdiff:
                         max_gdiff = dval
                         worst_name = nm
-            print(f'  [PARITY {arm}] fwd_diff={fwd_diff:.2e} max_grad_diff={max_gdiff:.2e} ({worst_name})')
+            print(f'  [PARITY FP32 {arm}] fwd_diff={fwd_diff:.2e} max_grad_diff={max_gdiff:.2e} ({worst_name})')
             self.assertLess(max_gdiff, 5e-3, f'{arm} grad mismatch at {worst_name}: {max_gdiff}')
+        torch.backends.cuda.matmul.allow_tf32 = prev_tf32_mm
+        torch.backends.cudnn.allow_tf32 = prev_tf32_cd
+        gpu_utils.configure_runtime(dev)
 
         # 4. 20-step timing check (eager vs fused Triton) on hybrid_w192_8L.
         bench_batch = _dummy_batch(16, seq=128)
