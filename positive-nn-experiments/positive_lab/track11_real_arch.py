@@ -503,8 +503,8 @@ class CleanRailV2Block(nn.Module):
         else:
             self._norm_pair_(self.downs, self.downc)
         self.b_inh.clamp_(self.b_inh_min, 4.0)
-        self.att_gate.clamp_(0.20, 1.0)
-        self.mlp_gate.clamp_(0.15, 1.0)
+        self.att_gate.clamp_(0.20, 1.5)
+        self.mlp_gate.clamp_(0.15, 1.5)
 
     def forward(self, xp: torch.Tensor, xn: torch.Tensor,
                 cos_p: torch.Tensor, cos_n: torch.Tensor,
@@ -606,7 +606,7 @@ class CleanRailV2LM(nn.Module):
                  attn_scale: float = 16.0, cmr_gamma: float = 4.0,
                  mlp_gamma: float = 6.0, bipolar_mlp_gamma: float = 7.5,
                  bipolar_b_inh_init: float = 0.45, bipolar_b_inh_min: float = 0.25,
-                 down_density: float = 0.08, temp_max: float = 2.5,
+                 down_density: float = 0.08, temp_max: float = 3.5,
                  use_triton: bool = True):
         super().__init__()
         if mlp_modes is None:
@@ -754,8 +754,8 @@ def grow_layers_v2_(net: nn.Module, old_n: int, new_n: int) -> None:
                 dst.downc.zero_()
             elif dst.mlp_mode == 'unipolar' and src.mlp_mode in ('bipolar', 'sparse_bipolar'):
                 dst.w_down.copy_(src.downs)
-            dst.att_gate.fill_(0.20)
-            dst.mlp_gate.fill_(0.15)
+            dst.att_gate.copy_(src.att_gate)
+            dst.mlp_gate.copy_(src.mlp_gate)
             dst.constrain()
         else:
             dst.load_state_dict(src.state_dict())

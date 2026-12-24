@@ -114,6 +114,7 @@ def train_t11(
     batch_size: int = 8,
     grad_accum: int = 4,
     lr: float | None = None,
+    scalar_lr_mult: float | None = None,
     seed: int = 101,
     curriculum: bool = True,
     use_bf16: bool = True,
@@ -147,10 +148,25 @@ def train_t11(
     l_threeq = max(l_half + 1, (3 * total_layers) // 4)
 
     if lr is None:
-        base_lr = 1.5e-3 if meta['strict'] else 8e-4
+        base_lr = 3.5e-3 if meta['strict'] else 8e-4
     else:
         base_lr = float(lr)
-    opt = torch.optim.AdamW(net.parameters(), lr=base_lr, betas=(0.9, 0.95), weight_decay=0.05 if not meta['strict'] else 0.0)
+    s_mult = (3.0 if meta['strict'] else 1.0) if scalar_lr_mult is None else float(scalar_lr_mult)
+    scalar_names = ('temperature', 'bias', 'att_gate', 'mlp_gate', 'b_inh')
+    mat_params, scalar_params = [], []
+    for pname, param in net.named_parameters():
+        if not param.requires_grad:
+            continue
+        if any(pname == sn or pname.endswith('.' + sn) for sn in scalar_names):
+            scalar_params.append(param)
+        else:
+            mat_params.append(param)
+    param_groups = [
+        {'params': mat_params, 'lr': base_lr, 'lr_mult': 1.0, 'weight_decay': 0.0 if meta['strict'] else 0.05},
+    ]
+    if scalar_params:
+        param_groups.append({'params': scalar_params, 'lr': base_lr * s_mult, 'lr_mult': s_mult, 'weight_decay': 0.0})
+    opt = torch.optim.AdamW(param_groups, lr=base_lr, betas=(0.9, 0.95))
 
     s1_end = int(round(0.20 * steps))
     grow1_step = s1_end + 1
@@ -225,7 +241,7 @@ def train_t11(
 
         cur_lr = _lr_at_step(step, steps, base_lr, warmup_steps)
         for pg in opt.param_groups:
-            pg['lr'] = cur_lr
+            pg['lr'] = cur_lr * pg.get('lr_mult', 1.0)
 
         opt.zero_grad(set_to_none=True)
         step_loss = 0.0
@@ -297,6 +313,7 @@ def train_t11(
         'batch_size': batch_size,
         'grad_accum': grad_accum,
         'base_lr': base_lr,
+        'scalar_lr_mult': s_mult,
         'layerskip_weight': layerskip_weight,
         'smoothing': smoothing,
         'tokens_seen': tokens_seen,
@@ -327,6 +344,7 @@ def main() -> None:
     parser.add_argument('--batch-size', type=int, default=8)
     parser.add_argument('--grad-accum', type=int, default=4)
     parser.add_argument('--lr', type=float, default=None)
+    parser.add_argument('--scalar-lr-mult', type=float, default=None)
     parser.add_argument('--seed', type=int, default=101)
     parser.add_argument('--no-curriculum', action='store_true')
     parser.add_argument('--no-bf16', action='store_true')
@@ -349,6 +367,7 @@ def main() -> None:
         batch_size=args.batch_size,
         grad_accum=args.grad_accum,
         lr=args.lr,
+        scalar_lr_mult=args.scalar_lr_mult,
         seed=args.seed,
         curriculum=(not args.no_curriculum),
         use_bf16=(not args.no_bf16),
