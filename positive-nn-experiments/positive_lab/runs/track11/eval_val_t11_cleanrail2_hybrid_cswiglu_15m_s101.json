@@ -1,0 +1,1369 @@
+{
+  "name": "t11_cleanrail2_hybrid_cswiglu_15m_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_cleanrail2_hybrid_cswiglu_15m",
+    "family": "cleanrail2_hybrid_cswiglu",
+    "tier": "15m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 256,
+    "d_rail": 128,
+    "layers": 8,
+    "heads": 4,
+    "d_ff": 960,
+    "parameters": 14886401,
+    "strict": true,
+    "semi": false,
+    "mlp_mode": "hybrid",
+    "mlp_variant": "clean_swiglu",
+    "run_name": "t11_cleanrail2_hybrid_cswiglu_15m_s101",
+    "curriculum": true,
+    "bf16": true,
+    "steps": 2400,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0015,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 35389440,
+    "avg_tok_s": 4827.1,
+    "corpus_dir": "curriculum/real_corpus/smoke"
+  },
+  "ppls": {
+    "domain_aerospace": 194.446,
+    "domain_astrophysics": 162.6937,
+    "domain_medicine": 205.8494,
+    "general_edu": 203.7809,
+    "stage1_easy": 112.6385,
+    "stage3_reasoning": 174.4606
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L4": 277.0517,
+      "L6": 205.0715
+    },
+    "domain_astrophysics": {
+      "L4": 220.7697,
+      "L6": 169.8702
+    },
+    "domain_medicine": {
+      "L4": 297.0006,
+      "L6": 216.4629
+    },
+    "general_edu": {
+      "L4": 278.4682,
+      "L6": 213.4658
+    },
+    "stage1_easy": {
+      "L4": 143.798,
+      "L6": 121.216
+    },
+    "stage3_reasoning": {
+      "L4": 254.3457,
+      "L6": 185.2157
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 7680,
+      "active_neurons": 7587,
+      "base_domain_nll": 5.3271,
+      "base_ctrl_nll": {
+        "general_edu": 5.317,
+        "domain_aerospace": 5.2702,
+        "domain_astrophysics": 5.0919
+      },
+      "top10_layers": {
+        "5": 1,
+        "6": 2,
+        "7": 7
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 5.3902,
+        "delta_domain": 0.0631,
+        "delta_coll": 0.0069,
+        "ratio": 6.31,
+        "rand_delta_domain": 0.0197
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 5.3271,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 5.349,
+          "delta_domain": 0.0218,
+          "delta_coll": 0.0006,
+          "ratio": 2.182,
+          "rand_delta_domain": 0.0033
+        },
+        {
+          "dose": 64,
+          "domain_nll": 5.3609,
+          "delta_domain": 0.0337,
+          "delta_coll": 0.0012,
+          "ratio": 3.375,
+          "rand_delta_domain": 0.0062
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.3716,
+          "delta_domain": 0.0445,
+          "delta_coll": 0.0025,
+          "ratio": 4.448,
+          "rand_delta_domain": 0.0082
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.3902,
+          "delta_domain": 0.0631,
+          "delta_coll": 0.0069,
+          "ratio": 6.31,
+          "rand_delta_domain": 0.0197
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.44,
+          "delta_domain": 0.1128,
+          "delta_coll": 0.0234,
+          "ratio": 4.828,
+          "rand_delta_domain": 0.0329
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.5435,
+          "delta_domain": 0.2164,
+          "delta_coll": 0.0794,
+          "ratio": 2.727,
+          "rand_delta_domain": 0.0926
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          111.6,
+          61.4,
+          67.27,
+          145.76,
+          193.58,
+          227.67,
+          300.07,
+          305.69
+        ],
+        "eff_per_layer": [
+          13.52,
+          8.02,
+          9.11,
+          15.48,
+          27.86,
+          34.97,
+          46.32,
+          48.07
+        ],
+        "eff_mean": 25.42,
+        "eff_last": 48.07
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 443,
+          "score": 1.6094,
+          "top_contexts": [
+            [
+              2.172,
+              "[domain_medicine]  headaches. There are many possible causes of headaches, and the symptoms can vary depending on the type of headache. However"
+            ],
+            [
+              2.078,
+              "[domain_medicine]  psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to excess omega-6"
+            ],
+            [
+              2.031,
+              "[domain_medicine]  headache. However, there are some common symptoms that are associated with most types of headaches. If you experience any of these"
+            ],
+            [
+              2.016,
+              "[domain_medicine]  you experience any of these symptoms, it is important to see a doctor to rule out any serious underlying conditions. With the"
+            ],
+            [
+              2.0,
+              "[domain_medicine]  confused behavior as excessive levels of omega-6 can interfere with the nerve cells of the brain, resulting in over-stim"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 298,
+          "score": 1.0091,
+          "top_contexts": [
+            [
+              2.109,
+              "[domain_medicine]  on teeth and reach below the gumline, causing inflammation and damaging gum tissue. The body's own immune response to gum"
+            ],
+            [
+              2.094,
+              "[domain_medicine]  safeguards the body from injury and infection. But marginally excessive inflammation could cause diseases and major damage to the human body"
+            ],
+            [
+              2.094,
+              "[domain_medicine]  allergic reaction causing symptoms such as; - Difficulty breathing Cinnamon is toxic to cats when"
+            ],
+            [
+              2.078,
+              "[domain_medicine]  improve symptoms, you may need surgery to remove inflamed tissue and abnormal areas of the tendon. Surgery also can be used to"
+            ],
+            [
+              2.062,
+              "[domain_medicine] , etc. are a host of other health conditions linked to excess omega-6 fat in the body. The omega"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 676,
+          "score": 0.8616,
+          "top_contexts": [
+            [
+              1.25,
+              "[domain_medicine]  function and phenotype(s). The development of mutant strains with targeted gene deletions, targeted mutations, complemented gene"
+            ],
+            [
+              1.203,
+              "[domain_medicine]  kinetics. It was applied to: (a) Assessing the relative contribution of known ubiquitin-con"
+            ],
+            [
+              1.188,
+              "[domain_medicine] -6 consumption ratio was roughly 1:1. Competing Omega-6 and Omega-3 Omega-"
+            ],
+            [
+              1.164,
+              "[domain_medicine]  be an alternative to surgery for people who have not responded to other treatments. This treatment uses low-dose sound waves."
+            ],
+            [
+              1.141,
+              "[domain_medicine]  studies on rehabilitated oiled birds and - Collecting blood normals for each species. Remember Alice Ber"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 298,
+          "score": 0.8388,
+          "top_contexts": [
+            [
+              1.844,
+              "[domain_medicine]  improve symptoms, you may need surgery to remove inflamed tissue and abnormal areas of the tendon. Surgery also can be used to"
+            ],
+            [
+              1.812,
+              "[domain_medicine]  safeguards the body from injury and infection. But marginally excessive inflammation could cause diseases and major damage to the human body"
+            ],
+            [
+              1.734,
+              "[domain_medicine]  on teeth and reach below the gumline, causing inflammation and damaging gum tissue. The body's own immune response to gum"
+            ],
+            [
+              1.688,
+              "[domain_medicine]  bacteria build up on teeth and reach below the gumline, causing inflammation and damaging gum tissue. The body's own immune"
+            ],
+            [
+              1.68,
+              "[domain_medicine]  Omega-6 could cause Alzheimer\u2019s and confused behavior as excessive levels of omega-6 can interfere with the nerve cells"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 864,
+          "score": 0.8338,
+          "top_contexts": [
+            [
+              1.242,
+              "[domain_medicine] SAIDs) such as aspirin and ibuprofen can help with pain or swelling. Talk with your health care provider. If these"
+            ],
+            [
+              1.125,
+              "[domain_medicine]  ingestion, cats can have an allergic reaction when either their skin or fur gets in contact with cinnamon. Sometimes there may"
+            ],
+            [
+              1.117,
+              "[domain_medicine]  symptoms indicate an allergic reaction arising from the cat\u2019s skin or fur getting in contact with cinnamon. What should I"
+            ],
+            [
+              1.094,
+              "[domain_medicine] ists treat gum disease, place dental implants, and treat wounds or inflammation inside the mouth. The most common condition managed"
+            ],
+            [
+              1.062,
+              "[domain_medicine]  safeguards the body from injury and infection. But marginally excessive inflammation could cause diseases and major damage to the human body"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 350,
+          "score": 0.8099,
+          "top_contexts": [
+            [
+              1.266,
+              "[domain_medicine]  of Medicine at Dartmouth. Targeted genetic manipulation using homologous recombination is the method of choice for functional genomic"
+            ],
+            [
+              1.242,
+              "[domain_medicine]  right to privacy. An analysis must be conducted about the efficacy of the Children\u2019s Online Privacy Protection Act (COP"
+            ],
+            [
+              1.242,
+              "[domain_medicine]  homologous recombination is the method of choice for functional genomic analysis to obtain a detailed view of gene function and phenotype"
+            ],
+            [
+              1.203,
+              "[domain_medicine]  omega-6 fat in the body. The omega-3 fat deficiency is a major health issue in the modern society"
+            ],
+            [
+              1.188,
+              "[domain_medicine] -3 fatty acids and offer unique benefits. However, EPA and DHA are more beneficial to the body than ALA"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 298,
+          "score": 0.77,
+          "top_contexts": [
+            [
+              1.594,
+              "[domain_medicine]  safeguards the body from injury and infection. But marginally excessive inflammation could cause diseases and major damage to the human body"
+            ],
+            [
+              1.469,
+              "[domain_medicine]  improve symptoms, you may need surgery to remove inflamed tissue and abnormal areas of the tendon. Surgery also can be used to"
+            ],
+            [
+              1.438,
+              "[domain_medicine] s presence also interferes with omega-3 fatty acid\u2019s secondary functioning, which is converting alpha-linolenic acid"
+            ],
+            [
+              1.414,
+              "[domain_medicine] , heart disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders"
+            ],
+            [
+              1.406,
+              "[domain_medicine]  diuretics (water pills) \u2022 Bladder infection or recurrent urinary tract infection \u2022 Enlarged prostate Treatment"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 937,
+          "score": 0.7401,
+          "top_contexts": [
+            [
+              1.531,
+              "[domain_medicine]  over homologous recombination. Due to very high rates of nonhomologous recombination, functional genomic analysis of"
+            ],
+            [
+              1.391,
+              "[domain_medicine]  rates of nonhomologous recombination, functional genomic analysis of Toxoplasma gondii has been"
+            ],
+            [
+              1.367,
+              "[domain_medicine] bioreactor arrays for full factorial screening of exogenous and paracrine factors in human embryonic stem cell differentiation"
+            ],
+            [
+              1.359,
+              "[domain_medicine]  adapted to monitoring changes of protein levels associated with functions of other cellular pathways. Cellular Biology, Issue 93, Protein"
+            ],
+            [
+              1.328,
+              "[domain_medicine]  issue in the modern society, in addition to the lack of vitamin D. However, on the other side, the basic"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 507,
+          "score": 0.7383,
+          "top_contexts": [
+            [
+              1.281,
+              "[domain_medicine]  be absolutely sure she will not play with your cinnamon-infused diffuser or get tempted to eat the spilled powder"
+            ],
+            [
+              1.273,
+              "[domain_medicine]  treatments do not improve symptoms, you may need surgery to remove inflamed tissue and abnormal areas of the tendon. Surgery also can"
+            ],
+            [
+              1.219,
+              "[domain_medicine]  issues such as allergic reactions, cinnamon toxicity, and life-threatening health complications.Periodontics is a dental specialty"
+            ],
+            [
+              1.219,
+              "[domain_medicine]  symptoms mentioned above. If you notice any symptoms, contact your vet immediately and take the cat for examination. Many"
+            ],
+            [
+              1.18,
+              "[domain_medicine]  post-surgery. If not dealt with properly, your ankle and Achilles tendon could end up in worse condition than"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 676,
+          "score": 0.7282,
+          "top_contexts": [
+            [
+              1.047,
+              "[domain_medicine]  kinetics. It was applied to: (a) Assessing the relative contribution of known ubiquitin-con"
+            ],
+            [
+              1.016,
+              "[domain_medicine] bioreactor arrays for full factorial screening of exogenous and paracrine factors in human embryonic stem cell differentiation"
+            ],
+            [
+              0.98,
+              "[domain_medicine]  studies on rehabilitated oiled birds and - Collecting blood normals for each species. Remember Alice Ber"
+            ],
+            [
+              0.973,
+              "[domain_medicine]  function and phenotype(s). The development of mutant strains with targeted gene deletions, targeted mutations, complemented gene"
+            ],
+            [
+              0.969,
+              "[domain_medicine]  be an alternative to surgery for people who have not responded to other treatments. This treatment uses low-dose sound waves."
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 146,
+          "score": 0.6794,
+          "top_contexts": [
+            [
+              1.852,
+              "[domain_medicine]  of other health conditions linked to excess omega-6 fat in the body. The omega-3 fat deficiency is a"
+            ],
+            [
+              1.625,
+              "[domain_medicine]  nocturia. Your doctor may advise restricting fluids in the evening. If you take diuretics, you may be"
+            ],
+            [
+              1.617,
+              "[domain_medicine] The omega-3 fat deficiency is a major health issue in the modern society, in addition to the lack of vitamin D"
+            ],
+            [
+              1.609,
+              "[domain_medicine]  levels of omega-6 can interfere with the nerve cells of the brain, resulting in over-stimulation. Cancer,"
+            ],
+            [
+              1.438,
+              "[domain_medicine] aplasmosis, this indicates there are infected ticks in the environment that could transmit the disease to humans, and strict"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 446,
+          "score": 0.6633,
+          "top_contexts": [
+            [
+              1.047,
+              "[domain_medicine]  and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other"
+            ],
+            [
+              1.023,
+              "[domain_medicine]  metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc"
+            ],
+            [
+              0.973,
+              "[domain_medicine]  over-stimulation. Cancer, heart disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome"
+            ],
+            [
+              0.777,
+              "[domain_medicine]  allergic reaction causing symptoms such as; - Difficulty breathing Cinnamon"
+            ],
+            [
+              0.707,
+              "[domain_medicine] steroidal anti-inflammatory drugs (NSAIDs) such as aspirin and ibuprofen can help with pain or swelling. Talk with"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 676,
+          "score": 0.6575,
+          "top_contexts": [
+            [
+              1.188,
+              "[domain_medicine]  to late afternoon instead of the evening. Medications to treat nocturia may include those that: \u2022 Reduce"
+            ],
+            [
+              1.117,
+              "[domain_medicine]  for bedwetting in children\u2014showed promising results for treating nocturia in older adults. For more facts"
+            ],
+            [
+              1.102,
+              "[domain_medicine]  (NSAIDs) such as aspirin and ibuprofen can help with pain or swelling. Talk with your health care provider."
+            ],
+            [
+              0.973,
+              "[domain_medicine] 3 Omega-6 fat\u2019s presence also interferes with omega-3 fatty acid\u2019s secondary functioning, which"
+            ],
+            [
+              0.953,
+              "[domain_medicine]  and confused behavior as excessive levels of omega-6 can interfere with the nerve cells of the brain, resulting in over-"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 725,
+          "score": 0.6536,
+          "top_contexts": [
+            [
+              1.172,
+              "[domain_medicine]  marginally excessive inflammation could cause diseases and major damage to the human body. It therefore makes sense to consume more omega-"
+            ],
+            [
+              1.141,
+              "[domain_medicine] 6. Increased levels of omega-6 means increased risks of all inflammatory disorders. Omega-6 could cause Alzheimer\u2019s"
+            ],
+            [
+              1.125,
+              "[domain_medicine]  causing arthritis, heart disease, diabetes, obesity, and several mental disorders. The standard American diet (SAD)"
+            ],
+            [
+              1.07,
+              "[domain_medicine] . 2. Avoid triggers. If you know what triggers your headaches, try to avoid them as much as possible."
+            ],
+            [
+              1.023,
+              "[domain_medicine] , it is important to see a doctor to rule out any serious underlying conditions. With the right diagnosis and treatment, most"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 563,
+          "score": 0.6518,
+          "top_contexts": [
+            [
+              1.516,
+              "[domain_medicine] . are a host of other health conditions linked to excess omega-6 fat in the body. The omega-3"
+            ],
+            [
+              1.375,
+              "[domain_medicine]  fatty acids in copious amounts but comparatively low levels of omega-6 fats. As a result, their omega-3"
+            ],
+            [
+              1.375,
+              "[domain_medicine] , rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to excess omega-6 fat in"
+            ],
+            [
+              1.094,
+              "[domain_medicine]  children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia,"
+            ],
+            [
+              1.055,
+              "[domain_medicine]  headache. However, there are some common symptoms that are associated with most types of headaches. If you experience any of these"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 945,
+          "score": 0.6482,
+          "top_contexts": [
+            [
+              1.219,
+              "[domain_medicine] Your kitty can ingest cinnamon sticks, spiced foods, essential oils, or powdered spice. To make matters"
+            ],
+            [
+              1.172,
+              "[domain_medicine]  omega-6 fat as processed food offer plenty of omega-6. Increased levels of omega-6 means increased risks of"
+            ],
+            [
+              1.172,
+              "[domain_medicine]  alcohol \u2022 Untreated diabetes (Type 1 and Type 2) \u2022 Pregnancy-related diabetes \u2022 Sleeping"
+            ],
+            [
+              1.156,
+              "[domain_medicine]  their diets were primarily seafood-rich, which comprised omega-3 fatty acids in copious amounts but comparatively low levels of"
+            ],
+            [
+              1.102,
+              "[domain_medicine]  are a host of other health conditions linked to excess omega-6 fat in the body. The omega-3 fat"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 680,
+          "score": 0.6401,
+          "top_contexts": [
+            [
+              1.0,
+              "[domain_medicine]  for bedwetting in children\u2014showed promising results for treating nocturia in older adults. For more facts"
+            ],
+            [
+              0.77,
+              "[domain_medicine] , an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. "
+            ],
+            [
+              0.703,
+              "[domain_medicine]  fatty acid. If not, chronic inflammation issues may arise, causing arthritis, heart disease, diabetes, obesity, and several"
+            ],
+            [
+              0.691,
+              "[domain_medicine]  warm up and stretch before practice or competition. Allow time for adequate rest and recovery between practices and competition. Maintain appropriate"
+            ],
+            [
+              0.691,
+              "[domain_medicine] , it is important to see a doctor to rule out any serious underlying conditions. With the right diagnosis and treatment, most"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 314,
+          "score": 0.6318,
+          "top_contexts": [
+            [
+              1.234,
+              "[domain_medicine]  rates by coupling them to yeast cell-growth kinetics. The method is based on an established selection system where urac"
+            ],
+            [
+              1.117,
+              "[domain_medicine]  low levels of omega-6 fats. As a result, their omega-3 and omega-6 consumption ratio was roughly"
+            ],
+            [
+              1.07,
+              "[domain_medicine]  its synthesis rate is constant whilst its degradation rate is determined by the degron. As cell growth in uracil-"
+            ],
+            [
+              1.062,
+              "[domain_medicine]  DHA are more beneficial to the body than ALA. The body converts ALA into EPA and DHA with the"
+            ],
+            [
+              1.047,
+              "[domain_medicine] 3 gene and a degradation determinant (degron). The reporter protein is designed so that its synthesis rate is constant"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 593,
+          "score": 0.6312,
+          "top_contexts": [
+            [
+              1.109,
+              "[domain_medicine]  vary depending on the type of headache. However, there are some common symptoms that are associated with most types of headaches."
+            ],
+            [
+              1.047,
+              "[domain_medicine]  psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to excess omega-6"
+            ],
+            [
+              0.938,
+              "[domain_medicine]  in the body. The omega-3 fat deficiency is a major health issue in the modern society, in addition to"
+            ],
+            [
+              0.91,
+              "[domain_medicine]  rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to excess omega-6 fat in the"
+            ],
+            [
+              0.84,
+              "[domain_medicine] , and treat wounds or inflammation inside the mouth. The most common condition managed by periodontists is gum disease."
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 350,
+          "score": 0.6146,
+          "top_contexts": [
+            [
+              1.078,
+              "[domain_medicine]  This added scar tissue will be problematic, requiring physical therapy and conservative treatment options post-surgery. If not dealt with"
+            ],
+            [
+              1.008,
+              "[domain_medicine]  useful examples (and counterexamples) of how to address Internet-addiction epidemics from a public health perspective."
+            ],
+            [
+              0.977,
+              "[domain_medicine]  function and phenotype(s). The development of mutant strains with targeted gene deletions, targeted mutations, complemented gene"
+            ],
+            [
+              0.973,
+              "[domain_medicine]  basic knowledge to pose truly ambitious important, fundamental research questions about how digital media affect children\u2019s mental and physical development and"
+            ],
+            [
+              0.953,
+              "[domain_medicine] bioreactor arrays for full factorial screening of exogenous and paracrine factors in human embryonic stem cell differentiation"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 7680,
+      "active_neurons": 7586,
+      "base_domain_nll": 5.2702,
+      "base_ctrl_nll": {
+        "general_edu": 5.317,
+        "domain_medicine": 5.3271,
+        "domain_astrophysics": 5.0919
+      },
+      "top10_layers": {
+        "5": 3,
+        "6": 2,
+        "7": 5
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 5.3163,
+        "delta_domain": 0.0462,
+        "delta_coll": 0.017,
+        "ratio": 2.711,
+        "rand_delta_domain": 0.0177
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 5.2702,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 5.2799,
+          "delta_domain": 0.0097,
+          "delta_coll": 0.0022,
+          "ratio": 0.971,
+          "rand_delta_domain": 0.0013
+        },
+        {
+          "dose": 64,
+          "domain_nll": 5.2892,
+          "delta_domain": 0.0191,
+          "delta_coll": 0.007,
+          "ratio": 1.906,
+          "rand_delta_domain": 0.0052
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.2981,
+          "delta_domain": 0.0279,
+          "delta_coll": 0.0105,
+          "ratio": 2.648,
+          "rand_delta_domain": 0.0096
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.3163,
+          "delta_domain": 0.0462,
+          "delta_coll": 0.017,
+          "ratio": 2.711,
+          "rand_delta_domain": 0.0177
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.362,
+          "delta_domain": 0.0919,
+          "delta_coll": 0.0402,
+          "ratio": 2.284,
+          "rand_delta_domain": 0.0362
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.4856,
+          "delta_domain": 0.2155,
+          "delta_coll": 0.1152,
+          "ratio": 1.871,
+          "rand_delta_domain": 0.092
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          111.6,
+          61.4,
+          67.27,
+          145.76,
+          193.58,
+          227.67,
+          300.07,
+          305.69
+        ],
+        "eff_per_layer": [
+          13.52,
+          8.02,
+          9.11,
+          15.48,
+          27.86,
+          34.97,
+          46.32,
+          48.07
+        ],
+        "eff_mean": 25.42,
+        "eff_last": 48.07
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 803,
+          "score": 2.0454,
+          "top_contexts": [
+            [
+              1.477,
+              "[domain_aerospace]  would be powered by the Wright-Hispano H engine, a license-built Hispano Suiza 8. Though designed"
+            ],
+            [
+              1.438,
+              "[domain_aerospace]  a Soviet Pe-2 after being guided to the target by a German radar operator. Juutilainen was twice"
+            ],
+            [
+              1.43,
+              "[domain_aerospace]  US Army Air Service. In 1919, the USAAS requested a new fighter to replace the French SPAD XIII"
+            ],
+            [
+              1.266,
+              "[domain_aerospace]  out between the radar station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built"
+            ],
+            [
+              1.18,
+              "[domain_aerospace]  Junkers Ju-87B Stuka dive bombers and 310 Dornier Do-17 bombers, esc"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 582,
+          "score": 2.0319,
+          "top_contexts": [
+            [
+              1.867,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              1.695,
+              "[domain_aerospace]  strike at the concentrated masses of German tanks. The headquarters of the Second Army told nearby air force units that their bombers were"
+            ],
+            [
+              1.641,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ],
+            [
+              1.578,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.531,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 774,
+          "score": 1.9116,
+          "top_contexts": [
+            [
+              1.766,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.734,
+              "[domain_aerospace]  by Boeing for the US Army Air Service. In 1919, the USAAS requested a new fighter to replace the French S"
+            ],
+            [
+              1.703,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ],
+            [
+              1.602,
+              "[domain_aerospace] 4 jets over the Sinai Peninsula. ICAO convention required the state in whose territory the accident had taken place (the"
+            ],
+            [
+              1.578,
+              "[domain_aerospace]  out between the radar station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 774,
+          "score": 1.8532,
+          "top_contexts": [
+            [
+              2.156,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              2.062,
+              "[domain_aerospace]  it as his personal aircraft. After the war, Douglas abandoned the DC-5, as there were so many surplus DC"
+            ],
+            [
+              2.047,
+              "[domain_aerospace]  by Boeing for the US Army Air Service. In 1919, the USAAS requested a new fighter to replace the French S"
+            ],
+            [
+              2.031,
+              "[domain_aerospace]  out between the radar station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built"
+            ],
+            [
+              1.859,
+              "[domain_aerospace] ENFELT from Horta, following which the local escort detached and returned to Gibraltar"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 803,
+          "score": 1.7251,
+          "top_contexts": [
+            [
+              1.594,
+              "[domain_aerospace]  Marine Corps service. The DC-5 prototype was sold to William Boeing, who had 16 seats installed and used it"
+            ],
+            [
+              1.539,
+              "[domain_aerospace]  Service. In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be"
+            ],
+            [
+              1.461,
+              "[domain_aerospace]  European based networks ready to intercept any threat or unidentified aircraft entering British Airspace. Boulmer remains the headquarters of this"
+            ],
+            [
+              1.453,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.367,
+              "[domain_aerospace] ars. These Spitfires headed a succession of aircraft to guard Boulmer\u2019s gate. In 1972 Light"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 774,
+          "score": 1.6789,
+          "top_contexts": [
+            [
+              1.656,
+              "[domain_aerospace]  or unidentified aircraft entering British Airspace. Boulmer remains the headquarters of this force with No.1 Air Control Centre"
+            ],
+            [
+              1.648,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.617,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ],
+            [
+              1.617,
+              "[domain_aerospace]  by Boeing for the US Army Air Service. In 1919, the USAAS requested a new fighter to replace the French S"
+            ],
+            [
+              1.414,
+              "[domain_aerospace] -17 bombers, escorted by 200 fighters, pounded the French positions. Taking advantage of the smoke that covered the"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 951,
+          "score": 1.5595,
+          "top_contexts": [
+            [
+              1.695,
+              "[domain_aerospace]  the country of registration (South Korea), the country whose air traffic control the aircraft was flying under (Japan), as well"
+            ],
+            [
+              1.633,
+              "[domain_aerospace]  one serious limitation. No one knows at what speed, the aircraft was flying. This means that many questions such as whether"
+            ],
+            [
+              1.492,
+              "[domain_aerospace]  Finnish Air Force. February 21, 1919 \u2013 The first flight of the Thomas-Morse MB-3, a"
+            ],
+            [
+              1.438,
+              "[domain_aerospace]  general, Charles Menu, later wrote that if the French artillery had delivered a full-scale, concerted blow at this"
+            ],
+            [
+              1.406,
+              "[domain_aerospace]  the aircraft actually went down because of one serious limitation. No one"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 308,
+          "score": 1.4933,
+          "top_contexts": [
+            [
+              1.664,
+              "[domain_aerospace] , made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is so small, forces like solar radiation and"
+            ],
+            [
+              1.633,
+              "[domain_aerospace] . \u201cThe gravity of Bennu is so small, forces like solar radiation and thermal pressure from Bennu\u2019s surface"
+            ],
+            [
+              1.555,
+              "[domain_aerospace]  communication cables. Some of the commercial satellites that capture imagery of the Earth include GeoEye and DigitalGlobe, which"
+            ],
+            [
+              1.492,
+              "[domain_aerospace]  into orbit around Bennu, Osiris-Rex will survey the asteroid from a distance of only about 1 mile (1"
+            ],
+            [
+              1.453,
+              "[domain_aerospace]  solar panels catch the sun and shine it your way. The International Space Station is the third \u2026brightest object in"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 166,
+          "score": 1.3373,
+          "top_contexts": [
+            [
+              0.82,
+              "[domain_aerospace]  Thomas-Morse MB-3, a biplane fighter manufactured by Boeing for the US Army Air Service. In"
+            ],
+            [
+              0.805,
+              "[domain_aerospace]  general, Charles Menu, later wrote that if the French artillery had delivered a full-scale, concerted blow at this"
+            ],
+            [
+              0.801,
+              "[domain_aerospace]  hundred Junkers Ju-87B Stuka dive bombers and 310 Dornier Do-17 bombers,"
+            ],
+            [
+              0.781,
+              "[domain_aerospace]  headquarters of the Second Army told nearby air force units that their bombers were not needed because there was more than enough artillery on"
+            ],
+            [
+              0.738,
+              "[domain_aerospace] . The DC-5 prototype was sold to William Boeing, who had 16 seats installed and used it as his personal aircraft"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 206,
+          "score": 1.2485,
+          "top_contexts": [
+            [
+              2.219,
+              "[domain_aerospace]  more distant main asteroid belt.) It spent its fourth anniversary exploring the giant protoplanet Vesta, the second most massive object"
+            ],
+            [
+              2.156,
+              "[domain_aerospace]  distant main asteroid belt.) It spent its fourth anniversary exploring the giant protoplanet Vesta, the second most massive object in"
+            ],
+            [
+              2.156,
+              "[domain_aerospace] , made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is so small, forces like solar radiation and"
+            ],
+            [
+              2.109,
+              "[domain_aerospace]  around Earth or Mars, where gravity is by far the most dominant force,\u201d said Dan Wibben, maneuver and trajectory"
+            ],
+            [
+              1.992,
+              "[domain_aerospace]  Phobos and Deimos. Mars has a revolution period of 687 Earth days and one year is equivalent to 23"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 484,
+          "score": 1.2413,
+          "top_contexts": [
+            [
+              0.895,
+              "[domain_aerospace] : Colorado University, NASA) The IceCube mission is to demonstrate and space-qualify a commercially available 8"
+            ],
+            [
+              0.867,
+              "[domain_aerospace]  - At 0900 hours in position 55-32N, 7W, destroyer OBDURATE detached"
+            ],
+            [
+              0.867,
+              "[domain_aerospace] U instrument is accommodated within a 3U CubeSat, with internal volume and mass margins adequate to fit within the required"
+            ],
+            [
+              0.863,
+              "[domain_aerospace]  Marine Corps service. The DC-5 prototype was sold to William Boeing, who had 16 seats installed and"
+            ],
+            [
+              0.836,
+              "[domain_aerospace]  distribution of atmospheric ice. The 1.3U instrument is accommodated within a 3U CubeSat, with internal"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 951,
+          "score": 1.206,
+          "top_contexts": [
+            [
+              1.477,
+              "[domain_aerospace]  the country of registration (South Korea), the country whose air traffic control the aircraft was flying under (Japan), as well"
+            ],
+            [
+              1.375,
+              "[domain_aerospace]  the aircraft actually went down because of one serious limitation. No one"
+            ],
+            [
+              1.367,
+              "[domain_aerospace]  prototype was sold to William Boeing, who had 16 seats installed and used it as his personal aircraft. After the war,"
+            ],
+            [
+              1.359,
+              "[domain_aerospace]  one serious limitation. No one knows at what speed, the aircraft was flying. This means that many questions such as whether"
+            ],
+            [
+              1.211,
+              "[domain_aerospace]  aircraft was flying. This means that many questions such as whether aircraft fuel finally ran out? or whether it was in flames"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 166,
+          "score": 1.1644,
+          "top_contexts": [
+            [
+              1.281,
+              "[domain_aerospace]  sparing with its ammunition.\u2019 Nor was the French air force called in to strike at the concentrated masses of German tanks"
+            ],
+            [
+              1.211,
+              "[domain_aerospace] , then flew as a professional pilot until 1956. His final flight was in 1997 in a two-seat McDonnell Douglas"
+            ],
+            [
+              1.203,
+              "[domain_aerospace]  to his airplane, and he never lost a wingman in combat. He also scored the first kill by a Finnish fighter"
+            ],
+            [
+              1.188,
+              "[domain_aerospace]  the country of registration (South Korea), the country whose air traffic control the aircraft was flying under (Japan), as well"
+            ],
+            [
+              1.172,
+              "[domain_aerospace]  the Germans moved 20mm and 37mm automatic cannons, along"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 557,
+          "score": 1.1282,
+          "top_contexts": [
+            [
+              0.77,
+              "[domain_aerospace] -17 bombers, escorted by 200 fighters, pounded the French positions. Taking advantage of the smoke that covered the"
+            ],
+            [
+              0.758,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ],
+            [
+              0.734,
+              "[domain_aerospace]  when he destroyed a Soviet Pe-2 after being guided to the target by a German radar operator. Juutilain"
+            ],
+            [
+              0.691,
+              "[domain_aerospace]  armored formations might have been broken up before they even attempted the Meuse crossing. \u2018What a chance,\u2019 Menu"
+            ],
+            [
+              0.648,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 166,
+          "score": 1.1116,
+          "top_contexts": [
+            [
+              1.266,
+              "[domain_aerospace]  that began at 10 a.m. on May 13 and continued for five straight hours. Two hundred Junkers Ju"
+            ],
+            [
+              1.195,
+              "[domain_aerospace]  to his airplane, and he never lost a wingman in combat. He also scored the first kill by a Finnish fighter"
+            ],
+            [
+              1.156,
+              "[domain_aerospace]  the Germans moved 20mm and 37mm automatic cannons, along"
+            ],
+            [
+              1.07,
+              "[domain_aerospace] , the highest Finnish military decoration. Juutilainen served in the Ilmavoimat until 1947,"
+            ],
+            [
+              1.07,
+              "[general_edu] ino-Soviet split was a gradual divergence of diplomatic ties between the People's Republic of China (PRC and"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 308,
+          "score": 1.0089,
+          "top_contexts": [
+            [
+              1.516,
+              "[domain_aerospace]  into orbit around Bennu, Osiris-Rex will survey the asteroid from a distance of only about 1 mile (1"
+            ],
+            [
+              1.359,
+              "[domain_aerospace]  communication cables. Some of the commercial satellites that capture imagery of the Earth include GeoEye and DigitalGlobe, which"
+            ],
+            [
+              1.328,
+              "[domain_aerospace]  orbit will require lots of little adjustments, made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is so"
+            ],
+            [
+              1.266,
+              "[domain_aerospace]  orbit around 101955 Bennu, which drifts through the solar system\u2019s asteroid belt between the Earth and Mars"
+            ],
+            [
+              1.133,
+              "[domain_aerospace]  more distant main asteroid belt.) It spent its fourth anniversary exploring the giant protoplanet Vesta, the second most massive object"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 879,
+          "score": 0.9855,
+          "top_contexts": [
+            [
+              0.84,
+              "[domain_aerospace]  wingman in combat. He also scored the first kill by a Finnish fighter directed by radar when he destroyed a Soviet Pe"
+            ],
+            [
+              0.832,
+              "[domain_aerospace]  called out of retirement. With the exception of its cavalry corps, which had lost many of its light tanks in the Ar"
+            ],
+            [
+              0.82,
+              "[domain_aerospace] N, 20W the force was joined by three destroyers form Gibraltar, following which OBDURATE"
+            ],
+            [
+              0.816,
+              "[domain_aerospace]  Ilmavoimat until 1947, then flew as a professional pilot until 1956. His final flight was in 1997"
+            ],
+            [
+              0.812,
+              "[domain_aerospace]  installed and used it as his personal aircraft. After the war, Douglas abandoned the DC-5, as there were so"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 582,
+          "score": 0.967,
+          "top_contexts": [
+            [
+              1.734,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              1.656,
+              "[domain_aerospace]  strike at the concentrated masses of German tanks. The headquarters of the Second Army told nearby air force units that their bombers were"
+            ],
+            [
+              1.555,
+              "[domain_aerospace]  would have to be launched with as much weight as possible against the Germans massing for the assault, our artillery was very"
+            ],
+            [
+              1.555,
+              "[domain_aerospace]  highest Finnish military decoration. Juutilainen served in the Ilmavoimat until 1947, then flew"
+            ],
+            [
+              1.43,
+              "[domain_aerospace]  when he destroyed a Soviet Pe-2 after being guided to the target by a German radar operator. Juutilain"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 803,
+          "score": 0.9575,
+          "top_contexts": [
+            [
+              0.863,
+              "[domain_aerospace]  USS HOBSON detached for Londonderry. 18th -"
+            ],
+            [
+              0.852,
+              "[domain_aerospace]  126) in 437 sorties, making him the leading non-German ace of WWII. Juutil"
+            ],
+            [
+              0.828,
+              "[domain_aerospace]  would be powered by the Wright-Hispano H engine, a license-built Hispano Suiza 8. Though designed"
+            ],
+            [
+              0.789,
+              "[domain_aerospace]  Ilmavoimat until 1947, then flew as a professional pilot until 1956. His final flight was in 1997"
+            ],
+            [
+              0.648,
+              "[domain_aerospace] .2 which operated with eight RAF squadrons before its final retirement. Prior to this, Spitfire MK"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 582,
+          "score": 0.9332,
+          "top_contexts": [
+            [
+              2.062,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              1.953,
+              "[domain_aerospace]  strike at the concentrated masses of German tanks. The headquarters of the Second Army told nearby air force units that their bombers were"
+            ],
+            [
+              1.812,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ],
+            [
+              1.789,
+              "[domain_aerospace]  when he destroyed a Soviet Pe-2 after being guided to the target by a German radar operator. Juutilain"
+            ],
+            [
+              1.773,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 181.79
+}

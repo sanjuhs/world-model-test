@@ -1,0 +1,1373 @@
+{
+  "name": "t11_semi_swiglu_15m_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_semi_swiglu_15m",
+    "family": "semi_swiglu",
+    "tier": "15m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 256,
+    "d_rail": 128,
+    "layers": 8,
+    "heads": 4,
+    "d_ff": 688,
+    "parameters": 14719232,
+    "strict": false,
+    "semi": true,
+    "mlp_mode": "semi_swiglu",
+    "mlp_variant": "semi_swiglu",
+    "run_name": "t11_semi_swiglu_15m_s101",
+    "curriculum": true,
+    "bf16": true,
+    "steps": 2400,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0008,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 35389440,
+    "avg_tok_s": 12318.7,
+    "corpus_dir": "curriculum/real_corpus/smoke"
+  },
+  "ppls": {
+    "domain_aerospace": 140.6026,
+    "domain_astrophysics": 117.7418,
+    "domain_medicine": 146.3834,
+    "general_edu": 137.2687,
+    "stage1_easy": 72.4194,
+    "stage3_reasoning": 107.9431
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L4": 160.5629,
+      "L6": 144.0369
+    },
+    "domain_astrophysics": {
+      "L4": 134.0788,
+      "L6": 120.4071
+    },
+    "domain_medicine": {
+      "L4": 167.8971,
+      "L6": 150.1743
+    },
+    "general_edu": {
+      "L4": 156.0512,
+      "L6": 140.4427
+    },
+    "stage1_easy": {
+      "L4": 81.708,
+      "L6": 73.954
+    },
+    "stage3_reasoning": {
+      "L4": 125.4904,
+      "L6": 111.7471
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 5504,
+      "active_neurons": 5464,
+      "base_domain_nll": 4.9862,
+      "base_ctrl_nll": {
+        "general_edu": 4.9219,
+        "domain_aerospace": 4.9459,
+        "domain_astrophysics": 4.7685
+      },
+      "top10_layers": {
+        "3": 1,
+        "4": 1,
+        "5": 4,
+        "6": 2,
+        "7": 2
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 5.0573,
+        "delta_domain": 0.0711,
+        "delta_coll": 0.0138,
+        "ratio": 5.153,
+        "rand_delta_domain": 0.0179
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.9862,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.9984,
+          "delta_domain": 0.0122,
+          "delta_coll": 0.0006,
+          "ratio": 1.221,
+          "rand_delta_domain": 0.0017
+        },
+        {
+          "dose": 64,
+          "domain_nll": 5.008,
+          "delta_domain": 0.0218,
+          "delta_coll": 0.0018,
+          "ratio": 2.177,
+          "rand_delta_domain": 0.0057
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.0246,
+          "delta_domain": 0.0384,
+          "delta_coll": 0.0049,
+          "ratio": 3.838,
+          "rand_delta_domain": 0.007
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.0573,
+          "delta_domain": 0.0711,
+          "delta_coll": 0.0138,
+          "ratio": 5.153,
+          "rand_delta_domain": 0.0179
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.1052,
+          "delta_domain": 0.119,
+          "delta_coll": 0.0293,
+          "ratio": 4.069,
+          "rand_delta_domain": 0.0432
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.2319,
+          "delta_domain": 0.2457,
+          "delta_coll": 0.086,
+          "ratio": 2.856,
+          "rand_delta_domain": 0.1039
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          90.61,
+          50.53,
+          66.07,
+          116.23,
+          106.78,
+          120.44,
+          93.07,
+          86.97
+        ],
+        "eff_per_layer": [
+          26.82,
+          17.6,
+          22.65,
+          45.27,
+          38.74,
+          48.43,
+          35.74,
+          33.13
+        ],
+        "eff_mean": 33.55,
+        "eff_last": 33.13
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 460,
+          "score": 1.6506,
+          "top_contexts": [
+            [
+              1.914,
+              "[domain_medicine]  an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your"
+            ],
+            [
+              1.805,
+              "[domain_medicine]  own immune response to gum infection may also grow severe enough to damage gums and teeth. Mild gum disease (or g"
+            ],
+            [
+              1.797,
+              "[domain_medicine] \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in regulating urine production \u2022 Help the kidneys produce less urine "
+            ],
+            [
+              1.789,
+              "[domain_medicine] , depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis"
+            ],
+            [
+              1.734,
+              "[domain_medicine] , rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 460,
+          "score": 1.6191,
+          "top_contexts": [
+            [
+              4.312,
+              "[domain_medicine] \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in regulating urine production \u2022 Help the kidneys produce less urine "
+            ],
+            [
+              4.281,
+              "[domain_medicine] , an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. "
+            ],
+            [
+              4.25,
+              "[domain_medicine]  an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your"
+            ],
+            [
+              4.156,
+              "[domain_medicine]  inflammation and damaging gum tissue. The body's own immune response to gum infection may also grow severe enough to damage gums and"
+            ],
+            [
+              4.125,
+              "[domain_medicine] , depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 250,
+          "score": 1.3392,
+          "top_contexts": [
+            [
+              3.172,
+              "[domain_medicine]  and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other"
+            ],
+            [
+              3.125,
+              "[domain_medicine]  metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc"
+            ],
+            [
+              2.891,
+              "[domain_medicine]  heart disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders,"
+            ],
+            [
+              2.656,
+              "[domain_medicine]  on the cause. If you have a medical condition such as sleep apnea, an enlarged prostate or a bladder or urinary tract"
+            ],
+            [
+              2.641,
+              "[domain_medicine]  the cause. If you have a medical condition such as sleep apnea, an enlarged prostate or a bladder or urinary tract infection"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 460,
+          "score": 1.2925,
+          "top_contexts": [
+            [
+              4.844,
+              "[domain_medicine] , an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. "
+            ],
+            [
+              4.562,
+              "[domain_medicine] \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in regulating urine production \u2022 Help the kidneys produce less urine "
+            ],
+            [
+              4.438,
+              "[domain_medicine]  for bedwetting in children\u2014showed promising results for treating nocturia in older adults. For more facts"
+            ],
+            [
+              4.406,
+              "[domain_medicine] , depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis"
+            ],
+            [
+              4.344,
+              "[domain_medicine] , rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 652,
+          "score": 1.2628,
+          "top_contexts": [
+            [
+              2.062,
+              "[domain_medicine] , an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. "
+            ],
+            [
+              1.992,
+              "[domain_medicine] , depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis"
+            ],
+            [
+              1.969,
+              "[domain_medicine]  to modern inflammatory health conditions such as cancer, heart disease, diabetes, etc. as their diets were primarily seafood-rich"
+            ],
+            [
+              1.898,
+              "[domain_medicine]  over-stimulation. Cancer, heart disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome"
+            ],
+            [
+              1.531,
+              "[domain_medicine]  an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 409,
+          "score": 1.0591,
+          "top_contexts": [
+            [
+              2.891,
+              "[domain_medicine]  in the modern society, in addition to the lack of vitamin D. However, on the other side, the basic issue"
+            ],
+            [
+              2.703,
+              "[domain_medicine]  and DHA with the help of enzymes, besides acquiring it from food sources. However, omega-6 also uses up"
+            ],
+            [
+              2.562,
+              "[domain_medicine]  which is converting alpha-linolenic acid (ALA) into eicosapentaenoic acid (EPA)"
+            ],
+            [
+              2.219,
+              "[domain_medicine] innamon exposure to the skin or fur Aside from inhalation and ingestion, cats can have an allergic reaction"
+            ],
+            [
+              2.188,
+              "[domain_medicine] \u2022 Pregnancy-related diabetes \u2022 Sleeping disorders, such as obstructive sleep apnea \u2022 Certain drugs, including diure"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 409,
+          "score": 1.0045,
+          "top_contexts": [
+            [
+              1.797,
+              "[domain_medicine]  in the modern society, in addition to the lack of vitamin D. However, on the other side, the basic issue"
+            ],
+            [
+              1.656,
+              "[domain_medicine]  Grebes), - Assisting avian specialists in post release radio telemetry studies on rehabilitated oiled birds and"
+            ],
+            [
+              1.469,
+              "[domain_medicine]  find relief from their headaches. OTP will be sent to this number by SMSNot Registered Yet? Signup"
+            ],
+            [
+              1.352,
+              "[domain_medicine] The standard American diet (SAD) has no shortage of omega-6 fat as processed food offer plenty of omega-"
+            ],
+            [
+              1.188,
+              "[domain_medicine]  treating nocturia in older adults. For more facts about nocturia, visit UrologyHealth.org "
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 490,
+          "score": 0.9771,
+          "top_contexts": [
+            [
+              2.438,
+              "[domain_medicine]  enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your doctor"
+            ],
+            [
+              2.188,
+              "[domain_medicine]  indicates there are infected ticks in the environment that could transmit the disease to humans, and strict tick control measures should be taken"
+            ],
+            [
+              2.109,
+              "[domain_medicine]  inhalation and ingestion, cats can have an allergic reaction when either their skin or fur gets in contact with cinnamon. "
+            ],
+            [
+              2.078,
+              "[domain_medicine]  physical therapy and conservative treatment options post-surgery. If not dealt with properly, your ankle and Achilles tendon could"
+            ],
+            [
+              1.766,
+              "[domain_medicine]  omega-3 fatty acid. If not, chronic inflammation issues may arise, causing arthritis, heart"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 460,
+          "score": 0.9267,
+          "top_contexts": [
+            [
+              3.734,
+              "[domain_medicine]  eliminate nocturia. Your doctor may advise restricting fluids in the evening. If you take diuretics, you may"
+            ],
+            [
+              3.531,
+              "[domain_medicine]  in children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia"
+            ],
+            [
+              3.531,
+              "[domain_medicine]  symptoms, it is important to see a doctor to rule out any serious underlying conditions. With the right diagnosis and treatment,"
+            ],
+            [
+              3.516,
+              "[domain_medicine]  bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your doctor may advise restricting fluids"
+            ],
+            [
+              3.344,
+              "[domain_medicine]  has contact with cinnamon? There is no need to panic if your adorable kitty does not experience an allergic reaction or suffer"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 250,
+          "score": 0.9234,
+          "top_contexts": [
+            [
+              3.391,
+              "[domain_medicine]  headaches. 5. Eat healthy foods. Eating a healthy diet can help to reduce the frequency and severity of headaches."
+            ],
+            [
+              3.266,
+              "[domain_medicine] , place dental implants, and treat wounds or inflammation inside the mouth. The most common condition managed by periodontists"
+            ],
+            [
+              3.203,
+              "[domain_medicine]  metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc"
+            ],
+            [
+              3.188,
+              "[domain_medicine] . Gum disease happens when plaque and bacteria build up on teeth and reach below the gumline, causing inflammation and damaging"
+            ],
+            [
+              3.125,
+              "[domain_medicine]  and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "unit": 86,
+          "score": 0.8469,
+          "top_contexts": [
+            [
+              5.219,
+              "[domain_medicine]  allergic reaction causing symptoms such as; - Difficulty breathing Cinnam"
+            ],
+            [
+              4.562,
+              "[domain_medicine]  damaging gum tissue. The body's own immune response to gum infection may also grow severe enough to damage gums and teeth."
+            ],
+            [
+              4.5,
+              "[domain_medicine]  not, chronic inflammation issues may arise, causing arthritis, heart disease, diabetes, obesity, and several mental disorders. "
+            ],
+            [
+              4.375,
+              "[domain_medicine]  heart disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders,"
+            ],
+            [
+              4.219,
+              "[domain_medicine] , diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 114,
+          "score": 0.8248,
+          "top_contexts": [
+            [
+              10.312,
+              "[domain_medicine]  If you know what triggers your headaches, try to avoid them as much as possible. 3. Get enough sleep."
+            ],
+            [
+              9.938,
+              "[domain_medicine]  know what triggers your headaches, try to avoid them as much as possible. 3. Get enough sleep. Getting enough"
+            ],
+            [
+              8.25,
+              "[domain_medicine]  than before the surgery! This is why surgery is only performed as a last resort. Appropriately warm up and"
+            ],
+            [
+              7.719,
+              "[domain_medicine]  of headaches, and the symptoms can vary depending on the type of headache. However, there are some common symptoms that are"
+            ],
+            [
+              6.781,
+              "[domain_medicine]  condition such as sleep apnea, an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 490,
+          "score": 0.8192,
+          "top_contexts": [
+            [
+              1.383,
+              "[domain_medicine]  enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your doctor"
+            ],
+            [
+              1.086,
+              "[domain_medicine]  than before the surgery! This is why surgery is only performed as a last resort. Appropriately warm up and"
+            ],
+            [
+              1.078,
+              "[domain_medicine]  physical therapy and conservative treatment options post-surgery. If not dealt with properly, your ankle and Achilles tendon could"
+            ],
+            [
+              1.078,
+              "[domain_medicine]  matters worse, if you are not careful, there is no control over the amount of cinnamon your pet will eat. "
+            ],
+            [
+              1.047,
+              "[domain_medicine] If you notice any symptoms, contact your vet immediately and take the cat for examination. Many treatment plans will help your"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 602,
+          "score": 0.7999,
+          "top_contexts": [
+            [
+              7.562,
+              "[domain_medicine]  The standard American diet (SAD) has no shortage of omega-6 fat as processed food offer plenty of omega"
+            ],
+            [
+              7.281,
+              "[domain_medicine] . If not, chronic inflammation issues may arise, causing arthritis, heart disease, diabetes, obesity, and several mental disorders"
+            ],
+            [
+              6.844,
+              "[domain_medicine]  including diuretics (water pills) \u2022 Bladder infection or recurrent urinary tract infection \u2022 Enlarged prostate "
+            ],
+            [
+              6.812,
+              "[domain_medicine] , chronic inflammation issues may arise, causing arthritis, heart disease, diabetes, obesity, and several mental disorders. The"
+            ],
+            [
+              6.562,
+              "[domain_medicine]  nocturia may include those that: \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in regulating urine production"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 490,
+          "score": 0.7934,
+          "top_contexts": [
+            [
+              1.703,
+              "[domain_medicine]  enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your doctor"
+            ],
+            [
+              1.516,
+              "[domain_medicine]  physical therapy and conservative treatment options post-surgery. If not dealt with properly, your ankle and Achilles tendon could"
+            ],
+            [
+              1.516,
+              "[general_edu]  that you do not try to change during the experiment. For example, if you were giving an experimental drug to a hundred"
+            ],
+            [
+              1.508,
+              "[domain_medicine]  it is important to see a doctor to rule out any serious underlying conditions. With the right diagnosis and treatment, most people"
+            ],
+            [
+              1.508,
+              "[domain_medicine]  associated with most types of headaches. If you experience any of these symptoms, it is important to see a doctor to rule"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 667,
+          "score": 0.7511,
+          "top_contexts": [
+            [
+              2.547,
+              "[domain_medicine]  and severity of headaches. There are many possible causes of headaches, and the symptoms can vary depending on the type of"
+            ],
+            [
+              2.406,
+              "[domain_medicine] , A. M. (2018). The use of cannabis in response to the opioid crisis: A review of the"
+            ],
+            [
+              2.391,
+              "[domain_medicine]  life a little easier. Here are some tips for living with headaches: 1. Take pain relievers regularly. This"
+            ],
+            [
+              2.297,
+              "[domain_medicine]  heart disease, diabetes, etc. as their diets were primarily seafood-rich, which comprised omega-3 fatty acids in"
+            ],
+            [
+              2.297,
+              "[domain_medicine]  no shortage of omega-6 fat as processed food offer plenty of omega-6. Increased levels of omega-6 means"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 250,
+          "score": 0.7396,
+          "top_contexts": [
+            [
+              1.859,
+              "[domain_medicine] plasmosis, this indicates there are infected ticks in the environment that could transmit the disease to humans, and strict tick"
+            ],
+            [
+              1.742,
+              "[domain_medicine] , place dental implants, and treat wounds or inflammation inside the mouth. The most common condition managed by periodontists"
+            ],
+            [
+              1.68,
+              "[domain_medicine]  other health conditions linked to excess omega-6 fat in the body. The omega-3 fat deficiency is a major"
+            ],
+            [
+              1.672,
+              "[domain_medicine]  and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other"
+            ],
+            [
+              1.617,
+              "[domain_medicine] . Gum disease happens when plaque and bacteria build up on teeth and reach below the gumline, causing inflammation and damaging"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 513,
+          "score": 0.7255,
+          "top_contexts": [
+            [
+              3.016,
+              "[domain_medicine]  suggests suicide is a crime and stigmatizes those who struggle with suicidal thoughts or attempt suicide. Since this stigma contributes to"
+            ],
+            [
+              2.797,
+              "[domain_medicine]  children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia,"
+            ],
+            [
+              2.766,
+              "[domain_medicine] . Since this stigma contributes to deterring people from seeking help for suicidal thoughts"
+            ],
+            [
+              2.688,
+              "[domain_medicine]  person committed suicide suggests suicide is a crime and stigmatizes those who struggle with suicidal thoughts or attempt suicide. Since this"
+            ],
+            [
+              2.688,
+              "[general_edu]  is the period of life when you are not children but also not adults. The following activity will develop this idea. You"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 407,
+          "score": 0.7254,
+          "top_contexts": [
+            [
+              1.305,
+              "[domain_medicine]  with pain or swelling. Talk with your health care provider. If these treatments do not improve symptoms, you may need surgery"
+            ],
+            [
+              1.242,
+              "[domain_medicine]  may be an alternative to surgery for people who have not responded to other treatments. This treatment uses low-dose sound waves"
+            ],
+            [
+              1.195,
+              "[domain_medicine]  in the areas over and under the heel cushion. Nonsteroidal anti-inflammatory drugs (NSAIDs) such as aspirin"
+            ],
+            [
+              1.188,
+              "[domain_medicine]  headaches. 2. Avoid triggers. If you know what triggers your headaches, try to avoid them as much as possible"
+            ],
+            [
+              1.062,
+              "[domain_medicine]  help to prevent future headaches. 2. Avoid triggers. If you know what triggers your headaches, try to avoid them"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 409,
+          "score": 0.7072,
+          "top_contexts": [
+            [
+              2.812,
+              "[domain_medicine]  find relief from their headaches. OTP will be sent to this number by SMSNot Registered Yet? Signup"
+            ],
+            [
+              2.609,
+              "[domain_medicine]  in the modern society, in addition to the lack of vitamin D. However, on the other side, the basic issue"
+            ],
+            [
+              2.453,
+              "[domain_medicine] . OTP will be sent to this number by SMSNot Registered Yet? Signup now.It\u2019"
+            ],
+            [
+              2.453,
+              "[domain_medicine]  their headaches. OTP will be sent to this number by SMSNot Registered Yet? Signup now."
+            ],
+            [
+              2.109,
+              "[domain_medicine]  \u00a9 Copyright 2012 LifeLearn Inc. Used and/or modified with permission under license.| INSIGHTS |"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 5504,
+      "active_neurons": 5464,
+      "base_domain_nll": 4.9459,
+      "base_ctrl_nll": {
+        "general_edu": 4.9219,
+        "domain_medicine": 4.9862,
+        "domain_astrophysics": 4.7685
+      },
+      "top10_layers": {
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 5,
+        "7": 1
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 4.9911,
+        "delta_domain": 0.0452,
+        "delta_coll": 0.0168,
+        "ratio": 2.681,
+        "rand_delta_domain": 0.017
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.9459,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.9522,
+          "delta_domain": 0.0063,
+          "delta_coll": 0.0011,
+          "ratio": 0.627,
+          "rand_delta_domain": 0.0018
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.9562,
+          "delta_domain": 0.0103,
+          "delta_coll": 0.0027,
+          "ratio": 1.03,
+          "rand_delta_domain": 0.0047
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.9694,
+          "delta_domain": 0.0234,
+          "delta_coll": 0.008,
+          "ratio": 2.344,
+          "rand_delta_domain": 0.0079
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.9911,
+          "delta_domain": 0.0452,
+          "delta_coll": 0.0168,
+          "ratio": 2.681,
+          "rand_delta_domain": 0.017
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.0325,
+          "delta_domain": 0.0865,
+          "delta_coll": 0.0419,
+          "ratio": 2.065,
+          "rand_delta_domain": 0.0417
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.1756,
+          "delta_domain": 0.2296,
+          "delta_coll": 0.1334,
+          "ratio": 1.721,
+          "rand_delta_domain": 0.1015
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          90.61,
+          50.53,
+          66.07,
+          116.23,
+          106.78,
+          120.44,
+          93.07,
+          86.97
+        ],
+        "eff_per_layer": [
+          26.82,
+          17.6,
+          22.65,
+          45.27,
+          38.74,
+          48.43,
+          35.74,
+          33.13
+        ],
+        "eff_mean": 33.55,
+        "eff_last": 33.13
+      },
+      "top20_autointerp": [
+        {
+          "layer": 6,
+          "unit": 47,
+          "score": 3.652,
+          "top_contexts": [
+            [
+              3.469,
+              "[domain_aerospace]  orbit around 101955 Bennu, which drifts through the solar system\u2019s asteroid belt between the Earth and Mars"
+            ],
+            [
+              3.344,
+              "[domain_aerospace]  to deal with the Germans. Guderian\u2019s crossing of the Meuse was preceded by an intense bombard"
+            ],
+            [
+              3.062,
+              "[domain_aerospace]  German radar operator. Juutilainen was twice awarded the Mannerheim Cross, the highest Finnish military decoration."
+            ],
+            [
+              2.797,
+              "[domain_aerospace]  Army Air Service. In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that"
+            ],
+            [
+              2.719,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 678,
+          "score": 2.6403,
+          "top_contexts": [
+            [
+              2.5,
+              "[domain_aerospace]  conduct a detailed investigation, recording pictures and other data not only for scientists but for everyone who has ever gazed up at"
+            ],
+            [
+              2.406,
+              "[domain_aerospace]  night sky in wonder, everyone who is curious about the nature of the universe, everyone who feels the burning passion for adventure"
+            ],
+            [
+              2.406,
+              "[domain_aerospace]  that orbit will require lots of little adjustments, made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is"
+            ],
+            [
+              2.328,
+              "[domain_aerospace]  sky in wonder, everyone who is curious about the nature of the universe, everyone who feels the burning passion for adventure and"
+            ],
+            [
+              2.328,
+              "[domain_aerospace] , made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is so small, forces like solar radiation and"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 594,
+          "score": 2.6056,
+          "top_contexts": [
+            [
+              3.734,
+              "[domain_aerospace]  between the radar station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built,"
+            ],
+            [
+              3.656,
+              "[domain_aerospace] en was twice awarded the Mannerheim Cross, the highest Finnish military decoration. Juutilainen served in the"
+            ],
+            [
+              3.656,
+              "[domain_aerospace]  out between the radar station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built"
+            ],
+            [
+              3.562,
+              "[domain_aerospace] -17 bombers, escorted by 200 fighters, pounded the French positions. Taking advantage of the smoke that covered the"
+            ],
+            [
+              3.484,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 678,
+          "score": 2.3453,
+          "top_contexts": [
+            [
+              3.469,
+              "[domain_aerospace]  orbit around 101955 Bennu, which drifts through the solar system\u2019s asteroid belt between the Earth and Mars"
+            ],
+            [
+              3.359,
+              "[domain_aerospace]  it will spend sailing on the celestial seas. By its eighth, it will be at its new, permanent home, dwarf"
+            ],
+            [
+              3.359,
+              "[domain_aerospace]  2014 P.S. While Dawn thrusts tirelessly, your correspondent is taking the evening off for Halloween. No"
+            ],
+            [
+              3.344,
+              "[domain_aerospace]  While Earth has completed its repetitive loops around the sun seven times, its ambassador to the cosmos has had a much more varied"
+            ],
+            [
+              3.234,
+              "[domain_aerospace]  of Earth and more than 300 times its mass. In fact, the mass of Jupiter is almost times that of all the"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 69,
+          "score": 1.842,
+          "top_contexts": [
+            [
+              2.812,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              2.531,
+              "[domain_aerospace]  personal aircraft. After the war, Douglas abandoned the DC-5, as there were so many surplus DC-3s"
+            ],
+            [
+              2.469,
+              "[domain_aerospace]  the Germans. Guderian\u2019s crossing of the Meuse was preceded by an intense bombardment that began"
+            ],
+            [
+              2.406,
+              "[domain_aerospace]  strike at the concentrated masses of German tanks. The headquarters of the Second Army told nearby air force units that their bombers were"
+            ],
+            [
+              2.359,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 407,
+          "score": 1.7747,
+          "top_contexts": [
+            [
+              2.875,
+              "[domain_aerospace] . Still, no one had expected its soldiers to do much fighting. Gamelin had deployed Corap\u2019s army near"
+            ],
+            [
+              2.438,
+              "[domain_aerospace]  used it as his personal aircraft. After the war, Douglas abandoned the DC-5, as there were so many surplus"
+            ],
+            [
+              2.25,
+              "[domain_aerospace]  the first kill by a Finnish fighter directed by radar when he destroyed a Soviet Pe-2 after being guided to the target"
+            ],
+            [
+              2.172,
+              "[domain_aerospace] ? or whether it was in flames at that time? or whether planed plunged or glided? Will remain unans"
+            ],
+            [
+              2.156,
+              "[domain_aerospace] . These Spitfires headed a succession of aircraft to guard Boulmer\u2019s gate. In 1972 Lightning"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 43,
+          "score": 1.7515,
+          "top_contexts": [
+            [
+              13.188,
+              "[domain_aerospace] ged far behind in the Ardennes Forest). Another French general, Charles Menu, later wrote that if the"
+            ],
+            [
+              11.375,
+              "[domain_aerospace]  the concentrated masses of German tanks. The headquarters of the Second Army told nearby air force units that their bombers were not needed"
+            ],
+            [
+              11.0,
+              "[domain_aerospace] en was twice awarded the Mannerheim Cross, the highest Finnish military decoration. Juutilainen served in the"
+            ],
+            [
+              10.875,
+              "[domain_aerospace]  on hand to deal with the Germans. Guderian\u2019s crossing of the Meuse was preceded by an"
+            ],
+            [
+              10.0,
+              "[domain_aerospace]  was twice awarded the Mannerheim Cross, the highest Finnish military decoration. Juutilainen served in the Il"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 368,
+          "score": 1.634,
+          "top_contexts": [
+            [
+              1.969,
+              "[domain_aerospace] ENFELT from Horta, following which the local escort detached and returned to Gibraltar"
+            ],
+            [
+              1.875,
+              "[domain_aerospace]  destroyed a Soviet Pe-2 after being guided to the target by a German radar operator. Juutilainen was"
+            ],
+            [
+              1.844,
+              "[domain_aerospace]  (Japan), as well as the country of the aircraft's manufacturer (USA). The"
+            ],
+            [
+              1.836,
+              "[domain_aerospace]  also scored the first kill by a Finnish fighter directed by radar when he destroyed a Soviet Pe-2 after being guided to"
+            ],
+            [
+              1.82,
+              "[domain_aerospace]  that with KAL 007, \"the angle taken by the US media emphasised the moral bankruptcy and guilt of the"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 678,
+          "score": 1.6264,
+          "top_contexts": [
+            [
+              1.07,
+              "[domain_aerospace]  search for the missing plane has to shift now to the southern Indian ocean, where weather conditions remain a big challenge. We"
+            ],
+            [
+              0.887,
+              "[domain_aerospace]  RAF squadrons before its final retirement. Prior to this, Spitfire MKVb EP120 was in"
+            ],
+            [
+              0.867,
+              "[domain_aerospace]  the only thing, which can tell us what really happened in the final hours of MH 370, before it went"
+            ],
+            [
+              0.852,
+              "[domain_aerospace]  much more than if it were orbiting around Earth or Mars, where gravity is by far the most dominant force,\u201d said Dan"
+            ],
+            [
+              0.832,
+              "[domain_aerospace] 9 million miles, or 546 million kilometers) from Earth, or 1,475 times as far as the moon"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 480,
+          "score": 1.5299,
+          "top_contexts": [
+            [
+              5.438,
+              "[domain_aerospace]  QRA Typhoons from RAF Coningsby or RAF Lossiemouth depending upon the direction and location"
+            ],
+            [
+              5.438,
+              "[domain_aerospace]  lead to the dispatch of QRA Typhoons from RAF Coningsby or RAF Lossiemouth"
+            ],
+            [
+              5.25,
+              "[domain_aerospace]  the main airfield site is still owned and used by the RAF, there are currently no flying operations taking place."
+            ],
+            [
+              4.688,
+              "[domain_aerospace]  with internal volume and mass margins adequate to fit within the required CubeSat specifications standards (CubeSat Design Specification Rev"
+            ],
+            [
+              4.5,
+              "[domain_aerospace]  Some of the commercial satellites that capture imagery of the Earth include GeoEye and DigitalGlobe, which provide the imagery"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 47,
+          "score": 1.3931,
+          "top_contexts": [
+            [
+              1.18,
+              "[domain_aerospace]  Air Force (Ilmavoimat). By the end of the Finnish wars with Russia (1939\u2013"
+            ],
+            [
+              1.164,
+              "[domain_aerospace]  to deal with the Germans. Guderian\u2019s crossing of the Meuse was preceded by an intense bombard"
+            ],
+            [
+              1.117,
+              "[domain_aerospace]  the Soviet Union never did for its own mistake. Since the aircraft had departed from U.S. soil and U"
+            ],
+            [
+              1.016,
+              "[domain_aerospace]  (NTSB) was legally required to investigate. On the morning of September 1, the NTSB chief in"
+            ],
+            [
+              1.008,
+              "[domain_aerospace]  the state in whose territory the accident had taken place (the Soviet Union) to conduct an investigation together with the country of"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 69,
+          "score": 1.3899,
+          "top_contexts": [
+            [
+              6.969,
+              "[domain_aerospace]  flying operations taking place. High tech training is the order of the day, Boulmer being home to the RAF"
+            ],
+            [
+              6.625,
+              "[domain_aerospace]  the first woman to fly combat missions and the world\u2019s first trained and certified Flight Nurse. Following the war, Mar"
+            ],
+            [
+              6.531,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              6.469,
+              "[domain_aerospace] en was twice awarded the Mannerheim Cross, the highest Finnish military decoration. Juutilainen served in the"
+            ],
+            [
+              6.25,
+              "[domain_aerospace]  the Finnish Air Force. February 21, 1919 \u2013 The first flight of the Thomas-Morse MB-3,"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 480,
+          "score": 1.3769,
+          "top_contexts": [
+            [
+              1.758,
+              "[domain_aerospace]  many questions such as whether aircraft fuel finally ran out? or whether it was in flames at that time? or whether plan"
+            ],
+            [
+              1.719,
+              "[domain_aerospace] ? or whether it was in flames at that time? or whether planed plunged or glided? Will remain unans"
+            ],
+            [
+              1.625,
+              "[general_edu]  of lifting more than two pounds. If fine gut be scarce, however, the resourceful ang"
+            ],
+            [
+              1.617,
+              "[domain_aerospace]  replace the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-"
+            ],
+            [
+              1.602,
+              "[domain_aerospace]  RAF Lossiemouth depending upon the direction and location of the threat. Whilst the main airfield site"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 480,
+          "score": 1.3706,
+          "top_contexts": [
+            [
+              1.266,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.25,
+              "[domain_aerospace]  DC-5, as there were so many surplus DC-3s and C-47s available, and only 12"
+            ],
+            [
+              1.25,
+              "[domain_aerospace] F Lossiemouth depending upon the direction and location of the threat. Whilst the main airfield site is"
+            ],
+            [
+              1.172,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ],
+            [
+              1.156,
+              "[domain_aerospace]  The search for the missing plane has to shift now to the southern Indian ocean, where weather conditions remain a big challenge"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 368,
+          "score": 1.2825,
+          "top_contexts": [
+            [
+              1.852,
+              "[domain_aerospace]  that with KAL 007, \"the angle taken by the US media emphasised the moral bankruptcy and guilt of the"
+            ],
+            [
+              1.742,
+              "[domain_aerospace] ENFELT from Horta, following which the local escort detached and returned to Gibraltar"
+            ],
+            [
+              1.719,
+              "[domain_aerospace] FELT from Horta, following which the local escort detached and returned to Gibraltar."
+            ],
+            [
+              1.586,
+              "[domain_aerospace] 17 bombers, escorted by 200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley"
+            ],
+            [
+              1.562,
+              "[domain_aerospace]  Soviet Union blamed the CIA for this \"criminal, provocative act\". In a comparative study of the two tragedies"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 352,
+          "score": 1.2093,
+          "top_contexts": [
+            [
+              3.891,
+              "[domain_aerospace] : NASA) IceCube challenge No 2: Large orbital thermal variations - Preferred instrument operations temperatures: 20"
+            ],
+            [
+              3.078,
+              "[domain_aerospace]  operations temperatures: 20-30\u00baC - Low CubeSat/instrument mass, or thermal inertia, for"
+            ],
+            [
+              3.031,
+              "[domain_aerospace] ument mass, or thermal inertia, for thermal stability - Wide range of \u03b2-angles: \u00b175\u00b0 "
+            ],
+            [
+              2.828,
+              "[domain_aerospace]  at other hull speeds where the hull drag is lower. The results also show that the engine crankshaft speed"
+            ],
+            [
+              2.688,
+              "[domain_aerospace] oulmer\u2019s aviation history has not been forgotten. The main gate at Boulmer continues today to be guarded"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 480,
+          "score": 1.1311,
+          "top_contexts": [
+            [
+              1.57,
+              "[domain_aerospace]  The search for the missing plane has to shift now to the southern Indian ocean, where weather conditions remain a big challenge"
+            ],
+            [
+              1.539,
+              "[domain_aerospace]  a 100 mm by 100 mm body frame. The mass of the nanosatellite is ~4kg. Ice"
+            ],
+            [
+              1.352,
+              "[domain_aerospace]  appropriate for the hull and horsepower being used? Some form of speed prediction algorithm is needed. Boat speed is"
+            ],
+            [
+              1.336,
+              "[domain_aerospace] , therefore, the propeller has been correctly sized to match the horsepower and the load. I was enjoying the"
+            ],
+            [
+              1.328,
+              "[domain_aerospace]  flying operations taking place. High tech training is the order of the day, Boulmer being home to the RAF"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "unit": 651,
+          "score": 1.1234,
+          "top_contexts": [
+            [
+              7.844,
+              "[domain_aerospace]  maintaining that orbit will require lots of little adjustments, made by NASA and its collaborating organizations. \u201cThe gravity of Bennu"
+            ],
+            [
+              6.344,
+              "[domain_aerospace]  for compensation. Instead, the Soviet Union blamed the CIA for this \"criminal, prov"
+            ],
+            [
+              5.875,
+              "[domain_aerospace]  the spacecraft around in its orbit much more than if it were orbiting around Earth or Mars, where gravity is by far the"
+            ],
+            [
+              5.281,
+              "[domain_aerospace] 65 AU (339 million miles, or 546 million kilometers"
+            ],
+            [
+              5.188,
+              "[domain_aerospace]  render compensation to the Iran Air victims, however, while the Soviet Union never did for its own mistake. Since the"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 120,
+          "score": 1.0716,
+          "top_contexts": [
+            [
+              5.969,
+              "[domain_aerospace]  Wing station (WS) 0 is located at the centerline of the fuselage, and all wing"
+            ],
+            [
+              5.625,
+              "[domain_aerospace]  home to the RAF School of Aerospace Battle Management (SABM). This is a worldwide centre of excellence leading battlespace"
+            ],
+            [
+              4.844,
+              "[domain_aerospace]  as far as the sun today. Radio signals, traveling at the universal limit of the speed of light, take one hour"
+            ],
+            [
+              4.812,
+              "[domain_aerospace]  pull of gravity on Jupiter at the top of the clouds at the equator is 2.4 times as great as gravity's"
+            ],
+            [
+              4.75,
+              "[domain_aerospace]  some 1,000 Service, civilian and contracted personnel working at the site at any time. Whilst flying ceased some"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 287,
+          "score": 1.059,
+          "top_contexts": [
+            [
+              4.719,
+              "[domain_aerospace]  hundred Junkers Ju-87B Stuka dive bombers and 310 Dornier Do-17 bombers,"
+            ],
+            [
+              4.656,
+              "[domain_aerospace] -2 after being guided to the target by a German radar operator. Juutilainen was twice awarded the Man"
+            ],
+            [
+              4.312,
+              "[domain_aerospace] a dive bombers and 310 Dornier Do-17 bombers, escorted by 200 fighters, pounded the French"
+            ],
+            [
+              4.312,
+              "[domain_aerospace]  an FGR.2 which operated with eight RAF squadrons before its final retirement. Prior to this, Spit"
+            ],
+            [
+              4.188,
+              "[domain_aerospace]  work carried out between the radar station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Light"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 86.8
+}

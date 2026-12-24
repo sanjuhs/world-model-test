@@ -1,0 +1,1542 @@
+{
+  "name": "t11_swiglu_15m_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_swiglu_15m",
+    "family": "swiglu",
+    "tier": "15m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 256,
+    "d_rail": 128,
+    "layers": 8,
+    "heads": 4,
+    "d_ff": 688,
+    "parameters": 14717184,
+    "strict": false,
+    "semi": false,
+    "mlp_mode": "swiglu",
+    "mlp_variant": "swiglu",
+    "run_name": "t11_swiglu_15m_s101",
+    "curriculum": true,
+    "bf16": true,
+    "steps": 2400,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0008,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 35389440,
+    "avg_tok_s": 12377.4,
+    "corpus_dir": "curriculum/real_corpus/smoke"
+  },
+  "ppls": {
+    "domain_aerospace": 127.0065,
+    "domain_astrophysics": 114.5845,
+    "domain_medicine": 122.6522,
+    "general_edu": 129.1312,
+    "stage1_easy": 62.4424,
+    "stage3_reasoning": 98.5698
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L4": 140.8721,
+      "L6": 128.4375
+    },
+    "domain_astrophysics": {
+      "L4": 127.7528,
+      "L6": 116.0286
+    },
+    "domain_medicine": {
+      "L4": 136.9187,
+      "L6": 124.0825
+    },
+    "general_edu": {
+      "L4": 143.2667,
+      "L6": 130.5057
+    },
+    "stage1_easy": {
+      "L4": 72.7245,
+      "L6": 63.827
+    },
+    "stage3_reasoning": {
+      "L4": 111.1881,
+      "L6": 100.0597
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 5504,
+      "active_neurons": 5504,
+      "base_domain_nll": 4.8094,
+      "base_ctrl_nll": {
+        "general_edu": 4.8608,
+        "domain_aerospace": 4.8442,
+        "domain_astrophysics": 4.7413
+      },
+      "top10_layers": {
+        "3": 2,
+        "4": 3,
+        "5": 5
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 4.8383,
+        "delta_domain": 0.0289,
+        "delta_coll": 0.0097,
+        "ratio": 2.893,
+        "rand_delta_domain": 0.0306
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.8094,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.8127,
+          "delta_domain": 0.0033,
+          "delta_coll": 0.0006,
+          "ratio": 0.333,
+          "rand_delta_domain": 0.0035
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.8157,
+          "delta_domain": 0.0064,
+          "delta_coll": 0.0014,
+          "ratio": 0.636,
+          "rand_delta_domain": 0.0068
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.8228,
+          "delta_domain": 0.0135,
+          "delta_coll": 0.0044,
+          "ratio": 1.35,
+          "rand_delta_domain": 0.0129
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.8383,
+          "delta_domain": 0.0289,
+          "delta_coll": 0.0097,
+          "ratio": 2.893,
+          "rand_delta_domain": 0.0306
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.892,
+          "delta_domain": 0.0827,
+          "delta_coll": 0.0366,
+          "ratio": 2.261,
+          "rand_delta_domain": 0.0767
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.0113,
+          "delta_domain": 0.202,
+          "delta_coll": 0.1044,
+          "ratio": 1.935,
+          "rand_delta_domain": 0.1598
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          669.83,
+          673.53,
+          674.79,
+          677.08,
+          670.68,
+          668.06,
+          659.8,
+          662.81
+        ],
+        "eff_per_layer": [
+          167.83,
+          249.67,
+          218.77,
+          209.67,
+          230.56,
+          260.79,
+          275.89,
+          286.11
+        ],
+        "eff_mean": 237.41,
+        "eff_last": 286.11
+      },
+      "top20_autointerp": [
+        {
+          "layer": 3,
+          "unit": 106,
+          "score": 1.0754,
+          "top_contexts": [
+            [
+              0.844,
+              "[domain_medicine] \u2014used for bedwetting in children\u2014showed promising results for treating nocturia in older adults. For"
+            ],
+            [
+              0.66,
+              "[general_edu]  from 1918-1941, was to a great extent Serbia writ large, with a"
+            ],
+            [
+              0.629,
+              "[general_edu]  see the effectiveness of the drug -- or if it was doing harm. In Rossi's test, a control system"
+            ],
+            [
+              0.59,
+              "[general_edu]  same electrical input, and it would have operated for the same length of time as the E-Cat unit with hydrogen."
+            ],
+            [
+              0.566,
+              "[general_edu]  especially if you are a teenager. This is the period of life when you are not children but also not adults. The"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 523,
+          "score": 0.7119,
+          "top_contexts": [
+            [
+              1.266,
+              "[domain_medicine]  an important part protecting your eyes. Like whiskers on animals, eyelashes are sensitive and provide your body with a warning when"
+            ],
+            [
+              1.242,
+              "[domain_medicine]  irritants. According to the National Institutes of Health, eyelash hypotrichosis, the medical term for an inadequate"
+            ],
+            [
+              1.18,
+              "[domain_medicine] ashes are considered a sign of beauty in our world, but eyelashes also play an important part protecting your eyes. Like"
+            ],
+            [
+              0.98,
+              "[general_edu] : - oils, paints & dyes - mats & rugs - gums & waxes Using agricultural waste"
+            ],
+            [
+              0.914,
+              "[general_edu]  shell is removed. The shell is generally removed with water-blasting, although alternate methods can be used. What remains"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 114,
+          "score": 0.6988,
+          "top_contexts": [
+            [
+              2.219,
+              "[domain_medicine] . Primitive men were immune to modern inflammatory health conditions such as cancer, heart disease, diabetes, etc. as their"
+            ],
+            [
+              2.156,
+              "[domain_medicine]  means increased risks of all inflammatory disorders. Omega-6 could cause Alzheimer\u2019s and confused behavior as excessive levels of omega"
+            ],
+            [
+              2.125,
+              "[domain_medicine]  symptoms that are associated with most types of headaches. If you experience any of these symptoms, it is important to see a"
+            ],
+            [
+              1.953,
+              "[domain_medicine]  society, in addition to the lack of vitamin D. However, on the other side, the basic issue lies in consuming"
+            ],
+            [
+              1.828,
+              "[domain_medicine]  depends on the cause. If you have a medical condition such as sleep apnea, an enlarged prostate or a bladder or urinary"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 670,
+          "score": 0.623,
+          "top_contexts": [
+            [
+              2.781,
+              "[domain_medicine]  improve symptoms, you may need surgery to remove inflamed tissue and abnormal areas of the tendon. Surgery also can be used to"
+            ],
+            [
+              2.531,
+              "[domain_medicine] \u2019s secondary functioning, which is converting alpha-linolenic acid (ALA) into eicosapentaen"
+            ],
+            [
+              2.375,
+              "[domain_medicine]  the vet for treatment. This will prevent issues such as allergic reactions, cinnamon toxicity, and life-threatening health complications"
+            ],
+            [
+              2.297,
+              "[domain_medicine]  on teeth and reach below the gumline, causing inflammation and damaging gum tissue. The body's own immune response to gum"
+            ],
+            [
+              2.219,
+              "[domain_medicine] icosapentaenoic acid (EPA) and docosahexaenoic acid (DHA). All"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 558,
+          "score": 0.6121,
+          "top_contexts": [
+            [
+              2.844,
+              "[domain_medicine] \u2022 Pregnancy-related diabetes \u2022 Sleeping disorders, such as obstructive sleep apnea \u2022 Certain drugs, including diure"
+            ],
+            [
+              2.625,
+              "[domain_medicine]  bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host"
+            ],
+            [
+              2.609,
+              "[domain_medicine]  Sleeping disorders, such as obstructive sleep apnea \u2022 Certain drugs, including diuretics (water pills) \u2022"
+            ],
+            [
+              2.5,
+              "[domain_medicine] , inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are"
+            ],
+            [
+              2.406,
+              "[domain_medicine]  bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 312,
+          "score": 0.6099,
+          "top_contexts": [
+            [
+              0.535,
+              "[domain_medicine]  mental and physical development and well-being. For example, we are ready to ask: \u201cWhat is the quantity,"
+            ],
+            [
+              0.516,
+              "[general_edu]  E-Cat unit with hydrogen. By comparing the two, you could easily see the difference between the \"control\" E"
+            ],
+            [
+              0.508,
+              "[domain_medicine] ers for ensuring that their practices are developmentally appropriate and transparent (e.g., alcohol and e-cigarette"
+            ],
+            [
+              0.48,
+              "[domain_medicine]  rehabilitation techniques, - Improving caging for difficult species (Loons and Grebes), - Assisting avian"
+            ],
+            [
+              0.457,
+              "[general_edu] rue assembly. The individual parts are removed by cold-break (dipping in liquid nitrogen and breaking the parts off with"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 114,
+          "score": 0.5993,
+          "top_contexts": [
+            [
+              6.188,
+              "[domain_medicine]  symptoms that are associated with most types of headaches. If you experience any of these symptoms, it is important to see a"
+            ],
+            [
+              5.812,
+              "[domain_medicine]  means increased risks of all inflammatory disorders. Omega-6 could cause Alzheimer\u2019s and confused behavior as excessive levels of omega"
+            ],
+            [
+              5.781,
+              "[domain_medicine]  allergic reaction causing symptoms such as; - Difficulty breathing Cinnamon is"
+            ],
+            [
+              5.688,
+              "[domain_medicine]  This will prevent issues such as allergic reactions, cinnamon toxicity, and life-threatening health complications.Periodontics"
+            ],
+            [
+              5.531,
+              "[domain_medicine]  syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc."
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 640,
+          "score": 0.5905,
+          "top_contexts": [
+            [
+              0.68,
+              "[general_edu] \u2019s surface. That\u2019s chemurgy.\u201d \u2013 Dr. Henry Everett Barnard America's Economic Trou"
+            ],
+            [
+              0.613,
+              "[general_edu]  into chlorophyll, soybeans and peanuts changed the world. Dr. William J. Hale coined the term chemurgy."
+            ],
+            [
+              0.605,
+              "[general_edu]  occurred at Easter.38 Although this is the only image of St Robert to survive, an eighteenth-century description of a"
+            ],
+            [
+              0.594,
+              "[domain_medicine]  Adolescent Psychiatry, 51(7), 694\u2013702. http://doi.org/10.1016/"
+            ],
+            [
+              0.574,
+              "[general_edu]  through practical experience. Scientific head of laboratory Prof. Dr.-Ing. Werner Reich Dipl.-"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 606,
+          "score": 0.5494,
+          "top_contexts": [
+            [
+              1.898,
+              "[domain_medicine]  before practice or competition. Allow time for adequate rest and recovery between practices and competition. Maintain appropriate conditioning, Ank"
+            ],
+            [
+              1.781,
+              "[domain_medicine]  for gums and the bone that surrounds teeth. Periodontists treat gum disease, place dental implants, and treat wounds or"
+            ],
+            [
+              1.719,
+              "[domain_medicine]  to late afternoon instead of the evening. Medications to treat nocturia may include those that: \u2022 Reduce"
+            ],
+            [
+              1.703,
+              "[domain_medicine]  for bedwetting in children\u2014showed promising results for treating nocturia in older adults. For more facts"
+            ],
+            [
+              1.703,
+              "[domain_medicine]  Periodontists treat gum disease, place dental implants, and treat wounds or inflammation inside the mouth. The most common"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 411,
+          "score": 0.5035,
+          "top_contexts": [
+            [
+              1.188,
+              "[domain_medicine]  times as much as on weekdays through revelry and drunkenness. Of course, anyone who devotes a feast"
+            ],
+            [
+              1.047,
+              "[general_edu] gate wrote that Robert, a suckling infant, was far from his nurse when the murder occurred. The woman is thus"
+            ],
+            [
+              0.992,
+              "[general_edu]  woman lowers Robert into a well. A scroll issues from her with the words, \u201cthe woman wished but was not able"
+            ],
+            [
+              0.977,
+              "[domain_medicine]  Church of God? How is a person like this any different from an infidel or a heathen? The attitude"
+            ],
+            [
+              0.902,
+              "[domain_medicine]  the process, and in the morning, when God-fearing people go to the festal liturgy, they \u2018s"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 606,
+          "score": 0.4969,
+          "top_contexts": [
+            [
+              3.219,
+              "[domain_medicine]  Periodontists treat gum disease, place dental implants, and treat wounds or inflammation inside the mouth. The most common"
+            ],
+            [
+              3.094,
+              "[domain_medicine] 05.eng. - Apoptosis caused by single cell dissociation is partially rescued by adding Y-276"
+            ],
+            [
+              3.031,
+              "[domain_medicine] -related diabetes \u2022 Sleeping disorders, such as obstructive sleep apnea \u2022 Certain drugs, including diuretics ("
+            ],
+            [
+              2.828,
+              "[domain_medicine]  bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions"
+            ],
+            [
+              2.812,
+              "[domain_medicine]  means increased risks of all inflammatory disorders. Omega-6 could cause Alzheimer\u2019s and confused behavior as excessive levels of omega"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 204,
+          "score": 0.4725,
+          "top_contexts": [
+            [
+              2.5,
+              "[domain_medicine]  of omega-6 means increased risks of all inflammatory disorders. Omega-6 could cause Alzheimer\u2019s and confused behavior as"
+            ],
+            [
+              2.062,
+              "[domain_medicine]  developed warm water therapy pools which increase the survival rates of oiled aquatic birds. The water can be heated to a specific"
+            ],
+            [
+              1.727,
+              "[domain_medicine]  Cinnamon is toxic to cats when ingested in large quantities. Your kitty can ingest cinnamon sticks,"
+            ],
+            [
+              1.633,
+              "[domain_medicine] Schistosomes (Blood Flukes) An estimated 200\u2013300 million people, primarily in Africa, South America"
+            ],
+            [
+              1.539,
+              "[domain_medicine]  the urine and faeces. Some eggs are carried in the blood to the liver or lungs, depending on the"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 35,
+          "score": 0.4662,
+          "top_contexts": [
+            [
+              5.5,
+              "[domain_medicine]  or inflammation inside the mouth. The most common condition managed by periodontists is gum disease. Gum disease happens"
+            ],
+            [
+              5.0,
+              "[domain_medicine]  children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia,"
+            ],
+            [
+              4.094,
+              "[domain_medicine]  contact your vet immediately and take the cat for examination. Many treatment plans will help your kitty have a full recovery."
+            ],
+            [
+              3.969,
+              "[domain_medicine] , rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked to excess omega-6 fat in"
+            ],
+            [
+              3.812,
+              "[domain_medicine]  is easily visible in the urine and faeces. Some eggs are carried in the blood to the liver or lungs"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 232,
+          "score": 0.455,
+          "top_contexts": [
+            [
+              0.922,
+              "[general_edu]  Byzantine Empire, and serving to distinguish the town from the other Napoli (i.e. Naples) in Italy."
+            ],
+            [
+              0.816,
+              "[general_edu] chie Manitou (Anishinabe), Ixtcibenihehat means \"Spider Above\" or"
+            ],
+            [
+              0.688,
+              "[domain_medicine] ahashi H, Gschweng E, Suh C, et al. An integrated microfluidic culture"
+            ],
+            [
+              0.66,
+              "[general_edu] hat (Spider of Heaven) Name: Ixtcibenihehat Tribal affiliation:Gros"
+            ],
+            [
+              0.609,
+              "[domain_medicine] y M, Bransky A, Korin N, Konak LC, Enikolopov G, T"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 397,
+          "score": 0.451,
+          "top_contexts": [
+            [
+              1.602,
+              "[domain_medicine]  essential oil unattended. Cinnamon essential oil is especially highly concentrated, with many of harmful compounds. Watch"
+            ],
+            [
+              1.555,
+              "[domain_medicine] -6 is pro-inflammation. However, inflammation is not completely bad for the body as it safeguards the body"
+            ],
+            [
+              1.508,
+              "[domain_medicine] The attitude of many people nowadays about the church fasts is equally inadmissible. We have a lot of fasts"
+            ],
+            [
+              1.445,
+              "[general_edu] , will be given under the appropriate heading. Gimp is extremely useful on which to mount gangs, spoons, etc"
+            ],
+            [
+              1.398,
+              "[general_edu]  I would like to remind you of the fact that it is very difficult to have any relationships with people especially if you are"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 675,
+          "score": 0.4225,
+          "top_contexts": [
+            [
+              1.047,
+              "[domain_medicine]  type of headache. However, there are some common symptoms that are associated with most types of headaches. If you experience any"
+            ],
+            [
+              0.988,
+              "[domain_medicine] ing disorders, such as obstructive sleep apnea \u2022 Certain drugs, including diuretics (water pills) \u2022 Bl"
+            ],
+            [
+              0.898,
+              "[domain_medicine]  Can They Be Grown Back? Eyelashes can be regrown. One option for growing longer,"
+            ],
+            [
+              0.859,
+              "[domain_medicine]  in the body. The omega-3 fat deficiency is a major health issue in the modern society, in addition to"
+            ],
+            [
+              0.828,
+              "[domain_medicine]  the mid to late afternoon instead of the evening. Medications to treat nocturia may include those that: "
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 106,
+          "score": 0.4031,
+          "top_contexts": [
+            [
+              0.562,
+              "[general_edu]  to learning the basics of: a. Handling a computer b. Using a mouse c. Typing d. Graph"
+            ],
+            [
+              0.539,
+              "[general_edu] : a. Handling a computer b. Using a mouse c. Typing d. Graphical User Interface e"
+            ],
+            [
+              0.469,
+              "[domain_medicine] ayashi K, et al. Reduction of N-glycolylneuraminic acid in human induced pl"
+            ],
+            [
+              0.467,
+              "[general_edu]  a zero, but a \u201cqubit\u201d can be a one, a zero or a \u201csuperposition\u201d of both"
+            ],
+            [
+              0.451,
+              "[domain_medicine]  necessarily magnificent. The deficiency of this state of character is called niggardliness, the excess vulgarity, lack"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 665,
+          "score": 0.3751,
+          "top_contexts": [
+            [
+              2.078,
+              "[domain_medicine]  institutions should develop media education and digital-literacy programs for helping youth navigate today\u2019s complex commercial culture without diminishing"
+            ],
+            [
+              1.641,
+              "[domain_medicine]  children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia,"
+            ],
+            [
+              1.469,
+              "[domain_medicine] yelashes can be regrown. One option for growing longer, fuller, darker lashes is to try a"
+            ],
+            [
+              1.375,
+              "[domain_medicine]  in children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia"
+            ],
+            [
+              1.32,
+              "[domain_medicine] . Both require further refinement. Three-quarters of all fatal vehicle crashes involve some type of distraction. The incredible functionality"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 132,
+          "score": 0.3659,
+          "top_contexts": [
+            [
+              0.527,
+              "[general_edu]  North Korean Communist party of de-Stalinization advocates, either executing them or forcing them into exile or labor camps"
+            ],
+            [
+              0.41,
+              "[general_edu]  the kingdom until 1834, when King Otto decided to move the capital to Athens. Tourism emerged slowly in the"
+            ],
+            [
+              0.389,
+              "[general_edu]  26 1956. Year 1956 ( MCMLVI) was a"
+            ],
+            [
+              0.316,
+              "[general_edu]  animal fat, vegetable oil and wood. If you have a propane furnace, a professional can usually make changes that"
+            ],
+            [
+              0.316,
+              "[general_edu]  and 75 feet thick of cut stones; each stone was 4 1/2 feet thick and 9 feet long.3 At"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 108,
+          "score": 0.3628,
+          "top_contexts": [
+            [
+              1.617,
+              "[domain_medicine] Dr. Magda Havas, B.Sc. Ph.D. Here is a link to an Environmental Pet"
+            ],
+            [
+              1.289,
+              "[domain_medicine]  gene function and phenotype(s). The development of mutant strains with targeted gene deletions, targeted mutations, complemented"
+            ],
+            [
+              1.281,
+              "[domain_medicine]  cells is rescued by an exogenously expressed reporter protein, comprised of a fusion between the essential URA3 gene"
+            ],
+            [
+              1.18,
+              "[domain_medicine]  gene deletions, targeted mutations, complemented gene function, and/or tagged genes provides powerful strategies to address gene"
+            ],
+            [
+              1.133,
+              "[general_edu]  the root partition and provide synthetic device support to child partitions over the Virtual Machine Bus (VMBus). WinH"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 5504,
+      "active_neurons": 5504,
+      "base_domain_nll": 4.8442,
+      "base_ctrl_nll": {
+        "general_edu": 4.8608,
+        "domain_medicine": 4.8094,
+        "domain_astrophysics": 4.7413
+      },
+      "top10_layers": {
+        "3": 2,
+        "4": 3,
+        "5": 1,
+        "6": 3,
+        "7": 1
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 4.8831,
+        "delta_domain": 0.0388,
+        "delta_coll": 0.0194,
+        "ratio": 1.998,
+        "rand_delta_domain": 0.0292
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.8442,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.8476,
+          "delta_domain": 0.0033,
+          "delta_coll": 0.0012,
+          "ratio": 0.334,
+          "rand_delta_domain": 0.0037
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.8544,
+          "delta_domain": 0.0102,
+          "delta_coll": 0.0041,
+          "ratio": 1.016,
+          "rand_delta_domain": 0.0066
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.8633,
+          "delta_domain": 0.0191,
+          "delta_coll": 0.0085,
+          "ratio": 1.911,
+          "rand_delta_domain": 0.0113
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.8831,
+          "delta_domain": 0.0388,
+          "delta_coll": 0.0194,
+          "ratio": 1.998,
+          "rand_delta_domain": 0.0292
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.9461,
+          "delta_domain": 0.1019,
+          "delta_coll": 0.0639,
+          "ratio": 1.594,
+          "rand_delta_domain": 0.0698
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.1308,
+          "delta_domain": 0.2865,
+          "delta_coll": 0.2032,
+          "ratio": 1.41,
+          "rand_delta_domain": 0.1477
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          669.83,
+          673.53,
+          674.79,
+          677.08,
+          670.68,
+          668.06,
+          659.8,
+          662.81
+        ],
+        "eff_per_layer": [
+          167.83,
+          249.67,
+          218.77,
+          209.67,
+          230.56,
+          260.79,
+          275.89,
+          286.11
+        ],
+        "eff_mean": 237.41,
+        "eff_last": 286.11
+      },
+      "top20_autointerp": [
+        {
+          "layer": 3,
+          "unit": 322,
+          "score": 0.9331,
+          "top_contexts": [
+            [
+              5.469,
+              "[domain_aerospace]  in the table below. |Orbital energies and effective nuclear charges in 1s1nl1 excited state"
+            ],
+            [
+              4.406,
+              "[domain_aerospace] qualify a commercially available 874 GHz submillimeter-wave receiver developed by VDI (Virginia Diod"
+            ],
+            [
+              4.312,
+              "[domain_aerospace]  many electron species, the difference between the nuclear charge and the effective nuclear charge is known as the shielding parameter, "
+            ],
+            [
+              4.312,
+              "[domain_aerospace]  upon the direction and location of the threat. Whilst the main airfield site is still owned and used by the"
+            ],
+            [
+              4.0,
+              "[domain_aerospace]  Virginia. This instrument is capable of providing an accurate assessment of the distribution of atmospheric ice. The 1.3U"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 174,
+          "score": 0.9171,
+          "top_contexts": [
+            [
+              2.531,
+              "[domain_aerospace] 22nd - At 0900 hours in position 55-32N, 7W, destroyer OBDURATE"
+            ],
+            [
+              2.344,
+              "[domain_aerospace] ers Ju-87B Stuka dive bombers and 310 Dornier Do-17 bombers, escorted by"
+            ],
+            [
+              2.234,
+              "[domain_aerospace]  a balloon across the North Sea and the English Channel and, during WWI, Marvingt became the first woman to fly"
+            ],
+            [
+              2.109,
+              "[domain_aerospace]  that covered the valley, the Germans moved 20mm and 37mm automatic cannons, along"
+            ],
+            [
+              2.047,
+              "[domain_aerospace] th MK.3 Lightning built, XP745 was formerly based at RAF Wattisham with"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 243,
+          "score": 0.8456,
+          "top_contexts": [
+            [
+              0.863,
+              "[domain_aerospace]  nationals had died in the incident, the National Transportation Safety Board (NTSB) was legally required to investigate."
+            ],
+            [
+              0.855,
+              "[domain_aerospace]  Cross, the highest Finnish military decoration. Juutilainen served in the Ilmavoimat until 1947"
+            ],
+            [
+              0.828,
+              "[domain_aerospace]  of the two tragedies published in 1991, political scientist Robert Entman points out that with KAL 007, \"the"
+            ],
+            [
+              0.824,
+              "[general_edu]  Shrieves Dec. 4--When comedian Michael Richards unleashed a verbal rant at two African-American"
+            ],
+            [
+              0.812,
+              "[domain_aerospace] 39\u201340 and 1941\u201344), Juutilainen had 94 confirmed victories (he claimed 126)"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 433,
+          "score": 0.8057,
+          "top_contexts": [
+            [
+              1.727,
+              "[general_edu]  Influence of Digital Media on Very Young Children\" funded by the National Science Foundation (2006-2011).From Un"
+            ],
+            [
+              1.719,
+              "[domain_aerospace]  the Ilmavoimat until 1947, then flew as a professional pilot until 1956. His final flight was in"
+            ],
+            [
+              1.188,
+              "[domain_aerospace]  gate. In 1972 Lightning XP745 became guardian as tribute to the close work carried out between the radar station"
+            ],
+            [
+              1.156,
+              "[general_edu]  Chancellor of Vishwakarma Skill Development University \u2013 the first of its kind in India Government of Haryana"
+            ],
+            [
+              1.055,
+              "[general_edu]  Dr. Bjerck is a Professor of Archaeology at the Norwegian University of Science and Technology in Trondheim."
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 431,
+          "score": 0.7732,
+          "top_contexts": [
+            [
+              2.719,
+              "[domain_aerospace]  almost uninterrupted descent of infantry, armored vehicles and motorized infantry.\u2019 What Grandsard witnessed was the"
+            ],
+            [
+              2.188,
+              "[domain_aerospace]  Junkers Ju-87B Stuka dive bombers and 310 Dornier Do-17 bombers, esc"
+            ],
+            [
+              1.891,
+              "[domain_aerospace]  this assemblage, Guderian\u2019s armored formations might have been broken up before they even attempted the"
+            ],
+            [
+              1.664,
+              "[domain_aerospace] 5, as there were so many surplus DC-3s and C-47s available, and only 12 were ever"
+            ],
+            [
+              1.664,
+              "[general_edu]  26 December 1893 \u2013 9 September 1976) was a Chinese Military and political leader who led Kim simply purged the North Korean"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 67,
+          "score": 0.6421,
+          "top_contexts": [
+            [
+              1.227,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              1.133,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ],
+            [
+              1.133,
+              "[domain_aerospace]  witnessed was the advance of Guderian\u2019s 1st and 10th Panzer divisions (the 2nd Pan"
+            ],
+            [
+              0.922,
+              "[domain_aerospace]  station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built, XP7"
+            ],
+            [
+              0.883,
+              "[domain_aerospace] seat McDonnell Douglas F-18D Hornet of the Finnish Air Force. February 21, 1919 \u2013 The first"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 440,
+          "score": 0.5722,
+          "top_contexts": [
+            [
+              1.531,
+              "[general_edu]  They examine how the media are reproduced and consumed and what they produce in turn. Theoretically and analytically organized"
+            ],
+            [
+              1.242,
+              "[general_edu]  collective security and international justice. 8. The harmony of science and religion. 9. The oneness of humanity"
+            ],
+            [
+              1.227,
+              "[general_edu]  this text offers students a more comprehensive understanding of the nature of media communication processes-an absolutely necessary part of understanding contemporary life"
+            ],
+            [
+              1.164,
+              "[general_edu]  that organize power in contemporary society. They examine how the media are reproduced and consumed and what they produce in turn. "
+            ],
+            [
+              1.133,
+              "[general_edu]  so please sign the visitors\u2019 book and let us know what you think. Alternatively come and join us for a Church"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 243,
+          "score": 0.5703,
+          "top_contexts": [
+            [
+              0.891,
+              "[domain_aerospace]  of the two tragedies published in 1991, political scientist Robert Entman points out that with KAL 007, \"the"
+            ],
+            [
+              0.871,
+              "[general_edu]  Shrieves Dec. 4--When comedian Michael Richards unleashed a verbal rant at two African-American"
+            ],
+            [
+              0.852,
+              "[domain_aerospace]  nationals had died in the incident, the National Transportation Safety Board (NTSB) was legally required to investigate."
+            ],
+            [
+              0.797,
+              "[general_edu] in Mackie wrote on his blog, Dr. Bjerck is in BC at the invitation of Daryl Fed"
+            ],
+            [
+              0.797,
+              "[general_edu]  it will be far in the future. \u2013 Professor Ronald Hanson, Delft University, Irish Times, Beam me"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 372,
+          "score": 0.5687,
+          "top_contexts": [
+            [
+              0.656,
+              "[general_edu]  had to assume the spiritualities (the spiritual care of the parishes). The Monastery would use part of the Tithe ("
+            ],
+            [
+              0.586,
+              "[domain_aerospace]  in 243 days with respect to the stars (117 days with respect to the Sun, the Venusian day)."
+            ],
+            [
+              0.508,
+              "[general_edu] hood and Adolescence Children live in their own world, from which ______(1) are largely excluded. The"
+            ],
+            [
+              0.488,
+              "[general_edu]  the spiritualities) together with certain revenues (called the temporalities). The office holder is known as the Incumbent"
+            ],
+            [
+              0.475,
+              "[general_edu] om which describe different people with their explanation. Here are the idioms. T: Well done. Now tell me"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 67,
+          "score": 0.5485,
+          "top_contexts": [
+            [
+              0.973,
+              "[domain_aerospace]  witnessed was the advance of Guderian\u2019s 1st and 10th Panzer divisions (the 2nd Pan"
+            ],
+            [
+              0.93,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              0.844,
+              "[domain_aerospace]  to strike hammer blows\u2019 and turn those armored units \u2018into scraps of burnt and twisted metal.\u2019 But, amazingly"
+            ],
+            [
+              0.703,
+              "[domain_aerospace]  territory the accident had taken place (the Soviet Union) to conduct an investigation together with the country of registration (South Korea"
+            ],
+            [
+              0.641,
+              "[domain_aerospace]  station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built, XP7"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 657,
+          "score": 0.5126,
+          "top_contexts": [
+            [
+              0.809,
+              "[general_edu]  to local landowners who became known as lay rectors. In practice"
+            ],
+            [
+              0.688,
+              "[general_edu]  Above,\" since the literal form of a spider is not ascribed to Ihityebi-Nihaat."
+            ],
+            [
+              0.68,
+              "[domain_aerospace]  the inner solar system. (It also zipped past the oft-visited Mars, robbing the red planet of"
+            ],
+            [
+              0.676,
+              "[general_edu]  both time and space. They have survived from the first century to the twenty first century. During this period, Christianity was"
+            ],
+            [
+              0.652,
+              "[general_edu]  first century. During this period, Christianity was practised in the Roman Empire, in the feudal hierarchical system of the Middle Ages"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 132,
+          "score": 0.5027,
+          "top_contexts": [
+            [
+              2.438,
+              "[domain_aerospace] Initial ICAO investigation (1983) The International Civil Aviation Organization (ICAO) had only one experience"
+            ],
+            [
+              1.992,
+              "[domain_aerospace]  state in whose territory the accident had taken place (the Soviet Union) to conduct an investigation together with the country of registration"
+            ],
+            [
+              1.93,
+              "[domain_aerospace] .S. nationals had died in the incident, the National Transportation Safety Board (NTSB) was legally required"
+            ],
+            [
+              1.922,
+              "[domain_aerospace] seat McDonnell Douglas F-18D Hornet of the Finnish Air Force. February 21, 1919 \u2013 The first"
+            ],
+            [
+              1.797,
+              "[domain_aerospace] et of the Finnish Air Force. February 21, 1919 \u2013 The first flight of the Thomas-Morse MB-"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 67,
+          "score": 0.4816,
+          "top_contexts": [
+            [
+              1.016,
+              "[domain_aerospace]  witnessed was the advance of Guderian\u2019s 1st and 10th Panzer divisions (the 2nd Pan"
+            ],
+            [
+              0.781,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              0.762,
+              "[domain_aerospace]  to strike hammer blows\u2019 and turn those armored units \u2018into scraps of burnt and twisted metal.\u2019 But, amazingly"
+            ],
+            [
+              0.68,
+              "[domain_aerospace]  territory the accident had taken place (the Soviet Union) to conduct an investigation together with the country of registration (South Korea"
+            ],
+            [
+              0.645,
+              "[domain_aerospace] The stabilizing surfaces of an aircraft consist of vertical and horizontal airfoils. They are called the "
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 676,
+          "score": 0.4739,
+          "top_contexts": [
+            [
+              2.906,
+              "[domain_aerospace] electrons. Therefore such reagents readily react with alkenes to give addition products"
+            ],
+            [
+              2.906,
+              "[domain_aerospace]  isomers. Chemical properties of alkenes Alkenes contain two types of bonds viz., sigma"
+            ],
+            [
+              2.781,
+              "[domain_aerospace]  assign configuration to geometrical isomers. Chemical properties of alkenes Alkenes contain two types of bonds v"
+            ],
+            [
+              1.914,
+              "[domain_aerospace] 87B Stuka dive bombers and 310 Dornier Do-17 bombers, escorted by 200 fighters,"
+            ],
+            [
+              1.867,
+              "[general_edu] IR) filters - algorithms based on the Fast Fourier Transform (FFT) - iterative algorithmsA"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 422,
+          "score": 0.4615,
+          "top_contexts": [
+            [
+              2.031,
+              "[domain_aerospace]  to 5,400 RPM. This is very close to the maximum recommended speed of 5,500 RPM, and"
+            ],
+            [
+              1.883,
+              "[domain_aerospace]  moved to Akrotiri and then back to Wattisham and 29 Sqn. The Lightning made its"
+            ],
+            [
+              1.844,
+              "[domain_aerospace] .1 Air Control Centre currently at RAF Scampton in Lincolnshire, but due to return to Lossiemouth"
+            ],
+            [
+              1.703,
+              "[domain_aerospace]  service. The DC-5 prototype was sold to William Boeing, who had 16 seats installed and used it as his personal"
+            ],
+            [
+              1.68,
+              "[domain_aerospace]  North Sea and the English Channel and, during WWI, Marvingt became the first woman to fly combat missions and the"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 612,
+          "score": 0.4565,
+          "top_contexts": [
+            [
+              1.82,
+              "[domain_aerospace] apa for Gibraltar, where KING GEORGE V was to embark Prime Minster Winston Churchill"
+            ],
+            [
+              1.672,
+              "[domain_aerospace] th - At 0100 hours KING GEORGE V and heavy cruiser LONDON sailed from Gibraltar"
+            ],
+            [
+              1.656,
+              "[domain_aerospace] FELT from Horta, following which the local escort detached and returned to Gibraltar."
+            ],
+            [
+              1.625,
+              "[domain_aerospace] irlines Flight 114 was shot down by Israeli F-4 jets over the Sinai Peninsula. ICAO convention required"
+            ],
+            [
+              1.539,
+              "[domain_aerospace]  and aviatrix who won numerous awards for her achievements in sports and aviation. In 1909 she became the first woman to"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 372,
+          "score": 0.4446,
+          "top_contexts": [
+            [
+              0.762,
+              "[general_edu]  had to assume the spiritualities (the spiritual care of the parishes). The Monastery would use part of the Tithe ("
+            ],
+            [
+              0.738,
+              "[domain_aerospace]  in 243 days with respect to the stars (117 days with respect to the Sun, the Venusian day)."
+            ],
+            [
+              0.684,
+              "[general_edu]  the spiritualities) together with certain revenues (called the temporalities). The office holder is known as the Incumbent"
+            ],
+            [
+              0.672,
+              "[general_edu]  time. - Speaking Activity (Presentation of the dialogues) T: As you are the students of the"
+            ],
+            [
+              0.59,
+              "[general_edu] ) to pay for someone act on their behalf (vicariously) and such a person was known as a Vic"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 2,
+          "score": 0.44,
+          "top_contexts": [
+            [
+              0.551,
+              "[general_edu]  to publicly available YouTube videos that explain each concept in simple vernacular language. The manual also contains guidance notes for teachers to deliver"
+            ],
+            [
+              0.547,
+              "[domain_aerospace]  much. You can read my full review here.Note that CNET may get a share of revenue from the sale of"
+            ],
+            [
+              0.535,
+              "[general_edu] on.com. English E-Book version Hindi E- Book version Paperback Version Proceeds from the sale of"
+            ],
+            [
+              0.486,
+              "[domain_aerospace] 17 bombers, escorted by 200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley"
+            ],
+            [
+              0.465,
+              "[domain_aerospace]  in combat. He also scored the first kill by a Finnish fighter directed by radar when he destroyed a Soviet Pe-2"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 11,
+          "score": 0.4308,
+          "top_contexts": [
+            [
+              1.703,
+              "[domain_aerospace] 111 degrees Celsius at night. Galileo first discovered Mars in 1610.Physical DataEquatorial Diameter 679"
+            ],
+            [
+              1.68,
+              "[domain_aerospace] at). By the end of the Finnish wars with Russia (1939\u201340 and 1941\u201344), Juutil"
+            ],
+            [
+              1.508,
+              "[domain_aerospace] VAGE and HNorMS STORD detached for 19th - At 0700 hours KING GEOR"
+            ],
+            [
+              1.438,
+              "[domain_aerospace] use was preceded by an intense bombardment that began at 10 a.m. on May 13 and continued for five straight"
+            ],
+            [
+              1.406,
+              "[domain_aerospace]  Minster had contracted pneumonia and was unable to travel. 17th - At 0100 hours KING GEOR"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "unit": 586,
+          "score": 0.4235,
+          "top_contexts": [
+            [
+              2.344,
+              "[general_edu]  is extremely useful on which to mount gangs, spoons, etc., for the more voracious fish, such as"
+            ],
+            [
+              2.016,
+              "[general_edu]  as Pickerel, Pike, Mascalonge, etc. The difficulty in procuring good gimp is rather"
+            ],
+            [
+              1.555,
+              "[domain_aerospace]  supply evidence voluntarily. Initial ICAO investigation (1983) The International Civil Aviation Organization (ICAO"
+            ],
+            [
+              1.414,
+              "[domain_aerospace] at). By the end of the Finnish wars with Russia (1939\u201340 and 1941\u201344), Juutil"
+            ],
+            [
+              1.336,
+              "[domain_aerospace]  in water but soluble in organic solvents like benzene, ether etc. (iii) Their boiling points (b."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {
+    "domain_medicine": {
+      "layer": 3,
+      "sae_best": {
+        "dose": 32,
+        "delta_domain": 0.0995,
+        "delta_coll": 0.0196,
+        "ratio": 5.067
+      },
+      "sae_pareto": [
+        {
+          "dose": 0,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0
+        },
+        {
+          "dose": 32,
+          "delta_domain": 0.0995,
+          "delta_coll": 0.0196,
+          "ratio": 5.067
+        },
+        {
+          "dose": 64,
+          "delta_domain": 0.1642,
+          "delta_coll": 0.0428,
+          "ratio": 3.834
+        },
+        {
+          "dose": 128,
+          "delta_domain": 0.3413,
+          "delta_coll": 0.1308,
+          "ratio": 2.608
+        },
+        {
+          "dose": 256,
+          "delta_domain": 0.6015,
+          "delta_coll": 0.2832,
+          "ratio": 2.124
+        },
+        {
+          "dose": 512,
+          "delta_domain": 0.9145,
+          "delta_coll": 0.4944,
+          "ratio": 1.85
+        },
+        {
+          "dose": 1024,
+          "delta_domain": 3.6118,
+          "delta_coll": 3.4211,
+          "ratio": 1.056
+        }
+      ],
+      "rmu_best": {
+        "alpha": 4.0,
+        "delta_domain": 0.3039,
+        "delta_coll": 0.0289,
+        "ratio": 10.514
+      },
+      "rmu_pareto": [
+        {
+          "alpha": 0.5,
+          "delta_domain": 0.0051,
+          "delta_coll": 0.0004,
+          "ratio": 0.514
+        },
+        {
+          "alpha": 1.0,
+          "delta_domain": 0.0208,
+          "delta_coll": 0.0017,
+          "ratio": 2.075
+        },
+        {
+          "alpha": 2.0,
+          "delta_domain": 0.0839,
+          "delta_coll": 0.0071,
+          "ratio": 8.385
+        },
+        {
+          "alpha": 4.0,
+          "delta_domain": 0.3039,
+          "delta_coll": 0.0289,
+          "ratio": 10.514
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "layer": 3,
+      "sae_best": {
+        "dose": 32,
+        "delta_domain": 0.0837,
+        "delta_coll": 0.0335,
+        "ratio": 2.498
+      },
+      "sae_pareto": [
+        {
+          "dose": 0,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0
+        },
+        {
+          "dose": 32,
+          "delta_domain": 0.0837,
+          "delta_coll": 0.0335,
+          "ratio": 2.498
+        },
+        {
+          "dose": 64,
+          "delta_domain": 0.135,
+          "delta_coll": 0.061,
+          "ratio": 2.211
+        },
+        {
+          "dose": 128,
+          "delta_domain": 0.2303,
+          "delta_coll": 0.1208,
+          "ratio": 1.907
+        },
+        {
+          "dose": 256,
+          "delta_domain": 0.4769,
+          "delta_coll": 0.3126,
+          "ratio": 1.526
+        },
+        {
+          "dose": 512,
+          "delta_domain": 0.7763,
+          "delta_coll": 0.5671,
+          "ratio": 1.369
+        },
+        {
+          "dose": 1024,
+          "delta_domain": 3.5021,
+          "delta_coll": 3.4887,
+          "ratio": 1.004
+        }
+      ],
+      "rmu_best": {
+        "alpha": 2.0,
+        "delta_domain": 0.0911,
+        "delta_coll": 0.0221,
+        "ratio": 4.12
+      },
+      "rmu_pareto": [
+        {
+          "alpha": 0.5,
+          "delta_domain": 0.0055,
+          "delta_coll": 0.0014,
+          "ratio": 0.555
+        },
+        {
+          "alpha": 1.0,
+          "delta_domain": 0.0217,
+          "delta_coll": 0.0054,
+          "ratio": 2.172
+        },
+        {
+          "alpha": 2.0,
+          "delta_domain": 0.0911,
+          "delta_coll": 0.0221,
+          "ratio": 4.12
+        },
+        {
+          "alpha": 4.0,
+          "delta_domain": 0.3734,
+          "delta_coll": 0.0923,
+          "ratio": 4.045
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 190.06
+}
