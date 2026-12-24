@@ -20,6 +20,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from .cleanrail_kernels import boltz_cmr_op, boltz_mlp_act_op, exp_ratio_attn_op
 from .network import rms, unit
 from .track1_binding import ALL_HEADS, ODD_HEADS, positive_prior
 from .track1c_crack import TiedTrack1LM
@@ -68,6 +69,22 @@ def _sparse_pos_weight(in_d: int, out_d: int, density: float = 0.08) -> nn.Param
     w[torch.randint(in_d, (out_d,)), torch.arange(out_d)] += 0.4
     cn = w.norm(dim=0, keepdim=True).clamp_min(1e-8)
     return nn.Parameter((w / cn).contiguous())
+
+
+def _sparse_dual_weight(in_d: int, out_d: int, density: float = 0.08) -> tuple[nn.Parameter, nn.Parameter]:
+    """Disjoint sparse nonnegative dual-rail weights (column-joint-L2 normalized, zero subtraction)."""
+    mask = (torch.rand(in_d, out_d) < density).float()
+    pick_s = (torch.rand(in_d, out_d) < 0.5).float()
+    pick_c = torch.ones_like(pick_s).masked_fill(pick_s > 0.5, 0.0)
+    ws = torch.rand(in_d, out_d) * mask * pick_s + 1e-4
+    wc = torch.rand(in_d, out_d) * mask * pick_c + 1e-4
+    idx_s = torch.randint(in_d, (out_d,))
+    idx_c = (idx_s + 1) % in_d
+    cols = torch.arange(out_d)
+    ws[idx_s, cols] += 0.4
+    wc[idx_c, cols] += 0.4
+    cn = torch.sqrt(ws.square().sum(0, keepdim=True) + wc.square().sum(0, keepdim=True)).clamp_min(1e-8)
+    return nn.Parameter((ws / cn).contiguous()), nn.Parameter((wc / cn).contiguous())
 
 
 class PosColLinear(nn.Module):
@@ -764,11 +781,14 @@ class PGDCleanRailBlock(nn.Module):
 
     def __init__(self, d_rail: int, heads: int, d_ff: int, tied: tuple[int, ...] = (),
                  mlp_mode: str = 'unipolar', attn_scale: float = 12.0,
-                 cmr_gamma: float = 4.0, mlp_gamma: float = 6.0):
+                 cmr_gamma: float = 4.0, mlp_gamma: float = 6.0,
+                 b_inh_init: float = 0.25, b_inh_min: float = 0.0,
+                 down_density: float = 0.08, use_triton: bool = True):
         super().__init__()
-        if mlp_mode not in ('unipolar', 'bipolar'):
+        if mlp_mode not in ('unipolar', 'bipolar', 'sparse_bipolar'):
             raise ValueError(f'Unknown mlp_mode: {mlp_mode}')
         self.d_rail = d_rail
+        self.d_ff = d_ff
         self.heads = heads
         self.head_dim = d_rail // heads
         self.tied = tuple(sorted(tied))
@@ -776,6 +796,9 @@ class PGDCleanRailBlock(nn.Module):
         self.attn_scale = float(attn_scale)
         self.cmr_gamma = float(cmr_gamma)
         self.mlp_gamma = float(mlp_gamma)
+        self.b_inh_min = float(b_inh_min)
+        self.down_density = float(down_density)
+        self.use_triton = bool(use_triton)
         self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
         self.n_free = sum(1 for h in range(heads) if h not in self.tied)
         if self.n_free > 0:
@@ -783,9 +806,11 @@ class PGDCleanRailBlock(nn.Module):
         self.vs, self.vc = _disjoint_dual_weight(d_rail, d_rail)
         self.os, self.oc = _disjoint_dual_weight(d_rail, d_rail)
         self.ups, self.upc = _disjoint_dual_weight(d_rail, d_ff)
-        self.b_inh = nn.Parameter(torch.full((d_ff,), 0.25))
+        self.b_inh = nn.Parameter(torch.full((d_ff,), float(b_inh_init)))
         if mlp_mode == 'unipolar':
-            self.w_down = _sparse_pos_weight(d_ff, d_rail, density=0.08)
+            self.w_down = _sparse_pos_weight(d_ff, d_rail, density=self.down_density)
+        elif mlp_mode == 'sparse_bipolar':
+            self.downs, self.downc = _sparse_dual_weight(d_ff, d_rail, density=self.down_density)
         else:
             self.downs, self.downc = _disjoint_dual_weight(d_ff, d_rail)
         self.att_gate = nn.Parameter(torch.full((d_rail,), 0.50))
@@ -825,7 +850,7 @@ class PGDCleanRailBlock(nn.Module):
             self.w_down.div_(self.w_down.norm(dim=0, keepdim=True).clamp_min(1e-8))
         else:
             self._norm_pair_(self.downs, self.downc)
-        self.b_inh.clamp_(0.0, 4.0)
+        self.b_inh.clamp_(self.b_inh_min, 4.0)
         self.att_gate.clamp_(0.20, 1.0)
         self.mlp_gate.clamp_(0.15, 1.0)
 
@@ -840,53 +865,64 @@ class PGDCleanRailBlock(nn.Module):
         def merge(y):
             return y.transpose(1, 2).reshape(b, t, dr)
 
-        qp_raw = xp @ self.qs + xn @ self.qc
-        qn_raw = xn @ self.qs + xp @ self.qc
+        x_both = torch.cat([xp, xn], dim=0)
         ks, kc = self._k_weights()
-        kp_raw = xp @ ks + xn @ kc
-        kn_raw = xn @ ks + xp @ kc
-        vp = xp @ self.vs + xn @ self.vc
-        vn = xn @ self.vs + xp @ self.vc
+        ws_qkv = torch.cat([self.qs, ks, self.vs], dim=1)
+        wc_qkv = torch.cat([self.qc, kc, self.vc], dim=1)
+        ps_p, ps_n = (x_both @ ws_qkv).split(b, dim=0)
+        pc_p, pc_n = (x_both @ wc_qkv).split(b, dim=0)
+        qp_raw, kp_raw, vp = (ps_p + pc_n).split(dr, dim=-1)
+        qn_raw, kn_raw, vn = (ps_n + pc_p).split(dr, dim=-1)
 
-        qp_c, qn_c = _boltz_cmr(qp_raw, qn_raw, self.cmr_gamma)
-        kp_c, kn_c = _boltz_cmr(kp_raw, kn_raw, self.cmr_gamma)
+        qp_c, qn_c = boltz_cmr_op(qp_raw, qn_raw, self.cmr_gamma, 8.0, use_triton=self.use_triton)
+        kp_c, kn_c = boltz_cmr_op(kp_raw, kn_raw, self.cmr_gamma, 8.0, use_triton=self.use_triton)
         qp, qn = _joint_unit(split(qp_c), split(qn_c))
         kp, kn = _joint_unit(split(kp_c), split(kn_c))
-        agree = qp @ kp.transpose(-2, -1) + qn @ kn.transpose(-2, -1)
-        oppose = qp @ kn.transpose(-2, -1) + qn @ kp.transpose(-2, -1)
-        a = ((self.attn_scale * agree).exp() / (self.attn_scale * oppose).exp()) * prior[:, :t, :t]
-        a = a / a.sum(-1, keepdim=True).clamp_min(1e-30)
+        q_pair = torch.cat([qp, qn], dim=-1)
+        k_same = torch.cat([kp, kn], dim=-1)
+        k_opp = torch.cat([kn, kp], dim=-1)
+        agree, oppose = (
+            q_pair @ torch.cat([k_same.transpose(-2, -1), k_opp.transpose(-2, -1)], dim=-1)
+        ).split(t, dim=-1)
+        a = exp_ratio_attn_op(agree, oppose, prior, self.attn_scale, use_triton=self.use_triton)
 
-        mp = merge(a @ split(vp))
-        mn = merge(a @ split(vn))
-        att_p, att_n = _boltz_cmr(mp @ self.os + mn @ self.oc, mn @ self.os + mp @ self.oc, self.cmr_gamma)
+        mv = a @ torch.cat([split(vp), split(vn)], dim=-1)
+        mp_h, mn_h = mv.split(self.head_dim, dim=-1)
+        mp, mn = merge(mp_h), merge(mn_h)
+        m_both = torch.cat([mp, mn], dim=0)
+        os_all, oc_all = (m_both @ torch.cat([self.os, self.oc], dim=1)).split(dr, dim=-1)
+        os_p, os_n = os_all.split(b, dim=0)
+        oc_p, oc_n = oc_all.split(b, dim=0)
+        att_p, att_n = boltz_cmr_op(os_p + oc_n, os_n + oc_p, self.cmr_gamma, 8.0, use_triton=self.use_triton)
         att_p, att_n = _joint_rms(att_p, att_n)
         if mean_update is not None:
             att_p = mean_update[0].expand_as(xp)
             att_n = mean_update[1].expand_as(xn)
 
         sc = float(layer_scale)
-        up, un = _boltz_cmr(xp + (self.att_gate * sc) * att_p, xn + (self.att_gate * sc) * att_n, self.cmr_gamma)
+        up, un = boltz_cmr_op(xp + (self.att_gate * sc) * att_p, xn + (self.att_gate * sc) * att_n,
+                              self.cmr_gamma, 8.0, use_triton=self.use_triton)
         up, un = _joint_rms(up, un)
 
-        ze = up @ self.ups + un @ self.upc
-        zi = un @ self.ups + up @ self.upc
-        zer, zir = _joint_rms(ze, zi)
-        zit = zir + self.b_inh
-        ee = (self.mlp_gamma * zer.clamp_max(8.0)).exp()
-        ei = (self.mlp_gamma * zit.clamp_max(8.0)).exp()
-        g_mlp = ee / (ee + ei)
-        h = zer * (g_mlp * g_mlp)
+        u_both = torch.cat([up, un], dim=0)
+        zs_all, zc_all = (u_both @ torch.cat([self.ups, self.upc], dim=1)).split(self.d_ff, dim=-1)
+        zs_p, zs_n = zs_all.split(b, dim=0)
+        zc_p, zc_n = zc_all.split(b, dim=0)
+        ze, zi = zs_p + zc_n, zs_n + zc_p
+        h = boltz_mlp_act_op(ze, zi, self.b_inh, self.mlp_gamma, 8.0, use_triton=self.use_triton)
         h_eff = h if mlp_mask is None else (h * mlp_mask)
 
         if self.mlp_mode == 'unipolar':
             mp2 = rms(h_eff @ self.w_down)
-            yp, yn = _boltz_cmr(up + (self.mlp_gate * sc) * mp2, un, self.cmr_gamma)
+            yp, yn = boltz_cmr_op(up + (self.mlp_gate * sc) * mp2, un,
+                                  self.cmr_gamma, 8.0, use_triton=self.use_triton)
             yp, yn = _joint_rms(yp, yn)
         else:
-            mp2, mn2 = _boltz_cmr(h_eff @ self.downs, h_eff @ self.downc, self.cmr_gamma)
+            dp_raw, dn_raw = (h_eff @ torch.cat([self.downs, self.downc], dim=1)).split(dr, dim=-1)
+            mp2, mn2 = boltz_cmr_op(dp_raw, dn_raw, self.cmr_gamma, 8.0, use_triton=self.use_triton)
             mp2, mn2 = _joint_rms(mp2, mn2)
-            yp, yn = _boltz_cmr(up + (self.mlp_gate * sc) * mp2, un + (self.mlp_gate * sc) * mn2, self.cmr_gamma)
+            yp, yn = boltz_cmr_op(up + (self.mlp_gate * sc) * mp2, un + (self.mlp_gate * sc) * mn2,
+                                  self.cmr_gamma, 8.0, use_triton=self.use_triton)
             yp, yn = _joint_rms(yp, yn)
 
         return yp, yn, (h, a, torch.cat([att_p, att_n], -1),
@@ -900,10 +936,22 @@ class PGDCleanRailLM(nn.Module):
                  d_ff: int = 512, length: int = 128, tied: tuple[int, ...] = (),
                  strict_past: tuple[int, ...] = ODD_HEADS, temp_max: float = 2.0,
                  mlp_mode: str = 'unipolar', read_eps: float = 0.5,
-                 attn_scale: float = 12.0, cmr_gamma: float = 4.0, mlp_gamma: float = 6.0):
+                 attn_scale: float = 12.0, cmr_gamma: float = 4.0, mlp_gamma: float = 6.0,
+                 mlp_modes: tuple[str, ...] | None = None, bipolar_mlp_gamma: float | None = None,
+                 bipolar_b_inh_init: float = 0.45, bipolar_b_inh_min: float = 0.25,
+                 down_density: float = 0.08, use_triton: bool = True):
         super().__init__()
-        if mlp_mode not in ('unipolar', 'bipolar'):
-            raise ValueError(f'Unknown mlp_mode: {mlp_mode}')
+        if mlp_modes is None:
+            if mlp_mode not in ('unipolar', 'bipolar', 'sparse_bipolar'):
+                raise ValueError(f'Unknown mlp_mode: {mlp_mode}')
+            modes = tuple(mlp_mode for _ in range(layers))
+        else:
+            if len(mlp_modes) != layers:
+                raise ValueError(f'len(mlp_modes)={len(mlp_modes)} != layers={layers}')
+            for m in mlp_modes:
+                if m not in ('unipolar', 'bipolar', 'sparse_bipolar'):
+                    raise ValueError(f'Unknown mlp_mode in mlp_modes: {m}')
+            modes = tuple(mlp_modes)
         self.kind = kind
         self.d_rail = d_rail
         self.dim = 2 * d_rail
@@ -916,20 +964,39 @@ class PGDCleanRailLM(nn.Module):
         self.temp_max = temp_max
         self.tied = tuple(sorted(tied))
         self.strict_past = tuple(sorted(strict_past))
-        self.mlp_mode = mlp_mode
+        self.mlp_modes = modes
+        self.mlp_mode = 'hybrid' if len(set(modes)) > 1 else modes[0]
         self.read_eps = float(read_eps)
         self.attn_scale = float(attn_scale)
         self.cmr_gamma = float(cmr_gamma)
         self.mlp_gamma = float(mlp_gamma)
+        self.bipolar_mlp_gamma = float(mlp_gamma if bipolar_mlp_gamma is None else bipolar_mlp_gamma)
+        self.bipolar_b_inh_init = float(bipolar_b_inh_init)
+        self.bipolar_b_inh_min = float(bipolar_b_inh_min)
+        self.down_density = float(down_density)
+        self.use_triton = bool(use_triton)
         self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
         self.temperature = nn.Parameter(torch.ones(()))
         self.bias = nn.Parameter(torch.zeros(vocab))
-        self.layers = nn.ModuleList(
-            PGDCleanRailBlock(d_rail, heads, d_ff, tied=self.tied,
-                              mlp_mode=mlp_mode, attn_scale=attn_scale,
-                              cmr_gamma=cmr_gamma, mlp_gamma=mlp_gamma)
-            for _ in range(layers)
-        )
+        blocks = []
+        for mode_i in modes:
+            if mode_i == 'sparse_bipolar':
+                blocks.append(PGDCleanRailBlock(
+                    d_rail, heads, d_ff, tied=self.tied,
+                    mlp_mode=mode_i, attn_scale=attn_scale,
+                    cmr_gamma=cmr_gamma, mlp_gamma=self.bipolar_mlp_gamma,
+                    b_inh_init=self.bipolar_b_inh_init, b_inh_min=self.bipolar_b_inh_min,
+                    down_density=self.down_density, use_triton=self.use_triton,
+                ))
+            else:
+                blocks.append(PGDCleanRailBlock(
+                    d_rail, heads, d_ff, tied=self.tied,
+                    mlp_mode=mode_i, attn_scale=attn_scale,
+                    cmr_gamma=cmr_gamma, mlp_gamma=mlp_gamma,
+                    b_inh_init=0.25, b_inh_min=0.0,
+                    down_density=self.down_density, use_triton=self.use_triton,
+                ))
+        self.layers = nn.ModuleList(blocks)
         self.register_buffer('prior', positive_prior(length, heads, self.strict_past), persistent=False)
         self.constrain()
 

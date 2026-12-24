@@ -56,6 +56,12 @@ ARMS = (
     't9_cleanrail_bipolar_w128_8L_grow_ls',
     't9_cleanrail_unipolar_w128_12L_grow_ls',
     't9_cleanrail_unipolar_w192_8L_grow_ls',
+    't10_cleanrail_hybrid_w128_8L_grow_ls',
+    't10_cleanrail_hybrid_w192_8L_grow_ls',
+    't10_cleanrail_hybrid_w128_12L_grow_ls',
+    't10_cleanrail_sbipolar_w192_8L_grow_ls',
+    't10_cleanrail_sbipolar_w128_12L_grow_ls',
+    't10_cleanrail_sbipolar_w192_12L_grow_ls',
 )
 
 
@@ -251,6 +257,81 @@ def build_scale_arm(arm: str, seed: int, vocab: int = c3.VOCAB, length: int = c3
                     smoothing=0.01, mlp_mode='unipolar', attn_scale=12.0,
                     cmr_gamma=4.0, mlp_gamma=6.0, read_eps=0.5,
                     family='strict_cleanrail_unipolar_w192_8L_grow_ls')
+    elif arm == 't10_cleanrail_hybrid_w128_8L_grow_ls':
+        modes = ('unipolar',) * 4 + ('sparse_bipolar',) * 4
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=128, layers=8, heads=8, d_ff=512,
+                                 length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                 mlp_mode='hybrid', mlp_modes=modes, attn_scale=12.0,
+                                 cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                                 bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25,
+                                 down_density=0.08, read_eps=0.5)
+        meta.update(dim=256, d_rail=128, layers=8, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='hybrid', mlp_modes=list(modes), attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                    bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25, down_density=0.08,
+                    read_eps=0.5, family='strict_cleanrail_hybrid_w128_8L_grow_ls')
+    elif arm == 't10_cleanrail_hybrid_w192_8L_grow_ls':
+        modes = ('unipolar',) * 4 + ('sparse_bipolar',) * 4
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=192, layers=8, heads=6, d_ff=768,
+                                 length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                 mlp_mode='hybrid', mlp_modes=modes, attn_scale=12.0,
+                                 cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                                 bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25,
+                                 down_density=0.08, read_eps=0.5)
+        meta.update(dim=384, d_rail=192, layers=8, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='hybrid', mlp_modes=list(modes), attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                    bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25, down_density=0.08,
+                    read_eps=0.5, family='strict_cleanrail_hybrid_w192_8L_grow_ls')
+    elif arm == 't10_cleanrail_hybrid_w128_12L_grow_ls':
+        modes = ('unipolar',) * 6 + ('sparse_bipolar',) * 6
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=128, layers=12, heads=8, d_ff=512,
+                                 length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                 mlp_mode='hybrid', mlp_modes=modes, attn_scale=12.0,
+                                 cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                                 bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25,
+                                 down_density=0.08, read_eps=0.5)
+        meta.update(dim=256, d_rail=128, layers=12, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='hybrid', mlp_modes=list(modes), attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                    bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25, down_density=0.08,
+                    read_eps=0.5, family='strict_cleanrail_hybrid_w128_12L_grow_ls')
+    elif arm == 't10_cleanrail_sbipolar_w192_8L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=192, layers=8, heads=6, d_ff=768,
+                                 length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                 mlp_mode='sparse_bipolar', attn_scale=12.0,
+                                 cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                                 bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25,
+                                 down_density=0.08, read_eps=0.5)
+        meta.update(dim=384, d_rail=192, layers=8, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='sparse_bipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=7.5, bipolar_mlp_gamma=7.5,
+                    bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25, down_density=0.08,
+                    read_eps=0.5, family='strict_cleanrail_sbipolar_w192_8L_grow_ls')
+    elif arm == 't10_cleanrail_sbipolar_w128_12L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=128, layers=12, heads=8, d_ff=512,
+                                 length=length, tied=(1, 3, 5, 7), strict_past=(1, 3, 5, 7),
+                                 mlp_mode='sparse_bipolar', attn_scale=12.0,
+                                 cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                                 bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25,
+                                 down_density=0.08, read_eps=0.5)
+        meta.update(dim=256, d_rail=128, layers=12, heads=8, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='sparse_bipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=7.5, bipolar_mlp_gamma=7.5,
+                    bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25, down_density=0.08,
+                    read_eps=0.5, family='strict_cleanrail_sbipolar_w128_12L_grow_ls')
+    elif arm == 't10_cleanrail_sbipolar_w192_12L_grow_ls':
+        net = t2a.PGDCleanRailLM(arm, vocab, d_rail=192, layers=12, heads=6, d_ff=768,
+                                 length=length, tied=(1, 3, 5), strict_past=(1, 3, 5),
+                                 mlp_mode='sparse_bipolar', attn_scale=12.0,
+                                 cmr_gamma=4.0, mlp_gamma=6.0, bipolar_mlp_gamma=7.5,
+                                 bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25,
+                                 down_density=0.08, read_eps=0.5)
+        meta.update(dim=384, d_rail=192, layers=12, heads=6, strict=True, grow_ls=True,
+                    smoothing=0.01, mlp_mode='sparse_bipolar', attn_scale=12.0,
+                    cmr_gamma=4.0, mlp_gamma=7.5, bipolar_mlp_gamma=7.5,
+                    bipolar_b_inh_init=0.45, bipolar_b_inh_min=0.25, down_density=0.08,
+                    read_eps=0.5, family='strict_cleanrail_sbipolar_w192_12L_grow_ls')
     else:
         raise ValueError(arm)
     meta['parameters'] = sum(p.numel() for p in net.parameters())
@@ -304,7 +385,26 @@ def grow_layers_(net, old_n: int, new_n: int) -> None:
     for offset in range(delta):
         src = net.layers[old_n - delta + offset]
         dst = net.layers[old_n + offset]
-        dst.load_state_dict({k: v.clone() for k, v in src.state_dict().items()})
+        if isinstance(net, t2a.PGDCleanRailLM) and src.mlp_mode != dst.mlp_mode:
+            src_sd = src.state_dict()
+            dst_sd = dst.state_dict()
+            if src.mlp_mode == 'unipolar' and dst.mlp_mode in ('bipolar', 'sparse_bipolar'):
+                for k in dst_sd:
+                    if k in src_sd:
+                        dst_sd[k].copy_(src_sd[k])
+                dst_sd['downs'].copy_(src_sd['w_down'])
+                dst_sd['downc'].fill_(1e-4)
+                dst.load_state_dict(dst_sd)
+            elif src.mlp_mode in ('bipolar', 'sparse_bipolar') and dst.mlp_mode == 'unipolar':
+                for k in dst_sd:
+                    if k in src_sd:
+                        dst_sd[k].copy_(src_sd[k])
+                dst_sd['w_down'].copy_(src_sd['downs'].clamp_min(1e-4))
+                dst.load_state_dict(dst_sd)
+            else:
+                dst.load_state_dict({k: v.clone() for k, v in src_sd.items()})
+        else:
+            dst.load_state_dict({k: v.clone() for k, v in src.state_dict().items()})
         if isinstance(net, TiedTrack1LM) and not net.strict:
             # Semi residual scaling is controlled via layer_scales (since rms cancels weight scaling).
             pass
