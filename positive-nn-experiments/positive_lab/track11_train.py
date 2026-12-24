@@ -1,0 +1,347 @@
+"""Track 11 real-English trainer with 3-stage curriculum, progressive layer growth
+(`grow_layers_v2_`), and LayerSkip early-exit supervision.
+
+Stage schedule (default curriculum enabled; override with --no-curriculum):
+  - Stage 1 (0–20% steps): 60% stage1_easy + 40% general_edu, seq=256, active=L//2
+  - Stage 2 (20–75% steps): 65% general_edu + 12% medicine + 12% aerospace + 11% astrophysics,
+    seq=512, progressive growth L//2 -> 3L//4 -> L with linear layer_scale warmup (0.08 -> 1.0)
+  - Stage 3 (75–100% steps): 55% general_edu + 10% med + 10% aero + 10% astro + 15% reasoning,
+    seq=512, cosine LR decay to 0.1 * lr
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from .gpu_utils import configure_runtime, resolve_device, save_checkpoint
+from .progression import RUNS, write_json
+from .track11_real_arch import assert_strict_v2_nonneg, build_t11_model, grow_layers_v2_
+
+DEFAULT_CORPUS = Path(__file__).resolve().parent.parent / 'curriculum' / 'real_corpus' / 'smoke'
+OUT_DIR = RUNS / 'track11'
+
+
+class MemmapSlicePool:
+    def __init__(self, corpus_dir: Path, split: str, slices: list[str]):
+        self.arrays: dict[str, np.memmap] = {}
+        for sl in slices:
+            p = corpus_dir / f'{split}_{sl}.bin'
+            if p.exists() and p.stat().st_size > 0:
+                self.arrays[sl] = np.memmap(p, dtype=np.uint16, mode='r')
+        if not self.arrays:
+            raise FileNotFoundError(f'No {split}_*.bin shards found in {corpus_dir}')
+
+    def sample_batch(self, weights: dict[str, float], batch_size: int, seq_len: int,
+                     rng: random.Random, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+        avail = [(sl, w) for sl, w in weights.items() if sl in self.arrays and len(self.arrays[sl]) > seq_len + 2]
+        if not avail:
+            avail = [(sl, 1.0) for sl, arr in self.arrays.items() if len(arr) > seq_len + 2]
+        names = [a[0] for a in avail]
+        probs = [a[1] for a in avail]
+        total = sum(probs)
+        probs = [p / total for p in probs]
+        chosen = rng.choices(names, weights=probs, k=batch_size)
+        xs = np.empty((batch_size, seq_len), dtype=np.int64)
+        ys = np.empty((batch_size, seq_len), dtype=np.int64)
+        for i, sl in enumerate(chosen):
+            arr = self.arrays[sl]
+            st = rng.randint(0, len(arr) - seq_len - 2)
+            seg = np.asarray(arr[st:st + seq_len + 1], dtype=np.int64)
+            xs[i] = seg[:-1]
+            ys[i] = seg[1:]
+        return (
+            torch.from_numpy(xs).to(device, non_blocking=True),
+            torch.from_numpy(ys).to(device, non_blocking=True),
+        )
+
+
+def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
+                  device: torch.device, use_bf16: bool, batches_per_slice: int = 8,
+                  batch_size: int = 8) -> dict[str, float]:
+    net.eval()
+    rng = random.Random(777)
+    out = {}
+    with torch.inference_mode():
+        for sl in sorted(pool.arrays.keys()):
+            if len(pool.arrays[sl]) <= seq_len + 2:
+                continue
+            tot_nll, tot_tok = 0.0, 0
+            for _ in range(batches_per_slice):
+                bx, by = pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, device)
+                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_bf16):
+                    states = net.encode_partial(bx)
+                logits = net.logits(states[-1]).float()
+                loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), by.reshape(-1), reduction='sum')
+                tot_nll += float(loss.item())
+                tot_tok += int(by.numel())
+            out[sl] = round(math.exp(min(20.0, tot_nll / max(1, tot_tok))), 4)
+    net.train()
+    return out
+
+
+def _lr_at_step(step: int, total_steps: int, base_lr: float, warmup_steps: int) -> float:
+    if step <= warmup_steps:
+        return base_lr * (step / max(1, warmup_steps))
+    prog = (step - warmup_steps) / max(1, total_steps - warmup_steps)
+    prog = min(1.0, max(0.0, prog))
+    return base_lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * prog)))
+
+
+def train_t11(
+    arm: str,
+    corpus_dir: Path,
+    steps: int = 1200,
+    batch_size: int = 8,
+    grad_accum: int = 4,
+    lr: float | None = None,
+    seed: int = 101,
+    curriculum: bool = True,
+    use_bf16: bool = True,
+    layerskip_weight: float = 0.15,
+    smoothing: float = 0.0,
+    tag: str = '',
+    device: str = 'auto',
+    out_dir: Path | None = None,
+    save_every: int = 0,
+    log_every: int = 50,
+    eval_every: int = 200,
+) -> dict:
+    dev = resolve_device(device)
+    configure_runtime(dev)
+    bf16_ok = bool(use_bf16 and dev.type == 'cuda' and torch.cuda.is_bf16_supported())
+    target_dir = OUT_DIR if out_dir is None else Path(out_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    manifest = json.loads((corpus_dir / 'manifest.json').read_text())
+    vocab = int(manifest['vocab_size'])
+    slices = list(manifest['slices'])
+    train_pool = MemmapSlicePool(corpus_dir, 'train', slices)
+    val_pool = MemmapSlicePool(corpus_dir, 'val', slices)
+
+    net, meta = build_t11_model(arm, seed=seed, vocab=vocab, max_seq=512, use_triton=True)
+    net.to(dev)
+    total_layers = meta['layers']
+    l_half = max(2, total_layers // 2)
+    l_threeq = max(l_half + 1, (3 * total_layers) // 4)
+
+    if lr is None:
+        base_lr = 1.5e-3 if meta['strict'] else 8e-4
+    else:
+        base_lr = float(lr)
+    opt = torch.optim.AdamW(net.parameters(), lr=base_lr, betas=(0.9, 0.95), weight_decay=0.05 if not meta['strict'] else 0.0)
+
+    s1_end = int(round(0.20 * steps))
+    grow1_step = s1_end + 1
+    grow2_step = int(round(0.45 * steps))
+    s2_end = int(round(0.75 * steps))
+    ls_warmup = max(20, min(200, steps // 10))
+    warmup_steps = max(20, min(150, steps // 20))
+
+    w_s1 = dict(stage1_easy=0.60, general_edu=0.40)
+    w_s2 = dict(general_edu=0.65, domain_medicine=0.12, domain_aerospace=0.12, domain_astrophysics=0.11)
+    w_s3 = dict(general_edu=0.55, domain_medicine=0.10, domain_aerospace=0.10, domain_astrophysics=0.10, stage3_reasoning=0.15)
+    w_flat = dict(stage1_easy=0.15, general_edu=0.48, domain_medicine=0.10, domain_aerospace=0.10, domain_astrophysics=0.09, stage3_reasoning=0.08)
+
+    run_name = f'{arm}{"_" + tag if tag else ""}{"" if curriculum else "_nocurr"}_s{seed}'
+    layer_scales = [1.0] * total_layers
+    skip_scales = [0.0] * total_layers
+    active_layers = l_half if curriculum else total_layers
+    rng = random.Random(seed * 1009 + 17)
+
+    history = []
+    tokens_seen = 0
+    t0 = time.monotonic()
+    print(f'[T11 START {run_name}] params={meta["parameters"]:,} strict={meta["strict"]} '
+          f'semi={meta["semi"]} bf16={bf16_ok} curr={curriculum} steps={steps} lr={base_lr}', flush=True)
+
+    net.train()
+    for step in range(1, steps + 1):
+        # Progressive layer growth transitions (only when curriculum=True).
+        if curriculum and step == grow1_step and active_layers < l_threeq:
+            grow_layers_v2_(net, active_layers, l_threeq)
+            for idx in range(active_layers, l_threeq):
+                layer_scales[idx] = 0.08
+                skip_scales[idx] = 0.92 if meta['strict'] else 0.0
+            active_layers = l_threeq
+            print(f'  [GROW {run_name}] step={step} -> L={active_layers} (warmup {ls_warmup} steps)', flush=True)
+        elif curriculum and step == grow2_step and active_layers < total_layers:
+            grow_layers_v2_(net, active_layers, total_layers)
+            for idx in range(active_layers, total_layers):
+                layer_scales[idx] = 0.08
+                skip_scales[idx] = 0.92 if meta['strict'] else 0.0
+            active_layers = total_layers
+            print(f'  [GROW {run_name}] step={step} -> L={active_layers} (warmup {ls_warmup} steps)', flush=True)
+
+        if curriculum:
+            if step >= grow1_step and step < grow1_step + ls_warmup:
+                frac = (step - grow1_step + 1) / ls_warmup
+                for idx in range(l_half, l_threeq):
+                    layer_scales[idx] = 0.08 + 0.92 * frac
+                    skip_scales[idx] = (1.0 - layer_scales[idx]) if meta['strict'] else 0.0
+            elif step >= grow1_step + ls_warmup:
+                for idx in range(l_half, l_threeq):
+                    layer_scales[idx] = 1.0
+                    skip_scales[idx] = 0.0
+            if step >= grow2_step and step < grow2_step + ls_warmup:
+                frac = (step - grow2_step + 1) / ls_warmup
+                for idx in range(l_threeq, total_layers):
+                    layer_scales[idx] = 0.08 + 0.92 * frac
+                    skip_scales[idx] = (1.0 - layer_scales[idx]) if meta['strict'] else 0.0
+            elif step >= grow2_step + ls_warmup:
+                for idx in range(l_threeq, total_layers):
+                    layer_scales[idx] = 1.0
+                    skip_scales[idx] = 0.0
+
+            if step <= s1_end:
+                weights, seq_len, stage = w_s1, 256, 1
+            elif step <= s2_end:
+                weights, seq_len, stage = w_s2, 512, 2
+            else:
+                weights, seq_len, stage = w_s3, 512, 3
+        else:
+            weights, seq_len, stage = w_flat, 512, 0
+
+        cur_lr = _lr_at_step(step, steps, base_lr, warmup_steps)
+        for pg in opt.param_groups:
+            pg['lr'] = cur_lr
+
+        opt.zero_grad(set_to_none=True)
+        step_loss = 0.0
+        for _ in range(grad_accum):
+            bx, by = train_pool.sample_batch(weights, batch_size, seq_len, rng, dev)
+            tokens_seen += int(bx.numel())
+            with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16_ok):
+                if meta['strict']:
+                    states = net.encode_partial(bx, active_layers=active_layers, layer_scales=layer_scales, skip_scales=skip_scales)
+                else:
+                    states = net.encode_partial(bx, active_layers=active_layers, layer_scales=layer_scales)
+            final_logits = net.logits(states[-1]).float()
+            loss_main = F.cross_entropy(
+                final_logits.reshape(-1, vocab), by.reshape(-1), label_smoothing=smoothing,
+            )
+            loss = loss_main
+            if curriculum and layerskip_weight > 0.0 and active_layers > l_half:
+                exits = [l_half - 1]
+                if active_layers > l_threeq:
+                    exits.append(l_threeq - 1)
+                ls_loss = 0.0
+                for ex in exits:
+                    ex_logits = net.logits(states[ex]).float()
+                    ls_loss = ls_loss + F.cross_entropy(
+                        ex_logits.reshape(-1, vocab), by.reshape(-1), label_smoothing=smoothing,
+                    )
+                loss = loss_main + layerskip_weight * (ls_loss / len(exits))
+
+            if not torch.isfinite(loss):
+                raise RuntimeError(f'Non-finite loss at step {step} for {run_name}: {float(loss.item())}')
+            (loss / grad_accum).backward()
+            step_loss += float(loss_main.item()) / grad_accum
+
+        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        opt.step()
+        net.constrain()
+
+        if step == 1 or step % log_every == 0 or step == steps:
+            elapsed = time.monotonic() - t0
+            tok_s = tokens_seen / max(1e-6, elapsed)
+            print(f'[T11 {run_name}] step={step}/{steps} st={stage} L={active_layers} T={seq_len} '
+                  f'loss={step_loss:.4f} lr={cur_lr:.5f} tok/s={tok_s:,.0f} t={elapsed:.1f}s', flush=True)
+            history.append(dict(step=step, stage=stage, active_layers=active_layers, seq_len=seq_len,
+                                loss=round(step_loss, 5), lr=round(cur_lr, 6), tok_s=round(tok_s, 1),
+                                tokens_seen=tokens_seen, elapsed_s=round(elapsed, 2)))
+
+        if eval_every > 0 and (step % eval_every == 0) and step < steps:
+            vppl = _eval_val_ppl(net, val_pool, 512, dev, bf16_ok, batches_per_slice=4, batch_size=batch_size)
+            print(f'  [VAL {run_name} @ {step}] {vppl}', flush=True)
+
+        if save_every > 0 and step % save_every == 0 and step < steps:
+            save_checkpoint(target_dir / f'{run_name}_step{step}.pt', meta, net)
+
+    assert_strict_v2_nonneg(net)
+    final_val_ppl = _eval_val_ppl(net, val_pool, 512, dev, bf16_ok, batches_per_slice=12, batch_size=batch_size)
+    elapsed = round(time.monotonic() - t0, 2)
+    avg_tok_s = round(tokens_seen / max(1e-6, elapsed), 1)
+    ckpt_path = target_dir / f'{run_name}.pt'
+    run_meta = {
+        **meta,
+        'run_name': run_name,
+        'curriculum': curriculum,
+        'bf16': bf16_ok,
+        'steps': steps,
+        'batch_size': batch_size,
+        'grad_accum': grad_accum,
+        'base_lr': base_lr,
+        'layerskip_weight': layerskip_weight,
+        'smoothing': smoothing,
+        'tokens_seen': tokens_seen,
+        'avg_tok_s': avg_tok_s,
+        'corpus_dir': str(corpus_dir),
+    }
+    save_checkpoint(ckpt_path, run_meta, net)
+    res = dict(
+        run_name=run_name,
+        meta=run_meta,
+        val_ppl=final_val_ppl,
+        elapsed_seconds=elapsed,
+        tokens_seen=tokens_seen,
+        avg_tok_s=avg_tok_s,
+        history=history,
+        ckpt=str(ckpt_path),
+    )
+    write_json(target_dir / f'{run_name}.json', res)
+    print(f'[DONE T11 {run_name}] tok/s={avg_tok_s:,.0f} tokens={tokens_seen:,} val_ppl={final_val_ppl} t={elapsed:.1f}s', flush=True)
+    return res
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description='Track 11 real-English curriculum trainer.')
+    parser.add_argument('--arm', type=str, required=True)
+    parser.add_argument('--corpus-dir', type=str, default=str(DEFAULT_CORPUS))
+    parser.add_argument('--steps', type=int, default=1200)
+    parser.add_argument('--batch-size', type=int, default=8)
+    parser.add_argument('--grad-accum', type=int, default=4)
+    parser.add_argument('--lr', type=float, default=None)
+    parser.add_argument('--seed', type=int, default=101)
+    parser.add_argument('--no-curriculum', action='store_true')
+    parser.add_argument('--no-bf16', action='store_true')
+    parser.add_argument('--layerskip-weight', type=float, default=0.15)
+    parser.add_argument('--smoothing', type=float, default=0.0)
+    parser.add_argument('--tag', type=str, default='')
+    parser.add_argument('--save-every', type=int, default=0)
+    parser.add_argument('--log-every', type=int, default=50)
+    parser.add_argument('--eval-every', type=int, default=200)
+    parser.add_argument('--out-dir', type=str, default=str(OUT_DIR))
+    parser.add_argument('--device', type=str, default='auto')
+    args = parser.parse_args()
+
+    train_t11(
+        arm=args.arm,
+        corpus_dir=Path(args.corpus_dir),
+        steps=args.steps,
+        batch_size=args.batch_size,
+        grad_accum=args.grad_accum,
+        lr=args.lr,
+        seed=args.seed,
+        curriculum=(not args.no_curriculum),
+        use_bf16=(not args.no_bf16),
+        layerskip_weight=args.layerskip_weight,
+        smoothing=args.smoothing,
+        tag=args.tag,
+        save_every=args.save_every,
+        log_every=args.log_every,
+        eval_every=args.eval_every,
+        out_dir=Path(args.out_dir),
+        device=args.device,
+    )
+
+
+if __name__ == '__main__':
+    main()
