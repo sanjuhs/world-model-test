@@ -1,0 +1,1370 @@
+{
+  "name": "t11_cleanrail2_hybrid_cswiglu_15m_v21_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_cleanrail2_hybrid_cswiglu_15m",
+    "family": "cleanrail2_hybrid_cswiglu",
+    "tier": "15m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 256,
+    "d_rail": 128,
+    "layers": 8,
+    "heads": 4,
+    "d_ff": 960,
+    "parameters": 14886401,
+    "strict": true,
+    "semi": false,
+    "mlp_mode": "hybrid",
+    "mlp_variant": "clean_swiglu",
+    "run_name": "t11_cleanrail2_hybrid_cswiglu_15m_v21_s101",
+    "curriculum": true,
+    "bf16": true,
+    "steps": 2400,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0035,
+    "scalar_lr_mult": 3.0,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 35389440,
+    "avg_tok_s": 10406.5,
+    "corpus_dir": "curriculum/real_corpus/smoke"
+  },
+  "ppls": {
+    "domain_aerospace": 146.4254,
+    "domain_astrophysics": 116.3546,
+    "domain_medicine": 141.468,
+    "general_edu": 159.7426,
+    "stage1_easy": 103.9917,
+    "stage3_reasoning": 123.7469
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L4": 194.7798,
+      "L6": 153.1893
+    },
+    "domain_astrophysics": {
+      "L4": 154.8032,
+      "L6": 123.0243
+    },
+    "domain_medicine": {
+      "L4": 195.4482,
+      "L6": 148.9397
+    },
+    "general_edu": {
+      "L4": 211.2034,
+      "L6": 168.1964
+    },
+    "stage1_easy": {
+      "L4": 135.3828,
+      "L6": 107.8248
+    },
+    "stage3_reasoning": {
+      "L4": 177.8715,
+      "L6": 132.6368
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 7680,
+      "active_neurons": 7160,
+      "base_domain_nll": 4.9521,
+      "base_ctrl_nll": {
+        "general_edu": 5.0736,
+        "domain_aerospace": 4.9865,
+        "domain_astrophysics": 4.7566
+      },
+      "top10_layers": {
+        "5": 4,
+        "6": 2,
+        "7": 4
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 5.044,
+        "delta_domain": 0.092,
+        "delta_coll": 0.0094,
+        "ratio": 9.198,
+        "rand_delta_domain": 0.0252
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.9521,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.9788,
+          "delta_domain": 0.0267,
+          "delta_coll": 0.0006,
+          "ratio": 2.672,
+          "rand_delta_domain": 0.0026
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.9923,
+          "delta_domain": 0.0403,
+          "delta_coll": 0.0012,
+          "ratio": 4.026,
+          "rand_delta_domain": 0.0054
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.0115,
+          "delta_domain": 0.0594,
+          "delta_coll": 0.0048,
+          "ratio": 5.939,
+          "rand_delta_domain": 0.0106
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.044,
+          "delta_domain": 0.092,
+          "delta_coll": 0.0094,
+          "ratio": 9.198,
+          "rand_delta_domain": 0.0252
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.098,
+          "delta_domain": 0.1459,
+          "delta_coll": 0.0288,
+          "ratio": 5.072,
+          "rand_delta_domain": 0.0473
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.3063,
+          "delta_domain": 0.3542,
+          "delta_coll": 0.1785,
+          "ratio": 1.985,
+          "rand_delta_domain": 0.1118
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          92.65,
+          72.72,
+          93.37,
+          117.47,
+          133.12,
+          159.15,
+          192.48,
+          165.29
+        ],
+        "eff_per_layer": [
+          8.66,
+          7.72,
+          11.06,
+          14.01,
+          17.74,
+          22.34,
+          26.09,
+          23.28
+        ],
+        "eff_mean": 16.36,
+        "eff_last": 23.28
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 536,
+          "score": 2.0624,
+          "top_contexts": [
+            [
+              1.0,
+              "[domain_medicine] in\u2014used for bedwetting in children\u2014showed promising results for treating nocturia in older adults. "
+            ],
+            [
+              0.969,
+              "[domain_medicine] oreal shock wave therapy (ESWT) may be an alternative to surgery for people who have not responded to other treatments"
+            ],
+            [
+              0.957,
+              "[general_edu]  who did not, you could more easily see the effectiveness of the drug -- or if it was doing harm. In"
+            ],
+            [
+              0.898,
+              "[domain_medicine]  body's own immune response to gum infection may also grow severe enough to damage gums and teeth. Mild gum disease ("
+            ],
+            [
+              0.832,
+              "[domain_medicine] , diabetes, obesity, and several mental disorders. The standard American diet (SAD) has no shortage of omega"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 536,
+          "score": 1.9953,
+          "top_contexts": [
+            [
+              1.578,
+              "[domain_medicine]  in worse condition than before the surgery! This is why surgery is only performed as a last resort. Appropriately"
+            ],
+            [
+              1.305,
+              "[domain_medicine]  before the surgery! This is why surgery is only performed as a last resort. Appropriately warm up and stretch"
+            ],
+            [
+              1.227,
+              "[domain_medicine] corporeal shock wave therapy (ESWT) may be an alternative to surgery for people who have not responded to"
+            ],
+            [
+              1.156,
+              "[domain_medicine]  doctor to rule out any serious underlying conditions. With the right diagnosis and treatment, most people can find relief from their headaches"
+            ],
+            [
+              1.086,
+              "[domain_medicine]  rule out any serious underlying conditions. With the right diagnosis and treatment, most people can find relief from their headaches. "
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 206,
+          "score": 1.6699,
+          "top_contexts": [
+            [
+              1.82,
+              "[domain_medicine]  frequency and severity of headaches. There are many possible causes of headaches, and the symptoms can vary depending on the type"
+            ],
+            [
+              1.633,
+              "[domain_medicine]  nocturia may include those that: \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in regulating urine production"
+            ],
+            [
+              1.617,
+              "[domain_medicine]  up on teeth and reach below the gumline, causing inflammation and damaging gum tissue. The body's own immune response to"
+            ],
+            [
+              1.609,
+              "[domain_medicine]  to late afternoon instead of the evening. Medications to treat nocturia may include those that: \u2022 Reduce"
+            ],
+            [
+              1.602,
+              "[domain_medicine]  diuretics (water pills) \u2022 Bladder infection or recurrent urinary tract infection \u2022 Enlarged prostate Treatment"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 206,
+          "score": 1.6363,
+          "top_contexts": [
+            [
+              1.078,
+              "[domain_medicine] Treatment for nocturia depends on the cause. If you have a medical condition such as sleep apnea, an enlarged prostate"
+            ],
+            [
+              1.055,
+              "[domain_medicine] ations to treat nocturia may include those that: \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in"
+            ],
+            [
+              1.047,
+              "[domain_medicine]  those that: \u2022 Reduce symptoms of an overactive bladder \u2022 Assist in regulating urine production \u2022 Help the kidneys"
+            ],
+            [
+              1.008,
+              "[domain_medicine]  to headaches. 4. Exercise regularly. Exercise can help to reduce stress levels and improve blood circulation, both of which"
+            ],
+            [
+              0.996,
+              "[domain_medicine]  stress levels and improve blood circulation, both of which can help to prevent headaches. 5. Eat healthy foods. Eating"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 725,
+          "score": 1.4184,
+          "top_contexts": [
+            [
+              1.18,
+              "[domain_medicine]  use of cannabis in response to the opioid crisis: A review of the literature. Nursing outlook, 66(1), 56"
+            ],
+            [
+              1.148,
+              "[domain_medicine]  recurrent urinary tract infection \u2022 Enlarged prostate Treatment for nocturia depends on the cause. If you have"
+            ],
+            [
+              1.07,
+              "[domain_medicine] ilson, A. M. (2018). The use of cannabis in response to the opioid crisis: A review of"
+            ],
+            [
+              1.047,
+              "[domain_medicine]  M. (2018). The use of cannabis in response to the opioid crisis: A review of the literature. Nursing"
+            ],
+            [
+              1.008,
+              "[domain_medicine] -3 fatty acids and offer unique benefits. However, EPA and DHA are more beneficial to the body than ALA"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 536,
+          "score": 1.3572,
+          "top_contexts": [
+            [
+              1.664,
+              "[domain_medicine]  added scar tissue will be problematic, requiring physical therapy and conservative treatment options post-surgery. If not dealt with properly"
+            ],
+            [
+              1.586,
+              "[domain_medicine]  rule out any serious underlying conditions. With the right diagnosis and treatment, most people can find relief from their headaches. "
+            ],
+            [
+              1.305,
+              "[domain_medicine]  up in worse condition than before the surgery! This is why surgery is only performed as a last resort. Appropri"
+            ],
+            [
+              1.289,
+              "[domain_medicine]  shock wave therapy (ESWT) may be an alternative to surgery for people who have not responded to other treatments. This"
+            ],
+            [
+              1.258,
+              "[domain_medicine]  doctor to rule out any serious underlying conditions. With the right diagnosis and treatment, most people can find relief from their headaches"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 627,
+          "score": 1.2708,
+          "top_contexts": [
+            [
+              1.227,
+              "[domain_medicine]  an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your"
+            ],
+            [
+              1.117,
+              "[domain_medicine]  for bedwetting in children\u2014showed promising results for treating nocturia in older adults. For more facts"
+            ],
+            [
+              1.086,
+              "[domain_medicine] ; - Liver failure Cinnamon exposure to the skin or fur Aside from inhalation and ingestion"
+            ],
+            [
+              1.055,
+              "[domain_medicine] adder infection or recurrent urinary tract infection \u2022 Enlarged prostate Treatment for nocturia depends on the cause."
+            ],
+            [
+              0.965,
+              "[domain_medicine]  chemotherapy, other medical treatment and unknown causes. Physical trauma involving the face, eye surgery and trichotillomania"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 627,
+          "score": 1.2647,
+          "top_contexts": [
+            [
+              1.914,
+              "[domain_medicine]  disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid"
+            ],
+            [
+              1.898,
+              "[domain_medicine]  headache. However, there are some common symptoms that are associated with most types of headaches. If you experience any of these"
+            ],
+            [
+              1.867,
+              "[domain_medicine]  the bone that surrounds teeth. Periodontists treat gum disease, place dental implants, and treat wounds or inflammation inside the"
+            ],
+            [
+              1.852,
+              "[domain_medicine]  irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health"
+            ],
+            [
+              1.828,
+              "[domain_medicine]  an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 725,
+          "score": 1.2502,
+          "top_contexts": [
+            [
+              1.25,
+              "[domain_medicine]  use of cannabis in response to the opioid crisis: A review of the literature. Nursing outlook, 66(1), 56"
+            ],
+            [
+              1.117,
+              "[domain_medicine]  diabetes, obesity, and several mental disorders. The standard American diet (SAD) has no shortage of omega-"
+            ],
+            [
+              1.117,
+              "[domain_medicine]  harmful media content. The US Supreme Court has permitted such regulation with respect to sexual material, but state efforts to keep violent"
+            ],
+            [
+              1.078,
+              "[domain_medicine]  interview tools. Both require further refinement. Three-quarters of all fatal vehicle crashes involve some type of distraction. The"
+            ],
+            [
+              1.039,
+              "[domain_medicine]  Havas. The report is titled \u201cHealth Concerns associated with Energy Efficient Lighting and their Electromagnetic Emissions.\u201d"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 725,
+          "score": 1.2045,
+          "top_contexts": [
+            [
+              1.695,
+              "[domain_medicine]  function and phenotype(s). The development of mutant strains with targeted gene deletions, targeted mutations, complemented gene"
+            ],
+            [
+              1.578,
+              "[domain_medicine]  over homologous recombination. Due to very high rates of nonhomologous recombination, functional genomic analysis of"
+            ],
+            [
+              1.562,
+              "[domain_medicine] bioreactor arrays for full factorial screening of exogenous and paracrine factors in human embryonic stem cell differentiation"
+            ],
+            [
+              1.492,
+              "[domain_medicine] . Microbioreactor arrays for full factorial screening of exogenous and paracrine factors in human embryonic stem"
+            ],
+            [
+              1.484,
+              "[domain_medicine]  detailed view of gene function and phenotype(s). The development of mutant strains with targeted gene deletions, targeted mutations"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 206,
+          "score": 1.0241,
+          "top_contexts": [
+            [
+              1.266,
+              "[domain_medicine]  boot or cast to keep the heel and tendon still and allow the swelling to go down, heel lifts placed in the shoe"
+            ],
+            [
+              1.133,
+              "[domain_medicine]  your footwear, a brace or boot or cast to keep the heel and tendon still and allow the swelling to go down"
+            ],
+            [
+              1.062,
+              "[domain_medicine]  areas of the tendon. Surgery also can be used to remove the bone spur that is irritating the tendon. Extracorp"
+            ],
+            [
+              1.047,
+              "[domain_medicine] aeces. Some eggs are carried in the blood to the liver or lungs, depending on the species, and become"
+            ],
+            [
+              1.016,
+              "[domain_medicine]  lungs in the blood stream. In the lungs, they enter the alveolar spaces and begin to mature before being cou"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 504,
+          "score": 0.9872,
+          "top_contexts": [
+            [
+              1.492,
+              "[domain_medicine]  serious underlying conditions. With the right diagnosis and treatment, most people can find relief from their headaches. OTP will"
+            ],
+            [
+              1.203,
+              "[domain_medicine]  restricting fluids in the evening. If you take diuretics, you may be told to take them in the mid to late"
+            ],
+            [
+              1.148,
+              "[domain_medicine]  much damaged and processed omega-6 fatty acids. Primitive men were immune to modern inflammatory health conditions such as cancer,"
+            ],
+            [
+              1.141,
+              "[domain_medicine]  common symptoms that are associated with most types of headaches. If you experience any of these symptoms, it is important to see"
+            ],
+            [
+              1.133,
+              "[domain_medicine]  Treatment for nocturia depends on the cause. If you have a medical condition such as sleep apnea, an enlarged"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 833,
+          "score": 0.8037,
+          "top_contexts": [
+            [
+              1.719,
+              "[domain_medicine]  host of other health conditions linked to excess omega-6 fat in the body. The omega-3 fat deficiency is"
+            ],
+            [
+              1.672,
+              "[domain_medicine]  children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia,"
+            ],
+            [
+              1.664,
+              "[domain_medicine]  The omega-3 fat deficiency is a major health issue in the modern society, in addition to the lack of vitamin"
+            ],
+            [
+              1.562,
+              "[domain_medicine] . This condition becomes more common as people age. It occurs in both men and women. There are many possible causes"
+            ],
+            [
+              1.508,
+              "[domain_medicine]  in children\u2014showed promising results for treating nocturia in older adults. For more facts about nocturia"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 9,
+          "score": 0.7697,
+          "top_contexts": [
+            [
+              1.172,
+              "[domain_medicine]  homologous recombination. Due to very high rates of nonhomologous recombination, functional genomic analysis of T"
+            ],
+            [
+              1.07,
+              "[domain_medicine]  the reporter protein degradation. This method accurately measures changes in intracellular protein degradation kinetics. It was applied to:"
+            ],
+            [
+              0.824,
+              "[domain_medicine] , Protein Degradation, Ubiquitin, Proteasome, Baker's Yeast, Growth kin"
+            ],
+            [
+              0.578,
+              "[domain_medicine] Shea KS, et al. Microfluidic culture of single human embryonic stem cell colonies. Lab on a Chip."
+            ],
+            [
+              0.578,
+              "[domain_medicine] /05.eng. - Apoptosis caused by single cell dissociation is partially rescued by adding Y-27"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 83,
+          "score": 0.7627,
+          "top_contexts": [
+            [
+              1.211,
+              "[domain_medicine]  metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc"
+            ],
+            [
+              1.188,
+              "[domain_medicine]  disease, depression, diabetes, metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid"
+            ],
+            [
+              1.125,
+              "[domain_medicine]  syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc. are a host of other health conditions linked"
+            ],
+            [
+              0.957,
+              "[domain_medicine] ; - Difficulty breathing Cinnamon is toxic to cats when ingested in large quantities. Your kitty can"
+            ],
+            [
+              0.906,
+              "[domain_medicine]  severity of headaches. There are many possible causes of headaches, and the symptoms can vary depending on the type of headache"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 833,
+          "score": 0.7448,
+          "top_contexts": [
+            [
+              1.32,
+              "[domain_medicine]  you may be told to take them in the mid to late afternoon instead of the evening. Medications to treat no"
+            ],
+            [
+              1.164,
+              "[domain_medicine]  the cause. If you have a medical condition such as sleep apnea, an enlarged prostate or a bladder or urinary tract infection"
+            ],
+            [
+              1.055,
+              "[domain_medicine]  to take them in the mid to late afternoon instead of the evening. Medications to treat nocturia may include"
+            ],
+            [
+              0.855,
+              "[domain_medicine]  suicide is critical. Even as a trained subject matter expert in suicide prevention, I catch myself sometimes using outdated, and often"
+            ],
+            [
+              0.84,
+              "[domain_medicine]  that on some occasions people sin ten times as much as on weekdays through revelry and drunkenness. Of course"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 387,
+          "score": 0.714,
+          "top_contexts": [
+            [
+              1.109,
+              "[domain_medicine]  recurrent urinary tract infection \u2022 Enlarged prostate Treatment for nocturia depends on the cause. If you have"
+            ],
+            [
+              0.82,
+              "[domain_medicine] pping, or an adhesive bandage may be recommended for several weeks after healing is complete.Directions: For this part"
+            ],
+            [
+              0.793,
+              "[domain_medicine] ijuana Use among Adolescents in Substance Abuse Treatment. Journal of the American Academy of Child and Adolescent Psychiatry, 51("
+            ],
+            [
+              0.77,
+              "[domain_medicine]  a last resort. Appropriately warm up and stretch before practice or competition. Allow time for adequate rest and recovery"
+            ],
+            [
+              0.723,
+              "[domain_medicine]  caused by a variety of internal and external factors: Causes of eyelashes hypotrichosis are many, including hereditary,"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 83,
+          "score": 0.7022,
+          "top_contexts": [
+            [
+              1.391,
+              "[domain_medicine]  a host of other health conditions linked to excess omega-6 fat in the body. The omega-3 fat deficiency"
+            ],
+            [
+              1.383,
+              "[domain_medicine]  metabolic syndrome, inflammatory bowel disease and irritable bowel syndrome, rheumatoid arthritis, psychiatric disorders, rheumatoid arthritis, autoimmune diseases, etc"
+            ],
+            [
+              1.344,
+              "[domain_medicine]  issues may arise, causing arthritis, heart disease, diabetes, obesity, and several mental disorders. The standard American diet"
+            ],
+            [
+              1.344,
+              "[domain_medicine]  (Type 1 and Type 2) \u2022 Pregnancy-related diabetes \u2022 Sleeping disorders, such as obstructive sleep"
+            ],
+            [
+              1.328,
+              "[domain_medicine]  a healthy diet can help to reduce the frequency and severity of headaches. There are many possible causes of headaches, and"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 793,
+          "score": 0.6504,
+          "top_contexts": [
+            [
+              1.414,
+              "[domain_medicine]  recombination. Due to very high rates of nonhomologous recombination, functional genomic analysis of Toxop"
+            ],
+            [
+              1.383,
+              "[domain_medicine] bioreactor arrays for full factorial screening of exogenous and paracrine factors in human embryonic stem cell differentiation"
+            ],
+            [
+              1.375,
+              "[domain_medicine]  issue in the modern society, in addition to the lack of vitamin D. However, on the other side, the basic"
+            ],
+            [
+              1.25,
+              "[domain_medicine]  into EPA and DHA with the help of enzymes, besides acquiring it from food sources. However, omega-6 also"
+            ],
+            [
+              1.242,
+              "[domain_medicine] enoic acid (DHA). All the three are types of omega-3 fatty acids and offer unique benefits. However"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 627,
+          "score": 0.6227,
+          "top_contexts": [
+            [
+              2.031,
+              "[domain_medicine]  an enlarged prostate or a bladder or urinary tract infection, treating the problem may reduce or eliminate nocturia. Your"
+            ],
+            [
+              1.883,
+              "[domain_medicine]  doctors and surgeons, that surgery will introduce more scar tissue into the Achilles tendon. This added scar tissue will be problematic"
+            ],
+            [
+              1.805,
+              "[domain_medicine]  chemotherapy, other medical treatment and unknown causes. Physical trauma involving the face, eye surgery and trichotillomania"
+            ],
+            [
+              1.711,
+              "[domain_medicine]  areas of the tendon. Surgery also can be used to remove the bone spur that is irritating the tendon. Extracorp"
+            ],
+            [
+              1.711,
+              "[domain_medicine]  hypotrichosis are many, including hereditary, aging, chemotherapy, other medical treatment and unknown causes. Physical trauma involving the"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 7680,
+      "active_neurons": 7159,
+      "base_domain_nll": 4.9865,
+      "base_ctrl_nll": {
+        "general_edu": 5.0736,
+        "domain_medicine": 4.9521,
+        "domain_astrophysics": 4.7566
+      },
+      "top10_layers": {
+        "5": 3,
+        "6": 1,
+        "7": 6
+      },
+      "best": {
+        "dose": 128,
+        "domain_nll": 5.0153,
+        "delta_domain": 0.0288,
+        "delta_coll": 0.0097,
+        "ratio": 2.883,
+        "rand_delta_domain": 0.0087
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.9865,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.9967,
+          "delta_domain": 0.0102,
+          "delta_coll": 0.0042,
+          "ratio": 1.019,
+          "rand_delta_domain": 0.0023
+        },
+        {
+          "dose": 64,
+          "domain_nll": 5.0033,
+          "delta_domain": 0.0168,
+          "delta_coll": 0.0055,
+          "ratio": 1.678,
+          "rand_delta_domain": 0.006
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.0153,
+          "delta_domain": 0.0288,
+          "delta_coll": 0.0097,
+          "ratio": 2.883,
+          "rand_delta_domain": 0.0087
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.0466,
+          "delta_domain": 0.0601,
+          "delta_coll": 0.0251,
+          "ratio": 2.394,
+          "rand_delta_domain": 0.024
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.1392,
+          "delta_domain": 0.1527,
+          "delta_coll": 0.0729,
+          "ratio": 2.095,
+          "rand_delta_domain": 0.0508
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.3595,
+          "delta_domain": 0.373,
+          "delta_coll": 0.2203,
+          "ratio": 1.693,
+          "rand_delta_domain": 0.1126
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          92.65,
+          72.72,
+          93.37,
+          117.47,
+          133.12,
+          159.15,
+          192.48,
+          165.29
+        ],
+        "eff_per_layer": [
+          8.66,
+          7.72,
+          11.06,
+          14.01,
+          17.74,
+          22.34,
+          26.09,
+          23.28
+        ],
+        "eff_mean": 16.36,
+        "eff_last": 23.28
+      },
+      "top20_autointerp": [
+        {
+          "layer": 5,
+          "unit": 609,
+          "score": 2.1365,
+          "top_contexts": [
+            [
+              2.188,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              2.062,
+              "[domain_aerospace]  strike at the concentrated masses of German tanks. The headquarters of the Second Army told nearby air force units that their bombers were"
+            ],
+            [
+              2.016,
+              "[domain_aerospace]  the Germans. Guderian\u2019s crossing of the Meuse was preceded by an intense bombardment that began"
+            ],
+            [
+              1.75,
+              "[domain_aerospace]  station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built, XP7"
+            ],
+            [
+              1.445,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 684,
+          "score": 2.0087,
+          "top_contexts": [
+            [
+              1.656,
+              "[domain_aerospace]  Army Air Service. In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that"
+            ],
+            [
+              1.609,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.469,
+              "[domain_aerospace]  flying operations taking place. High tech training is the order of the day, Boulmer being home to the RAF"
+            ],
+            [
+              1.453,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ],
+            [
+              1.266,
+              "[domain_aerospace]  went down. In any case it is impossible to console the relatives and kin of 247 unfortunate individuals, who were"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 666,
+          "score": 1.8074,
+          "top_contexts": [
+            [
+              1.156,
+              "[domain_aerospace]  slip for the twin engine Whaler with Mercury MIRAGE stainless steel 3-blade propellers. |"
+            ],
+            [
+              0.992,
+              "[domain_aerospace]  USS HOBSON detached for Londonderry. 18th"
+            ],
+            [
+              0.938,
+              "[domain_aerospace] raltar, following which OBDURATE, TERMAGANT and KEMPENFELT det"
+            ],
+            [
+              0.934,
+              "[domain_aerospace]  communication cables. Some of the commercial satellites that capture imagery of the Earth include GeoEye and DigitalGlobe, which"
+            ],
+            [
+              0.902,
+              "[domain_aerospace]  was joined by destroyers OBDURATE, TERMAGANT and KEMPENFELT from"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 684,
+          "score": 1.7967,
+          "top_contexts": [
+            [
+              1.625,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.555,
+              "[domain_aerospace] ? Will remain unanswered. The search for the missing plane has to shift now to the southern Indian ocean"
+            ],
+            [
+              1.531,
+              "[domain_aerospace]  of one serious limitation. No one knows at what speed, the aircraft was flying. This means that many questions such as"
+            ],
+            [
+              1.516,
+              "[domain_aerospace]  or glided? Will remain unanswered. The search for the missing plane has to shift now to the"
+            ],
+            [
+              1.508,
+              "[domain_aerospace]  Army Air Service. In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 889,
+          "score": 1.6214,
+          "top_contexts": [
+            [
+              1.32,
+              "[domain_aerospace]  February 21, 1973, when Libyan Arab Airlines Flight 114 was shot down by Israeli F-4 jets"
+            ],
+            [
+              1.281,
+              "[domain_aerospace] mer remains the headquarters of this force with No.1 Air Control Centre currently at RAF Scampton in Lincolnshire,"
+            ],
+            [
+              1.047,
+              "[domain_aerospace] : NASA) IceCube challenge No 2: Large orbital thermal variations - Preferred instrument operations temperatures: 20"
+            ],
+            [
+              0.98,
+              "[domain_aerospace] , then flew as a professional pilot until 1956. His final flight was in 1997 in a two-seat McDonnell Douglas"
+            ],
+            [
+              0.969,
+              "[domain_aerospace]  CubeSat: In-flight calibration (image credit: NASA) IceCube challenge No 2: Large orbital"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 609,
+          "score": 1.4441,
+          "top_contexts": [
+            [
+              1.594,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ],
+            [
+              1.586,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              1.453,
+              "[domain_aerospace] F Lossiemouth depending upon the direction and location of the threat. Whilst the main airfield site is"
+            ],
+            [
+              1.414,
+              "[domain_aerospace]  to deal with the Germans. Guderian\u2019s crossing of the Meuse was preceded by an intense bombard"
+            ],
+            [
+              1.164,
+              "[domain_aerospace] fires headed a succession of aircraft to guard Boulmer\u2019s gate. In 1972 Lightning XP745 became"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 565,
+          "score": 1.4188,
+          "top_contexts": [
+            [
+              1.203,
+              "[domain_aerospace] dennes because he had considered the forest impenetrable and the Meuse River impassable. The confidence"
+            ],
+            [
+              1.141,
+              "[domain_aerospace]  the exception of its cavalry corps, which had lost many of its light tanks in the Ardennes, the Ninth"
+            ],
+            [
+              1.078,
+              "[domain_aerospace]  meant badly armed, overage and undertrained. The men were"
+            ],
+            [
+              1.023,
+              "[domain_aerospace]  Air victims, however, while the Soviet Union never did for its own mistake. Since the aircraft had departed from U"
+            ],
+            [
+              0.922,
+              "[domain_aerospace]  for compensation. Instead, the Soviet Union blamed the CIA for this \"criminal, provocative act\". In a"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 889,
+          "score": 1.3174,
+          "top_contexts": [
+            [
+              1.266,
+              "[domain_aerospace]  orbit will require lots of little adjustments, made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is so"
+            ],
+            [
+              1.055,
+              "[domain_aerospace]  spacecraft on to the more distant main asteroid belt.) It spent its fourth anniversary exploring the giant protoplanet Vesta, the"
+            ],
+            [
+              1.023,
+              "[domain_aerospace]  from the planet where its journey began. While Earth has completed its repetitive loops around the sun seven times, its ambassador to"
+            ],
+            [
+              0.961,
+              "[domain_aerospace]  the Night SkyAbsolutely! Especially late dusk when their solar panels catch the sun and shine it your way."
+            ],
+            [
+              0.852,
+              "[domain_aerospace]  P.S. While Dawn thrusts tirelessly, your correspondent is taking the evening off for Halloween. No longer"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 728,
+          "score": 1.2603,
+          "top_contexts": [
+            [
+              1.383,
+              "[domain_aerospace]  the UK\u2019s Armed Forces, but NATO and other foreign military personnel as well. A range of associated technical units also"
+            ],
+            [
+              1.203,
+              "[domain_aerospace] . There are currently some 1,000 Service, civilian and contracted personnel working at the site at any time. Wh"
+            ],
+            [
+              1.141,
+              "[domain_aerospace]  as well. A range of associated technical units also serve and train here, giving Boulmer one of the most sophisticated"
+            ],
+            [
+              0.805,
+              "[domain_aerospace]  was twice awarded the Mannerheim Cross, the highest Finnish military decoration. Juutilainen served in the Il"
+            ],
+            [
+              0.551,
+              "[general_edu] , signal analyzers and audio measuring stations. Internships and Tutorials Experiments on the following topics are offered"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 609,
+          "score": 1.2393,
+          "top_contexts": [
+            [
+              1.727,
+              "[domain_aerospace]  the Meuse River impassable. The confidence of the French generals was severely jolted, however, as"
+            ],
+            [
+              1.695,
+              "[domain_aerospace] etrable and the Meuse River impassable. The confidence of the French generals was severely jolted,"
+            ],
+            [
+              1.664,
+              "[domain_aerospace]  because there was more than enough artillery on hand to deal with the Germans. Guderian\u2019s crossing of"
+            ],
+            [
+              1.32,
+              "[domain_aerospace] fires headed a succession of aircraft to guard Boulmer\u2019s gate. In 1972 Lightning XP745 became"
+            ],
+            [
+              1.25,
+              "[domain_aerospace] Whilst flying ceased some years ago, Boulmer\u2019s aviation history has not been forgotten. The main gate at"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 781,
+          "score": 1.2139,
+          "top_contexts": [
+            [
+              1.766,
+              "[domain_aerospace]  dwarf planet discovered (129 years before Pluto) and the largest body between the sun and Pluto that a spacecraft has not"
+            ],
+            [
+              1.758,
+              "[domain_aerospace] , alien place more akin to Earth and the other terrestrial planets than to typical asteroids. This anniversary is the last it will"
+            ],
+            [
+              1.688,
+              "[domain_aerospace] , dwarf planet Ceres. The mysterious world of rock and ice is the first dwarf planet discovered (129 years"
+            ],
+            [
+              1.461,
+              "[domain_aerospace]  much more than if it were orbiting around Earth or Mars, where gravity is by far the most dominant force,\u201d said Dan"
+            ],
+            [
+              1.43,
+              "[domain_aerospace]  other planets combined. Being composed largely of the light elements hydrogen and helium, its mean density is only times that of"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 684,
+          "score": 1.097,
+          "top_contexts": [
+            [
+              1.414,
+              "[domain_aerospace]  In 1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by"
+            ],
+            [
+              1.25,
+              "[domain_aerospace]  the French SPAD XIII that would be powered by the Wright-Hispano H engine, a license-built"
+            ],
+            [
+              1.164,
+              "[domain_aerospace]  only 12 were ever built. February 20, 1875 \u2013 The birth of Marie Marvingt, a French adventurer"
+            ],
+            [
+              1.125,
+              "[domain_aerospace]  flying operations taking place. High tech training is the order of the day, Boulmer being home to the RAF"
+            ],
+            [
+              1.07,
+              "[domain_aerospace] . The twenty-sixth MK.3 Lightning built, XP745 was formerly based at RAF"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 889,
+          "score": 1.0816,
+          "top_contexts": [
+            [
+              1.359,
+              "[domain_aerospace]  orbit will require lots of little adjustments, made by NASA and its collaborating organizations. \u201cThe gravity of Bennu is so"
+            ],
+            [
+              1.078,
+              "[domain_aerospace]  from the planet where its journey began. While Earth has completed its repetitive loops around the sun seven times, its ambassador to"
+            ],
+            [
+              1.062,
+              "[domain_aerospace]  spacecraft on to the more distant main asteroid belt.) It spent its fourth anniversary exploring the giant protoplanet Vesta, the"
+            ],
+            [
+              0.918,
+              "[domain_aerospace]  the other terrestrial planets than to typical asteroids. This anniversary is the last it will spend sailing on the celestial seas. By"
+            ],
+            [
+              0.91,
+              "[domain_aerospace]  alternate Earth/Space views for calibration (image credit: NASA) Figure 9: IceCube challenge No 1"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 544,
+          "score": 1.0743,
+          "top_contexts": [
+            [
+              1.492,
+              "[domain_aerospace] . February 21, 1919 \u2013 The first flight of the Thomas-Morse MB-3, a biplane"
+            ],
+            [
+              1.32,
+              "[domain_aerospace]  Marine Corps service. The DC-5 prototype was sold to William Boeing, who had 16 seats installed and used it as"
+            ],
+            [
+              1.211,
+              "[domain_aerospace] ORGE V and heavy cruiser LONDON sailed from Gibraltar for the UK escorted by local destroyers"
+            ],
+            [
+              1.188,
+              "[domain_aerospace]  the valley, the Germans moved 20mm and 37mm automatic cannons, along"
+            ],
+            [
+              1.188,
+              "[domain_aerospace]  USS HOBSON detached for Londonderry"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 629,
+          "score": 1.0684,
+          "top_contexts": [
+            [
+              1.703,
+              "[domain_aerospace]  from the Earth, but gravity keeps it nearby. Also, the satellites have small rocket motors to keep adjusting it's pos"
+            ],
+            [
+              1.695,
+              "[domain_aerospace]  energy to help fling the spacecraft on to the more distant main asteroid belt.) It spent its fourth anniversary exploring the giant"
+            ],
+            [
+              1.664,
+              "[domain_aerospace]  there so it can conduct a detailed investigation, recording pictures and other data not only for scientists but for everyone who has ever"
+            ],
+            [
+              1.555,
+              "[domain_aerospace]  more distant main asteroid belt.) It spent its fourth anniversary exploring the giant protoplanet Vesta, the second most massive object"
+            ],
+            [
+              1.516,
+              "[domain_aerospace]  which is complementary to that of communication cables. Some of the commercial satellites that capture imagery of the Earth include GeoEye"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 544,
+          "score": 1.0683,
+          "top_contexts": [
+            [
+              1.164,
+              "[domain_aerospace]  used? Some form of speed prediction algorithm is needed. Boat speed is ultimately a function of weight and horsepower"
+            ],
+            [
+              0.973,
+              "[domain_aerospace] PAD XIII that would be powered by the Wright-Hispano H engine, a license-built Hispano Su"
+            ],
+            [
+              0.93,
+              "[domain_aerospace] VI TB252 which left in December 1969 for RAF Leuchars. These Spitfires headed a succession"
+            ],
+            [
+              0.914,
+              "[domain_aerospace]  back to the UK following his conferences at Cairo and Teheran. 10th - At 0900 "
+            ],
+            [
+              0.875,
+              "[domain_aerospace]  following which the local escort detached and returned to Gibraltar. 22nd - At 0900 "
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 281,
+          "score": 1.0634,
+          "top_contexts": [
+            [
+              1.109,
+              "[domain_aerospace] , a French adventurer, athlete and aviatrix who won numerous awards for her achievements in sports and aviation. In"
+            ],
+            [
+              1.086,
+              "[domain_aerospace]  he destroyed a Soviet Pe-2 after being guided to the target by a German radar operator. Juutilainen"
+            ],
+            [
+              1.008,
+              "[domain_aerospace]  be launched with as much weight as possible against the Germans massing for the assault, our artillery was very sparing with"
+            ],
+            [
+              1.008,
+              "[domain_aerospace]  had considered the forest impenetrable and the Meuse River impassable. The confidence of the French generals"
+            ],
+            [
+              0.949,
+              "[domain_aerospace]  hundred Junkers Ju-87B Stuka dive bombers and 310 Dornier Do-17 bombers,"
+            ]
+          ]
+        },
+        {
+          "layer": 3,
+          "unit": 870,
+          "score": 1.0512,
+          "top_contexts": [
+            [
+              1.57,
+              "[domain_aerospace]  advance of Guderian\u2019s 1st and 10th Panzer divisions (the 2nd Panzer still lag"
+            ],
+            [
+              1.258,
+              "[domain_aerospace]  200 fighters, pounded the French positions. Taking advantage of the smoke that covered the valley, the Germans moved 20mm"
+            ],
+            [
+              1.25,
+              "[domain_aerospace] s 1st and 10th Panzer divisions (the 2nd Panzer still lagged far behind in the Arden"
+            ],
+            [
+              1.25,
+              "[domain_aerospace]  station and 11 Group\u2019s fighters. The twenty-sixth MK.3 Lightning built, XP7"
+            ],
+            [
+              0.879,
+              "[domain_aerospace]  1919, the USAAS requested a new fighter to replace the French SPAD XIII that would be powered by the"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 629,
+          "score": 1.0299,
+          "top_contexts": [
+            [
+              1.531,
+              "[domain_aerospace]  the giant protoplanet Vesta, the second most massive object in the asteroid belt, revealing a fascinating, complex, alien"
+            ],
+            [
+              1.531,
+              "[domain_aerospace]  -111 degrees Celsius at night. Galileo first discovered Mars in 1610.Physical DataEquatorial Diameter 6"
+            ],
+            [
+              1.453,
+              "[domain_aerospace]  of some of its orbital energy to help fling the spacecraft on to the more distant main asteroid belt.) It spent its"
+            ],
+            [
+              1.438,
+              "[domain_aerospace]  typical asteroids. This anniversary is the last it will spend sailing on the celestial seas. By its eighth, it will be"
+            ],
+            [
+              1.414,
+              "[domain_aerospace]  Venus might be Earth like and might even have life-forms on its surface. The truth is that Venus is very different"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 781,
+          "score": 0.9814,
+          "top_contexts": [
+            [
+              1.328,
+              "[domain_aerospace]  dwarf planet discovered (129 years before Pluto) and the largest body between the sun and Pluto that a spacecraft has not"
+            ],
+            [
+              1.289,
+              "[domain_aerospace] ying pace -- once every 9 hours 55 minutes 30 seconds, although the period determined by watching cloud features differs by up to"
+            ],
+            [
+              1.234,
+              "[domain_aerospace]  there so it can conduct a detailed investigation, recording pictures and other data not only for scientists but for everyone who has ever"
+            ],
+            [
+              1.195,
+              "[domain_aerospace] , alien place more akin to Earth and the other terrestrial planets than to typical asteroids. This anniversary is the last it will"
+            ],
+            [
+              1.156,
+              "[domain_aerospace]  day to -111 degrees Celsius at night. Galileo first discovered Mars in 1610.Physical DataEquatorial Diam"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 89.96
+}
