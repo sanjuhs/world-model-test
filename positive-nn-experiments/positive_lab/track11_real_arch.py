@@ -606,7 +606,7 @@ class CleanRailV2LM(nn.Module):
                  attn_scale: float = 16.0, cmr_gamma: float = 4.0,
                  mlp_gamma: float = 6.0, bipolar_mlp_gamma: float = 7.5,
                  bipolar_b_inh_init: float = 0.45, bipolar_b_inh_min: float = 0.25,
-                 down_density: float = 0.08, temp_max: float = 2.0,
+                 down_density: float = 0.08, temp_max: float = 2.5,
                  use_triton: bool = True):
         super().__init__()
         if mlp_modes is None:
@@ -631,7 +631,7 @@ class CleanRailV2LM(nn.Module):
         self.use_triton = bool(use_triton)
 
         self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
-        self.temperature = nn.Parameter(torch.ones(()))
+        self.temperature = nn.Parameter(torch.full((), 0.35))
         self.bias = nn.Parameter(torch.zeros(vocab))
 
         blocks = []
