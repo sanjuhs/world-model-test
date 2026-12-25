@@ -78,7 +78,7 @@ if HAS_TRITON:
         stride_bh_l, stride_t_l,
         T, HD: tl.constexpr, scale,
         BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_D: tl.constexpr,
-        USE_IEEE: tl.constexpr,
+        USE_IEEE: tl.constexpr, USE_BF16_DOT: tl.constexpr,
     ):
         pid_m = tl.program_id(0)
         pid_bh = tl.program_id(1)
@@ -90,8 +90,9 @@ if HAS_TRITON:
         q_base = pid_bh * stride_bh_q
         q_ptrs = offs_m[:, None] * stride_t_q + offs_d[None, :] * stride_d_q
         q_mask = mask_m[:, None] & mask_d[None, :]
-        qp = tl.load(qp_ptr + q_base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-        qn = tl.load(qn_ptr + q_base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
+        dot_dt: tl.constexpr = tl.bfloat16 if USE_BF16_DOT else tl.float32
+        qp = tl.load(qp_ptr + q_base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+        qn = tl.load(qn_ptr + q_base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
 
         acc_p = tl.zeros((BLOCK_M, BLOCK_D), dtype=tl.float32)
         acc_n = tl.zeros((BLOCK_M, BLOCK_D), dtype=tl.float32)
@@ -104,13 +105,17 @@ if HAS_TRITON:
             mask_n = offs_n < T
             kv_ptrs = offs_n[:, None] * stride_t_q + offs_d[None, :] * stride_d_q
             kv_mask = mask_n[:, None] & mask_d[None, :]
-            kp = tl.load(kp_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-            kn = tl.load(kn_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-            vp = tl.load(vp_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-            vn = tl.load(vn_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
+            kp = tl.load(kp_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+            kn = tl.load(kn_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+            vp = tl.load(vp_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+            vn = tl.load(vn_ptr + q_base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
 
-            ag = tl.dot(qp, tl.trans(kp), input_precision=prec) + tl.dot(qn, tl.trans(kn), input_precision=prec)
-            op = tl.dot(qp, tl.trans(kn), input_precision=prec) + tl.dot(qn, tl.trans(kp), input_precision=prec)
+            if USE_BF16_DOT:
+                ag = tl.dot(qp, tl.trans(kp)) + tl.dot(qn, tl.trans(kn))
+                op = tl.dot(qp, tl.trans(kn)) + tl.dot(qn, tl.trans(kp))
+            else:
+                ag = tl.dot(qp, tl.trans(kp), input_precision=prec) + tl.dot(qn, tl.trans(kn), input_precision=prec)
+                op = tl.dot(qp, tl.trans(kn), input_precision=prec) + tl.dot(qn, tl.trans(kp), input_precision=prec)
             valid = (offs_n[None, :] <= offs_m[:, None]) & mask_m[:, None] & mask_n[None, :]
             w = tl.where(
                 valid,
@@ -118,8 +123,13 @@ if HAS_TRITON:
                 0.0,
             )
             l_sum += tl.sum(w, axis=1)
-            acc_p += tl.dot(w, vp, input_precision=prec)
-            acc_n += tl.dot(w, vn, input_precision=prec)
+            if USE_BF16_DOT:
+                wb = w.to(tl.bfloat16)
+                acc_p += tl.dot(wb, vp)
+                acc_n += tl.dot(wb, vn)
+            else:
+                acc_p += tl.dot(w, vp, input_precision=prec)
+                acc_n += tl.dot(w, vn, input_precision=prec)
 
         denom = tl.maximum(l_sum, 1e-30)
         inv_d = 1.0 / denom
@@ -227,7 +237,7 @@ if HAS_TRITON:
         stride_bh_l, stride_t_l,
         T, HD: tl.constexpr, scale,
         BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_D: tl.constexpr,
-        USE_IEEE: tl.constexpr,
+        USE_IEEE: tl.constexpr, USE_BF16_DOT: tl.constexpr,
     ):
         """Single-pass dq kernel (exact because agree, oppose <= 1.0 < 2.0)."""
         pid_m = tl.program_id(0)
@@ -240,10 +250,11 @@ if HAS_TRITON:
 
         base = pid_bh * stride_bh_q
         q_ptrs = offs_m[:, None] * stride_t_q + offs_d[None, :] * stride_d_q
-        qp = tl.load(qp_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-        qn = tl.load(qn_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-        dop = tl.load(dop_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-        don = tl.load(don_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
+        dot_dt: tl.constexpr = tl.bfloat16 if USE_BF16_DOT else tl.float32
+        qp = tl.load(qp_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+        qn = tl.load(qn_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+        dop = tl.load(dop_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+        don = tl.load(don_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
         l_i = tl.maximum(tl.load(l_ptr + pid_bh * stride_bh_l + offs_m * stride_t_l, mask=mask_m, other=1.0), 1e-30)
         d_i = tl.load(d_ptr + pid_bh * stride_bh_l + offs_m * stride_t_l, mask=mask_m, other=0.0)
 
@@ -255,13 +266,17 @@ if HAS_TRITON:
             mask_n = offs_n < T
             kv_mask = mask_n[:, None] & mask_d[None, :]
             kv_ptrs = offs_n[:, None] * stride_t_q + offs_d[None, :] * stride_d_q
-            kp = tl.load(kp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-            kn = tl.load(kn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-            vp = tl.load(vp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-            vn = tl.load(vn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
+            kp = tl.load(kp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+            kn = tl.load(kn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+            vp = tl.load(vp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+            vn = tl.load(vn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
 
-            ag = tl.dot(qp, tl.trans(kp), input_precision=prec) + tl.dot(qn, tl.trans(kn), input_precision=prec)
-            op = tl.dot(qp, tl.trans(kn), input_precision=prec) + tl.dot(qn, tl.trans(kp), input_precision=prec)
+            if USE_BF16_DOT:
+                ag = tl.dot(qp, tl.trans(kp)) + tl.dot(qn, tl.trans(kn))
+                op = tl.dot(qp, tl.trans(kn)) + tl.dot(qn, tl.trans(kp))
+            else:
+                ag = tl.dot(qp, tl.trans(kp), input_precision=prec) + tl.dot(qn, tl.trans(kn), input_precision=prec)
+                op = tl.dot(qp, tl.trans(kn), input_precision=prec) + tl.dot(qn, tl.trans(kp), input_precision=prec)
             valid = (offs_n[None, :] <= offs_m[:, None]) & mask_m[:, None] & mask_n[None, :]
             w = tl.where(
                 valid,
@@ -269,9 +284,15 @@ if HAS_TRITON:
                 0.0,
             )
             a = w / l_i[:, None]
-            dp = tl.dot(dop, tl.trans(vp), input_precision=prec) + tl.dot(don, tl.trans(vn), input_precision=prec)
-            ds = scale * a * (dp - d_i[:, None])
-            dqp += tl.dot(ds, kp - kn, input_precision=prec)
+            if USE_BF16_DOT:
+                dp = tl.dot(dop, tl.trans(vp)) + tl.dot(don, tl.trans(vn))
+                ds = scale * a * (dp - d_i[:, None])
+                k_diff = (kp.to(tl.float32) - kn.to(tl.float32)).to(tl.bfloat16)
+                dqp += tl.dot(ds.to(tl.bfloat16), k_diff)
+            else:
+                dp = tl.dot(dop, tl.trans(vp), input_precision=prec) + tl.dot(don, tl.trans(vn), input_precision=prec)
+                ds = scale * a * (dp - d_i[:, None])
+                dqp += tl.dot(ds, kp - kn, input_precision=prec)
 
         tl.store(dqp_ptr + base + q_ptrs, dqp, mask=q_mask)
         tl.store(dqn_ptr + base + q_ptrs, -dqp, mask=q_mask)
@@ -285,7 +306,7 @@ if HAS_TRITON:
         stride_bh_l, stride_t_l,
         T, HD: tl.constexpr, scale,
         BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_D: tl.constexpr,
-        USE_IEEE: tl.constexpr,
+        USE_IEEE: tl.constexpr, USE_BF16_DOT: tl.constexpr,
     ):
         pid_n = tl.program_id(0)
         pid_bh = tl.program_id(1)
@@ -297,10 +318,11 @@ if HAS_TRITON:
 
         base = pid_bh * stride_bh_q
         kv_ptrs = offs_n[:, None] * stride_t_q + offs_d[None, :] * stride_d_q
-        kp = tl.load(kp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-        kn = tl.load(kn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-        vp = tl.load(vp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
-        vn = tl.load(vn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(tl.float32)
+        dot_dt: tl.constexpr = tl.bfloat16 if USE_BF16_DOT else tl.float32
+        kp = tl.load(kp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+        kn = tl.load(kn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+        vp = tl.load(vp_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
+        vn = tl.load(vn_ptr + base + kv_ptrs, mask=kv_mask, other=0.0).to(dot_dt)
 
         dkp = tl.zeros((BLOCK_N, BLOCK_D), dtype=tl.float32)
         dvp = tl.zeros((BLOCK_N, BLOCK_D), dtype=tl.float32)
@@ -312,15 +334,19 @@ if HAS_TRITON:
             mask_m = offs_m < T
             q_mask = mask_m[:, None] & mask_d[None, :]
             q_ptrs = offs_m[:, None] * stride_t_q + offs_d[None, :] * stride_d_q
-            qp = tl.load(qp_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-            qn = tl.load(qn_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-            dop = tl.load(dop_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
-            don = tl.load(don_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(tl.float32)
+            qp = tl.load(qp_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+            qn = tl.load(qn_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+            dop = tl.load(dop_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
+            don = tl.load(don_ptr + base + q_ptrs, mask=q_mask, other=0.0).to(dot_dt)
             l_i = tl.maximum(tl.load(l_ptr + pid_bh * stride_bh_l + offs_m * stride_t_l, mask=mask_m, other=1.0), 1e-30)
             d_i = tl.load(d_ptr + pid_bh * stride_bh_l + offs_m * stride_t_l, mask=mask_m, other=0.0)
 
-            ag = tl.dot(qp, tl.trans(kp), input_precision=prec) + tl.dot(qn, tl.trans(kn), input_precision=prec)
-            op = tl.dot(qp, tl.trans(kn), input_precision=prec) + tl.dot(qn, tl.trans(kp), input_precision=prec)
+            if USE_BF16_DOT:
+                ag = tl.dot(qp, tl.trans(kp)) + tl.dot(qn, tl.trans(kn))
+                op = tl.dot(qp, tl.trans(kn)) + tl.dot(qn, tl.trans(kp))
+            else:
+                ag = tl.dot(qp, tl.trans(kp), input_precision=prec) + tl.dot(qn, tl.trans(kn), input_precision=prec)
+                op = tl.dot(qp, tl.trans(kn), input_precision=prec) + tl.dot(qn, tl.trans(kp), input_precision=prec)
             valid = (offs_n[None, :] <= offs_m[:, None]) & mask_m[:, None] & mask_n[None, :]
             w = tl.where(
                 valid,
@@ -328,12 +354,20 @@ if HAS_TRITON:
                 0.0,
             )
             a = w / l_i[:, None]
-            dp = tl.dot(dop, tl.trans(vp), input_precision=prec) + tl.dot(don, tl.trans(vn), input_precision=prec)
-            ds = scale * a * (dp - d_i[:, None])
-
-            dvp += tl.dot(tl.trans(a), dop, input_precision=prec)
-            dvn += tl.dot(tl.trans(a), don, input_precision=prec)
-            dkp += tl.dot(tl.trans(ds), qp - qn, input_precision=prec)
+            if USE_BF16_DOT:
+                dp = tl.dot(dop, tl.trans(vp)) + tl.dot(don, tl.trans(vn))
+                ds = scale * a * (dp - d_i[:, None])
+                a_b = a.to(tl.bfloat16)
+                dvp += tl.dot(tl.trans(a_b), dop)
+                dvn += tl.dot(tl.trans(a_b), don)
+                q_diff = (qp.to(tl.float32) - qn.to(tl.float32)).to(tl.bfloat16)
+                dkp += tl.dot(tl.trans(ds.to(tl.bfloat16)), q_diff)
+            else:
+                dp = tl.dot(dop, tl.trans(vp), input_precision=prec) + tl.dot(don, tl.trans(vn), input_precision=prec)
+                ds = scale * a * (dp - d_i[:, None])
+                dvp += tl.dot(tl.trans(a), dop, input_precision=prec)
+                dvn += tl.dot(tl.trans(a), don, input_precision=prec)
+                dkp += tl.dot(tl.trans(ds), qp - qn, input_precision=prec)
 
         tl.store(dkp_ptr + base + kv_ptrs, dkp, mask=kv_mask)
         tl.store(dkn_ptr + base + kv_ptrs, -dkp, mask=kv_mask)
@@ -360,8 +394,9 @@ class _FlashExpRatioAttnFn(torch.autograd.Function):
         out_n = torch.empty_like(vn_c)
         l_sum = torch.empty((bh, t), device=qp.device, dtype=torch.float32)
 
-        block_m = 32
-        block_n = 32
+        use_bf16_dot = (orig_dtype == torch.bfloat16)
+        block_m = 64 if (use_bf16_dot and t >= 128) else 32
+        block_n = 64 if (use_bf16_dot and t >= 128) else 32
         block_d = max(16, triton.next_power_of_2(hd))
         use_ieee = (orig_dtype == torch.float32) and (not torch.backends.cuda.matmul.allow_tf32)
         grid = (triton.cdiv(t, block_m), bh)
@@ -373,7 +408,7 @@ class _FlashExpRatioAttnFn(torch.autograd.Function):
             l_sum.stride(0), l_sum.stride(1),
             t, HD=hd, scale=float(scale),
             BLOCK_M=block_m, BLOCK_N=block_n, BLOCK_D=block_d,
-            USE_IEEE=use_ieee,
+            USE_IEEE=use_ieee, USE_BF16_DOT=use_bf16_dot,
         )
         ctx.save_for_backward(qp_c, qn_c, kp_c, kn_c, vp_c, vn_c, out_p, out_n, l_sum)
         ctx.shape = (b, h, t, hd)
@@ -386,6 +421,7 @@ class _FlashExpRatioAttnFn(torch.autograd.Function):
         ctx.scale = float(scale)
         ctx.orig_dtype = orig_dtype
         ctx.use_ieee = use_ieee
+        ctx.use_bf16_dot = use_bf16_dot
         return out_p.view(b, h, t, hd), out_n.view(b, h, t, hd)
 
     @staticmethod
@@ -404,8 +440,10 @@ class _FlashExpRatioAttnFn(torch.autograd.Function):
         dvp = torch.empty_like(vp_c)
         dvn = torch.empty_like(vn_c)
 
-        grid_q = (triton.cdiv(t, ctx.block_m), bh)
-        grid_k = (triton.cdiv(t, ctx.block_n), bh)
+        bwd_m = 32
+        bwd_n = 32
+        grid_q = (triton.cdiv(t, bwd_m), bh)
+        grid_k = (triton.cdiv(t, bwd_n), bh)
         _flash_exp_ratio_bwd_dq_fast_kernel[grid_q](
             qp_c, qn_c, kp_c, kn_c, vp_c, vn_c,
             l_sum, d_i, dop, don,
@@ -413,8 +451,8 @@ class _FlashExpRatioAttnFn(torch.autograd.Function):
             qp_c.stride(0), qp_c.stride(1), qp_c.stride(2),
             l_sum.stride(0), l_sum.stride(1),
             t, HD=hd, scale=ctx.scale,
-            BLOCK_M=ctx.block_m, BLOCK_N=ctx.block_n, BLOCK_D=ctx.block_d,
-            USE_IEEE=ctx.use_ieee,
+            BLOCK_M=bwd_m, BLOCK_N=bwd_n, BLOCK_D=ctx.block_d,
+            USE_IEEE=ctx.use_ieee, USE_BF16_DOT=ctx.use_bf16_dot,
         )
         _flash_exp_ratio_bwd_dkv_kernel[grid_k](
             qp_c, qn_c, kp_c, kn_c, vp_c, vn_c,
@@ -423,8 +461,8 @@ class _FlashExpRatioAttnFn(torch.autograd.Function):
             qp_c.stride(0), qp_c.stride(1), qp_c.stride(2),
             l_sum.stride(0), l_sum.stride(1),
             t, HD=hd, scale=ctx.scale,
-            BLOCK_M=ctx.block_m, BLOCK_N=ctx.block_n, BLOCK_D=ctx.block_d,
-            USE_IEEE=ctx.use_ieee,
+            BLOCK_M=bwd_m, BLOCK_N=bwd_n, BLOCK_D=ctx.block_d,
+            USE_IEEE=ctx.use_ieee, USE_BF16_DOT=ctx.use_bf16_dot,
         )
         dt = ctx.orig_dtype
         return (

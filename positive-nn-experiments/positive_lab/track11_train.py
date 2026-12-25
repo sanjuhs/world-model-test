@@ -166,7 +166,13 @@ def train_t11(
     ]
     if scalar_params:
         param_groups.append({'params': scalar_params, 'lr': base_lr * s_mult, 'lr_mult': s_mult, 'weight_decay': 0.0})
-    opt = torch.optim.AdamW(param_groups, lr=base_lr, betas=(0.9, 0.95))
+    if dev.type == 'cuda':
+        try:
+            opt = torch.optim.AdamW(param_groups, lr=base_lr, betas=(0.9, 0.95), fused=True)
+        except TypeError:
+            opt = torch.optim.AdamW(param_groups, lr=base_lr, betas=(0.9, 0.95))
+    else:
+        opt = torch.optim.AdamW(param_groups, lr=base_lr, betas=(0.9, 0.95))
 
     s1_end = int(round(0.20 * steps))
     grow1_step = s1_end + 1
