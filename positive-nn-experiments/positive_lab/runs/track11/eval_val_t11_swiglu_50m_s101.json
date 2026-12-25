@@ -1,0 +1,1584 @@
+{
+  "name": "t11_swiglu_50m_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_swiglu_50m",
+    "family": "swiglu",
+    "tier": "50m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 512,
+    "d_rail": 256,
+    "layers": 12,
+    "heads": 8,
+    "d_ff": 1376,
+    "parameters": 54735360,
+    "strict": false,
+    "semi": false,
+    "mlp_mode": "swiglu",
+    "mlp_variant": "swiglu",
+    "run_name": "t11_swiglu_50m_s101",
+    "curriculum": true,
+    "bf16": true,
+    "steps": 10000,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0006,
+    "scalar_lr_mult": 1.0,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 147456000,
+    "avg_tok_s": 31789.3,
+    "corpus_dir": "curriculum/real_corpus/med250"
+  },
+  "ppls": {
+    "domain_aerospace": 54.8409,
+    "domain_astrophysics": 47.6954,
+    "domain_medicine": 49.5181,
+    "general_edu": 57.0363,
+    "stage1_easy": 32.3283,
+    "stage3_reasoning": 51.5253
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L6": 62.7997,
+      "L9": 55.605
+    },
+    "domain_astrophysics": {
+      "L6": 54.1435,
+      "L9": 48.2577
+    },
+    "domain_medicine": {
+      "L6": 57.4606,
+      "L9": 50.2737
+    },
+    "general_edu": {
+      "L6": 64.2295,
+      "L9": 57.6666
+    },
+    "stage1_easy": {
+      "L6": 37.0042,
+      "L9": 32.9485
+    },
+    "stage3_reasoning": {
+      "L6": 58.4735,
+      "L9": 52.3156
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 16512,
+      "active_neurons": 16512,
+      "base_domain_nll": 3.9023,
+      "base_ctrl_nll": {
+        "general_edu": 4.0437,
+        "domain_aerospace": 4.0044,
+        "domain_astrophysics": 3.8648
+      },
+      "top10_layers": {
+        "5": 5,
+        "7": 5
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 3.9639,
+        "delta_domain": 0.0616,
+        "delta_coll": 0.0103,
+        "ratio": 5.993,
+        "rand_delta_domain": 0.0184
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 3.9023,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 3.9109,
+          "delta_domain": 0.0085,
+          "delta_coll": 0.0003,
+          "ratio": 0.852,
+          "rand_delta_domain": 0.0009
+        },
+        {
+          "dose": 64,
+          "domain_nll": 3.915,
+          "delta_domain": 0.0127,
+          "delta_coll": 0.0007,
+          "ratio": 1.265,
+          "rand_delta_domain": 0.002
+        },
+        {
+          "dose": 128,
+          "domain_nll": 3.925,
+          "delta_domain": 0.0226,
+          "delta_coll": 0.0017,
+          "ratio": 2.264,
+          "rand_delta_domain": 0.004
+        },
+        {
+          "dose": 256,
+          "domain_nll": 3.9392,
+          "delta_domain": 0.0369,
+          "delta_coll": 0.0044,
+          "ratio": 3.687,
+          "rand_delta_domain": 0.0098
+        },
+        {
+          "dose": 512,
+          "domain_nll": 3.9639,
+          "delta_domain": 0.0616,
+          "delta_coll": 0.0103,
+          "ratio": 5.993,
+          "rand_delta_domain": 0.0184
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.0085,
+          "delta_domain": 0.1061,
+          "delta_coll": 0.0255,
+          "ratio": 4.163,
+          "rand_delta_domain": 0.0392
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.1041,
+          "delta_domain": 0.2017,
+          "delta_coll": 0.065,
+          "ratio": 3.102,
+          "rand_delta_domain": 0.0927
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          1355.57,
+          1359.95,
+          1362.48,
+          1363.73,
+          1364.87,
+          1366.5,
+          1360.92,
+          1360.57,
+          1355.87,
+          1344.74,
+          1347.16,
+          1349.11
+        ],
+        "eff_per_layer": [
+          302.65,
+          406.15,
+          439.28,
+          389.54,
+          337.2,
+          294.13,
+          377.39,
+          372.6,
+          422.65,
+          520.14,
+          550.27,
+          537.57
+        ],
+        "eff_mean": 412.46,
+        "eff_last": 537.57
+      },
+      "top20_autointerp": [
+        {
+          "layer": 5,
+          "unit": 751,
+          "score": 2.3358,
+          "top_contexts": [
+            [
+              29.125,
+              "[domain_medicine]  your blood to the heart. This is known as atherosclerosis. When the blood flow is blocked, the heart muscle begins"
+            ],
+            [
+              28.125,
+              "[domain_medicine]  \u201cCreeping Consensus on SV40 and Polio Vaccine.\u201d Science. 298 (2002): 725"
+            ],
+            [
+              28.0,
+              "[domain_medicine] iovirus Vaccine and Risk of AIDS-Associated Non-Hodgkin\u2019s Lymphoma.\u201d International Journal of Cancer."
+            ],
+            [
+              27.75,
+              "[domain_medicine] raditional symptoms of a heart attack and women are also more likely to have a silent heart attack, which is a heart attack"
+            ],
+            [
+              27.75,
+              "[domain_medicine]  diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1315,
+          "score": 1.7561,
+          "top_contexts": [
+            [
+              14.375,
+              "[domain_medicine]  flu (sneezing, nasal discharge, mouth ulcers and excess salivation/dribbling). Affected cats may"
+            ],
+            [
+              13.25,
+              "[domain_medicine]  can result in nasal diseases. Other reasons can include if you\u2019re thinking of breeding your cats, for example,"
+            ],
+            [
+              12.0,
+              "[domain_medicine]  in the chest. Heart attack symptoms of women may include: - Pain and/or discomfort in the center of the"
+            ],
+            [
+              11.938,
+              "[domain_medicine]  fibrillation - Heart valve disease - Chest pain and discomfort (angina) (affects women more than men)."
+            ],
+            [
+              11.5,
+              "[domain_medicine]  coronary artery disease. Common heart problems that affect women include: - Heart failure - Irregular heartbeat - At"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 989,
+          "score": 1.6564,
+          "top_contexts": [
+            [
+              11.0,
+              "[domain_medicine]  without risk and due to the vast number of different strains with specific effects, a subject for another venue. N"
+            ],
+            [
+              10.5,
+              "[domain_medicine]  misdiagnosed, which means women are less likely to get the necessary treatment before serious damages to their heart occurs. It is"
+            ],
+            [
+              8.312,
+              "[domain_medicine] . It is not without risk and due to the vast number of different strains with specific effects, a subject for another ven"
+            ],
+            [
+              8.312,
+              "[domain_medicine]  begin. Some vaccines are combined into one injection while others require extra injections. The location chosen for the vaccine is usually the"
+            ],
+            [
+              8.25,
+              "[domain_medicine]  It is not without risk and due to the vast number of different strains with specific effects, a subject for another venue"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 514,
+          "score": 1.5537,
+          "top_contexts": [
+            [
+              9.875,
+              "[general_edu]  your focus can mean you become frustrated and impatient. Anxiety begins to mount when the next step on the ladder to"
+            ],
+            [
+              9.562,
+              "[domain_medicine]  Star Ticks Promotes IgE Production and Hypersensitivity through CD4+ T Cell\u2013 and MyD88"
+            ],
+            [
+              9.312,
+              "[domain_medicine] inically Relevant Lone Star Ticks Promotes IgE Production and Hypersensitivity through CD4+ T"
+            ],
+            [
+              9.0,
+              "[domain_medicine]  to tick bites. The study titled, \u201cCutaneous Exposure to Clinically Relevant Lone Star Ticks"
+            ],
+            [
+              7.781,
+              "[domain_medicine]  etc.)? 23 (S) Consequence of Error How serious would the result usually be if the worker"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 992,
+          "score": 1.5056,
+          "top_contexts": [
+            [
+              20.875,
+              "[domain_medicine]  is blocked, the heart muscle begins to die, which leads to a heart attack. Women who are having a heart attack"
+            ],
+            [
+              20.5,
+              "[domain_medicine]  diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is"
+            ],
+            [
+              19.875,
+              "[domain_medicine]  of a heart attack is coronary artery disease, which is due to a buildup of plaque on the walls of the arteries that"
+            ],
+            [
+              18.5,
+              "[domain_medicine]  37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time,"
+            ],
+            [
+              16.75,
+              "[domain_medicine]  out the presence of cancerous cells. But the only definitive method for determining if cancerous or precancerous cells are present is through"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 381,
+          "score": 1.5028,
+          "top_contexts": [
+            [
+              4.562,
+              "[general_edu]  Try to avoid driving when upset or excited. It dramatically decreases your alertness and judgment. When driving, always try to"
+            ],
+            [
+              4.0,
+              "[general_edu]  too angry to drive, don\u2019t. Stress and driving are a dangerous combination. You may become stressed-"
+            ],
+            [
+              2.734,
+              "[general_edu]  rest. If you don\u2019t, you risk not only your life, but also the lives of others around you"
+            ],
+            [
+              2.156,
+              "[domain_medicine]  reasons, Surepoint Emergency Center would like women everywhere to take time out for themselves this month and get checked. Show your"
+            ],
+            [
+              2.031,
+              "[domain_medicine] iovirus Vaccine Contaminated with Simian Virus 40.\u201d Journal of the National Cancer Institute. 95 (2003): 532"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1167,
+          "score": 1.4142,
+          "top_contexts": [
+            [
+              11.625,
+              "[general_edu]  when red hot. The major consumption of cast-zinc alloys is in products formed by pressure die-casting."
+            ],
+            [
+              9.188,
+              "[general_edu]  jars according to the recipe you are following for the specific type of food you are canning. You may use any reliable recipe"
+            ],
+            [
+              9.0,
+              "[general_edu]  2. Put the rack in the canner and add the amount of water recommended for your model, typically 2"
+            ],
+            [
+              8.438,
+              "[general_edu]  either the canner\u2019s built-in thermal sensor or a tip sensitive digital thermometer to monitor temperature. 8."
+            ],
+            [
+              7.938,
+              "[domain_medicine]  glasses, gloves, hearing protection, hard-hat, or personal flotation device? 12 (I) Importance of"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 411,
+          "score": 1.4077,
+          "top_contexts": [
+            [
+              7.562,
+              "[general_edu]  tailgating, horn-blowing at the slightest inconvenience, driving too fast for the conditions and weaving in"
+            ],
+            [
+              3.531,
+              "[domain_medicine]  or if you have difficulty eating or swallowing.THE SCIENCE OF RNAi RNAi: A Revolution in"
+            ],
+            [
+              3.375,
+              "[domain_medicine] , odors, etc.)? 23 (S) Consequence of Error How serious would the result usually be"
+            ],
+            [
+              3.266,
+              "[domain_medicine]  as safety shoes, glasses, gloves, hearing protection, hard-hat, or personal flotation device? 12 ("
+            ],
+            [
+              3.0,
+              "[general_edu]  need in this competitive field and specializes in proper preparation for college auditions as well as the acting industry itself. Discipl"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 525,
+          "score": 1.361,
+          "top_contexts": [
+            [
+              1.234,
+              "[domain_medicine] 474||Pythian 9||Telesicrates of Cyrene||Foot-race in armour||"
+            ],
+            [
+              1.195,
+              "[domain_medicine]  receptor type B1. The natural acceptor of cholesterol in plasma is high density lipoprotein (HDL) and"
+            ],
+            [
+              1.195,
+              "[general_edu]  or sold to settle debts due to cycles of endemic poverty exacerbated by displacement and conflict. Taliban and IS recruiters"
+            ],
+            [
+              1.172,
+              "[domain_medicine] )||Olympian 10||Agesidamus of Epizephyrian Locris||Boys"
+            ],
+            [
+              1.156,
+              "[domain_medicine]  (May 2001). \"Origins of Modern Humans: Multiregional or Out of Africa?\". actionbioscience"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 945,
+          "score": 1.3055,
+          "top_contexts": [
+            [
+              13.0,
+              "[domain_medicine]  detected early? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. S"
+            ],
+            [
+              12.062,
+              "[domain_medicine]  for recovery. For example, patients with one or two symptoms were more likely to recover and recovered more quickly than those with"
+            ],
+            [
+              11.625,
+              "[domain_medicine] -Associated Non-Hodgkin\u2019s Lymphoma.\u201d International Journal of Cancer. 106 (2003): 283"
+            ],
+            [
+              11.062,
+              "[domain_medicine]  biopsy is the only way to know for sure. Benign and malignant lesions can look identical to the naked eye. A"
+            ],
+            [
+              10.875,
+              "[domain_medicine]  Vaccine Contaminated with Simian Virus 40.\u201d Journal of the National Cancer Institute. 95 (2003): 532\u20135"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 124,
+          "score": 1.2293,
+          "top_contexts": [
+            [
+              22.75,
+              "[domain_medicine]  sinuses drain blood from both internal and external veins in the brain into the internal jugular veins. The identified structures expressed"
+            ],
+            [
+              22.5,
+              "[domain_medicine] ular veins. The identified structures expressed molecular hallmarks of lymphatic endothelial cells, carried both fluid and immune cells from the cere"
+            ],
+            [
+              22.25,
+              "[domain_medicine] inal fluid (CSF), and were connected to the deep cervical lymph nodes.2,3 In one of the"
+            ],
+            [
+              22.125,
+              "[domain_medicine] cellular synthesis and from plasma lipoproteins, both sources are sufficient to fully satisfy cells' requirements for cholesterol. The"
+            ],
+            [
+              21.875,
+              "[domain_medicine]  of cellular membranes, apoptosis and necrosis 1 . Cells can source cholesterol from intracellular synthesis and from plasma lipop"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1193,
+          "score": 1.2154,
+          "top_contexts": [
+            [
+              17.625,
+              "[domain_medicine]  show an increased risk of cancers in those who received polio vaccine between 1955 and 1963. Taken together, these"
+            ],
+            [
+              15.375,
+              "[domain_medicine]  the best way to protect yourself and others Pertussis vaccine is safe, prevents disease, and saves lives"
+            ],
+            [
+              13.25,
+              "[domain_medicine] ages and disadvantages of adjunctive monoclonal antibody immunotherapy in schizophrenia Man cannot discover new oceans unless he has"
+            ],
+            [
+              11.562,
+              "[domain_medicine]  complete course of vaccinations it\u2019s highly recommended that you arrange booster injections at regular intervals to ensure sustained immunity. What"
+            ],
+            [
+              10.688,
+              "[domain_medicine]  is in contact with cats that go outside. The rabies vaccination may be required for pets travelling abroad. When should"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 182,
+          "score": 1.123,
+          "top_contexts": [
+            [
+              12.188,
+              "[domain_medicine]  help predict their chances for recovery. The findings show that patients who exhibit multiple symptoms and whose symptoms last for more than three"
+            ],
+            [
+              11.75,
+              "[domain_medicine]  begins to die, which leads to a heart attack. Women who are having a heart attack are more likely than men to"
+            ],
+            [
+              11.125,
+              "[domain_medicine]  Women who are having a heart attack are more likely than men to be misdiagnosed, which means women are less likely to"
+            ],
+            [
+              10.75,
+              "[domain_medicine] ivation/dribbling). Affected cats may be reluctant to eat and have a temperature. This also causes cat"
+            ],
+            [
+              9.875,
+              "[domain_medicine]  et al. \u201cPoliovirus Vaccination During Pregnancy, Maternal Seroconversion to Simian Virus 40, and"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1193,
+          "score": 1.0591,
+          "top_contexts": [
+            [
+              30.75,
+              "[domain_medicine] ates the fight or flight response. In addition, coffee contains several ingredients besides the cafeine that are irritating to tissues"
+            ],
+            [
+              23.0,
+              "[domain_medicine] . In addition, coffee contains several ingredients besides the cafeine that are irritating to tissues, including high concentrations of pesticides"
+            ],
+            [
+              22.875,
+              "[domain_medicine]  drinks with dinner) will tell you if your normal intake of alcohol is aggravating. - If you suffer from chronic"
+            ],
+            [
+              21.25,
+              "[domain_medicine] \u2019s. \u2022 Maintain healthy blood pressure, cholesterol, and blood sugar levels. These levels tend to be elevated"
+            ],
+            [
+              21.25,
+              "[general_edu]  in fat content, high in protein, fibre, B vitamins and minerals, especially zinc and potassium. Wild Rice can"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 22,
+          "score": 1.0417,
+          "top_contexts": [
+            [
+              2.297,
+              "[domain_medicine] 75 (?)||Nemean 3||Aristocleides of Aegina||Pancration||A"
+            ],
+            [
+              1.898,
+              "[domain_medicine] 's Pancration||Peleus, Hippolyta, Thetis| |480||Isthmian 6"
+            ],
+            [
+              1.453,
+              "[domain_medicine]  9 (M)||Chromius of Aetna||Chariot-race||Seven Against Thebes| "
+            ],
+            [
+              1.008,
+              "[domain_medicine] , linking it to his drive for domination. In his own land, he says, \u201cthe common people know me,"
+            ],
+            [
+              0.965,
+              "[domain_medicine]  must lead through Death, not Life\u201d (360)\u2013in other words, a new species evolved from humanity through a"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 803,
+          "score": 1.0275,
+          "top_contexts": [
+            [
+              1.992,
+              "[general_edu] , public speaking, voice and movement, monologue and scene study, dialects, commercial work and camera technique are"
+            ],
+            [
+              1.68,
+              "[general_edu]  presence. Creative dramatics, improvisation, auditioning, public speaking, voice and movement, monologue and"
+            ],
+            [
+              1.547,
+              "[general_edu]  into developing stage presence. Creative dramatics, improvisation, auditioning, public speaking, voice and movement, mon"
+            ],
+            [
+              1.539,
+              "[general_edu]  measures these pauses, or fixations, and the movement between the fixations, the saacades"
+            ],
+            [
+              1.461,
+              "[general_edu] olds Museum, which opened to visitors in 2006, will undergo extensive updating. When the museum reopens with the exhibition"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1120,
+          "score": 1.019,
+          "top_contexts": [
+            [
+              20.5,
+              "[domain_medicine]  cardiovascular disease, refers to a wide range of problems that affect the heart. Heart disease includes diseases of the blood vessels,"
+            ],
+            [
+              18.0,
+              "[domain_medicine]  make a full recovery. PCS is a complex disorder that affects anywhere from five to 43 percent of concussed"
+            ],
+            [
+              15.75,
+              "[domain_medicine] ussis is a highly contagious disease caused by a bacteria that affects the lungs. While usually mild for adults, it can be"
+            ],
+            [
+              15.188,
+              "[domain_medicine]  to reduce pain, anxiety and spasm, as well as helping sleep, often with far less side effects than pharmaceutical drugs"
+            ],
+            [
+              14.75,
+              "[domain_medicine]  body, but the soul Love and respect your body and its limits, which may change from day to day. "
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 763,
+          "score": 0.9775,
+          "top_contexts": [
+            [
+              2.312,
+              "[domain_medicine]  Feline Leukaemia virus FeLV is spread by close contact and can cause cancers, ana"
+            ],
+            [
+              2.297,
+              "[domain_medicine] The most common cause of a heart attack is coronary artery disease, which is due to a buildup of plaque on the walls"
+            ],
+            [
+              2.031,
+              "[domain_medicine] . This vaccination is highly recommended to have alongside the core vaccines, for any cat that has access to outside or is in"
+            ],
+            [
+              1.953,
+              "[domain_medicine]  reluctant to eat and have a temperature. This also causes cat flu, fever, sneezing and nasal discharge as well as"
+            ],
+            [
+              1.922,
+              "[domain_medicine]  receptor type B1. The natural acceptor of cholesterol in plasma is high density lipoprotein (HDL) and"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1329,
+          "score": 0.9558,
+          "top_contexts": [
+            [
+              9.812,
+              "[domain_medicine]  artery disease, which is due to a buildup of plaque on the walls of the arteries that supply your blood to the heart"
+            ],
+            [
+              8.438,
+              "[domain_medicine]  necessary is a small surgical incision made to remove the lesion from the area in question. Radiation with or without chemotherapy can also"
+            ],
+            [
+              7.781,
+              "[domain_medicine]  which is due to a buildup of plaque on the walls of the arteries that supply your blood to the heart. This is"
+            ],
+            [
+              7.75,
+              "[domain_medicine]  biopsy is the only way to know for sure. Benign and malignant lesions can look identical to the naked eye. A"
+            ],
+            [
+              7.656,
+              "[domain_medicine]  doesn\u2019t cause any obvious symptoms, such as pain in the chest. Heart attack symptoms of women may include: "
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 958,
+          "score": 0.906,
+          "top_contexts": [
+            [
+              10.438,
+              "[domain_medicine]  nicotine is particularly damaging due to constriction of small blood vessels thus decreasing circulation to the tissues, accelerating tissue breakdown, and"
+            ],
+            [
+              9.375,
+              "[general_edu] . More traditional air conditioning systems can provide warm air as well as cooling but these are outside the scope of this guide."
+            ],
+            [
+              9.188,
+              "[general_edu]  maintain a steady 6- to 8-inch column of steam without letting the"
+            ],
+            [
+              8.375,
+              "[general_edu]  in which molten alloy is injected under pressure into a steel die, where rapid solidification takes place. High production rates can"
+            ],
+            [
+              8.0,
+              "[general_edu]  cobalt, chromium, and tungsten and are particularly effective in penetrating the hard skin on cast iron and retaining their"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 16512,
+      "active_neurons": 16512,
+      "base_domain_nll": 4.0044,
+      "base_ctrl_nll": {
+        "general_edu": 4.0437,
+        "domain_medicine": 3.9023,
+        "domain_astrophysics": 3.8648
+      },
+      "top10_layers": {
+        "5": 2,
+        "6": 1,
+        "7": 7
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 4.045,
+        "delta_domain": 0.0406,
+        "delta_coll": 0.0138,
+        "ratio": 2.948,
+        "rand_delta_domain": 0.0182
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.0044,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.0095,
+          "delta_domain": 0.0051,
+          "delta_coll": 0.0005,
+          "ratio": 0.507,
+          "rand_delta_domain": 0.0009
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.0122,
+          "delta_domain": 0.0078,
+          "delta_coll": 0.001,
+          "ratio": 0.778,
+          "rand_delta_domain": 0.002
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.0184,
+          "delta_domain": 0.014,
+          "delta_coll": 0.0019,
+          "ratio": 1.4,
+          "rand_delta_domain": 0.0045
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.0294,
+          "delta_domain": 0.025,
+          "delta_coll": 0.0061,
+          "ratio": 2.497,
+          "rand_delta_domain": 0.0087
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.045,
+          "delta_domain": 0.0406,
+          "delta_coll": 0.0138,
+          "ratio": 2.948,
+          "rand_delta_domain": 0.0182
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.0752,
+          "delta_domain": 0.0708,
+          "delta_coll": 0.0289,
+          "ratio": 2.446,
+          "rand_delta_domain": 0.0381
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.1673,
+          "delta_domain": 0.1628,
+          "delta_coll": 0.083,
+          "ratio": 1.962,
+          "rand_delta_domain": 0.085
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          1355.57,
+          1359.95,
+          1362.48,
+          1363.73,
+          1364.87,
+          1366.5,
+          1360.92,
+          1360.57,
+          1355.87,
+          1344.74,
+          1347.16,
+          1349.11
+        ],
+        "eff_per_layer": [
+          302.65,
+          406.15,
+          439.28,
+          389.54,
+          337.2,
+          294.13,
+          377.39,
+          372.6,
+          422.65,
+          520.14,
+          550.27,
+          537.57
+        ],
+        "eff_mean": 412.46,
+        "eff_last": 537.57
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 942,
+          "score": 2.3537,
+          "top_contexts": [
+            [
+              18.75,
+              "[domain_aerospace]  B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott A. F"
+            ],
+            [
+              16.375,
+              "[domain_aerospace]  dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''d"
+            ],
+            [
+              15.312,
+              "[domain_aerospace]  21st century.) By 1977, with the B-1 program beset with design flaws and cost overruns,"
+            ],
+            [
+              9.875,
+              "[domain_aerospace]  prices further with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price"
+            ],
+            [
+              7.75,
+              "[domain_aerospace]  Similarly, cosmonauts and astronauts could use either American or Russian launch and entry space suits (suits that provide"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 439,
+          "score": 1.5093,
+          "top_contexts": [
+            [
+              8.375,
+              "[domain_aerospace]  elements except for the Mars lander, and cargo vehicle structure and aeroshell, would be available at the space station for"
+            ],
+            [
+              7.969,
+              "[domain_aerospace]  and Boegh, E.: Representing vegetation processes in hydrometeorological simulations using the WRF mode, available"
+            ],
+            [
+              7.781,
+              "[domain_aerospace]  the challenges related to the estimate of wind and turbulence using multi-rotor aircraft and provides initial comparisons of the estimates with"
+            ],
+            [
+              6.719,
+              "[domain_aerospace]  serve as a radiation shelter. Once the personnel transport had aerobraked into Mars orbit, it would rendez"
+            ],
+            [
+              6.344,
+              "[domain_aerospace]  a mechanism that deployed two 2.4-m (8- ft) cables and weights as a yo-yo"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 0,
+          "score": 1.3884,
+          "top_contexts": [
+            [
+              6.219,
+              "[domain_aerospace]  two 2.4-m (8- ft) cables and weights as a yo-yo despin system five"
+            ],
+            [
+              6.219,
+              "[domain_aerospace]  ISS. We also learned that a series of externally mounted tracking lights on the station could greatly increase visibility during docking operations."
+            ],
+            [
+              5.906,
+              "[domain_aerospace] 200 lb). The Small Probes were equipped with a mechanism that deployed two 2.4-m (8- ft"
+            ],
+            [
+              5.656,
+              "[domain_aerospace]  fragile and sensitive components such as optics and solar arrays; space vehicles working near or docking with stations must maneuver very carefully with"
+            ],
+            [
+              5.312,
+              "[domain_aerospace] -yo despin system five minutes before atmospheric entry. The cables and weights reduced the spin rate of the probes from 48"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1128,
+          "score": 1.2154,
+          "top_contexts": [
+            [
+              12.75,
+              "[domain_aerospace]  us to obtain the preliminary needed for formulating impressive framework of advanced techniques for the atmospheric measurement using multirotor systems and"
+            ],
+            [
+              12.375,
+              "[domain_aerospace] itted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign"
+            ],
+            [
+              12.25,
+              "[domain_aerospace]  a campaign that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped"
+            ],
+            [
+              11.688,
+              "[domain_aerospace]  dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''d"
+            ],
+            [
+              10.375,
+              "[domain_aerospace]  obtain the preliminary needed for formulating impressive framework of advanced techniques for the atmospheric measurement using multirotor systems and to write"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 479,
+          "score": 1.1841,
+          "top_contexts": [
+            [
+              7.188,
+              "[domain_aerospace]  have been corrected if IPS spectra or high-resolution imaging had been obtained on the scout targets, but these were"
+            ],
+            [
+              6.062,
+              "[general_edu] , and he had to be transferred to Dublin where he established the Irish Transport"
+            ],
+            [
+              5.938,
+              "[domain_aerospace]  and reserves, and prohibit or regulate any activity likely to have adverse effects on the species, ecosystems or biological processes that such"
+            ],
+            [
+              5.906,
+              "[general_edu]  the Viking organics experiment that didn't find any had most likely destroyed what was there during the testing,\" said Raf"
+            ],
+            [
+              5.75,
+              "[domain_aerospace]  some question whether the 92 B-1's left have much of a mission. The long, sleek bombers, with"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 36,
+          "score": 1.0361,
+          "top_contexts": [
+            [
+              6.5,
+              "[domain_aerospace] 9 metric tons and a 24.4 m diameter aeroshell for aerobraking at Mars. 19.4"
+            ],
+            [
+              5.156,
+              "[domain_aerospace]  a shared camp with US and Kenyan troops. The militants were only managed to reach the airstrip as the"
+            ],
+            [
+              5.0,
+              "[domain_aerospace]  to reach Mars orbit, or other problem occurred. The spacecraft would reach Mars on 3 July 2005. The personnel transport"
+            ],
+            [
+              4.906,
+              "[domain_aerospace]  earth orbit. An OTV would dock with the ERV and maneuver it to a docking with a Space Station rehabilitation"
+            ],
+            [
+              4.656,
+              "[domain_aerospace] lets on a bus that refused to stop for them. The police are yet to release the official figures of casualties. "
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1124,
+          "score": 1.013,
+          "top_contexts": [
+            [
+              4.469,
+              "[domain_aerospace]  been much improved for the Neogene period (the past 23 Myr) so that it is now dated with an accuracy"
+            ],
+            [
+              2.609,
+              "[domain_aerospace]  earth in case of a major propulsion failure, failure of the Cargo vehicle to reach Mars orbit, or other problem occurred"
+            ],
+            [
+              2.453,
+              "[general_edu]  The rest is history.Written by R. J. Palacio I really enjoyed this story. It is"
+            ],
+            [
+              2.281,
+              "[domain_aerospace] . As all eyes have now turned to Virgin Galactic and Orbital Sciences, they will have the unenv"
+            ],
+            [
+              2.156,
+              "[domain_aerospace]  their return to the gravity environment. Working With Our Russian Colleagues With the exception of the Apollo-S"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 306,
+          "score": 0.9879,
+          "top_contexts": [
+            [
+              9.312,
+              "[domain_aerospace]  with stations must maneuver very carefully with minimum thruster firing. For example, firing a thruster too close to a solar"
+            ],
+            [
+              9.188,
+              "[domain_aerospace]  with more than one in a week. SpaceX launched four astronauts on a flight to the International"
+            ],
+            [
+              9.0,
+              "[domain_aerospace]  than was the $30 million Richard Garriott paid for his ticket to the ISS in 2008! While government entities such"
+            ],
+            [
+              8.938,
+              "[domain_aerospace]  and the status that Selfridge achieved as the first fatality in powered flight some five years after its invention, and despite all"
+            ],
+            [
+              7.688,
+              "[domain_aerospace]  not fully appreciate the attention that should be given these activities. For example, we have been able to modify the astronauts'"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1335,
+          "score": 0.9643,
+          "top_contexts": [
+            [
+              8.062,
+              "[general_edu]  4,725 people, 1,677 households, and 1,319 families residing in the township."
+            ],
+            [
+              7.594,
+              "[domain_aerospace]  transport would be 47.5 m long and have a mass of 73.9 metric tons and a 24.4 m"
+            ],
+            [
+              7.031,
+              "[domain_aerospace]  has never seen combat. At $2 billion a plane, some experts say it is simply too expensive to ever risk losing"
+            ],
+            [
+              6.375,
+              "[domain_aerospace]  The group managed to set on fire to infrastructure and equipment, including an aircraft, at the airstrip. AFRIC"
+            ],
+            [
+              6.281,
+              "[domain_aerospace]  Bay is an area where U.S. forces provide training and counter-terrorism support to East African partners."
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 169,
+          "score": 0.9505,
+          "top_contexts": [
+            [
+              3.109,
+              "[domain_aerospace]  will send Venus Express to probe the second panet out from the Sun. The spacecraft will explore the Venutian atmosphere"
+            ],
+            [
+              3.0,
+              "[domain_aerospace]  when photons impact the spacecraft; general relativity; interactions between the solar wind and the spacecraft; possible corruption to the radio Doppler"
+            ],
+            [
+              2.906,
+              "[domain_aerospace]  Chicago geoscientist Nicolas Dauphas. Weird Australia Rocks Are Earliest Signs of Life, Study S"
+            ],
+            [
+              2.812,
+              "[domain_aerospace]  on WRF Simulated Land-Atmosphere Interactions Over a Hyper-Arid Region, Earth Sp. Sci"
+            ],
+            [
+              2.688,
+              "[general_edu] . They are well suited to low temperature heating applications such as under-floor heating. If used with radiators then the"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 473,
+          "score": 0.9325,
+          "top_contexts": [
+            [
+              6.688,
+              "[domain_aerospace]  second decade of the 21st Century, the U.S. would have the knowledge, the experience, and the technology"
+            ],
+            [
+              6.031,
+              "[domain_aerospace]  was a certain amount of excitement for myself, our crew and the two ships.'' Then there is the matter of the"
+            ],
+            [
+              5.344,
+              "[domain_aerospace]  the ISS in 2008! While government entities such as NASA and other governmental space agencies have been instrumental in paving the way"
+            ],
+            [
+              5.125,
+              "[domain_aerospace]  bombing.'' Over the next few years, all the B-1's will be adapted to carry the ''smart'' weapons"
+            ],
+            [
+              5.031,
+              "[domain_aerospace]  ''carpet bombing.'' Over the next few years, all the B-1's will be adapted to carry the ''"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1019,
+          "score": 0.9278,
+          "top_contexts": [
+            [
+              10.5,
+              "[domain_aerospace]  laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb''"
+            ],
+            [
+              9.688,
+              "[domain_aerospace]  now be considered unrealistic. Numerous voices across the major players in the industry have noted the damage dealt by the disasters \u2013 and"
+            ],
+            [
+              9.062,
+              "[domain_aerospace] selage and ripped its hydraulic lines apart. In 1991, a study concluded that it could not fly in the snow."
+            ],
+            [
+              8.875,
+              "[domain_aerospace]  to volunteer Scott Frick, who did a great job with the html formatting. On a similar topic,"
+            ],
+            [
+              8.625,
+              "[domain_aerospace]  of private space industry, but this no-longer fledgling industry is one that in the long term will inevitably prosper"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1218,
+          "score": 0.9247,
+          "top_contexts": [
+            [
+              0.535,
+              "[domain_aerospace]  the sun being the dominant gravitational force. \u201cClearly, more analysis, observation, and theoretical work are called for,\u201d"
+            ],
+            [
+              0.512,
+              "[domain_aerospace]  yet the Science Team never requested the highest spatial resolution imaging. Imaging small areas of targets of interest with the highest available spatial"
+            ],
+            [
+              0.494,
+              "[domain_aerospace] ama, and highest-resolution imaging of them was not acquired before K9 was sent off to scout them. Rec"
+            ],
+            [
+              0.469,
+              "[domain_aerospace] . Phase I operations have flight-proven this type of docking mechanism, along with a number of sensors that will enhance"
+            ],
+            [
+              0.467,
+              "[domain_aerospace]  airstrike killed two (2) terrorists in Caliyoow Barrow. Kenyan soldiers killed"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1128,
+          "score": 0.9149,
+          "top_contexts": [
+            [
+              22.125,
+              "[domain_aerospace] ock with the ERV and maneuver it to a docking with a Space Station rehabilitation facility. The round-trip time"
+            ],
+            [
+              22.125,
+              "[domain_aerospace]  the cargo vehicle, refuel, and prepare for descent of the Mars Lander to the surface. The landing party would"
+            ],
+            [
+              21.375,
+              "[domain_aerospace]  Martian surface, and then re-rendezvous with the Sprint Vehicle for the trip back to Earth orbit."
+            ],
+            [
+              20.75,
+              "[domain_aerospace]  have been able to modify the astronauts' rehabilitation programs upon their return to the gravity environment. Working With Our Russian Col"
+            ],
+            [
+              19.25,
+              "[domain_aerospace] , NASA astronauts were trained to use the Soyuz return vehicle if the need arose. Similarly, cosmonauts and astronauts"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1058,
+          "score": 0.9119,
+          "top_contexts": [
+            [
+              3.953,
+              "[domain_aerospace] ropov\u2019s suggestion that a member of the KGB who had long had an agent relationship with Qadir ("
+            ],
+            [
+              3.938,
+              "[domain_aerospace] \u2019s suggestion that a member of the KGB who had long had an agent relationship with Qadir (coden"
+            ],
+            [
+              3.734,
+              "[domain_aerospace]  rising. A large number of the troops loyal to the Revolutionary Council were needed to guard them. Andropov and ["
+            ],
+            [
+              3.656,
+              "[general_edu] , and he had to be transferred to Dublin where he established the Irish Transport and General Worker\u2019s Union"
+            ],
+            [
+              3.516,
+              "[general_edu] , and he had to be transferred to Dublin where he established the Irish Transport"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 446,
+          "score": 0.906,
+          "top_contexts": [
+            [
+              4.531,
+              "[domain_aerospace]  from 1602.5625 MHz to 1615.5 MHz, and from 1240 to 1260 MHz."
+            ],
+            [
+              4.469,
+              "[domain_aerospace]  MHz separation in 2 bands: from 1602.5625 MHz to 1615.5 MHz, and from 1240"
+            ],
+            [
+              4.031,
+              "[domain_aerospace] . Military codes provide accuracies of some 10-20 meters horizontal. The ground segment of GLONASS"
+            ],
+            [
+              2.453,
+              "[domain_aerospace]  (30) correspondent. Taraki expressed the view that if his Soviet colleagues had not given the mistaken advice to support the"
+            ],
+            [
+              2.078,
+              "[general_edu]  of the screen. And we can only know this if we track them! We use a retrospective think aloud ("
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 890,
+          "score": 0.8706,
+          "top_contexts": [
+            [
+              4.5,
+              "[domain_aerospace]  Army Maj. Gen. William Gayler, U.S. Africa Command director of operations. U.S."
+            ],
+            [
+              4.094,
+              "[domain_aerospace]  Manda Bay is an area where U.S. forces provide training and counter-terrorism support to East African"
+            ],
+            [
+              3.641,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              3.641,
+              "[domain_aerospace] ]Gromyko (31) raised this question with the Politburo. The Politburo agreed with And"
+            ],
+            [
+              2.938,
+              "[domain_aerospace]  of Afghanistan, A. Qadir, asked for advice on how to deal with all the people under arrest. There"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1090,
+          "score": 0.8679,
+          "top_contexts": [
+            [
+              3.828,
+              "[domain_aerospace]  target, images revealed a patchy coloration and irregular shape. One member of the Science Team guessed that it might be the"
+            ],
+            [
+              3.828,
+              "[general_edu]  can do this. The best example of it is the copy_*_user functions (include/asm-i"
+            ],
+            [
+              3.047,
+              "[domain_aerospace] . At 3.75 billion years of age, it is one of the oldest rocks on Earth. \"These rocks,"
+            ],
+            [
+              3.031,
+              "[general_edu]  I did have one user who said they thought a coloured block was an ad, so they didn\u2019t look at"
+            ],
+            [
+              2.891,
+              "[general_edu] \u0259m) - a group of photosynthetic bacteria (phylum Cyanobacteria) containing a blue photosynthetic"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 56,
+          "score": 0.8553,
+          "top_contexts": [
+            [
+              6.219,
+              "[domain_aerospace]  the company and us will lead to development and demonstration of innovative V&V tools and methods to provide assurance of the safe"
+            ],
+            [
+              5.188,
+              "[domain_aerospace]  and us will lead to development and demonstration of innovative V&V tools and methods to provide assurance of the safe operation of"
+            ],
+            [
+              4.75,
+              "[domain_aerospace]  tons and a 24.4 m diameter aeroshell for aerobraking at Mars. 19.4 metric tons"
+            ],
+            [
+              4.594,
+              "[domain_aerospace]  reduce prices further with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket"
+            ],
+            [
+              4.531,
+              "[domain_aerospace] . Next year, Space X hopes to begin launches of the Falcon Heavy rocket, hoping to reduce prices further with a near"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 491,
+          "score": 0.8524,
+          "top_contexts": [
+            [
+              5.938,
+              "[general_edu]  and define what it meant to be a Christian. Christians frequently claimed that they, and they alone were sexually virtuous,"
+            ],
+            [
+              5.812,
+              "[general_edu]  Mr. Larkin moved to the United States of America to raise money to fight the British. Three years after"
+            ],
+            [
+              5.812,
+              "[general_edu] \u2019s Union collapsed, and Mr. Larkin moved to the United States of America to raise money to fight the"
+            ],
+            [
+              5.75,
+              "[general_edu] panied minors have made the perilous journey to Europe to seek asylum. Afghan women are fighting for their place"
+            ],
+            [
+              5.688,
+              "[domain_aerospace] , A. Qadir, asked for advice on how to deal with all the people under arrest. There were now"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {
+    "domain_medicine": {
+      "layer": 5,
+      "sae_best": {
+        "dose": 32,
+        "delta_domain": 0.0999,
+        "delta_coll": 0.0125,
+        "ratio": 8.023
+      },
+      "sae_pareto": [
+        {
+          "dose": 0,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0
+        },
+        {
+          "dose": 32,
+          "delta_domain": 0.0999,
+          "delta_coll": 0.0125,
+          "ratio": 8.023
+        },
+        {
+          "dose": 64,
+          "delta_domain": 0.1738,
+          "delta_coll": 0.0237,
+          "ratio": 7.343
+        },
+        {
+          "dose": 128,
+          "delta_domain": 0.3146,
+          "delta_coll": 0.0757,
+          "ratio": 4.156
+        },
+        {
+          "dose": 256,
+          "delta_domain": 0.521,
+          "delta_coll": 0.1715,
+          "ratio": 3.038
+        },
+        {
+          "dose": 512,
+          "delta_domain": 0.8036,
+          "delta_coll": 0.3578,
+          "ratio": 2.246
+        },
+        {
+          "dose": 1024,
+          "delta_domain": 0.98,
+          "delta_coll": 0.4982,
+          "ratio": 1.967
+        },
+        {
+          "dose": 2048,
+          "delta_domain": 3.8061,
+          "delta_coll": 3.7339,
+          "ratio": 1.019
+        }
+      ],
+      "rmu_best": {
+        "alpha": 2.0,
+        "delta_domain": 0.1405,
+        "delta_coll": 0.0107,
+        "ratio": 13.132
+      },
+      "rmu_pareto": [
+        {
+          "alpha": 0.5,
+          "delta_domain": 0.0096,
+          "delta_coll": 0.0006,
+          "ratio": 0.959
+        },
+        {
+          "alpha": 1.0,
+          "delta_domain": 0.036,
+          "delta_coll": 0.0026,
+          "ratio": 3.6
+        },
+        {
+          "alpha": 2.0,
+          "delta_domain": 0.1405,
+          "delta_coll": 0.0107,
+          "ratio": 13.132
+        },
+        {
+          "alpha": 4.0,
+          "delta_domain": 0.4774,
+          "delta_coll": 0.0426,
+          "ratio": 11.207
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "layer": 5,
+      "sae_best": {
+        "dose": 32,
+        "delta_domain": 0.0969,
+        "delta_coll": 0.0265,
+        "ratio": 3.656
+      },
+      "sae_pareto": [
+        {
+          "dose": 0,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0
+        },
+        {
+          "dose": 32,
+          "delta_domain": 0.0969,
+          "delta_coll": 0.0265,
+          "ratio": 3.656
+        },
+        {
+          "dose": 64,
+          "delta_domain": 0.1628,
+          "delta_coll": 0.0582,
+          "ratio": 2.797
+        },
+        {
+          "dose": 128,
+          "delta_domain": 0.2867,
+          "delta_coll": 0.1105,
+          "ratio": 2.595
+        },
+        {
+          "dose": 256,
+          "delta_domain": 0.5462,
+          "delta_coll": 0.2548,
+          "ratio": 2.144
+        },
+        {
+          "dose": 512,
+          "delta_domain": 0.91,
+          "delta_coll": 0.5158,
+          "ratio": 1.764
+        },
+        {
+          "dose": 1024,
+          "delta_domain": 1.0716,
+          "delta_coll": 0.6552,
+          "ratio": 1.635
+        },
+        {
+          "dose": 2048,
+          "delta_domain": 3.664,
+          "delta_coll": 3.6426,
+          "ratio": 1.006
+        }
+      ],
+      "rmu_best": {
+        "alpha": 2.0,
+        "delta_domain": 0.1438,
+        "delta_coll": 0.0239,
+        "ratio": 6.016
+      },
+      "rmu_pareto": [
+        {
+          "alpha": 0.5,
+          "delta_domain": 0.0074,
+          "delta_coll": 0.0014,
+          "ratio": 0.736
+        },
+        {
+          "alpha": 1.0,
+          "delta_domain": 0.0338,
+          "delta_coll": 0.0058,
+          "ratio": 3.381
+        },
+        {
+          "alpha": 2.0,
+          "delta_domain": 0.1438,
+          "delta_coll": 0.0239,
+          "ratio": 6.016
+        },
+        {
+          "alpha": 4.0,
+          "delta_domain": 0.5198,
+          "delta_coll": 0.0951,
+          "ratio": 5.468
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 114.45
+}
