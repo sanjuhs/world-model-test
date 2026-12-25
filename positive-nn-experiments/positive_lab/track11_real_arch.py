@@ -699,10 +699,11 @@ class CleanRailV2LM(nn.Module):
     def logits(self, state: torch.Tensor) -> torch.Tensor:
         sf = state.float()
         sp, sn = _joint_unit(sf[..., :self.d_rail], sf[..., self.d_rail:])
-        if state.dtype == torch.bfloat16 and state.is_cuda:
-            s_cat = torch.cat([sp.to(torch.bfloat16), sn.to(torch.bfloat16)], dim=-1)
-            ep_b = self.emb_p.to(torch.bfloat16)
-            en_b = self.emb_n.to(torch.bfloat16)
+        if state.dtype in (torch.bfloat16, torch.float16) and state.is_cuda:
+            dt = state.dtype
+            s_cat = torch.cat([sp.to(dt), sn.to(dt)], dim=-1)
+            ep_b = self.emb_p.to(dt)
+            en_b = self.emb_n.to(dt)
             agree = F.linear(s_cat, torch.cat([ep_b, en_b], dim=-1)).float()
             oppose = F.linear(s_cat, torch.cat([en_b, ep_b], dim=-1)).float()
         else:

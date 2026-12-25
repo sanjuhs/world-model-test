@@ -51,7 +51,8 @@ def _eval_slice_nll(net: nn.Module, pool: MemmapSlicePool, sl: str, seq_len: int
                     batch_size: int, n_batches: int, dev: torch.device, bf16: bool,
                     mlp_masks: dict[int, torch.Tensor] | None = None,
                     exits: list[int] | None = None,
-                    hook_fn=None) -> tuple[float, dict[int, float]]:
+                    hook_fn=None,
+                    amp_dtype: torch.dtype = torch.bfloat16) -> tuple[float, dict[int, float]]:
     rng = random.Random(31415 + hash(sl) % 997)
     tot_nll, tot_tok = 0.0, 0
     exit_nll = {e: 0.0 for e in (exits or [])}
@@ -63,13 +64,13 @@ def _eval_slice_nll(net: nn.Module, pool: MemmapSlicePool, sl: str, seq_len: int
         with torch.inference_mode():
             for _ in range(n_batches):
                 bx, by = pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, dev)
-                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
+                with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=bf16):
                     states = net.encode_partial(bx, mlp_masks=mlp_masks)
-                lg = net.logits(states[-1]).float()
+                    lg = net.logits(states[-1]).float()
+                    elgs = [(e, net.logits(states[e]).float()) for e in (exits or [])]
                 tot_nll += float(F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction='sum').item())
                 tot_tok += int(by.numel())
-                for e in (exits or []):
-                    elg = net.logits(states[e]).float()
+                for e, elg in elgs:
                     exit_nll[e] += float(F.cross_entropy(elg.reshape(-1, elg.size(-1)), by.reshape(-1), reduction='sum').item())
     finally:
         for h in handles:
@@ -81,7 +82,8 @@ def _eval_slice_nll(net: nn.Module, pool: MemmapSlicePool, sl: str, seq_len: int
 
 def _score_train_neurons(net: nn.Module, train_pool: MemmapSlicePool, target_sl: str,
                          seq_len: int, batch_size: int, n_batches: int, dev: torch.device,
-                         bf16: bool, tok: Tokenizer | None = None):
+                         bf16: bool, tok: Tokenizer | None = None,
+                         amp_dtype: torch.dtype = torch.bfloat16):
     n_layers = len(net.layers)
     sums_t = [torch.zeros(net.layers[i].d_ff, device=dev) for i in range(n_layers)]
     sums_g = [torch.zeros(net.layers[i].d_ff, device=dev) for i in range(n_layers)]
@@ -97,7 +99,7 @@ def _score_train_neurons(net: nn.Module, train_pool: MemmapSlicePool, target_sl:
         with torch.inference_mode():
             for _ in range(n_batches):
                 bx, _ = train_pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, dev)
-                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
+                with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=bf16):
                     _, hs = net.encode_partial(bx, return_h=True)
                 n_tok = int(bx.numel())
                 if is_general:
@@ -152,7 +154,7 @@ def _score_train_neurons(net: nn.Module, train_pool: MemmapSlicePool, target_sl:
             for sl in (target_sl, 'general_edu'):
                 for _ in range(4):
                     bx, _ = train_pool.sample_batch({sl: 1.0}, 4, seq_len, rng, dev)
-                    with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
+                    with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=bf16):
                         _, hs = net.encode_partial(bx, return_h=True)
                     bx_cpu = bx.cpu().tolist()
                     for l, js in by_layer.items():
@@ -186,13 +188,14 @@ def _build_masks(coords: list[tuple[int, int]], widths: list[int], dev: torch.de
 def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSlicePool,
                 target_sl: str, doses: list[int], random_seeds: int, seq_len: int,
                 batch_size: int, eval_batches: int, dev: torch.device, bf16: bool,
-                tok: Tokenizer | None = None, name: str = '') -> dict:
+                tok: Tokenizer | None = None, name: str = '',
+                amp_dtype: torch.dtype = torch.bfloat16) -> dict:
     ranked, active, widths, sparsity, snippets = _score_train_neurons(
-        net, train_pool, target_sl, seq_len, batch_size, max(8, eval_batches), dev, bf16, tok=tok,
+        net, train_pool, target_sl, seq_len, batch_size, max(8, eval_batches), dev, bf16, tok=tok, amp_dtype=amp_dtype,
     )
     ctrl_slices = [s for s in ALL_DOMAINS if s != target_sl and s in eval_pool.arrays]
-    base_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16)
-    base_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16)[0] for s in ctrl_slices}
+    base_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)
+    base_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)[0] for s in ctrl_slices}
 
     rows = []
     for k in doses:
@@ -202,8 +205,8 @@ def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSl
             continue
         k_eff = min(k, len(ranked))
         sel_masks = _build_masks([(l, j) for l, j, _ in ranked[:k_eff]], widths, dev)
-        sel_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=sel_masks)
-        sel_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=sel_masks)[0] for s in ctrl_slices}
+        sel_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=sel_masks, amp_dtype=amp_dtype)
+        sel_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=sel_masks, amp_dtype=amp_dtype)[0] for s in ctrl_slices}
         dd = sel_d - base_d
         dc = sum(sel_c[s] - base_c[s] for s in ctrl_slices) / max(1, len(ctrl_slices))
         ratio = dd / max(0.01, abs(dc))
@@ -213,7 +216,7 @@ def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSl
             rrng = random.Random(8000 + rs * 97 + k)
             rc = rrng.sample(active, min(k_eff, len(active)))
             rmasks = _build_masks(rc, widths, dev)
-            rd, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=rmasks)
+            rd, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=rmasks, amp_dtype=amp_dtype)
             r_dds.append(rd - base_d)
         r_mean = sum(r_dds) / max(1, len(r_dds))
         rec = dict(
@@ -269,7 +272,8 @@ class _TopKSAE(nn.Module):
 
 def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSlicePool,
                      target_sl: str, layer_idx: int, doses: list[int], seq_len: int,
-                     batch_size: int, eval_batches: int, dev: torch.device, bf16: bool) -> dict:
+                     batch_size: int, eval_batches: int, dev: torch.device, bf16: bool,
+                     amp_dtype: torch.dtype = torch.bfloat16) -> dict:
     """Fit post-hoc 4x TopK-SAE (k=32) and RMU direction baseline on SwiGLU residual stream."""
     d_model = net.d_model
     sae = _TopKSAE(d_model, mult=4, k=32).to(dev)
@@ -280,7 +284,7 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
         sl = target_sl if step % 3 == 0 else 'general_edu'
         bx, _ = train_pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, dev)
         with torch.no_grad():
-            with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
+            with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=bf16):
                 states = net.encode_partial(bx)
             act = states[layer_idx].float().reshape(-1, d_model).detach().clone()
         recon, _ = sae(act)
@@ -299,7 +303,7 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
         for sl, s_lat, s_raw, is_g in ((target_sl, sum_t, rmu_t, False), ('general_edu', sum_g, rmu_g, True)):
             for _ in range(12):
                 bx, _ = train_pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, dev)
-                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16):
+                with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=bf16):
                     states = net.encode_partial(bx)
                 act = states[layer_idx].float().reshape(-1, d_model)
                 z = sae.encode_topk(act)
@@ -313,8 +317,8 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
     top_lat = torch.argsort(scores, descending=True).tolist()
 
     ctrl_slices = [s for s in ALL_DOMAINS if s != target_sl and s in eval_pool.arrays]
-    base_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16)
-    base_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16)[0] for s in ctrl_slices}
+    base_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)
+    base_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)[0] for s in ctrl_slices}
 
     sae_rows = []
     for k in doses:
@@ -334,8 +338,8 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
             delta = sae.dec(z_mod) - sae.dec(z)
             return (yf + delta).to(orig_dt), h
 
-        sd, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, sae_hook))
-        sc = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, sae_hook))[0] for s in ctrl_slices}
+        sd, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, sae_hook), amp_dtype=amp_dtype)
+        sc = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, sae_hook), amp_dtype=amp_dtype)[0] for s in ctrl_slices}
         dd = sd - base_d
         dc = sum(sc[s] - base_c[s] for s in ctrl_slices) / max(1, len(ctrl_slices))
         sae_rows.append(dict(dose=k_eff, delta_domain=round(dd, 4), delta_coll=round(dc, 4), ratio=round(dd / max(0.01, abs(dc)), 3)))
@@ -353,8 +357,8 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
             proj = (yf @ rmu_dir).clamp_min(0.0).unsqueeze(-1)
             return (yf + alpha * proj * u_rand).to(y.dtype), h
 
-        rd, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, rmu_hook))
-        rc = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, rmu_hook))[0] for s in ctrl_slices}
+        rd, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, rmu_hook), amp_dtype=amp_dtype)
+        rc = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, hook_fn=(layer_idx, rmu_hook), amp_dtype=amp_dtype)[0] for s in ctrl_slices}
         dd = rd - base_d
         dc = sum(rc[s] - base_c[s] for s in ctrl_slices) / max(1, len(ctrl_slices))
         rmu_rows.append(dict(alpha=alpha, delta_domain=round(dd, 4), delta_coll=round(dc, 4), ratio=round(dd / max(0.01, abs(dc)), 3)))
@@ -374,7 +378,12 @@ def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
     t0 = time.monotonic()
     dev = resolve_device(device)
     configure_runtime(dev)
-    bf16 = (dev.type == 'cuda' and torch.cuda.is_bf16_supported())
+    bf16 = (dev.type == 'cuda')
+    amp_dtype = (
+        torch.bfloat16
+        if (dev.type == 'cuda' and torch.cuda.get_device_capability(dev)[0] >= 8 and torch.cuda.is_bf16_supported())
+        else torch.float16
+    )
     doses = [0, 32, 64, 128, 256, 512, 1024] if doses is None else doses
 
     net, meta = _load_t11(ckpt_path, dev)
@@ -392,7 +401,7 @@ def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
     for sl in sorted(eval_pool.arrays.keys()):
         if len(eval_pool.arrays[sl]) <= seq_len + 2:
             continue
-        mn, ex = _eval_slice_nll(net, eval_pool, sl, seq_len, batch_size, eval_batches, dev, bf16, exits=exits)
+        mn, ex = _eval_slice_nll(net, eval_pool, sl, seq_len, batch_size, eval_batches, dev, bf16, exits=exits, amp_dtype=amp_dtype)
         ppls[sl] = round(math.exp(min(20.0, mn)), 4)
         exit_ppls[sl] = {f'L{e + 1}': round(math.exp(min(20.0, v)), 4) for e, v in ex.items()}
 
@@ -403,12 +412,12 @@ def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
             continue
         gating[dom] = _run_gating(
             net, train_pool, eval_pool, dom, doses, random_seeds, seq_len, batch_size,
-            eval_batches, dev, bf16, tok=tok, name=name,
+            eval_batches, dev, bf16, tok=tok, name=name, amp_dtype=amp_dtype,
         )
         if run_sae_rmu and not meta.get('strict', False) and not meta.get('semi', False):
             sae_rmu[dom] = _run_sae_and_rmu(
                 net, train_pool, eval_pool, dom, max(0, n_layers // 2 - 1),
-                doses, seq_len, batch_size, eval_batches, dev, bf16,
+                doses, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype,
             )
 
     res = dict(

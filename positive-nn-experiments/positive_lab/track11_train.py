@@ -68,7 +68,8 @@ def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
                   batch_size: int = 8, active_layers: int | None = None,
                   layer_scales: list[float] | None = None,
                   skip_scales: list[float] | None = None,
-                  strict: bool = False) -> dict[str, float]:
+                  strict: bool = False,
+                  amp_dtype: torch.dtype = torch.bfloat16) -> dict[str, float]:
     net.eval()
     rng = random.Random(777)
     out = {}
@@ -79,7 +80,7 @@ def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
             tot_nll, tot_tok = 0.0, 0
             for _ in range(batches_per_slice):
                 bx, by = pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, device)
-                with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=use_bf16):
+                with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=use_bf16):
                     if strict:
                         states = net.encode_partial(
                             bx, active_layers=active_layers,
@@ -90,7 +91,7 @@ def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
                             bx, active_layers=active_layers,
                             layer_scales=layer_scales,
                         )
-                logits = net.logits(states[-1]).float()
+                    logits = net.logits(states[-1]).float()
                 loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), by.reshape(-1), reduction='sum')
                 tot_nll += float(loss.item())
                 tot_tok += int(by.numel())
@@ -131,7 +132,15 @@ def train_t11(
 ) -> dict:
     dev = resolve_device(device)
     configure_runtime(dev)
-    bf16_ok = bool(use_bf16 and dev.type == 'cuda' and torch.cuda.is_bf16_supported())
+    if use_bf16 and dev.type == 'cuda':
+        cap_major = torch.cuda.get_device_capability(dev)[0]
+        native_bf16 = bool(cap_major >= 8 and torch.cuda.is_bf16_supported())
+        amp_ok = True
+        amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
+    else:
+        amp_ok = False
+        amp_dtype = torch.float32
+    scaler = torch.amp.GradScaler('cuda', enabled=(amp_ok and amp_dtype == torch.float16))
     target_dir = OUT_DIR if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
 
@@ -196,7 +205,7 @@ def train_t11(
     tokens_seen = 0
     t0 = time.monotonic()
     print(f'[T11 START {run_name}] params={meta["parameters"]:,} strict={meta["strict"]} '
-          f'semi={meta["semi"]} bf16={bf16_ok} curr={curriculum} steps={steps} lr={base_lr}', flush=True)
+          f'semi={meta["semi"]} amp={amp_dtype if amp_ok else "fp32"} curr={curriculum} steps={steps} lr={base_lr}', flush=True)
 
     net.train()
     for step in range(1, steps + 1):
@@ -254,12 +263,12 @@ def train_t11(
         for _ in range(grad_accum):
             bx, by = train_pool.sample_batch(weights, batch_size, seq_len, rng, dev)
             tokens_seen += int(bx.numel())
-            with torch.amp.autocast('cuda', dtype=torch.bfloat16, enabled=bf16_ok):
+            with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=amp_ok):
                 if meta['strict']:
                     states = net.encode_partial(bx, active_layers=active_layers, layer_scales=layer_scales, skip_scales=skip_scales)
                 else:
                     states = net.encode_partial(bx, active_layers=active_layers, layer_scales=layer_scales)
-            final_logits = net.logits(states[-1]).float()
+                final_logits = net.logits(states[-1]).float()
             loss_main = F.cross_entropy(
                 final_logits.reshape(-1, vocab), by.reshape(-1), label_smoothing=smoothing,
             )
@@ -270,7 +279,8 @@ def train_t11(
                     exits.append(l_threeq - 1)
                 ls_loss = 0.0
                 for ex in exits:
-                    ex_logits = net.logits(states[ex]).float()
+                    with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=amp_ok):
+                        ex_logits = net.logits(states[ex]).float()
                     ls_loss = ls_loss + F.cross_entropy(
                         ex_logits.reshape(-1, vocab), by.reshape(-1), label_smoothing=smoothing,
                     )
@@ -278,11 +288,13 @@ def train_t11(
 
             if not torch.isfinite(loss):
                 raise RuntimeError(f'Non-finite loss at step {step} for {run_name}: {float(loss.item())}')
-            (loss / grad_accum).backward()
+            scaler.scale(loss / grad_accum).backward()
             step_loss += float(loss_main.item()) / grad_accum
 
+        scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
-        opt.step()
+        scaler.step(opt)
+        scaler.update()
         net.constrain()
 
         if step == 1 or step % log_every == 0 or step == steps:
@@ -296,9 +308,9 @@ def train_t11(
 
         if eval_every > 0 and (step % eval_every == 0) and step < steps:
             vppl = _eval_val_ppl(
-                net, val_pool, seq_s2, dev, bf16_ok, batches_per_slice=4, batch_size=batch_size,
+                net, val_pool, seq_s2, dev, amp_ok, batches_per_slice=4, batch_size=batch_size,
                 active_layers=active_layers, layer_scales=layer_scales,
-                skip_scales=skip_scales, strict=bool(meta['strict']),
+                skip_scales=skip_scales, strict=bool(meta['strict']), amp_dtype=amp_dtype,
             )
             print(f'  [VAL {run_name} @ {step}] {vppl}', flush=True)
 
@@ -306,7 +318,7 @@ def train_t11(
             save_checkpoint(target_dir / f'{run_name}_step{step}.pt', meta, net)
 
     assert_strict_v2_nonneg(net)
-    final_val_ppl = _eval_val_ppl(net, val_pool, seq_s2, dev, bf16_ok, batches_per_slice=12, batch_size=batch_size)
+    final_val_ppl = _eval_val_ppl(net, val_pool, seq_s2, dev, amp_ok, batches_per_slice=12, batch_size=batch_size, amp_dtype=amp_dtype)
     elapsed = round(time.monotonic() - t0, 2)
     avg_tok_s = round(tokens_seen / max(1e-6, elapsed), 1)
     ckpt_path = target_dir / f'{run_name}.pt'
@@ -314,7 +326,8 @@ def train_t11(
         **meta,
         'run_name': run_name,
         'curriculum': curriculum,
-        'bf16': bf16_ok,
+        'bf16': amp_ok,
+        'amp_dtype': str(amp_dtype),
         'steps': steps,
         'batch_size': batch_size,
         'grad_accum': grad_accum,
