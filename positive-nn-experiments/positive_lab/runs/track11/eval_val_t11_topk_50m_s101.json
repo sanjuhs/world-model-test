@@ -1,0 +1,1405 @@
+{
+  "name": "t11_topk_50m_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_topk_50m",
+    "family": "topk",
+    "tier": "50m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 512,
+    "d_rail": 256,
+    "layers": 12,
+    "heads": 8,
+    "d_ff": 2048,
+    "parameters": 54563328,
+    "strict": false,
+    "semi": false,
+    "mlp_mode": "topk",
+    "mlp_variant": "topk",
+    "run_name": "t11_topk_50m_s101",
+    "curriculum": true,
+    "bf16": true,
+    "amp_dtype": "torch.float16",
+    "steps": 10000,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "base_lr": 0.001,
+    "scalar_lr_mult": 1.0,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 147456000,
+    "avg_tok_s": 16343.7,
+    "corpus_dir": "curriculum/real_corpus/med250"
+  },
+  "ppls": {
+    "domain_aerospace": 54.7539,
+    "domain_astrophysics": 46.1134,
+    "domain_medicine": 52.2179,
+    "general_edu": 53.715,
+    "stage1_easy": 38.4861,
+    "stage3_reasoning": 53.3594
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L6": 63.0635,
+      "L9": 55.83
+    },
+    "domain_astrophysics": {
+      "L6": 52.9492,
+      "L9": 46.9505
+    },
+    "domain_medicine": {
+      "L6": 60.355,
+      "L9": 53.3729
+    },
+    "general_edu": {
+      "L6": 61.5351,
+      "L9": 54.8685
+    },
+    "stage1_easy": {
+      "L6": 44.881,
+      "L9": 39.6784
+    },
+    "stage3_reasoning": {
+      "L6": 60.6199,
+      "L9": 54.4811
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 24576,
+      "active_neurons": 22918,
+      "base_domain_nll": 3.9554,
+      "base_ctrl_nll": {
+        "general_edu": 3.9837,
+        "domain_aerospace": 4.0028,
+        "domain_astrophysics": 3.8311
+      },
+      "top10_layers": {
+        "5": 5,
+        "6": 1,
+        "7": 3,
+        "8": 1
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 4.0304,
+        "delta_domain": 0.075,
+        "delta_coll": 0.0118,
+        "ratio": 6.384,
+        "rand_delta_domain": 0.0117
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 3.9554,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 3.9646,
+          "delta_domain": 0.0092,
+          "delta_coll": 0.0003,
+          "ratio": 0.919,
+          "rand_delta_domain": 0.0008
+        },
+        {
+          "dose": 64,
+          "domain_nll": 3.972,
+          "delta_domain": 0.0166,
+          "delta_coll": 0.0005,
+          "ratio": 1.658,
+          "rand_delta_domain": 0.0021
+        },
+        {
+          "dose": 128,
+          "domain_nll": 3.9819,
+          "delta_domain": 0.0265,
+          "delta_coll": 0.0011,
+          "ratio": 2.646,
+          "rand_delta_domain": 0.0026
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.0023,
+          "delta_domain": 0.0468,
+          "delta_coll": 0.0082,
+          "ratio": 4.684,
+          "rand_delta_domain": 0.0064
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.0304,
+          "delta_domain": 0.075,
+          "delta_coll": 0.0118,
+          "ratio": 6.384,
+          "rand_delta_domain": 0.0117
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.0834,
+          "delta_domain": 0.128,
+          "delta_coll": 0.0248,
+          "ratio": 5.156,
+          "rand_delta_domain": 0.0235
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.1736,
+          "delta_domain": 0.2182,
+          "delta_coll": 0.059,
+          "ratio": 3.698,
+          "rand_delta_domain": 0.0568
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          62.77,
+          54.78,
+          71.1,
+          100.26,
+          114.28,
+          124.52,
+          96.01,
+          92.24,
+          106.07,
+          26.26,
+          41.88,
+          123.2
+        ],
+        "eff_per_layer": [
+          35.81,
+          30.01,
+          34.83,
+          55.83,
+          65.72,
+          76.01,
+          55.45,
+          50.74,
+          61.16,
+          14.44,
+          23.32,
+          75.05
+        ],
+        "eff_mean": 48.2,
+        "eff_last": 75.05
+      },
+      "top20_autointerp": [
+        {
+          "layer": 5,
+          "unit": 259,
+          "score": 3.6406,
+          "top_contexts": [
+            [
+              5.797,
+              "[domain_medicine] ? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-"
+            ],
+            [
+              5.078,
+              "[domain_medicine]  diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is"
+            ],
+            [
+              5.059,
+              "[domain_medicine]  not support the hypothesis that SV40 virus contained in polio vaccines administered before 1963 cause cancers. In addition, available"
+            ],
+            [
+              5.008,
+              "[domain_medicine]  vascular disease. The most common type of heart disease is coronary artery disease. Common heart problems that affect women include: "
+            ],
+            [
+              4.945,
+              "[domain_medicine]  The most common type of heart disease is coronary artery disease. Common heart problems that affect women include: - Heart failure"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1801,
+          "score": 2.8637,
+          "top_contexts": [
+            [
+              5.027,
+              "[domain_medicine]  show an increased risk of cancers in those who received polio vaccine between 1955 and 1963. Taken together, these"
+            ],
+            [
+              4.562,
+              "[domain_medicine]  not show an increased risk of cancers in those who received polio vaccine between 1955 and 1963. Taken together,"
+            ],
+            [
+              4.383,
+              "[domain_medicine]  has identified certain symptom trends among patients with post-concussion syndrome (PCS) that may help predict their chances"
+            ],
+            [
+              4.332,
+              "[domain_medicine]  throughout their adulthood. They\u2019ll need two injections, 3-4 weeks apart, from around eight weeks of age"
+            ],
+            [
+              4.266,
+              "[domain_medicine]  for determining if cancerous or precancerous cells are present is through biopsy. The cells will then undergo microscopic evaluation to determine if"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 2014,
+          "score": 2.8258,
+          "top_contexts": [
+            [
+              4.285,
+              "[domain_medicine]  symptom patterns among 110 patients with PCS that could help determine patients\u2019 chances of recovery. They found that the number"
+            ],
+            [
+              4.141,
+              "[domain_medicine]  may help predict their chances for recovery. The findings show that patients who exhibit multiple symptoms and whose symptoms last for more than"
+            ],
+            [
+              3.986,
+              "[domain_medicine]  was strongly tied to their potential for recovery. For example, patients with one or two symptoms were more likely to recover and"
+            ],
+            [
+              3.773,
+              "[domain_medicine]  to be elevated in dementia patients. \u2022 Reduce stress to improve memory processing. \u2022 Get a good night\u2019s"
+            ],
+            [
+              3.736,
+              "[domain_medicine]  human dura. They identified a potentially similar lymphatic structure in human dura, but further studies are needed to assess and"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 461,
+          "score": 2.243,
+          "top_contexts": [
+            [
+              3.857,
+              "[domain_medicine]  Centre (CCC) set out to identify potential symptom patterns among 110 patients with PCS that could help determine patients\u2019 chances"
+            ],
+            [
+              3.838,
+              "[domain_medicine]  the vast number of different strains with specific effects, a subject for another venue. Nourish not just the"
+            ],
+            [
+              3.721,
+              "[domain_medicine]  Because oral cancer can spread quickly, early detection is important. An oral cancer exam can identify early signs of this disease."
+            ],
+            [
+              3.604,
+              "[domain_medicine] is (marijuana) is complicated- it can be beneficial for many people to reduce pain, anxiety and spasm,"
+            ],
+            [
+              3.566,
+              "[domain_medicine]  disorder that affects anywhere from five to 43 percent of concussed individuals. Symptoms may include prolonged headaches, fatigue, dizziness"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1159,
+          "score": 2.1422,
+          "top_contexts": [
+            [
+              3.496,
+              "[domain_medicine] core kitten vaccinations include: Feline Leukaemia virus FeLV is spread by close contact and can"
+            ],
+            [
+              3.463,
+              "[domain_medicine]  cause cancers. In addition, available evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other"
+            ],
+            [
+              3.441,
+              "[domain_medicine]  is the best way to protect yourself and others Pertussis vaccine is safe, prevents disease, and saves lives"
+            ],
+            [
+              3.322,
+              "[domain_medicine]  to be fully vaccinated on time and for adolescents and adults to get a booster shot. Getting vaccinated is the best way"
+            ],
+            [
+              3.219,
+              "[domain_medicine] : Feline Leukaemia virus FeLV is spread by close contact and can cause cancers, an"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 987,
+          "score": 2.1131,
+          "top_contexts": [
+            [
+              5.355,
+              "[domain_medicine]  Clinic: North American Mitochondrial Disease Consortium Patient Registry and Biorepository (NAMDC) - Neur"
+            ],
+            [
+              5.27,
+              "[domain_medicine] : - Heart failure - Irregular heartbeat - Atrial fibrillation - Heart valve disease - Chest pain"
+            ],
+            [
+              5.184,
+              "[domain_medicine] 3 In one of the studies, the authors subsequently examined autopsy specimens of human dura. They identified a potentially"
+            ],
+            [
+              4.676,
+              "[domain_medicine] s women more than men). There are two specific types of angina: stable angina and variant angin"
+            ],
+            [
+              4.527,
+              "[domain_medicine]  are indeed cancerous. What will happen if a lesion in my mouth is determined to be cancerous? Often times,"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1462,
+          "score": 1.9605,
+          "top_contexts": [
+            [
+              6.859,
+              "[domain_medicine]  diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is"
+            ],
+            [
+              6.465,
+              "[domain_medicine]  more common problem 3 . With the exception of hepatocytes and to some degree adrenocortical cells, cells"
+            ],
+            [
+              6.352,
+              "[domain_medicine] Common Heart Problems that Affect Women Heart disease, also known as cardiovascular disease, refers to a wide range of problems that"
+            ],
+            [
+              6.293,
+              "[domain_medicine]  spread by close contact and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended"
+            ],
+            [
+              6.016,
+              "[domain_medicine] . How can a dentist tell if a lesion is cancerous or not? Your dentist can identify a potentially cancerous lesion"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1227,
+          "score": 1.9561,
+          "top_contexts": [
+            [
+              6.496,
+              "[domain_medicine] , particularly for young kittens. The most common symptoms are vomiting, diarrhoea, fever, dehydration (even if they"
+            ],
+            [
+              6.418,
+              "[domain_medicine]  generate a biochemical response in the mind. Children with hyperactivity turmoil and learning lack have substance irregular characteristics in their cerebrums"
+            ],
+            [
+              6.348,
+              "[domain_medicine]  temperature. This also causes cat flu, fever, sneezing and nasal discharge as well as ulcers on the eye. Chronic"
+            ],
+            [
+              6.293,
+              "[domain_medicine]  cat flu (sneezing, nasal discharge, mouth ulcers and excess salivation/dribbling). Affected cats"
+            ],
+            [
+              5.996,
+              "[domain_medicine]  heart attack that doesn\u2019t cause any obvious symptoms, such as pain in the chest. Heart attack symptoms of women may"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 972,
+          "score": 1.9128,
+          "top_contexts": [
+            [
+              7.227,
+              "[domain_medicine] riaA new study has identified certain symptom trends among patients with post-concussion syndrome (PCS) that"
+            ],
+            [
+              7.129,
+              "[domain_medicine]  spread by close contact and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended"
+            ],
+            [
+              7.062,
+              "[domain_medicine]  disease is coronary artery disease. Common heart problems that affect women include: - Heart failure - Irregular heartbeat "
+            ],
+            [
+              7.004,
+              "[domain_medicine]  diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is"
+            ],
+            [
+              6.379,
+              "[domain_medicine] ? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1948,
+          "score": 1.8937,
+          "top_contexts": [
+            [
+              3.895,
+              "[domain_medicine] . It will cause over 8,000 deaths. With routine oral cancer screenings, we can start to reverse those numbers and"
+            ],
+            [
+              3.891,
+              "[domain_medicine]  or a treatment. This method is often used in context of cardiovascular research, metabolic and neurodegenerative disorders, infectious and reproductive"
+            ],
+            [
+              3.605,
+              "[domain_medicine]  cholesterol, may be required. The assay delivers the following information: (i) how a particular treatment (a"
+            ],
+            [
+              3.477,
+              "[domain_medicine]  accept cholesterol released from cells. The assay consists of the following steps. Step 1: labelling cellular cholesterol by adding"
+            ],
+            [
+              3.457,
+              "[domain_medicine]  When should I vaccinate my kitten? Most vaccinations are best given to your kitten when they are young and your"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1720,
+          "score": 1.8911,
+          "top_contexts": [
+            [
+              6.836,
+              "[domain_medicine] ? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-"
+            ],
+            [
+              6.277,
+              "[domain_medicine]  diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is"
+            ],
+            [
+              6.105,
+              "[domain_medicine]  spread by close contact and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended"
+            ],
+            [
+              6.102,
+              "[domain_medicine] FeLV is spread by close contact and can cause cancers, anaemia, vomiting and diarrhoea. This"
+            ],
+            [
+              5.832,
+              "[domain_medicine] riaA new study has identified certain symptom trends among patients with post-concussion syndrome (PCS) that"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 2014,
+          "score": 1.8405,
+          "top_contexts": [
+            [
+              5.641,
+              "[domain_medicine]  Epidemiologic studies do not show an increased risk of cancers in those who received polio vaccine between 1955 and 1963. "
+            ],
+            [
+              5.184,
+              "[domain_medicine]  available evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other than vaccines. Carroll"
+            ],
+            [
+              4.863,
+              "[domain_medicine]  evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other than vaccines. Carroll-"
+            ],
+            [
+              4.473,
+              "[domain_medicine]  surveillance, the mechanisms governing the movement of immune cells in and out of the CNS are not well understood. Two recent"
+            ],
+            [
+              4.148,
+              "[domain_medicine]  is a highly contagious virus and can often be fatal, particularly for young kittens. The most common symptoms are vomiting, diarr"
+            ]
+          ]
+        },
+        {
+          "layer": 9,
+          "unit": 1159,
+          "score": 1.6827,
+          "top_contexts": [
+            [
+              3.463,
+              "[domain_medicine]  cause cancers. In addition, available evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other"
+            ],
+            [
+              3.395,
+              "[domain_medicine] irty-five Year Mortality Following Receipt of SV40-Contaminated Polio Vaccine During the Neonatal"
+            ],
+            [
+              3.217,
+              "[domain_medicine] : Feline Leukaemia virus FeLV is spread by close contact and can cause cancers, an"
+            ],
+            [
+              3.059,
+              "[domain_medicine] core kitten vaccinations include: Feline Leukaemia virus FeLV is spread by close contact and can"
+            ],
+            [
+              2.955,
+              "[domain_medicine] , D. \u201cCreeping Consensus on SV40 and Polio Vaccine.\u201d Science. 298 (2002"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 259,
+          "score": 1.6245,
+          "top_contexts": [
+            [
+              3.141,
+              "[domain_medicine]  the heart. Heart disease includes diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most"
+            ],
+            [
+              3.129,
+              "[domain_medicine] orepository (NAMDC) - Neuromuscular Disease Center, Washington University: MELAS -"
+            ],
+            [
+              3.027,
+              "[domain_medicine]  Center, Washington University: MELAS - Neuromuscular Disease Center, Washington University: MERRF "
+            ],
+            [
+              2.686,
+              "[domain_medicine]  Chronic infection can result in nasal diseases. Other reasons can include if you\u2019re thinking of breeding your cats, for"
+            ],
+            [
+              2.668,
+              "[domain_medicine]  kittens. The most common symptoms are vomiting, diarrhoea, fever, dehydration (even if they keep drinking), loss"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1211,
+          "score": 1.5891,
+          "top_contexts": [
+            [
+              4.863,
+              "[domain_medicine] ics company, Alnylam scientists figured out how to translate the raw science of RNA interference into an innovative new class of"
+            ],
+            [
+              4.852,
+              "[domain_medicine]  and G1 (ABCG1) and scavenger receptor type B1. The natural acceptor of cholesterol in"
+            ],
+            [
+              4.828,
+              "[domain_medicine]  cause cancers. In addition, available evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other"
+            ],
+            [
+              4.691,
+              "[domain_medicine]  RNAi therapeutics company, Alnylam scientists figured out how to translate the raw science of RNA interference into an innovative"
+            ],
+            [
+              4.617,
+              "[domain_medicine]  therapeutics company, Alnylam scientists figured out how to translate the raw science of RNA interference into an innovative new class"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 368,
+          "score": 1.5534,
+          "top_contexts": [
+            [
+              4.43,
+              "[domain_medicine]  extremely important to keep in mind that women are more likely to have nontraditional symptoms of a heart attack and women are"
+            ],
+            [
+              4.281,
+              "[domain_medicine]  mouth or throat, such as sores, swelling or if you have difficulty eating or swallowing.THE SCIENCE OF"
+            ],
+            [
+              4.266,
+              "[domain_medicine]  symptoms of a heart attack and women are also more likely to have a silent heart attack, which is a heart attack that"
+            ],
+            [
+              4.234,
+              "[domain_medicine]  die, which leads to a heart attack. Women who are having a heart attack are more likely than men to be misdiagn"
+            ],
+            [
+              3.805,
+              "[domain_medicine]  as well as ulcers on the eye. Chronic infection can result in nasal diseases. Other reasons can include if you\u2019"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 102,
+          "score": 1.5108,
+          "top_contexts": [
+            [
+              7.07,
+              "[domain_medicine]  Be sure to tell your dentist if you notice persistent changes in your mouth or throat, such as sores, swelling or if"
+            ],
+            [
+              6.77,
+              "[domain_medicine]  if you notice persistent changes in your mouth or throat, such as sores, swelling or if you have difficulty eating or swallowing"
+            ],
+            [
+              6.707,
+              "[domain_medicine]  your dentist if you notice persistent changes in your mouth or throat, such as sores, swelling or if you have difficulty eating"
+            ],
+            [
+              5.168,
+              "[domain_medicine]  as pain in the chest. Heart attack symptoms of women may include: - Pain and/or discomfort in the center"
+            ],
+            [
+              4.535,
+              "[domain_medicine]  extremely important to keep in mind that women are more likely to have nontraditional symptoms of a heart attack and women are"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 696,
+          "score": 1.5098,
+          "top_contexts": [
+            [
+              6.043,
+              "[domain_medicine]  reluctant to eat and have a temperature. This also causes cat flu, fever, sneezing and nasal discharge as well as"
+            ],
+            [
+              5.672,
+              "[domain_medicine]  or is in contact with cats that go outside. The rabies vaccination may be required for pets travelling abroad. When"
+            ],
+            [
+              5.633,
+              "[domain_medicine] , and M. L. Lepow. \u201cSimian Virus 40 in Polio Vaccine: Follow-Up of"
+            ],
+            [
+              5.363,
+              "[domain_medicine]  virus and can often be fatal, particularly for young kittens. The most common symptoms are vomiting, diarrhoea, fever"
+            ],
+            [
+              5.227,
+              "[domain_medicine]  cause cancers. In addition, available evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1475,
+          "score": 1.5024,
+          "top_contexts": [
+            [
+              6.375,
+              "[domain_medicine]  oral cancer can spread quickly, early detection is important. An oral cancer exam can identify early signs of this disease. The"
+            ],
+            [
+              6.219,
+              "[domain_medicine]  men older than 40. How can a dentist tell if a lesion is cancerous or not? Your dentist can identify"
+            ],
+            [
+              6.016,
+              "[domain_medicine]  is cancerous or not? Your dentist can identify a potentially cancerous lesion by examining it. However, a biopsy is the"
+            ],
+            [
+              4.223,
+              "[domain_medicine] , which means women are less likely to get the necessary treatment before serious damages to their heart occurs. It is extremely important"
+            ],
+            [
+              4.125,
+              "[domain_medicine] ussion syndrome (PCS) that may help predict their chances for recovery. The findings show that patients who exhibit multiple symptoms"
+            ]
+          ]
+        },
+        {
+          "layer": 10,
+          "unit": 461,
+          "score": 1.4867,
+          "top_contexts": [
+            [
+              1.974,
+              "[domain_medicine]  risk to all the cats living there. Kitten vaccinations include: Feline Panleukopenia Virus ("
+            ],
+            [
+              1.858,
+              "[domain_medicine]  recommended to have alongside the core vaccines, for any cat that has access to outside or is in contact with cats that go"
+            ],
+            [
+              1.64,
+              "[domain_medicine] aemia virus FeLV is spread by close contact and can cause cancers, anaemia, vomiting and diarr"
+            ],
+            [
+              1.603,
+              "[domain_medicine] man, M. Frisch, et al. \u201cChildhood Exposure to Simian Virus 40-Contaminated Poli"
+            ],
+            [
+              1.411,
+              "[domain_medicine]  not support the hypothesis that SV40 virus contained in polio vaccines administered before 1963 cause cancers. In addition, available"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 24576,
+      "active_neurons": 22917,
+      "base_domain_nll": 4.0028,
+      "base_ctrl_nll": {
+        "general_edu": 3.9837,
+        "domain_medicine": 3.9554,
+        "domain_astrophysics": 3.8311
+      },
+      "top10_layers": {
+        "4": 1,
+        "5": 3,
+        "6": 2,
+        "7": 4
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 4.0438,
+        "delta_domain": 0.0409,
+        "delta_coll": 0.007,
+        "ratio": 4.094,
+        "rand_delta_domain": 0.0059
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.0028,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.0137,
+          "delta_domain": 0.0108,
+          "delta_coll": 0.0003,
+          "ratio": 1.084,
+          "rand_delta_domain": 0.001
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.0192,
+          "delta_domain": 0.0164,
+          "delta_coll": 0.0009,
+          "ratio": 1.636,
+          "rand_delta_domain": 0.0025
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.0291,
+          "delta_domain": 0.0262,
+          "delta_coll": 0.0024,
+          "ratio": 2.621,
+          "rand_delta_domain": 0.0019
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.0438,
+          "delta_domain": 0.0409,
+          "delta_coll": 0.007,
+          "ratio": 4.094,
+          "rand_delta_domain": 0.0059
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.0744,
+          "delta_domain": 0.0716,
+          "delta_coll": 0.0182,
+          "ratio": 3.944,
+          "rand_delta_domain": 0.0125
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.1221,
+          "delta_domain": 0.1192,
+          "delta_coll": 0.0393,
+          "ratio": 3.037,
+          "rand_delta_domain": 0.0259
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.2197,
+          "delta_domain": 0.2169,
+          "delta_coll": 0.0937,
+          "ratio": 2.313,
+          "rand_delta_domain": 0.0602
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          62.77,
+          54.78,
+          71.1,
+          100.26,
+          114.28,
+          124.52,
+          96.01,
+          92.24,
+          106.07,
+          26.26,
+          41.88,
+          123.2
+        ],
+        "eff_per_layer": [
+          35.81,
+          30.01,
+          34.83,
+          55.83,
+          65.72,
+          76.01,
+          55.45,
+          50.74,
+          61.16,
+          14.44,
+          23.32,
+          75.05
+        ],
+        "eff_mean": 48.2,
+        "eff_last": 75.05
+      },
+      "top20_autointerp": [
+        {
+          "layer": 6,
+          "unit": 802,
+          "score": 5.1648,
+          "top_contexts": [
+            [
+              4.457,
+              "[domain_aerospace]  the cargo vehicle, refuel, and prepare for descent of the Mars Lander to the surface. The landing party would"
+            ],
+            [
+              4.438,
+              "[domain_aerospace] . Additionally, both the Shuttle and Mir airlocks were used for space walk access. This ability to work in concert with"
+            ],
+            [
+              4.301,
+              "[domain_aerospace]  prepare for descent of the Mars Lander to the surface. The landing party would spend 10 to 20 days on the Martian"
+            ],
+            [
+              4.227,
+              "[domain_aerospace] , that would also serve as a radiation shelter. Once the personnel transport had aerobraked into Mars orbit,"
+            ],
+            [
+              4.004,
+              "[domain_aerospace]  worn inside the spacecraft) and other support equipment while traveling between the ISS and Earth. Over the course of Phase I,"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 802,
+          "score": 4.331,
+          "top_contexts": [
+            [
+              6.449,
+              "[domain_aerospace]  flexibility. For instance, NASA astronauts were trained to use the Soyuz return vehicle if the need arose. Similarly, cosmon"
+            ],
+            [
+              6.434,
+              "[domain_aerospace]  ISS have been modified to add this feature. NASA also used the Phase I experience to modify activities that occur after flight"
+            ],
+            [
+              6.277,
+              "[domain_aerospace]  sometimes with more than one in a week. SpaceX launched four astronauts on a flight to the International"
+            ],
+            [
+              6.16,
+              "[domain_aerospace]  Over the course of Phase I, crew members designated to participate in EVAs were also trained to use both types of E"
+            ],
+            [
+              5.738,
+              "[domain_aerospace] : SpaceX heads to the International Space Station Rocket launches overlooking the Atlantic Ocean are becoming increasingly common, sometimes with"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1895,
+          "score": 3.0987,
+          "top_contexts": [
+            [
+              5.27,
+              "[domain_aerospace]  Carter as weak on defense. The Air Force rolled out the first of 100 B-1's in 1986, but"
+            ],
+            [
+              5.25,
+              "[domain_aerospace] . Even now, some question whether the 92 B-1's left have much of a mission. The long,"
+            ],
+            [
+              5.246,
+              "[domain_aerospace]  as weak on defense. The Air Force rolled out the first of 100 B-1's in 1986, but problems"
+            ],
+            [
+              4.043,
+              "[domain_aerospace]  related to the estimate of wind and turbulence using multi-rotor aircraft and provides initial comparisons of the estimates with tower-"
+            ],
+            [
+              3.973,
+              "[domain_aerospace]  Thomas Selfridge when he flew with Orville Wright and their aircraft crashed in 1908, and the status that Selfridge achieved"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1108,
+          "score": 2.3677,
+          "top_contexts": [
+            [
+              4.449,
+              "[domain_aerospace]  By 1977, with the B-1 program beset with design flaws and cost overruns, President Carter killed the"
+            ],
+            [
+              4.449,
+              "[domain_aerospace]  refitted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a"
+            ],
+            [
+              4.355,
+              "[domain_aerospace]  The Air Force rolled out the first of 100 B-1's in 1986, but problems had only just begun."
+            ],
+            [
+              4.305,
+              "[domain_aerospace]  prices further with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price"
+            ],
+            [
+              3.598,
+              "[domain_aerospace]  if his Soviet colleagues had not given the mistaken advice to support the Daud regime in every way, the party which he"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 474,
+          "score": 1.9654,
+          "top_contexts": [
+            [
+              7.961,
+              "[domain_aerospace]  would be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and a conical Earth"
+            ],
+            [
+              7.719,
+              "[domain_aerospace]  total would be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and a conical"
+            ],
+            [
+              7.371,
+              "[domain_aerospace] . Additionally, both the Shuttle and Mir airlocks were used for space walk access. This ability to work in concert with"
+            ],
+            [
+              6.898,
+              "[domain_aerospace]  tons of the total would be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and"
+            ],
+            [
+              6.742,
+              "[domain_aerospace] proven this type of docking mechanism, along with a number of sensors that will enhance rendezvous capability with the"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1302,
+          "score": 1.874,
+          "top_contexts": [
+            [
+              5.617,
+              "[domain_aerospace]  prices further with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price"
+            ],
+            [
+              5.148,
+              "[domain_aerospace]  with more than one in a week. SpaceX launched four astronauts on a flight to the International"
+            ],
+            [
+              4.992,
+              "[domain_aerospace]  more than one in a week. SpaceX launched four astronauts on a flight to the International"
+            ],
+            [
+              4.531,
+              "[domain_aerospace]  could use either American or Russian launch and entry space suits (suits that provide an individual life support system and are worn"
+            ],
+            [
+              3.666,
+              "[domain_aerospace]  Russian Colleagues With the exception of the Apollo-Soyuz Test Project in 1975, U.S.-"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1761,
+          "score": 1.8505,
+          "top_contexts": [
+            [
+              3.312,
+              "[domain_aerospace] S. Africa Command director of operations. U.S. Africa Command\u2019"
+            ],
+            [
+              3.281,
+              "[domain_aerospace]  The militants were only managed to reach the airstrip as the US and Kenya Defense Forces (KDF) rep"
+            ],
+            [
+              3.162,
+              "[domain_aerospace]  Douglas Aircraft Co. ... Building Up for War Although separated by miles and communities, we are one in purpose and policy"
+            ],
+            [
+              2.881,
+              "[domain_aerospace]  personnel transport would be 47.5 m long and have a mass of 73.9 metric tons and a 24.4"
+            ],
+            [
+              2.781,
+              "[general_edu]  as the first postmaster, operating from his home on the west side of the Michigan Central Railroad tracks. The community developed"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 802,
+          "score": 1.8145,
+          "top_contexts": [
+            [
+              3.988,
+              "[domain_aerospace]  US service member and two departments of Defense contractors were killed in the attack. Two additional Department of Defense members were wounded but"
+            ],
+            [
+              3.75,
+              "[domain_aerospace]  said today that the Pentagon had not yet been able to assess the damage done by the bombers' strikes, which continued on"
+            ],
+            [
+              3.727,
+              "[domain_aerospace]  the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott A."
+            ],
+            [
+              3.414,
+              "[general_edu]  be fatal. Every year, hundreds of drivers fall asleep at the wheel and many are killed in fatal collisions. These sleep"
+            ],
+            [
+              3.377,
+              "[domain_aerospace] . Qadir, asked for advice on how to deal with all the people under arrest. There were now over ten"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 474,
+          "score": 1.723,
+          "top_contexts": [
+            [
+              4.082,
+              "[domain_aerospace]  high altitudes, was designed to penetrate Soviet airspace to deliver nuclear weapons, but President Bush ordered it refitted to carry"
+            ],
+            [
+              3.977,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              3.867,
+              "[domain_aerospace]  much of a mission. The long, sleek bombers, with swept-back wings for supersonic flight at low or high"
+            ],
+            [
+              3.822,
+              "[general_edu]  cobalt, chromium, and tungsten and are particularly effective in penetrating the hard skin on cast iron and retaining their"
+            ],
+            [
+              3.473,
+              "[general_edu]  pressure die-casting. This is a highly automated process in which molten alloy is injected under pressure into a steel die,"
+            ]
+          ]
+        },
+        {
+          "layer": 4,
+          "unit": 1317,
+          "score": 1.6388,
+          "top_contexts": [
+            [
+              6.195,
+              "[domain_aerospace]  Caliyoow Barrow. Kenyan soldiers killed four suspected al-Shabaab fighters and captured another"
+            ],
+            [
+              5.887,
+              "[domain_aerospace]  not yet been able to assess the damage done by the bombers' strikes, which continued on the third night of the attack"
+            ],
+            [
+              5.746,
+              "[domain_aerospace]  Kenya Defense Forces (KDF) repelled the attack. The group managed to set on fire to infrastructure and equipment,"
+            ],
+            [
+              5.602,
+              "[general_edu]  least 19 people. Almost 1,700 Afghan civilians were killed by conflict in the first half of 2018\u2013the highest number"
+            ],
+            [
+              5.285,
+              "[domain_aerospace] : if the American people knew U.S. troops were being ordered into the Cambodian border area, the brass"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1328,
+          "score": 1.6375,
+          "top_contexts": [
+            [
+              3.633,
+              "[domain_aerospace]  managed to set on fire to infrastructure and equipment, including an aircraft, at the airstrip. AFRICOM announced"
+            ],
+            [
+              3.104,
+              "[domain_aerospace]  of B-52's came off the assembly line in 1961 and 1962 and"
+            ],
+            [
+              3.066,
+              "[domain_aerospace] KDF) repelled the attack. The group managed to set on fire to infrastructure and equipment, including an aircraft,"
+            ],
+            [
+              2.521,
+              "[domain_aerospace]  Currently, a civilian GPS user receives no indication that his unit is not receiving proper satellite signals, there being no provision for"
+            ],
+            [
+              2.062,
+              "[domain_aerospace] . The United States and Russia used Phase I to get a head start on achieving this operational flexibility. For instance, NASA"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1809,
+          "score": 1.5758,
+          "top_contexts": [
+            [
+              3.008,
+              "[domain_aerospace]  docking protocols for the ISS. NASA has chosen to adapt a Russian docking mechanism for the ISS, saving time and development costs"
+            ],
+            [
+              2.893,
+              "[domain_aerospace]  also include four living modules housing six crew; and a conical Earth Return Vehicle, that would also serve as a"
+            ],
+            [
+              2.457,
+              "[domain_aerospace]  of wind and turbulence using multi-rotor aircraft and provides initial comparisons of the estimates with tower-based measurements. "
+            ],
+            [
+              2.439,
+              "[domain_aerospace]  volunteer Scott Frick, who did a great job with the html formatting. On a similar topic, we"
+            ],
+            [
+              2.406,
+              "[domain_aerospace]  Program from NSF For the 2019 cycle, a NSF CPS proposal is being planned to investigate issues in control,"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 668,
+          "score": 1.549,
+          "top_contexts": [
+            [
+              5.961,
+              "[domain_aerospace] . In a campaign that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two"
+            ],
+            [
+              5.758,
+              "[domain_aerospace] ability has been an ongoing problem for the GLONASS system, but new satellite designs with longer life spans are"
+            ],
+            [
+              5.738,
+              "[domain_aerospace] 10,313 nm). The designed system fix accuracy for civilian use is 100 meters horizontal (95%), 150 meters vertical"
+            ],
+            [
+              5.625,
+              "[domain_aerospace]  problem for the GLONASS system, but new satellite designs with longer life spans are addressing these concerns. The"
+            ],
+            [
+              5.438,
+              "[domain_aerospace]  the checkpoint. U.S. Africa Command conducted three (3) airstrikes in two (2"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 73,
+          "score": 1.5043,
+          "top_contexts": [
+            [
+              2.729,
+              "[domain_aerospace]  coercion, and the exertion of force to bolster their reputation to create false headlines,\u201d said U.S."
+            ],
+            [
+              2.631,
+              "[domain_aerospace]  not yet been able to assess the damage done by the bombers' strikes, which continued on the third night of the attack"
+            ],
+            [
+              2.621,
+              "[domain_aerospace]  Bay is an area where U.S. forces provide training and counter-terrorism support to East African partners."
+            ],
+            [
+              2.176,
+              "[general_edu] \u2019s restoration. Portraits of all the key players \u2014 Stephen Pell; his wife, Sarah; and her"
+            ],
+            [
+              1.85,
+              "[general_edu]  sparring in protective safety gear with peers and seniors to develop students\u2019 self-defense skills. Karate"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1299,
+          "score": 1.4892,
+          "top_contexts": [
+            [
+              5.453,
+              "[domain_aerospace] , alias Simba Camp, a shared camp with US and Kenyan troops. The militants were only managed to"
+            ],
+            [
+              5.332,
+              "[domain_aerospace] . So the grunts could be overrun by the North Vietnamese or court-martialed before their petition even got out"
+            ],
+            [
+              4.988,
+              "[domain_aerospace]  Similarly, cosmonauts and astronauts could use either American or Russian launch and entry space suits (suits that provide"
+            ],
+            [
+              4.832,
+              "[domain_aerospace] ored its ongoing evolution. In a campaign that has been dominated by laser- and satellite-guided missiles and ''smart''"
+            ],
+            [
+              4.387,
+              "[domain_aerospace]  were only managed to reach the airstrip as the US and Kenya Defense Forces (KDF) repelled the attack"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1904,
+          "score": 1.4515,
+          "top_contexts": [
+            [
+              4.379,
+              "[domain_aerospace]  long, sleek bombers, with swept-back wings for supersonic flight at low or high altitudes, was designed to penetrate"
+            ],
+            [
+              3.777,
+              "[domain_aerospace]  disasters which have beset air travel for over a century, flight has remained and grown to be a part of everyday life"
+            ],
+            [
+              3.617,
+              "[domain_aerospace]  assembly line in 1961 and 1962 and are expected to fly well into the 21st century.) By 1977, with the"
+            ],
+            [
+              3.59,
+              "[domain_aerospace]  the snow. It sat out the Persian Gulf war because of engine problems. Even now, some question whether the 92"
+            ],
+            [
+              3.359,
+              "[domain_aerospace]  development costs for the ISS program. Phase I operations have flight-proven this type of docking mechanism, along with a"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 2023,
+          "score": 1.4418,
+          "top_contexts": [
+            [
+              5.387,
+              "[domain_aerospace] The Air Force rolled out the first of 100 B-1's in 1986, but problems had only just begun. In"
+            ],
+            [
+              5.164,
+              "[domain_aerospace]  The Air Force rolled out the first of 100 B-1's in 1986, but problems had only just begun."
+            ],
+            [
+              5.148,
+              "[domain_aerospace]  it refitted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In"
+            ],
+            [
+              4.945,
+              "[domain_aerospace]  with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price of $"
+            ],
+            [
+              3.926,
+              "[domain_aerospace]  of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price of $250,000, while only for"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1108,
+          "score": 1.4334,
+          "top_contexts": [
+            [
+              5.18,
+              "[domain_aerospace] ESERT WORLD| The European Space Agency in Fall 2005 will send Venus Express to probe the second pan"
+            ],
+            [
+              4.508,
+              "[domain_aerospace] With the exception of the Apollo-Soyuz Test Project in 1975, U.S.-Soviet space cooperation"
+            ],
+            [
+              4.41,
+              "[domain_aerospace] . Charlie retired after the encounter of Pioneer 11 with Saturn in 1979. The space community was saddened to learn"
+            ],
+            [
+              4.324,
+              "[domain_aerospace]  worn inside the spacecraft) and other support equipment while traveling between the ISS and Earth. Over the course of Phase I,"
+            ],
+            [
+              4.234,
+              "[domain_aerospace] s of Staff, said today that the Pentagon had not yet been able to assess the damage done by the bombers' strikes"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1098,
+          "score": 1.4273,
+          "top_contexts": [
+            [
+              4.086,
+              "[domain_aerospace]  framework of advanced techniques for the atmospheric measurement using multirotor systems and to write attractive proposals for external funding. Our group"
+            ],
+            [
+              4.066,
+              "[domain_aerospace]  turbulence estimation from multi-rotor aircraft using direct and indirect methods. This paper will address the challenges related to the estimate"
+            ],
+            [
+              3.801,
+              "[domain_aerospace]  Paper 3: Wind and turbulence estimation from multi-rotor aircraft using direct and indirect methods. This paper will address the"
+            ],
+            [
+              3.758,
+              "[domain_aerospace] ) cables and weights as a yo-yo despin system five minutes before atmospheric entry. The cables and weights reduced"
+            ],
+            [
+              3.707,
+              "[domain_aerospace]  these concerns. The user segment consists of various types of receivers that provide position, time, and velocity information. "
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1160,
+          "score": 1.4218,
+          "top_contexts": [
+            [
+              3.91,
+              "[domain_aerospace]  have much of a mission. The long, sleek bombers, with swept-back wings for supersonic flight at low or"
+            ],
+            [
+              3.863,
+              "[domain_aerospace]  to set on fire to infrastructure and equipment, including an aircraft, at the airstrip. AFRICOM announced that"
+            ],
+            [
+              3.621,
+              "[domain_aerospace]  not yet been able to assess the damage done by the bombers' strikes, which continued on the third night of the attack"
+            ],
+            [
+              3.518,
+              "[domain_aerospace]  burr. We were ordered to go out on a patrol by Cronin, but nobody's going. And we"
+            ],
+            [
+              3.51,
+              "[general_edu] \u2019s restoration. Portraits of all the key players \u2014 Stephen Pell; his wife, Sarah; and her"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 166.26
+}
