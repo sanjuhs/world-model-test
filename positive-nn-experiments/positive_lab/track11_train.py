@@ -23,7 +23,7 @@ from torch.nn import functional as F
 
 from .gpu_utils import configure_runtime, resolve_device, save_checkpoint
 from .progression import RUNS, write_json
-from .track11_real_arch import assert_strict_v2_nonneg, build_t11_model, grow_layers_v2_
+from .track11_real_arch import CR_PRESETS, assert_strict_v2_nonneg, build_t11_model, grow_layers_v2_
 
 DEFAULT_CORPUS = Path(__file__).resolve().parent.parent / 'curriculum' / 'real_corpus' / 'smoke'
 OUT_DIR = RUNS / 'track11'
@@ -129,6 +129,10 @@ def train_t11(
     eval_every: int = 200,
     seq_s1: int = 256,
     seq_s2: int = 512,
+    cr_preset: str = '',
+    grow2_frac: float = 0.45,
+    ls_warmup_max: int = 400,
+    grown_lr_boost: float = 1.0,
 ) -> dict:
     dev = resolve_device(device)
     configure_runtime(dev)
@@ -150,7 +154,8 @@ def train_t11(
     train_pool = MemmapSlicePool(corpus_dir, 'train', slices)
     val_pool = MemmapSlicePool(corpus_dir, 'val', slices)
 
-    net, meta = build_t11_model(arm, seed=seed, vocab=vocab, max_seq=512, use_triton=True)
+    cr_cfg = CR_PRESETS[cr_preset]
+    net, meta = build_t11_model(arm, seed=seed, vocab=vocab, max_seq=512, use_triton=True, cr_cfg=cr_cfg)
     net.to(dev)
     total_layers = meta['layers']
     l_half = max(2, total_layers // 2)
@@ -162,19 +167,30 @@ def train_t11(
         base_lr = float(lr)
     s_mult = (3.0 if meta['strict'] else 1.0) if scalar_lr_mult is None else float(scalar_lr_mult)
     scalar_names = ('temperature', 'bias', 'att_gate', 'mlp_gate', 'b_inh')
-    mat_params, scalar_params = [], []
+    buckets: dict[tuple[str, bool], list[torch.nn.Parameter]] = {}
     for pname, param in net.named_parameters():
         if not param.requires_grad:
             continue
-        if any(pname == sn or pname.endswith('.' + sn) for sn in scalar_names):
-            scalar_params.append(param)
-        else:
-            mat_params.append(param)
-    param_groups = [
-        {'params': mat_params, 'lr': base_lr, 'lr_mult': 1.0, 'weight_decay': 0.0 if meta['strict'] else 0.05},
-    ]
-    if scalar_params:
-        param_groups.append({'params': scalar_params, 'lr': base_lr * s_mult, 'lr_mult': s_mult, 'weight_decay': 0.0})
+        is_scalar = any(pname == sn or pname.endswith('.' + sn) for sn in scalar_names)
+        tier = 'base'
+        if pname.startswith('layers.'):
+            parts = pname.split('.', 2)
+            if len(parts) >= 2 and parts[1].isdigit():
+                lidx = int(parts[1])
+                if lidx >= l_threeq:
+                    tier = 'grow2'
+                elif lidx >= l_half:
+                    tier = 'grow1'
+        buckets.setdefault((tier, is_scalar), []).append(param)
+    param_groups = []
+    for tier in ('base', 'grow1', 'grow2'):
+        for is_scalar in (False, True):
+            ps = buckets.get((tier, is_scalar))
+            if not ps:
+                continue
+            mult = s_mult if is_scalar else 1.0
+            wd = 0.0 if (meta['strict'] or is_scalar) else 0.05
+            param_groups.append({'params': ps, 'lr': base_lr * mult, 'lr_mult': mult, 'tier': tier, 'weight_decay': wd})
     if dev.type == 'cuda':
         try:
             opt = torch.optim.AdamW(param_groups, lr=base_lr, betas=(0.9, 0.95), fused=True)
@@ -185,9 +201,10 @@ def train_t11(
 
     s1_end = int(round(0.20 * steps))
     grow1_step = s1_end + 1
-    grow2_step = int(round(0.45 * steps))
+    grow2_step = int(round(grow2_frac * steps))
     s2_end = int(round(0.75 * steps))
-    ls_warmup = max(20, min(400, steps // 10))
+    ls_warmup = max(20, min(ls_warmup_max, steps // 10))
+    boost_steps = max(40, min(1000, steps // 8))
     warmup_steps = max(20, min(300, steps // 20))
 
     w_s1 = dict(stage1_easy=0.60, general_edu=0.40)
@@ -205,7 +222,8 @@ def train_t11(
     tokens_seen = 0
     t0 = time.monotonic()
     print(f'[T11 START {run_name}] params={meta["parameters"]:,} strict={meta["strict"]} '
-          f'semi={meta["semi"]} amp={amp_dtype if amp_ok else "fp32"} curr={curriculum} steps={steps} lr={base_lr}', flush=True)
+          f'semi={meta["semi"]} cr={cr_preset or "default"} amp={amp_dtype if amp_ok else "fp32"} '
+          f'curr={curriculum} steps={steps} lr={base_lr} g2={grow2_frac} gboost={grown_lr_boost}', flush=True)
 
     net.train()
     for step in range(1, steps + 1):
@@ -255,8 +273,14 @@ def train_t11(
             weights, seq_len, stage = w_flat, seq_s2, 0
 
         cur_lr = _lr_at_step(step, steps, base_lr, warmup_steps)
+        tier_boost = {'base': 1.0, 'grow1': 1.0, 'grow2': 1.0}
+        if curriculum and grown_lr_boost > 1.0:
+            if grow1_step <= step < grow1_step + boost_steps:
+                tier_boost['grow1'] = 1.0 + (grown_lr_boost - 1.0) * 0.5 * (1.0 + math.cos(math.pi * (step - grow1_step) / boost_steps))
+            if grow2_step <= step < grow2_step + boost_steps:
+                tier_boost['grow2'] = 1.0 + (grown_lr_boost - 1.0) * 0.5 * (1.0 + math.cos(math.pi * (step - grow2_step) / boost_steps))
         for pg in opt.param_groups:
-            pg['lr'] = cur_lr * pg.get('lr_mult', 1.0)
+            pg['lr'] = cur_lr * pg.get('lr_mult', 1.0) * tier_boost[pg.get('tier', 'base')]
 
         opt.zero_grad(set_to_none=True)
         step_loss = 0.0
@@ -335,6 +359,10 @@ def train_t11(
         'scalar_lr_mult': s_mult,
         'layerskip_weight': layerskip_weight,
         'smoothing': smoothing,
+        'cr_preset': cr_preset,
+        'grow2_frac': grow2_frac,
+        'ls_warmup_max': ls_warmup_max,
+        'grown_lr_boost': grown_lr_boost,
         'tokens_seen': tokens_seen,
         'avg_tok_s': avg_tok_s,
         'corpus_dir': str(corpus_dir),
@@ -375,6 +403,10 @@ def main() -> None:
     parser.add_argument('--eval-every', type=int, default=200)
     parser.add_argument('--seq-s1', type=int, default=256)
     parser.add_argument('--seq-s2', type=int, default=512)
+    parser.add_argument('--cr-preset', type=str, default='', choices=('', 'v22', 'v24a', 'v24b'))
+    parser.add_argument('--grow2-frac', type=float, default=0.45)
+    parser.add_argument('--ls-warmup-max', type=int, default=400)
+    parser.add_argument('--grown-lr-boost', type=float, default=1.0)
     parser.add_argument('--out-dir', type=str, default=str(OUT_DIR))
     parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
@@ -398,6 +430,10 @@ def main() -> None:
         eval_every=args.eval_every,
         seq_s1=args.seq_s1,
         seq_s2=args.seq_s2,
+        cr_preset=args.cr_preset,
+        grow2_frac=args.grow2_frac,
+        ls_warmup_max=args.ls_warmup_max,
+        grown_lr_boost=args.grown_lr_boost,
         out_dir=Path(args.out_dir),
         device=args.device,
     )

@@ -40,6 +40,7 @@ def _load_t11(ckpt_path: Path, dev: torch.device):
     net, built = build_t11_model(
         meta['arm'], seed=int(meta['seed']), vocab=int(meta['vocab']),
         max_seq=int(meta.get('max_seq', 512)), use_triton=True,
+        cr_cfg=meta.get('cr_cfg'),
     )
     net.load_state_dict(ck['weights'])
     assert_strict_v2_nonneg(net)

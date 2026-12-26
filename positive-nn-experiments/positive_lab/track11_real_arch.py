@@ -440,7 +440,9 @@ class CleanRailV2Block(nn.Module):
                  mlp_mode: str = 'unipolar', mlp_variant: str = 'boltz',
                  attn_scale: float = 16.0, cmr_gamma: float = 4.0, mlp_gamma: float = 6.0,
                  b_inh_init: float = 0.25, b_inh_min: float = 0.0,
-                 down_density: float = 0.08, use_triton: bool = True):
+                 down_density: float = 0.08, att_gate_min: float = 0.20,
+                 mlp_gate_min: float = 0.15, gate_max: float = 2.5,
+                 use_triton: bool = True):
         super().__init__()
         if mlp_mode not in ('unipolar', 'bipolar', 'sparse_bipolar'):
             raise ValueError(f'Unknown mlp_mode: {mlp_mode}')
@@ -457,6 +459,9 @@ class CleanRailV2Block(nn.Module):
         self.mlp_gamma = float(mlp_gamma)
         self.b_inh_min = float(b_inh_min)
         self.down_density = float(down_density)
+        self.att_gate_min = float(att_gate_min)
+        self.mlp_gate_min = float(mlp_gate_min)
+        self.gate_max = float(gate_max)
         self.use_triton = bool(use_triton)
 
         self.qs, self.qc = _disjoint_dual_weight(d_rail, d_rail)
@@ -503,8 +508,8 @@ class CleanRailV2Block(nn.Module):
         else:
             self._norm_pair_(self.downs, self.downc)
         self.b_inh.clamp_(self.b_inh_min, 4.0)
-        self.att_gate.clamp_(0.20, 2.5)
-        self.mlp_gate.clamp_(0.15, 2.5)
+        self.att_gate.clamp_(self.att_gate_min, self.gate_max)
+        self.mlp_gate.clamp_(self.mlp_gate_min, self.gate_max)
 
     def forward(self, xp: torch.Tensor, xn: torch.Tensor,
                 cos_p: torch.Tensor, cos_n: torch.Tensor,
@@ -603,12 +608,16 @@ class CleanRailV2LM(nn.Module):
                  heads: int = 4, d_ff: int = 512, max_seq: int = 512,
                  mlp_modes: tuple[str, ...] | None = None, mlp_mode: str = 'unipolar',
                  mlp_variant: str = 'boltz', read_eps: float = 0.5,
+                 readout_mode: str = 'divisive', temp_init: float = 0.35,
                  attn_scale: float = 16.0, cmr_gamma: float = 4.0,
                  mlp_gamma: float = 6.0, bipolar_mlp_gamma: float = 7.5,
                  bipolar_b_inh_init: float = 0.45, bipolar_b_inh_min: float = 0.25,
                  down_density: float = 0.08, temp_max: float = 3.5,
-                 use_triton: bool = True):
+                 att_gate_min: float = 0.20, mlp_gate_min: float = 0.15,
+                 gate_max: float = 2.5, use_triton: bool = True):
         super().__init__()
+        if readout_mode not in ('divisive', 'sym_ratio'):
+            raise ValueError(f'Unknown readout_mode: {readout_mode}')
         if mlp_modes is None:
             modes = tuple(mlp_mode for _ in range(layers))
         else:
@@ -627,11 +636,12 @@ class CleanRailV2LM(nn.Module):
         self.mlp_mode = 'hybrid' if len(set(modes)) > 1 else modes[0]
         self.mlp_variant = mlp_variant
         self.read_eps = float(read_eps)
+        self.readout_mode = readout_mode
         self.temp_max = float(temp_max)
         self.use_triton = bool(use_triton)
 
         self.emb_p, self.emb_n = _disjoint_dual_emb(vocab, d_rail)
-        self.temperature = nn.Parameter(torch.full((), 0.35))
+        self.temperature = nn.Parameter(torch.full((), float(temp_init)))
         self.bias = nn.Parameter(torch.zeros(vocab))
 
         blocks = []
@@ -641,14 +651,16 @@ class CleanRailV2LM(nn.Module):
                     d_rail, heads, d_ff, mlp_mode=mode_i, mlp_variant=mlp_variant,
                     attn_scale=attn_scale, cmr_gamma=cmr_gamma, mlp_gamma=bipolar_mlp_gamma,
                     b_inh_init=bipolar_b_inh_init, b_inh_min=bipolar_b_inh_min,
-                    down_density=down_density, use_triton=use_triton,
+                    down_density=down_density, att_gate_min=att_gate_min,
+                    mlp_gate_min=mlp_gate_min, gate_max=gate_max, use_triton=use_triton,
                 ))
             else:
                 blocks.append(CleanRailV2Block(
                     d_rail, heads, d_ff, mlp_mode=mode_i, mlp_variant=mlp_variant,
                     attn_scale=attn_scale, cmr_gamma=cmr_gamma, mlp_gamma=mlp_gamma,
                     b_inh_init=0.25, b_inh_min=0.0,
-                    down_density=down_density, use_triton=use_triton,
+                    down_density=down_density, att_gate_min=att_gate_min,
+                    mlp_gate_min=mlp_gate_min, gate_max=gate_max, use_triton=use_triton,
                 ))
         self.layers = nn.ModuleList(blocks)
 
@@ -711,7 +723,11 @@ class CleanRailV2LM(nn.Module):
             en = self.emb_n.float()
             agree = sp @ ep.T + sn @ en.T
             oppose = sp @ en.T + sn @ ep.T
-        return (18.0 * self.temperature.float()) * (agree / (self.read_eps + oppose)) + self.bias.float()
+        if self.readout_mode == 'sym_ratio':
+            ratio = (self.read_eps + agree) / (self.read_eps + oppose)
+        else:
+            ratio = agree / (self.read_eps + oppose)
+        return (18.0 * self.temperature.float()) * ratio + self.bias.float()
 
     def forward(self, ids: torch.Tensor) -> torch.Tensor:
         return self.logits(self.encode_partial(ids)[-1])
@@ -794,9 +810,33 @@ FAMILIES = (
 
 T11_ARMS = tuple(f't11_{fam}_{tier}' for tier in TIERS for fam in FAMILIES)
 
+_V24A_CFG = dict(
+    readout_mode='sym_ratio',
+    read_eps=1.0,
+    temp_init=0.65,
+    temp_max=8.0,
+    attn_scale=24.0,
+    att_gate_min=0.02,
+    mlp_gate_min=0.02,
+    gate_max=6.0,
+)
+
+CR_PRESETS = {
+    '': {},
+    'v22': {},
+    'v24a': dict(_V24A_CFG),
+    'v24b': {
+        **_V24A_CFG,
+        'bipolar_mlp_gamma': 6.0,
+        'bipolar_b_inh_init': 0.25,
+        'bipolar_b_inh_min': 0.10,
+    },
+}
+
 
 def build_t11_model(arm: str, seed: int = 101, vocab: int = 32768,
-                    max_seq: int = 512, use_triton: bool = True) -> tuple[nn.Module, dict]:
+                    max_seq: int = 512, use_triton: bool = True,
+                    cr_cfg: dict | None = None) -> tuple[nn.Module, dict]:
     if not arm.startswith('t11_'):
         raise ValueError(f'Unknown Track 11 arm: {arm}')
     parts = arm[4:].rsplit('_', 1)
@@ -809,6 +849,7 @@ def build_t11_model(arm: str, seed: int = 101, vocab: int = 32768,
     heads = cfg['heads']
     d_rail = d_model // 2
     half = layers // 2
+    extra = dict(cr_cfg or {})
 
     torch.manual_seed(seed)
     if fam == 'swiglu':
@@ -824,24 +865,24 @@ def build_t11_model(arm: str, seed: int = 101, vocab: int = 32768,
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
                             d_ff=cfg['dff_cr_b'], max_seq=max_seq,
                             mlp_modes=('unipolar',) * half + ('sparse_bipolar',) * (layers - half),
-                            mlp_variant='boltz', use_triton=use_triton)
+                            mlp_variant='boltz', use_triton=use_triton, **extra)
     elif fam == 'cleanrail2_hybrid_cswiglu':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
                             d_ff=cfg['dff_cr_c'], max_seq=max_seq,
                             mlp_modes=('unipolar',) * half + ('sparse_bipolar',) * (layers - half),
-                            mlp_variant='clean_swiglu', use_triton=use_triton)
+                            mlp_variant='clean_swiglu', use_triton=use_triton, **extra)
     elif fam == 'cleanrail2_sbipolar_boltz':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
                             d_ff=cfg['dff_cr_sb'], max_seq=max_seq,
-                            mlp_mode='sparse_bipolar', mlp_variant='boltz', use_triton=use_triton)
+                            mlp_mode='sparse_bipolar', mlp_variant='boltz', use_triton=use_triton, **extra)
     elif fam == 'cleanrail2_sbipolar_cswiglu':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
                             d_ff=cfg['dff_cr_c'], max_seq=max_seq,
-                            mlp_mode='sparse_bipolar', mlp_variant='clean_swiglu', use_triton=use_triton)
+                            mlp_mode='sparse_bipolar', mlp_variant='clean_swiglu', use_triton=use_triton, **extra)
     elif fam == 'cleanrail2_unipolar_boltz':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
                             d_ff=cfg['dff_cr_b'], max_seq=max_seq,
-                            mlp_mode='unipolar', mlp_variant='boltz', use_triton=use_triton)
+                            mlp_mode='unipolar', mlp_variant='boltz', use_triton=use_triton, **extra)
     else:
         raise ValueError(fam)
 
@@ -854,5 +895,8 @@ def build_t11_model(arm: str, seed: int = 101, vocab: int = 32768,
         semi=bool(getattr(net, 'semi', False)),
         mlp_mode=getattr(net, 'mlp_mode', fam),
         mlp_variant=getattr(net, 'mlp_variant', fam),
+        readout_mode=getattr(net, 'readout_mode', fam),
     )
+    if extra:
+        meta['cr_cfg'] = extra
     return net, meta

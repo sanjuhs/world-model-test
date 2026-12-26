@@ -323,6 +323,62 @@ class Track11RealCleanRailTests(unittest.TestCase):
                     self.assertIn('sae_best', res_ev['sae_rmu']['domain_medicine'])
                     self.assertIn('rmu_best', res_ev['sae_rmu']['domain_medicine'])
 
+    def test_cleanrail_v24_presets_ast_and_backward_compat(self):
+        from . import track11_eval as t11e
+
+        bx = torch.randint(0, 128, (2, 20))
+        bx_p = bx.clone()
+        bx_p[:, 14:] = (bx_p[:, 14:] + 17) % 128
+        dev = torch.device('cpu')
+
+        for preset in ('v24a', 'v24b'):
+            cfg = t11.CR_PRESETS[preset]
+            net, meta = t11.build_t11_model(
+                't11_cleanrail2_sbipolar_boltz_15m', seed=101, vocab=256, max_seq=64,
+                use_triton=False, cr_cfg=cfg,
+            )
+            net.eval()
+            with torch.inference_mode():
+                st = net.encode_partial(bx)
+                lg = net.logits(st[-1])
+                lg_p = net.logits(net.encode_partial(bx_p)[-1])
+            self.assertTrue(torch.isfinite(lg).all(), preset)
+            self.assertGreaterEqual(float(lg.min()), 0.0, preset)
+            self.assertLess(float((lg[:, :14] - lg_p[:, :14]).abs().max()), 1e-4, f'causal {preset}')
+            t11.assert_strict_v2_nonneg(net)
+            self.assertEqual(meta['readout_mode'], 'sym_ratio')
+            self.assertEqual(meta['cr_cfg'], cfg)
+
+            with tempfile.TemporaryDirectory() as td:
+                ckpt = Path(td) / f'{preset}.pt'
+                gpu_utils.save_checkpoint(ckpt, meta, net)
+                net2, _ = t11e._load_t11(ckpt, dev)
+                self.assertEqual(net2.readout_mode, 'sym_ratio')
+                self.assertEqual(net2.layers[0].gate_max, 6.0)
+                with torch.inference_mode():
+                    lg2 = net2.logits(net2.encode_partial(bx)[-1])
+                self.assertLess(float((lg - lg2).abs().max()), 1e-6, f'reload {preset}')
+
+        # Legacy checkpoint without cr_cfg reloads with divisive readout and gate_max=2.5.
+        net_leg, meta_leg = t11.build_t11_model(
+            't11_cleanrail2_sbipolar_boltz_15m', seed=101, vocab=256, max_seq=64, use_triton=False,
+        )
+        self.assertNotIn('cr_cfg', meta_leg)
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / 'legacy.pt'
+            gpu_utils.save_checkpoint(ckpt, meta_leg, net_leg)
+            net_leg2, _ = t11e._load_t11(ckpt, dev)
+            self.assertEqual(net_leg2.readout_mode, 'divisive')
+            self.assertEqual(net_leg2.layers[0].gate_max, 2.5)
+
+        # Ensure 125M hero sbipolar model builds cleanly with v24a preset.
+        net_125, meta_125 = t11.build_t11_model(
+            't11_cleanrail2_sbipolar_boltz_125m', seed=101, vocab=32768, max_seq=512,
+            use_triton=False, cr_cfg=t11.CR_PRESETS['v24a'],
+        )
+        self.assertEqual(net_125.readout_mode, 'sym_ratio')
+        self.assertGreater(meta_125['parameters'], 100_000_000)
+
 
 if __name__ == '__main__':
     unittest.main()
