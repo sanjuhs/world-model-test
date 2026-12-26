@@ -403,7 +403,7 @@ def main() -> None:
     parser.add_argument('--eval-every', type=int, default=200)
     parser.add_argument('--seq-s1', type=int, default=256)
     parser.add_argument('--seq-s2', type=int, default=512)
-    parser.add_argument('--cr-preset', type=str, default='', choices=('', 'v22', 'v24a', 'v24b'))
+    parser.add_argument('--cr-preset', type=str, default='', choices=('', 'v22', 'v24a', 'v24b', 'v24c', 'v24d'))
     parser.add_argument('--grow2-frac', type=float, default=0.45)
     parser.add_argument('--ls-warmup-max', type=int, default=400)
     parser.add_argument('--grown-lr-boost', type=float, default=1.0)

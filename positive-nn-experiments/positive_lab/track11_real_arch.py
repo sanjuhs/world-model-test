@@ -831,6 +831,26 @@ CR_PRESETS = {
         'bipolar_b_inh_init': 0.25,
         'bipolar_b_inh_min': 0.10,
     },
+    'v24c': dict(
+        readout_mode='sym_ratio',
+        read_eps=1.0,
+        temp_init=0.65,
+        temp_max=8.0,
+        attn_scale=24.0,
+        att_gate_min=0.20,
+        mlp_gate_min=0.15,
+        gate_max=6.0,
+    ),
+    'v24d': dict(
+        readout_mode='divisive',
+        read_eps=0.5,
+        temp_init=0.50,
+        temp_max=8.0,
+        attn_scale=24.0,
+        att_gate_min=0.20,
+        mlp_gate_min=0.15,
+        gate_max=6.0,
+    ),
 }
 
 

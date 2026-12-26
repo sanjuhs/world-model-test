@@ -331,7 +331,12 @@ class Track11RealCleanRailTests(unittest.TestCase):
         bx_p[:, 14:] = (bx_p[:, 14:] + 17) % 128
         dev = torch.device('cpu')
 
-        for preset in ('v24a', 'v24b'):
+        for preset, exp_readout, exp_mlp_min in (
+            ('v24a', 'sym_ratio', 0.02),
+            ('v24b', 'sym_ratio', 0.02),
+            ('v24c', 'sym_ratio', 0.15),
+            ('v24d', 'divisive', 0.15),
+        ):
             cfg = t11.CR_PRESETS[preset]
             net, meta = t11.build_t11_model(
                 't11_cleanrail2_sbipolar_boltz_15m', seed=101, vocab=256, max_seq=64,
@@ -346,14 +351,16 @@ class Track11RealCleanRailTests(unittest.TestCase):
             self.assertGreaterEqual(float(lg.min()), 0.0, preset)
             self.assertLess(float((lg[:, :14] - lg_p[:, :14]).abs().max()), 1e-4, f'causal {preset}')
             t11.assert_strict_v2_nonneg(net)
-            self.assertEqual(meta['readout_mode'], 'sym_ratio')
+            self.assertEqual(meta['readout_mode'], exp_readout)
+            self.assertEqual(net.layers[0].mlp_gate_min, exp_mlp_min)
             self.assertEqual(meta['cr_cfg'], cfg)
 
             with tempfile.TemporaryDirectory() as td:
                 ckpt = Path(td) / f'{preset}.pt'
                 gpu_utils.save_checkpoint(ckpt, meta, net)
                 net2, _ = t11e._load_t11(ckpt, dev)
-                self.assertEqual(net2.readout_mode, 'sym_ratio')
+                self.assertEqual(net2.readout_mode, exp_readout)
+                self.assertEqual(net2.layers[0].mlp_gate_min, exp_mlp_min)
                 self.assertEqual(net2.layers[0].gate_max, 6.0)
                 with torch.inference_mode():
                     lg2 = net2.logits(net2.encode_partial(bx)[-1])
