@@ -1,0 +1,1405 @@
+{
+  "name": "t11_cleanrail2_hybrid_cswiglu_50m_v23_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_cleanrail2_hybrid_cswiglu_50m",
+    "family": "cleanrail2_hybrid_cswiglu",
+    "tier": "50m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 512,
+    "d_rail": 256,
+    "layers": 12,
+    "heads": 8,
+    "d_ff": 1856,
+    "parameters": 54488833,
+    "strict": true,
+    "semi": false,
+    "mlp_mode": "hybrid",
+    "mlp_variant": "clean_swiglu",
+    "run_name": "t11_cleanrail2_hybrid_cswiglu_50m_v23_s101",
+    "curriculum": true,
+    "bf16": true,
+    "amp_dtype": "torch.float16",
+    "steps": 10000,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0025,
+    "scalar_lr_mult": 3.0,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "tokens_seen": 147456000,
+    "avg_tok_s": 6073.5,
+    "corpus_dir": "curriculum/real_corpus/med250"
+  },
+  "ppls": {
+    "domain_aerospace": 78.6134,
+    "domain_astrophysics": 65.3821,
+    "domain_medicine": 74.9937,
+    "general_edu": 78.8714,
+    "stage1_easy": 61.479,
+    "stage3_reasoning": 69.7923
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L6": 112.2865,
+      "L9": 85.4785
+    },
+    "domain_astrophysics": {
+      "L6": 92.9832,
+      "L9": 71.0005
+    },
+    "domain_medicine": {
+      "L6": 109.5563,
+      "L9": 81.5825
+    },
+    "general_edu": {
+      "L6": 112.3489,
+      "L9": 85.5688
+    },
+    "stage1_easy": {
+      "L6": 87.9041,
+      "L9": 66.8517
+    },
+    "stage3_reasoning": {
+      "L6": 100.2762,
+      "L9": 75.9391
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 22272,
+      "active_neurons": 15092,
+      "base_domain_nll": 4.3174,
+      "base_ctrl_nll": {
+        "general_edu": 4.3678,
+        "domain_aerospace": 4.3645,
+        "domain_astrophysics": 4.1802
+      },
+      "top10_layers": {
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 7
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 4.4229,
+        "delta_domain": 0.1055,
+        "delta_coll": 0.0129,
+        "ratio": 8.2,
+        "rand_delta_domain": 0.0351
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.3174,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.3332,
+          "delta_domain": 0.0158,
+          "delta_coll": 0.0001,
+          "ratio": 1.579,
+          "rand_delta_domain": 0.0011
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.3448,
+          "delta_domain": 0.0274,
+          "delta_coll": 0.0009,
+          "ratio": 2.737,
+          "rand_delta_domain": 0.0036
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.3618,
+          "delta_domain": 0.0444,
+          "delta_coll": 0.0026,
+          "ratio": 4.438,
+          "rand_delta_domain": 0.0063
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.3857,
+          "delta_domain": 0.0683,
+          "delta_coll": 0.0046,
+          "ratio": 6.83,
+          "rand_delta_domain": 0.0123
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.4229,
+          "delta_domain": 0.1055,
+          "delta_coll": 0.0129,
+          "ratio": 8.2,
+          "rand_delta_domain": 0.0351
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.4767,
+          "delta_domain": 0.1593,
+          "delta_coll": 0.0338,
+          "ratio": 4.706,
+          "rand_delta_domain": 0.0598
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.6701,
+          "delta_domain": 0.3527,
+          "delta_coll": 0.1625,
+          "ratio": 2.17,
+          "rand_delta_domain": 0.2074
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          84.47,
+          57.33,
+          59.51,
+          63.89,
+          102.02,
+          125.29,
+          193.25,
+          203.18,
+          189.72,
+          175.11,
+          201.96,
+          255.95
+        ],
+        "eff_per_layer": [
+          6.37,
+          4.52,
+          5.37,
+          6.52,
+          12.26,
+          16.75,
+          22.23,
+          23.14,
+          18.43,
+          11.38,
+          24.01,
+          34.33
+        ],
+        "eff_mean": 15.44,
+        "eff_last": 34.33
+      },
+      "top20_autointerp": [
+        {
+          "layer": 8,
+          "unit": 809,
+          "score": 3.166,
+          "top_contexts": [
+            [
+              1.019,
+              "[domain_medicine]  heart attack that doesn\u2019t cause any obvious symptoms, such as pain in the chest. Heart attack symptoms of women may"
+            ],
+            [
+              0.979,
+              "[domain_medicine]  37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time,"
+            ],
+            [
+              0.976,
+              "[domain_medicine] six percent of the time, these will be found as late stage three and four disease. It will cause over 8,"
+            ],
+            [
+              0.975,
+              "[domain_medicine]  disease and vascular disease. The most common type of heart disease is coronary artery disease. Common heart problems that affect women include"
+            ],
+            [
+              0.939,
+              "[domain_medicine]  of a heart attack is coronary artery disease, which is due to a buildup of plaque on the walls of the arteries that"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 809,
+          "score": 2.71,
+          "top_contexts": [
+            [
+              1.276,
+              "[domain_medicine]  helping sleep, often with far less side effects than pharmaceutical drugs. It is not without risk and due to the vast number"
+            ],
+            [
+              1.239,
+              "[domain_medicine] . \u201cOncogenesis and Poliomyelitis Vaccine.\u201d Nature. 219 (1968): 972\u20139"
+            ],
+            [
+              1.239,
+              "[domain_medicine] t cause any obvious symptoms, such as pain in the chest. Heart attack symptoms of women may include: - Pain"
+            ],
+            [
+              1.234,
+              "[domain_medicine]  to get the necessary treatment before serious damages to their heart occurs. It is extremely important to keep in mind that women are"
+            ],
+            [
+              1.226,
+              "[domain_medicine]  your blood to the heart. This is known as atherosclerosis. When the blood flow is blocked, the heart muscle begins"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1289,
+          "score": 2.0711,
+          "top_contexts": [
+            [
+              1.475,
+              "[domain_medicine]  the presence of cancerous cells. But the only definitive method for determining if cancerous or precancerous cells are present is through biopsy"
+            ],
+            [
+              1.475,
+              "[domain_medicine]  detection is important. An oral cancer exam can identify early signs of this disease. The exam is quick and painless and can"
+            ],
+            [
+              1.392,
+              "[domain_medicine]  is through biopsy. The cells will then undergo microscopic evaluation to determine if they are indeed cancerous. What will happen if"
+            ],
+            [
+              1.175,
+              "[domain_medicine] , which is a heart attack that doesn\u2019t cause any obvious symptoms, such as pain in the chest. Heart attack"
+            ],
+            [
+              1.146,
+              "[domain_medicine]  which means women are less likely to get the necessary treatment before serious damages to their heart occurs. It is extremely important to"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1128,
+          "score": 1.8858,
+          "top_contexts": [
+            [
+              2.152,
+              "[domain_medicine]  notice persistent changes in your mouth or throat, such as sores, swelling or if you have difficulty eating or swallowing."
+            ],
+            [
+              2.018,
+              "[domain_medicine]  changes in your mouth or throat, such as sores, swelling or if you have difficulty eating or swallowing.THE S"
+            ],
+            [
+              2.016,
+              "[domain_medicine]  if you notice persistent changes in your mouth or throat, such as sores, swelling or if you have difficulty eating or swallowing"
+            ],
+            [
+              1.771,
+              "[domain_medicine]  five to 43 percent of concussed individuals. Symptoms may include prolonged headaches, fatigue, dizziness, loss of memory or"
+            ],
+            [
+              1.739,
+              "[domain_medicine] ack in Women The most common cause of a heart attack is coronary artery disease, which is due to a buildup of"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 483,
+          "score": 1.6337,
+          "top_contexts": [
+            [
+              1.36,
+              "[domain_medicine]  disease. It will cause over 8,000 deaths. With routine oral cancer screenings, we can start to reverse those numbers"
+            ],
+            [
+              1.151,
+              "[domain_medicine]  start to reverse those numbers and catch cancer much earlier. Because oral cancer can spread quickly, early detection is important. An"
+            ],
+            [
+              1.146,
+              "[domain_medicine] . It will cause over 8,000 deaths. With routine oral cancer screenings, we can start to reverse those numbers and"
+            ],
+            [
+              0.956,
+              "[domain_medicine] affects women more than men). There are two specific types of angina: stable angina and variant an"
+            ],
+            [
+              0.891,
+              "[domain_medicine]  of a Heart Attack in Women The most common cause of a heart attack is coronary artery disease, which is due"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1128,
+          "score": 1.5805,
+          "top_contexts": [
+            [
+              1.975,
+              "[domain_medicine]  in Women The most common cause of a heart attack is coronary artery disease, which is due to a buildup of plaque"
+            ],
+            [
+              1.678,
+              "[domain_medicine]  and vascular disease. The most common type of heart disease is coronary artery disease. Common heart problems that affect women include:"
+            ],
+            [
+              1.538,
+              "[domain_medicine]  Heart disease includes diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of"
+            ],
+            [
+              1.359,
+              "[domain_medicine] inal fluid (CSF), and were connected to the deep cervical lymph nodes.2,3 In one of the"
+            ],
+            [
+              1.307,
+              "[domain_medicine]  carried both fluid and immune cells from the cerebrospinal fluid (CSF), and were connected to the deep"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 347,
+          "score": 1.5436,
+          "top_contexts": [
+            [
+              1.242,
+              "[domain_medicine]  be able to tolerate any without symptom aggravation. Try elimination and challenge to see if that\u2019s the case with you"
+            ],
+            [
+              1.021,
+              "[general_edu]  to remain calm and relaxed. Do not however, use drugs or alcohol to relax. Also, try to avoid stressful situations"
+            ],
+            [
+              0.897,
+              "[domain_medicine]  case with you. - Stop smoking\u2013 besides promoting cancer and heart disease, and other toxic effects, nicotine is particularly"
+            ],
+            [
+              0.874,
+              "[domain_medicine]  and inhibiting healing and repair. - Cannabis (marijuana) is complicated- it can be beneficial"
+            ],
+            [
+              0.725,
+              "[domain_medicine]  two specific types of angina: stable angina and variant angina. - Cardiac syndrome X"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1138,
+          "score": 1.436,
+          "top_contexts": [
+            [
+              1.456,
+              "[domain_medicine] Little is known about the exact cause of PCS, and it is also unknown whether PCS is a predictor of chronic"
+            ],
+            [
+              1.354,
+              "[domain_medicine]  get the necessary treatment before serious damages to their heart occurs. It is extremely important to keep in mind that women are more"
+            ],
+            [
+              1.043,
+              "[domain_medicine]  more. Little is known about the exact cause of PCS, and it is also unknown whether PCS is a"
+            ],
+            [
+              0.897,
+              "[domain_medicine] , less commonly, nervous signs associated with brain damage. This virus causes cat flu (sneezing, nasal discharge"
+            ],
+            [
+              0.833,
+              "[domain_medicine]  (in teas, sodas and chocolate) and coffee\u2013 it activates the fight or flight response. In addition,"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 100,
+          "score": 1.3171,
+          "top_contexts": [
+            [
+              1.283,
+              "[domain_medicine]  necessary treatment before serious damages to their heart occurs. It is extremely important to keep in mind that women are more likely to"
+            ],
+            [
+              1.212,
+              "[domain_medicine]  type of heart disease is coronary artery disease. Common heart problems that affect women include: - Heart failure - Ir"
+            ],
+            [
+              1.201,
+              "[domain_medicine]  reverse those numbers and catch cancer much earlier. Because oral cancer can spread quickly, early detection is important. An oral cancer"
+            ],
+            [
+              1.177,
+              "[domain_medicine]  most common cause of a heart attack is coronary artery disease, which is due to a buildup of plaque on the walls of"
+            ],
+            [
+              1.019,
+              "[domain_medicine] vovirus) This is a highly contagious virus and can often be fatal, particularly for young kittens. The most common"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 664,
+          "score": 1.3163,
+          "top_contexts": [
+            [
+              1.765,
+              "[domain_medicine]  and necrosis 1 . Cells can source cholesterol from intracellular synthesis and from plasma lipoproteins, both sources"
+            ],
+            [
+              1.742,
+              "[domain_medicine]  internal and external veins in the brain into the internal jugular veins. The identified structures expressed molecular hallmarks of lymphatic"
+            ],
+            [
+              1.685,
+              "[domain_medicine]  blood from both internal and external veins in the brain into the internal jugular veins. The identified structures expressed molecular hall"
+            ],
+            [
+              1.678,
+              "[domain_medicine] . Two recent independent studies found functional lymphatic vessels lining the dural sinuses of dissected mouse brain meninges.2,"
+            ],
+            [
+              1.669,
+              "[domain_medicine]  risk. Chewing tobacco also causes problems from direct contact with mucous membranes and should be avoided. In terms of gender,"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1128,
+          "score": 1.2796,
+          "top_contexts": [
+            [
+              2.229,
+              "[domain_medicine]  and it is also unknown whether PCS is a predictor of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative"
+            ],
+            [
+              1.972,
+              "[domain_medicine]  of a Heart Attack in Women The most common cause of a heart attack is coronary artery disease, which is due"
+            ],
+            [
+              1.753,
+              "[domain_medicine]  mind that women are more likely to have nontraditional symptoms of a heart attack and women are also more likely to have"
+            ],
+            [
+              1.654,
+              "[domain_medicine]  of alcohol is aggravating. - If you suffer from chronic pain, anxiety or muscle tension: decrease, minimize or"
+            ],
+            [
+              1.507,
+              "[domain_medicine] ? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 924,
+          "score": 1.2554,
+          "top_contexts": [
+            [
+              1.229,
+              "[domain_medicine]  Center, Washington University: MELAS - Neuromuscular Disease Center, Washington University: MERRF "
+            ],
+            [
+              1.104,
+              "[domain_medicine]  is under constant immune surveillance, the mechanisms governing the movement of immune cells in and out of the CNS are not well"
+            ],
+            [
+              1.093,
+              "[domain_medicine]  a number of intracellular transporters, such as ATP binding cassette transporter proteins A1 (A"
+            ],
+            [
+              1.06,
+              "[domain_medicine]  molecular hallmarks of lymphatic endothelial cells, carried both fluid and immune cells from the cerebrospinal fluid (CS"
+            ],
+            [
+              1.025,
+              "[domain_medicine] ) how a particular treatment (a mutation, a knock-down, an overexpression or a treatment) affects the"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1014,
+          "score": 1.1366,
+          "top_contexts": [
+            [
+              1.621,
+              "[domain_medicine]  translate the raw science of RNA interference into an innovative new class of medicines. Our pioneering work is reflected in the publication of"
+            ],
+            [
+              1.541,
+              "[domain_medicine]  Alnylam scientists figured out how to translate the raw science of RNA interference into an innovative new class of medicines. Our"
+            ],
+            [
+              1.446,
+              "[domain_medicine]  awarded to Craig Mello and Andrew Fire, recognized the importance of RNAi as a major scientific discovery. As the leader"
+            ],
+            [
+              1.254,
+              "[domain_medicine]  cause cancers. In addition, available evidence suggests that SV40 virus is likely be transmitted to people by a mechanism other"
+            ],
+            [
+              1.226,
+              "[domain_medicine]  these findings do not support the hypothesis that SV40 virus contained in polio vaccines administered before 1963 cause cancers. In"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1128,
+          "score": 1.125,
+          "top_contexts": [
+            [
+              1.703,
+              "[domain_medicine]  percent of concussed individuals. Symptoms may include prolonged headaches, fatigue, dizziness, loss of memory or concentration, irrit"
+            ],
+            [
+              1.647,
+              "[domain_medicine] ed individuals. Symptoms may include prolonged headaches, fatigue, dizziness, loss of memory or concentration, irritability, anxiety,"
+            ],
+            [
+              1.62,
+              "[domain_medicine] , particularly for young kittens. The most common symptoms are vomiting, diarrhoea, fever, dehydration (even if they"
+            ],
+            [
+              1.588,
+              "[domain_medicine]  prolonged headaches, fatigue, dizziness, loss of memory or concentration, irritability, anxiety, and more. Little is"
+            ],
+            [
+              1.497,
+              "[domain_medicine]  have a temperature. This also causes cat flu, fever, sneezing and nasal discharge as well as ulcers on the eye"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 782,
+          "score": 1.1054,
+          "top_contexts": [
+            [
+              1.502,
+              "[domain_medicine]  and it is also unknown whether PCS is a predictor of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative"
+            ],
+            [
+              1.219,
+              "[domain_medicine]  of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative disease that has been linked to multiple concussions. "
+            ],
+            [
+              1.146,
+              "[domain_medicine]  of alcohol is aggravating. - If you suffer from chronic pain, anxiety or muscle tension: decrease, minimize or"
+            ],
+            [
+              1.081,
+              "[domain_medicine]  PCS, and it is also unknown whether PCS is a predictor of chronic traumatic encephalopathy (CTE) a"
+            ],
+            [
+              1.007,
+              "[domain_medicine]  together a vaccination schedule. Your kitten should be vaccinated against the serious core diseases as soon as they are old enough; these"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1505,
+          "score": 1.0837,
+          "top_contexts": [
+            [
+              1.18,
+              "[domain_medicine]  regulated in cells. It also represents a completely new approach to drug discovery and development. The 2006 Nobel Prize for Physiology or"
+            ],
+            [
+              0.922,
+              "[domain_medicine]  also unknown whether PCS is a predictor of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative disease that has"
+            ],
+            [
+              0.734,
+              "[domain_medicine]  besides promoting cancer and heart disease, and other toxic effects, nicotine is particularly damaging due to constriction of small blood vessels"
+            ],
+            [
+              0.678,
+              "[domain_medicine]  the case with you. - Stop smoking\u2013 besides promoting cancer and heart disease, and other toxic effects, nicotine is"
+            ],
+            [
+              0.674,
+              "[domain_medicine]  efflux assay is designed to quantitate the rate of cholesterol efflux from cultured cells. It measures the capacity"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 828,
+          "score": 1.0733,
+          "top_contexts": [
+            [
+              1.365,
+              "[domain_medicine]  to the multiplicity of symptoms in PCS patients and vigorously treat as many of them as possible to increase chances of recovery"
+            ],
+            [
+              1.356,
+              "[domain_medicine] , coronary artery disease and vascular disease. The most common type of heart disease is coronary artery disease. Common heart problems that"
+            ],
+            [
+              1.34,
+              "[domain_medicine]  Don\u2019t smoke. Smoking is associated with a higher risk of Alzheimer\u2019s. \u2022 Maintain healthy blood pressure"
+            ],
+            [
+              1.327,
+              "[domain_medicine]  of a Heart Attack in Women The most common cause of a heart attack is coronary artery disease, which is due"
+            ],
+            [
+              0.929,
+              "[domain_medicine]  in schizophrenia TABLE 2. Advantages and disadvantages of adjunctive monoclonal antibody immunotherapy in schizophrenia"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1852,
+          "score": 1.0596,
+          "top_contexts": [
+            [
+              1.281,
+              "[domain_medicine]  men). Symptoms of a Heart Attack in Women The most common cause of a heart attack is coronary artery disease"
+            ],
+            [
+              1.095,
+              "[domain_medicine]  vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is coronary artery disease."
+            ],
+            [
+              1.059,
+              "[domain_medicine]  An oral cancer exam can identify early signs of this disease. The exam is quick and painless and can be done during your"
+            ],
+            [
+              0.967,
+              "[domain_medicine]  Disease Center, Washington University: MERRF - The Cell: A Molecular Approach (second edition, 2000):"
+            ],
+            [
+              0.918,
+              "[domain_medicine]  1963. Taken together, these findings do not support the hypothesis that SV40 virus contained in polio vaccines"
+            ]
+          ]
+        },
+        {
+          "layer": 10,
+          "unit": 100,
+          "score": 0.9675,
+          "top_contexts": [
+            [
+              1.294,
+              "[domain_medicine] ertussis (whooping cough) is at high levels in Alaska. Get protected! Click for Case Counts"
+            ],
+            [
+              1.249,
+              "[domain_medicine] PCS is a complex disorder that affects anywhere from five to 43 percent of concussed individuals. Symptoms may include prolonged"
+            ],
+            [
+              0.907,
+              "[domain_medicine]  The dural sinuses drain blood from both internal and external veins in the brain into the internal jugular veins. The"
+            ],
+            [
+              0.889,
+              "[domain_medicine]  Centre (CCC) set out to identify potential symptom patterns among 110 patients with PCS that could help determine patients\u2019 chances"
+            ],
+            [
+              0.882,
+              "[domain_medicine] , and blood sugar levels. These levels tend to be elevated in dementia patients. \u2022 Reduce stress to improve memory processing"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 585,
+          "score": 0.9386,
+          "top_contexts": [
+            [
+              1.393,
+              "[domain_medicine]  well as helping sleep, often with far less side effects than pharmaceutical drugs. It is not without risk and due to the"
+            ],
+            [
+              1.187,
+              "[domain_medicine]  the vast number of different strains with specific effects, a subject for another venue. Nourish not just the"
+            ],
+            [
+              1.126,
+              "[domain_medicine] - Stop smoking\u2013 besides promoting cancer and heart disease, and other toxic effects, nicotine is particularly damaging due to constriction"
+            ],
+            [
+              0.854,
+              "[domain_medicine] . \u201cIn a stunning discovery that overturns decades of textbook teaching, researchers have determined that the brain is directly connected"
+            ],
+            [
+              0.773,
+              "[domain_medicine]  cells. It also represents a completely new approach to drug discovery and development. The 2006 Nobel Prize for Physiology or Medicine,"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 22272,
+      "active_neurons": 15083,
+      "base_domain_nll": 4.3645,
+      "base_ctrl_nll": {
+        "general_edu": 4.3678,
+        "domain_medicine": 4.3174,
+        "domain_astrophysics": 4.1802
+      },
+      "top10_layers": {
+        "5": 1,
+        "7": 1,
+        "8": 1,
+        "11": 7
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 4.4083,
+        "delta_domain": 0.0438,
+        "delta_coll": 0.0089,
+        "ratio": 4.379,
+        "rand_delta_domain": 0.0131
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.3645,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.377,
+          "delta_domain": 0.0125,
+          "delta_coll": 0.0008,
+          "ratio": 1.25,
+          "rand_delta_domain": 0.0013
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.3829,
+          "delta_domain": 0.0183,
+          "delta_coll": 0.0008,
+          "ratio": 1.834,
+          "rand_delta_domain": 0.0028
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.3919,
+          "delta_domain": 0.0273,
+          "delta_coll": 0.0035,
+          "ratio": 2.731,
+          "rand_delta_domain": 0.0097
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.4083,
+          "delta_domain": 0.0438,
+          "delta_coll": 0.0089,
+          "ratio": 4.379,
+          "rand_delta_domain": 0.0131
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.4474,
+          "delta_domain": 0.0828,
+          "delta_coll": 0.0324,
+          "ratio": 2.559,
+          "rand_delta_domain": 0.0306
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.5397,
+          "delta_domain": 0.1751,
+          "delta_coll": 0.0956,
+          "ratio": 1.832,
+          "rand_delta_domain": 0.0585
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.796,
+          "delta_domain": 0.4315,
+          "delta_coll": 0.278,
+          "ratio": 1.552,
+          "rand_delta_domain": 0.1437
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          84.47,
+          57.33,
+          59.51,
+          63.89,
+          102.02,
+          125.29,
+          193.25,
+          203.18,
+          189.72,
+          175.11,
+          201.96,
+          255.95
+        ],
+        "eff_per_layer": [
+          6.37,
+          4.52,
+          5.37,
+          6.52,
+          12.26,
+          16.75,
+          22.23,
+          23.14,
+          18.43,
+          11.38,
+          24.01,
+          34.33
+        ],
+        "eff_mean": 15.44,
+        "eff_last": 34.33
+      },
+      "top20_autointerp": [
+        {
+          "layer": 11,
+          "unit": 1268,
+          "score": 3.3351,
+          "top_contexts": [
+            [
+              1.293,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              1.198,
+              "[domain_aerospace]  and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones in what is traditionally known as"
+            ],
+            [
+              1.172,
+              "[domain_aerospace]  a campaign that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped"
+            ],
+            [
+              1.035,
+              "[domain_aerospace]  array to oscillate, potentially bending or breaking it. Significant damage to an ISS solar array could decrease the transmission of"
+            ],
+            [
+              0.772,
+              "[domain_aerospace]  powered flight some five years after its invention, and despite all the disasters which have beset air travel for over a century"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1323,
+          "score": 2.2172,
+          "top_contexts": [
+            [
+              0.734,
+              "[domain_aerospace] , we are one in purpose and policy ... To build the largest"
+            ],
+            [
+              0.727,
+              "[general_edu]  acts, and he was deported back to his home country. In 1903 he married Elizabeth Brown, and they were blessed with"
+            ],
+            [
+              0.699,
+              "[domain_aerospace] itted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign"
+            ],
+            [
+              0.616,
+              "[domain_aerospace]  of the B-2 ''Stealth'' bomber. Although younger, it too has never seen combat. At $2"
+            ],
+            [
+              0.466,
+              "[general_edu]  is known to be the most extended strike in the country. During the Dublin Lockout more than 100000 went on strike"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1058,
+          "score": 2.1,
+          "top_contexts": [
+            [
+              1.072,
+              "[domain_aerospace] \u2019s rotation; outgassing or thermal radiation from the spacecraft; and the possible influence of non-ordinary or"
+            ],
+            [
+              1.06,
+              "[domain_aerospace] ). The Small Probes were equipped with a mechanism that deployed two 2.4-m (8- ft) cables"
+            ],
+            [
+              1.045,
+              "[domain_aerospace]  including: perturbations from the gravitational attraction of planets and smaller bodies in the solar system; radiation pressure, the tiny"
+            ],
+            [
+              1.003,
+              "[domain_aerospace]  with the ISS. We also learned that a series of externally mounted tracking lights on the station could greatly increase visibility during docking"
+            ],
+            [
+              0.95,
+              "[domain_aerospace]  to an ISS solar array could decrease the transmission of power to the station, affecting its ability to support research, or even"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1323,
+          "score": 1.6263,
+          "top_contexts": [
+            [
+              0.652,
+              "[domain_aerospace]  but are in stable conditions. AFRICOM confirms the al-Shabaab attack in Manda Bay"
+            ],
+            [
+              0.622,
+              "[domain_aerospace]  was confirmed as leader of the Soviet military specialists. During the first days of the new regime the Residency, on"
+            ],
+            [
+              0.591,
+              "[domain_aerospace]  military specialists. During the first days of the new regime the Residency, on the orders of the Center, took"
+            ],
+            [
+              0.586,
+              "[domain_aerospace]  security service and the military counter-intelligence service. In the operation they used agents who held high positions in the special"
+            ],
+            [
+              0.488,
+              "[domain_aerospace]  low or high altitudes, was designed to penetrate Soviet airspace to deliver nuclear weapons, but President Bush ordered it refitted"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 668,
+          "score": 1.4567,
+          "top_contexts": [
+            [
+              1.095,
+              "[domain_aerospace]  and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones in"
+            ],
+            [
+              1.085,
+              "[domain_aerospace]  a campaign that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped"
+            ],
+            [
+              1.058,
+              "[domain_aerospace]  on defense. The Air Force rolled out the first of 100 B-1's in 1986, but problems had only"
+            ],
+            [
+              1.033,
+              "[domain_aerospace]  three years earlier. This view was firmly refuted by the Soviet side, which explained that during these years Daud had"
+            ],
+            [
+              0.976,
+              "[general_edu] raits of all the key players \u2014 Stephen Pell; his wife, Sarah; and her father, Robert Means Thompson"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1218,
+          "score": 1.3957,
+          "top_contexts": [
+            [
+              1.003,
+              "[domain_aerospace]  ordered to go out on a patrol by Cronin, but nobody's going. And we had a vote. We"
+            ],
+            [
+              0.99,
+              "[domain_aerospace]  on a patrol by Cronin, but nobody's going. And we had a vote. We ain't let"
+            ],
+            [
+              0.941,
+              "[domain_aerospace]  were ordered to go out on a patrol by Cronin, but nobody's going. And we had a vote."
+            ],
+            [
+              0.92,
+              "[domain_aerospace]  pierced its fuselage and ripped its hydraulic lines apart. In 1991, a study concluded that it could not fly"
+            ],
+            [
+              0.904,
+              "[general_edu]  Colonel Conk became one of the first original traveling salesmen. The rest is history.Written by R. J"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 446,
+          "score": 1.3772,
+          "top_contexts": [
+            [
+              0.93,
+              "[domain_aerospace]  The B-1's first combat mission underscored its ongoing evolution. In a campaign that has been dominated by laser"
+            ],
+            [
+              0.874,
+              "[domain_aerospace]  weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign that has been dominated"
+            ],
+            [
+              0.871,
+              "[domain_aerospace]  said today that the Pentagon had not yet been able to assess the damage done by the bombers' strikes, which continued on"
+            ],
+            [
+              0.854,
+              "[domain_aerospace]  by 2015 must now be considered unrealistic. Numerous voices across the major players in the industry have noted the damage dealt by the"
+            ],
+            [
+              0.789,
+              "[domain_aerospace] , only such entities could have put us into space in light of the immense upfront costs of doing so; but it"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 952,
+          "score": 1.3295,
+          "top_contexts": [
+            [
+              1.317,
+              "[domain_aerospace]  simply too expensive to ever risk losing in combat.The Douglas Aircraft Co. ... Building Up for War Although separated"
+            ],
+            [
+              1.021,
+              "[domain_aerospace]  bomber. President Reagan gave it new life in 1981 after using its demise during his election campaign to attack Mr. Carter as"
+            ],
+            [
+              0.99,
+              "[domain_aerospace]  Douglas Aircraft Co. ... Building Up for War Although separated by miles and communities, we are one in purpose and policy"
+            ],
+            [
+              0.72,
+              "[domain_aerospace] 4 metric tons of the total would be the sprint vehicle. The personnel transport would also include four living modules housing six crew"
+            ],
+            [
+              0.695,
+              "[domain_aerospace]  the GLONASS system, but new satellite designs with longer life spans are addressing these concerns. The user segment"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 111,
+          "score": 1.2961,
+          "top_contexts": [
+            [
+              0.747,
+              "[domain_aerospace]  bomber. President Reagan gave it new life in 1981 after using its demise during his election campaign to attack Mr. Carter as"
+            ],
+            [
+              0.705,
+              "[domain_aerospace]  very carefully with minimum thruster firing. For example, firing a thruster too close to a solar panel could damage the"
+            ],
+            [
+              0.645,
+              "[domain_aerospace]  simply too expensive to ever risk losing in combat.The Douglas Aircraft Co. ... Building Up for War Although separated"
+            ],
+            [
+              0.575,
+              "[domain_aerospace]  with the ISS. We also learned that a series of externally mounted tracking lights on the station could greatly increase visibility during docking"
+            ],
+            [
+              0.558,
+              "[domain_aerospace] ock with the ERV and maneuver it to a docking with a Space Station rehabilitation facility. The round-trip time"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 668,
+          "score": 1.2347,
+          "top_contexts": [
+            [
+              0.969,
+              "[domain_aerospace]  burr. We were ordered to go out on a patrol by Cronin, but nobody's going. And we"
+            ],
+            [
+              0.818,
+              "[domain_aerospace]  flight at low or high altitudes, was designed to penetrate Soviet airspace to deliver nuclear weapons, but President Bush ordered it"
+            ],
+            [
+              0.751,
+              "[domain_aerospace]  their reputation to create false headlines,\u201d said U.S. Army Maj. Gen. William Gayler, U.S"
+            ],
+            [
+              0.727,
+              "[domain_aerospace]  militants attempted to breach the parameters of the Manda Bay camp, alias Simba Camp, a shared camp with"
+            ],
+            [
+              0.694,
+              "[domain_aerospace]  the burr. We were ordered to go out on a patrol by Cronin, but nobody's going. And"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1213,
+          "score": 1.205,
+          "top_contexts": [
+            [
+              1.073,
+              "[domain_aerospace] yan soldiers killed four suspected al-Shabaab fighters and captured another after they attempted to attack a bus in Lam"
+            ],
+            [
+              0.926,
+              "[domain_aerospace]  in the attack. Two additional Department of Defense members were wounded but are in stable conditions. AFRICOM confirms"
+            ],
+            [
+              0.914,
+              "[general_edu]  killing at least 19 people. Almost 1,700 Afghan civilians were killed by conflict in the first half of 2018\u2013the"
+            ],
+            [
+              0.761,
+              "[domain_aerospace] row, and one airstrike killed two (2) terrorists in Caliyoow Barrow. "
+            ],
+            [
+              0.546,
+              "[general_edu]  offers of a ceasefire. This month alone, gunmen attacked an education department office in Jalalabad, killing"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1180,
+          "score": 1.1986,
+          "top_contexts": [
+            [
+              1.438,
+              "[domain_aerospace]  System (GLONASS), under the control of the Russian military, has been in use since 1993, and is"
+            ],
+            [
+              1.28,
+              "[domain_aerospace]  segment of GLONASS lies entirely within the former Soviet Union. Reliability has been an ongoing problem for"
+            ],
+            [
+              1.209,
+              "[domain_aerospace] , cosmonauts and astronauts could use either American or Russian launch and entry space suits (suits that provide an"
+            ],
+            [
+              1.183,
+              "[domain_aerospace]  upon their return to the gravity environment. Working With Our Russian Colleagues With the exception of the Apollo-"
+            ],
+            [
+              1.119,
+              "[domain_aerospace]  (GLONASS), under the control of the Russian military, has been in use since 1993, and is based"
+            ]
+          ]
+        },
+        {
+          "layer": 9,
+          "unit": 920,
+          "score": 1.0901,
+          "top_contexts": [
+            [
+              1.069,
+              "[domain_aerospace] -358-0384. The Aeronautics and Space Report of the President, Fiscal Year 1997 Activities"
+            ],
+            [
+              0.875,
+              "[domain_aerospace] . Fry, director of operations for the Joint Chiefs of Staff, said today that the Pentagon had not yet been"
+            ],
+            [
+              0.81,
+              "[domain_aerospace] . Scott A. Fry, director of operations for the Joint Chiefs of Staff, said today that the Pentagon had"
+            ],
+            [
+              0.795,
+              "[domain_aerospace]  types of EVA space suits. Additionally, both the Shuttle and Mir airlocks were used for space walk access. This"
+            ],
+            [
+              0.691,
+              "[domain_aerospace] . SpaceX launched four astronauts on a flight to the International"
+            ]
+          ]
+        },
+        {
+          "layer": 10,
+          "unit": 590,
+          "score": 1.0854,
+          "top_contexts": [
+            [
+              1.479,
+              "[domain_aerospace]  with more than one in a week. SpaceX launched four astronauts on a flight to the International"
+            ],
+            [
+              1.333,
+              "[domain_aerospace]  with the ISS. We also learned that a series of externally mounted tracking lights on the station could greatly increase visibility during docking"
+            ],
+            [
+              1.276,
+              "[domain_aerospace]  would be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and a conical Earth"
+            ],
+            [
+              1.117,
+              "[domain_aerospace]  to earth in case of a major propulsion failure, failure of the Cargo vehicle to reach Mars orbit, or other problem"
+            ],
+            [
+              0.952,
+              "[domain_aerospace]  upon their return to the gravity environment. Working With Our Russian Colleagues With the exception of the Apollo-"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 590,
+          "score": 1.0644,
+          "top_contexts": [
+            [
+              2.135,
+              "[domain_aerospace]  X hopes to begin launches of the Falcon Heavy rocket, hoping to reduce prices further with a near quintupling of"
+            ],
+            [
+              1.9,
+              "[domain_aerospace]  would have the knowledge, the experience, and the technology base to begin developing an outpost on Mars. Ride"
+            ],
+            [
+              1.804,
+              "[domain_aerospace]  sub-orbital flight, is a remarkably more affordable way to reach space than was the $30 million Richard Garri"
+            ],
+            [
+              1.389,
+              "[domain_aerospace]  series of successful rendezvous operations with Mir allowed NASA to fine-tune its approach and docking protocols for the"
+            ],
+            [
+              1.305,
+              "[domain_aerospace]  concert with different national facilities and equipment will enable future ISS crews to achieve higher standards of efficiency and safety. Space stations"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 590,
+          "score": 1.046,
+          "top_contexts": [
+            [
+              1.357,
+              "[domain_aerospace]  The Air Force rolled out the first of 100 B-1's in 1986, but problems had only just begun."
+            ],
+            [
+              0.955,
+              "[domain_aerospace]  bombs, the two bombers dropped old-fashioned ''dumb'' ones in what is traditionally known as ''carpet bombing"
+            ],
+            [
+              0.918,
+              "[domain_aerospace]  mission. The long, sleek bombers, with swept-back wings for supersonic flight at low or high altitudes, was"
+            ],
+            [
+              0.688,
+              "[domain_aerospace]  in EVAs were also trained to use both types of EVA space suits. Additionally, both the Shuttle and Mir airl"
+            ],
+            [
+              0.556,
+              "[domain_aerospace]  2005. The personnel transport would be 47.5 m long and have a mass of 73.9 metric tons and"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 268,
+          "score": 0.9935,
+          "top_contexts": [
+            [
+              0.917,
+              "[domain_aerospace]  a certain amount of excitement for myself, our crew and the two ships.'' Then there is the matter of the B"
+            ],
+            [
+              0.667,
+              "[domain_aerospace]  has never seen combat. At $2 billion a plane, some experts say it is simply too expensive to ever risk losing"
+            ],
+            [
+              0.618,
+              "[domain_aerospace]  were then jettisoned. Each Small Probe carried three scientific instruments. ANOMALOUS GRA"
+            ],
+            [
+              0.508,
+              "[domain_aerospace]  and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones in"
+            ],
+            [
+              0.492,
+              "[domain_aerospace]  would be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and a conical Earth"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 451,
+          "score": 0.9924,
+          "top_contexts": [
+            [
+              0.5,
+              "[domain_aerospace]  flight at low or high altitudes, was designed to penetrate Soviet airspace to deliver nuclear weapons, but President Bush ordered it"
+            ],
+            [
+              0.429,
+              "[domain_aerospace]  to attack Mr. Carter as weak on defense. The Air Force rolled out the first of 100 B-1's"
+            ],
+            [
+              0.415,
+              "[domain_aerospace] .N. Gorelov was confirmed as leader of the Soviet military specialists. During the first days of the new"
+            ],
+            [
+              0.401,
+              "[general_edu]  to the United States of America to raise money to fight the British. Three years after traveling to the United States,"
+            ],
+            [
+              0.332,
+              "[domain_aerospace]  if his Soviet colleagues had not given the mistaken advice to support the Daud regime in every way, the party which he"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1354,
+          "score": 0.9643,
+          "top_contexts": [
+            [
+              1.668,
+              "[domain_aerospace]  Galileo will provide such a signal, alerting the user that the system is operating improperly. The issue of compatibility with"
+            ],
+            [
+              1.398,
+              "[domain_aerospace]  firing a thruster too close to a solar panel could damage the energy-gathering solar cells or cause the array to"
+            ],
+            [
+              1.392,
+              "[domain_aerospace] . However, Galileo will provide such a signal, alerting the user that the system is operating improperly. The issue"
+            ],
+            [
+              1.248,
+              "[domain_aerospace]  atmospheric entry. The cables and weights reduced the spin rate of the probes from 48 to 15 rpm. The weights and"
+            ],
+            [
+              1.157,
+              "[domain_aerospace]  even affecting its safety. Excessive speed during docking could also damage the docking module or adversely affect station orientation. A series of"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1665,
+          "score": 0.9286,
+          "top_contexts": [
+            [
+              1.068,
+              "[domain_aerospace]  weights as a yo-yo despin system five minutes before atmospheric entry. The cables and weights reduced the spin rate"
+            ],
+            [
+              0.558,
+              "[domain_aerospace]  motion of the Pioneer 10, Pioneer 11 and Ulysses spacecraft remains unexplained as of 2006. A team of planetary scientists"
+            ],
+            [
+              0.519,
+              "[domain_aerospace]  was pumping,'' he said on the phone from Oman after his flight on Thursday. ''There was a certain amount of excitement"
+            ],
+            [
+              0.48,
+              "[domain_aerospace]  crashed. One went down over Colorado when a bird pierced its fuselage and ripped its hydraulic lines apart. In"
+            ],
+            [
+              0.473,
+              "[domain_aerospace]  it too has never seen combat. At $2 billion a plane, some experts say it is simply too expensive to ever"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 361.24
+}
