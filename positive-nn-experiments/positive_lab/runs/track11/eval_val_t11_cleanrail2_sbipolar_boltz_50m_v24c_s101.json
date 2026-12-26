@@ -1,0 +1,1419 @@
+{
+  "name": "t11_cleanrail2_sbipolar_boltz_50m_v24c_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_cleanrail2_sbipolar_boltz_50m",
+    "family": "cleanrail2_sbipolar_boltz",
+    "tier": "50m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 512,
+    "d_rail": 256,
+    "layers": 12,
+    "heads": 8,
+    "d_ff": 2560,
+    "parameters": 54595585,
+    "strict": true,
+    "semi": false,
+    "mlp_mode": "sparse_bipolar",
+    "mlp_variant": "boltz",
+    "readout_mode": "sym_ratio",
+    "cr_cfg": {
+      "readout_mode": "sym_ratio",
+      "read_eps": 1.0,
+      "temp_init": 0.65,
+      "temp_max": 8.0,
+      "attn_scale": 24.0,
+      "att_gate_min": 0.2,
+      "mlp_gate_min": 0.15,
+      "gate_max": 6.0
+    },
+    "run_name": "t11_cleanrail2_sbipolar_boltz_50m_v24c_s101",
+    "curriculum": true,
+    "bf16": true,
+    "amp_dtype": "torch.float16",
+    "steps": 10000,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0025,
+    "scalar_lr_mult": 3.0,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "cr_preset": "v24c",
+    "grow2_frac": 0.45,
+    "ls_warmup_max": 400,
+    "grown_lr_boost": 1.0,
+    "tokens_seen": 147456000,
+    "avg_tok_s": 6309.0,
+    "corpus_dir": "curriculum/real_corpus/med250"
+  },
+  "ppls": {
+    "domain_aerospace": 69.6808,
+    "domain_astrophysics": 57.9338,
+    "domain_medicine": 58.8802,
+    "general_edu": 66.3889,
+    "stage1_easy": 53.7591,
+    "stage3_reasoning": 60.3058
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L6": 93.8555,
+      "L9": 75.02
+    },
+    "domain_astrophysics": {
+      "L6": 78.1299,
+      "L9": 62.2669
+    },
+    "domain_medicine": {
+      "L6": 80.1035,
+      "L9": 63.6817
+    },
+    "general_edu": {
+      "L6": 89.149,
+      "L9": 71.5162
+    },
+    "stage1_easy": {
+      "L6": 74.9004,
+      "L9": 58.2925
+    },
+    "stage3_reasoning": {
+      "L6": 81.5698,
+      "L9": 65.0177
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 30720,
+      "active_neurons": 24043,
+      "base_domain_nll": 4.0755,
+      "base_ctrl_nll": {
+        "general_edu": 4.1955,
+        "domain_aerospace": 4.2439,
+        "domain_astrophysics": 4.0593
+      },
+      "top10_layers": {
+        "5": 1,
+        "8": 5,
+        "9": 2,
+        "11": 2
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 4.1942,
+        "delta_domain": 0.1187,
+        "delta_coll": 0.0071,
+        "ratio": 11.872,
+        "rand_delta_domain": 0.0127
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.0755,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.0915,
+          "delta_domain": 0.016,
+          "delta_coll": 0.0005,
+          "ratio": 1.596,
+          "rand_delta_domain": 0.0024
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.1015,
+          "delta_domain": 0.026,
+          "delta_coll": 0.0006,
+          "ratio": 2.595,
+          "rand_delta_domain": 0.0016
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.1244,
+          "delta_domain": 0.0489,
+          "delta_coll": 0.0017,
+          "ratio": 4.889,
+          "rand_delta_domain": 0.0051
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.1568,
+          "delta_domain": 0.0813,
+          "delta_coll": 0.0036,
+          "ratio": 8.126,
+          "rand_delta_domain": 0.0066
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.1942,
+          "delta_domain": 0.1187,
+          "delta_coll": 0.0071,
+          "ratio": 11.872,
+          "rand_delta_domain": 0.0127
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.2543,
+          "delta_domain": 0.1788,
+          "delta_coll": 0.0192,
+          "ratio": 9.289,
+          "rand_delta_domain": 0.0337
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.3562,
+          "delta_domain": 0.2807,
+          "delta_coll": 0.056,
+          "ratio": 5.009,
+          "rand_delta_domain": 0.054
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          129.04,
+          94.82,
+          158.52,
+          186.46,
+          210.95,
+          364.4,
+          262.5,
+          258.12,
+          360.52,
+          360.37,
+          448.72,
+          378.74
+        ],
+        "eff_per_layer": [
+          9.5,
+          6.48,
+          12.39,
+          18.58,
+          28.05,
+          42.65,
+          25.56,
+          20.49,
+          45.41,
+          27.65,
+          42.84,
+          40.41
+        ],
+        "eff_mean": 26.67,
+        "eff_last": 40.41
+      },
+      "top20_autointerp": [
+        {
+          "layer": 11,
+          "unit": 2541,
+          "score": 2.9146,
+          "top_contexts": [
+            [
+              0.993,
+              "[domain_medicine]  used in context of cardiovascular research, metabolic and neurodegenerative disorders, infectious and reproductive diseases. Medicine, Issue 61,"
+            ],
+            [
+              0.963,
+              "[domain_medicine]  disease or a treatment. This method is often used in context of cardiovascular research, metabolic and neurodegenerative disorders, infectious and"
+            ],
+            [
+              0.918,
+              "[domain_medicine]  direct contact with mucous membranes and should be avoided. In terms of gender, men are affected twice as often as women,"
+            ],
+            [
+              0.905,
+              "[domain_medicine]  of PCS, and it is also unknown whether PCS is a predictor of chronic traumatic encephalopathy (CTE)"
+            ],
+            [
+              0.857,
+              "[domain_medicine] els, H. D. Strickler, et al. \u201cThirty-five Year Mortality Following Receipt"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 2541,
+          "score": 1.9486,
+          "top_contexts": [
+            [
+              1.126,
+              "[domain_medicine]  recover from PCS. The study also showed strong ties between certain PCS symptoms. For example, patients who reported"
+            ],
+            [
+              1.113,
+              "[domain_medicine] CTE) a progressive neurodegenerative disease that has been linked to multiple concussions. For the study, researchers at"
+            ],
+            [
+              1.108,
+              "[domain_medicine] ussion Centre (CCC) set out to identify potential symptom patterns among 110 patients with PCS that could help determine patients\u2019"
+            ],
+            [
+              0.972,
+              "[domain_medicine] bors offers a variety of free and low-cost activities for older adults in our area. \u2022 Keep a sense"
+            ],
+            [
+              0.958,
+              "[domain_medicine]  a doctor, here is an informative guide from WebMD on normal vs. abnormal forgetfulness: \u2022 Forgetting"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1710,
+          "score": 1.5855,
+          "top_contexts": [
+            [
+              0.974,
+              "[domain_medicine] ussion Centre (CCC) set out to identify potential symptom patterns among 110 patients with PCS that could help determine patients\u2019"
+            ],
+            [
+              0.852,
+              "[domain_medicine]  to the multiplicity of symptoms in PCS patients and vigorously treat as many of them as possible to increase chances of recovery"
+            ],
+            [
+              0.809,
+              "[domain_medicine]  I would encourage health practitioners to pay attention to the multiplicity of symptoms in PCS patients and vigorously treat as many of"
+            ],
+            [
+              0.788,
+              "[domain_medicine] - Stop smoking\u2013 besides promoting cancer and heart disease, and other toxic effects, nicotine is particularly damaging due to constriction"
+            ],
+            [
+              0.778,
+              "[domain_medicine]  (marijuana) is complicated- it can be beneficial for many people to reduce pain, anxiety and spasm, as"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1986,
+          "score": 1.3093,
+          "top_contexts": [
+            [
+              1.099,
+              "[domain_medicine]  spread by close contact and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended"
+            ],
+            [
+              1.084,
+              "[domain_medicine]  of alcohol is aggravating. - If you suffer from chronic pain, anxiety or muscle tension: decrease, minimize or"
+            ],
+            [
+              1.065,
+              "[domain_medicine]  young kittens. The most common symptoms are vomiting, diarrhoea, fever, dehydration (even if they keep drinking),"
+            ],
+            [
+              1.051,
+              "[domain_medicine]  close contact and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended to have"
+            ],
+            [
+              1.041,
+              "[domain_medicine]  intake of alcohol is aggravating. - If you suffer from chronic pain, anxiety or muscle tension: decrease, minimize"
+            ]
+          ]
+        },
+        {
+          "layer": 9,
+          "unit": 1710,
+          "score": 1.2509,
+          "top_contexts": [
+            [
+              1.054,
+              "[domain_medicine]  potential for recovery. For example, patients with one or two symptoms were more likely to recover and recovered more quickly than those"
+            ],
+            [
+              0.999,
+              "[domain_medicine]  was strongly tied to their potential for recovery. For example, patients with one or two symptoms were more likely to recover and"
+            ],
+            [
+              0.954,
+              "[domain_medicine]  strong ties between certain PCS symptoms. For example, patients who reported anxiety also reported depression \u2014 two symptoms that appeared to"
+            ],
+            [
+              0.766,
+              "[domain_medicine]  already fighting an infection. Once the vet is happy your cat is fit enough for the vaccine, the procedure can begin."
+            ],
+            [
+              0.745,
+              "[domain_medicine]  lesion. Why is it so important for oral cancers to be detected early? In 2011, around 37,000"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1710,
+          "score": 1.2449,
+          "top_contexts": [
+            [
+              1.107,
+              "[domain_medicine]  case with you. - Stop smoking\u2013 besides promoting cancer and heart disease, and other toxic effects, nicotine is particularly"
+            ],
+            [
+              1.027,
+              "[domain_medicine]  the heart. Heart disease includes diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most"
+            ],
+            [
+              1.011,
+              "[domain_medicine]  37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time,"
+            ],
+            [
+              0.998,
+              "[domain_medicine] . Heart disease includes diseases of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type"
+            ],
+            [
+              0.992,
+              "[domain_medicine]  disease is coronary artery disease. Common heart problems that affect women include: - Heart failure - Irregular heartbeat "
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 2315,
+          "score": 1.0839,
+          "top_contexts": [
+            [
+              1.481,
+              "[domain_medicine]  and it is also unknown whether PCS is a predictor of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative"
+            ],
+            [
+              1.456,
+              "[domain_medicine]  of alcohol is aggravating. - If you suffer from chronic pain, anxiety or muscle tension: decrease, minimize or"
+            ],
+            [
+              1.066,
+              "[domain_medicine]  sneezing and nasal discharge as well as ulcers on the eye. Chronic infection can result in nasal diseases. Other reasons can"
+            ],
+            [
+              1.0,
+              "[domain_medicine]  Don\u2019t smoke. Smoking is associated with a higher risk of Alzheimer\u2019s. \u2022 Maintain healthy blood pressure"
+            ],
+            [
+              0.999,
+              "[domain_medicine]  chances of recovery.\u201d The researchers also found that patients with persistent concussion symptoms who resumed playing sports despite recommendations to refrain"
+            ]
+          ]
+        },
+        {
+          "layer": 9,
+          "unit": 2498,
+          "score": 1.0747,
+          "top_contexts": [
+            [
+              1.332,
+              "[domain_medicine] riaA new study has identified certain symptom trends among patients with post-concussion syndrome (PCS) that"
+            ],
+            [
+              1.255,
+              "[domain_medicine] Common Heart Problems that Affect Women Heart disease, also known as cardiovascular disease, refers to a wide range of problems that"
+            ],
+            [
+              1.157,
+              "[domain_medicine]  symptoms were more likely to recover and recovered more quickly than those with ten or more symptoms. \u201cThese findings flag that"
+            ],
+            [
+              0.906,
+              "[domain_medicine]  diseases. Other reasons can include if you\u2019re thinking of breeding your cats, for example, or if you\u2019"
+            ],
+            [
+              0.889,
+              "[domain_medicine]  Colours generate a biochemical response in the mind. Children with hyperactivity turmoil and learning lack have substance irregular characteristics in their"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 5,
+          "score": 1.0458,
+          "top_contexts": [
+            [
+              1.103,
+              "[domain_medicine] pinal fluid (CSF), and were connected to the deep cervical lymph nodes.2,3 In one of"
+            ],
+            [
+              1.088,
+              "[domain_medicine]  necessary is a small surgical incision made to remove the lesion from the area in question. Radiation with or without chemotherapy can also"
+            ],
+            [
+              0.987,
+              "[domain_medicine]  blood from both internal and external veins in the brain into the internal jugular veins. The identified structures expressed molecular hall"
+            ],
+            [
+              0.949,
+              "[domain_medicine]  drain blood from both internal and external veins in the brain into the internal jugular veins. The identified structures expressed molecular"
+            ],
+            [
+              0.928,
+              "[domain_medicine]  all that is necessary is a small surgical incision made to remove the lesion from the area in question. Radiation with or without"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 2247,
+          "score": 1.0332,
+          "top_contexts": [
+            [
+              1.367,
+              "[domain_medicine]  notice persistent changes in your mouth or throat, such as sores, swelling or if you have difficulty eating or swallowing."
+            ],
+            [
+              1.064,
+              "[domain_medicine]  temperature. This also causes cat flu, fever, sneezing and nasal discharge as well as ulcers on the eye. Chronic"
+            ],
+            [
+              0.996,
+              "[domain_medicine] , fever, sneezing and nasal discharge as well as ulcers on the eye. Chronic infection can result in nasal diseases. "
+            ],
+            [
+              0.549,
+              "[domain_medicine]  a bacteria that affects the lungs. While usually mild for adults, it can be deadly for very young children. Pert"
+            ],
+            [
+              0.541,
+              "[domain_medicine] ertussis is spread through the air in droplets produced during coughing or sneezing. The best way to prevent pertussis is for all"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 644,
+          "score": 1.0245,
+          "top_contexts": [
+            [
+              1.352,
+              "[domain_medicine]  and vigorously treat as many of them as possible to increase chances of recovery.\u201d The researchers also found that patients with persistent"
+            ],
+            [
+              1.345,
+              "[domain_medicine]  110 patients with PCS that could help determine patients\u2019 chances of recovery. They found that the number of symptoms P"
+            ],
+            [
+              1.163,
+              "[domain_medicine]  and whose symptoms last for more than three years are less likely to make a full recovery. PCS is a complex"
+            ],
+            [
+              0.891,
+              "[domain_medicine]  show that people who maintained a large social network reduced their likelihood of dementia by 26 percent over those with smaller social networks."
+            ],
+            [
+              0.88,
+              "[domain_medicine]  or pharyngeal cancer. Sixty-six percent of the time, these will be found as late stage three"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1906,
+          "score": 1.0224,
+          "top_contexts": [
+            [
+              0.988,
+              "[domain_medicine] . When the blood flow is blocked, the heart muscle begins to die, which leads to a heart attack. Women who"
+            ],
+            [
+              0.896,
+              "[domain_medicine]  precancerous cells are present is through biopsy. The cells will then undergo microscopic evaluation to determine if they are indeed cancerous."
+            ],
+            [
+              0.855,
+              "[domain_medicine]  or precancerous cells are present is through biopsy. The cells will then undergo microscopic evaluation to determine if they are indeed cancerous"
+            ],
+            [
+              0.841,
+              "[domain_medicine]  is blocked, the heart muscle begins to die, which leads to a heart attack. Women who are having a heart attack"
+            ],
+            [
+              0.835,
+              "[domain_medicine]  But the only definitive method for determining if cancerous or precancerous cells are present is through biopsy. The cells will then undergo"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1147,
+          "score": 0.9964,
+          "top_contexts": [
+            [
+              1.183,
+              "[domain_medicine]  to make a full recovery. PCS is a complex disorder that affects anywhere from five to 43 percent of concuss"
+            ],
+            [
+              1.154,
+              "[domain_medicine]  often be fatal, particularly for young kittens. The most common symptoms are vomiting, diarrhoea, fever, dehydration ("
+            ],
+            [
+              1.128,
+              "[domain_medicine]  make a full recovery. PCS is a complex disorder that affects anywhere from five to 43 percent of concussed"
+            ],
+            [
+              1.072,
+              "[domain_medicine]  nasal discharge as well as ulcers on the eye. Chronic infection can result in nasal diseases. Other reasons can include if"
+            ],
+            [
+              1.002,
+              "[domain_medicine]  that affects the lungs. While usually mild for adults, it can be deadly for very young children. Pertussis is"
+            ]
+          ]
+        },
+        {
+          "layer": 10,
+          "unit": 1990,
+          "score": 0.954,
+          "top_contexts": [
+            [
+              1.189,
+              "[domain_medicine]  lesions can look identical to the naked eye. A non-invasive brush biopsy can be performed to rule out the presence of"
+            ],
+            [
+              1.096,
+              "[domain_medicine]  cells are present is through biopsy. The cells will then undergo microscopic evaluation to determine if they are indeed cancerous. What"
+            ],
+            [
+              1.082,
+              "[domain_medicine]  angina and variant angina. - Cardiac syndrome X (affects women more than men). "
+            ],
+            [
+              0.986,
+              "[domain_medicine] . It will cause over 8,000 deaths. With routine oral cancer screenings, we can start to reverse those numbers and"
+            ],
+            [
+              0.905,
+              "[domain_medicine] rial Metabolism - Madame Curie Bioscience Database:"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1990,
+          "score": 0.9387,
+          "top_contexts": [
+            [
+              1.179,
+              "[domain_medicine]  start to reverse those numbers and catch cancer much earlier. Because oral cancer can spread quickly, early detection is important. An"
+            ],
+            [
+              1.102,
+              "[domain_medicine]  oral cancer can spread quickly, early detection is important. An oral cancer exam can identify early signs of this disease. The"
+            ],
+            [
+              1.063,
+              "[domain_medicine]  size of the lesion. Why is it so important for oral cancers to be detected early? In 2011, around"
+            ],
+            [
+              0.921,
+              "[domain_medicine]  in context of cardiovascular research, metabolic and neurodegenerative disorders, infectious and reproductive diseases. Medicine, Issue 61, Lip"
+            ],
+            [
+              0.921,
+              "[domain_medicine]  of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is coronary"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 128,
+          "score": 0.9165,
+          "top_contexts": [
+            [
+              1.192,
+              "[general_edu] ia' A similar process occurs with growing liverworts, algal filaments and cyanobacteria. Caves and"
+            ],
+            [
+              1.166,
+              "[domain_medicine]  degrade cholesterol. Cells have two options to reduce their cholesterol content: to convert cholesterol into cholesteryl esters, an"
+            ],
+            [
+              1.158,
+              "[general_edu] luding 'cyanobacteria' A similar process occurs with growing liverworts, algal filaments and cyanobacteria"
+            ],
+            [
+              1.126,
+              "[general_edu] A similar process occurs with growing liverworts, algal filaments and cyanobacteria. Caves and Cave Life "
+            ],
+            [
+              1.078,
+              "[domain_medicine] enger receptor type B1. The natural acceptor of cholesterol in plasma is high density lipoprotein (HDL)"
+            ]
+          ]
+        },
+        {
+          "layer": 9,
+          "unit": 5,
+          "score": 0.9033,
+          "top_contexts": [
+            [
+              0.715,
+              "[domain_medicine]  with or without chemotherapy can also be used in conjunction depending on the severity, stage and size of the lesion. Why"
+            ],
+            [
+              0.692,
+              "[domain_medicine]  Radiation with or without chemotherapy can also be used in conjunction depending on the severity, stage and size of the lesion. "
+            ],
+            [
+              0.659,
+              "[domain_medicine]  to be detected early? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer"
+            ],
+            [
+              0.448,
+              "[domain_medicine]  serum-containing medium and incubating with cells for 24-48 h. This step may be combined with loading of cells"
+            ],
+            [
+              0.341,
+              "[domain_medicine]  women may include: - Pain and/or discomfort in the center of the"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 408,
+          "score": 0.8873,
+          "top_contexts": [
+            [
+              1.225,
+              "[domain_medicine] , sodas and chocolate) and coffee\u2013 it activates the fight or flight response. In addition, coffee contains several"
+            ],
+            [
+              1.174,
+              "[domain_medicine]  teas, sodas and chocolate) and coffee\u2013 it activates the fight or flight response. In addition, coffee contains"
+            ],
+            [
+              0.908,
+              "[domain_medicine]  decreasing circulation to the tissues, accelerating tissue breakdown, and inhibiting healing and repair. - Cannabis ("
+            ],
+            [
+              0.82,
+              "[domain_medicine] CS is a predictor of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative disease that has been linked to multiple"
+            ],
+            [
+              0.782,
+              "[domain_medicine] \u2019s. \u2022 Maintain healthy blood pressure, cholesterol, and blood sugar levels. These levels tend to be elevated"
+            ]
+          ]
+        },
+        {
+          "layer": 10,
+          "unit": 1710,
+          "score": 0.8835,
+          "top_contexts": [
+            [
+              1.317,
+              "[domain_medicine]  recovery.\u201d The researchers also found that patients with persistent concussion symptoms who resumed playing sports despite recommendations to refrain were less"
+            ],
+            [
+              0.893,
+              "[domain_medicine]  has identified certain symptom trends among patients with post-concussion syndrome (PCS) that may help predict their chances"
+            ],
+            [
+              0.891,
+              "[domain_medicine]  a biochemical response in the mind. Children with hyperactivity turmoil and learning lack have substance irregular characteristics in their cerebrums."
+            ],
+            [
+              0.875,
+              "[domain_medicine]  around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time"
+            ],
+            [
+              0.875,
+              "[domain_medicine] CTE) a progressive neurodegenerative disease that has been linked to multiple concussions. For the study, researchers at"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 788,
+          "score": 0.8809,
+          "top_contexts": [
+            [
+              1.097,
+              "[domain_medicine]  or Feline Parvovirus) This is a highly contagious virus and can often be fatal, particularly for young kittens"
+            ],
+            [
+              1.028,
+              "[domain_medicine]  can often be fatal, particularly for young kittens. The most common symptoms are vomiting, diarrhoea, fever, dehydration"
+            ],
+            [
+              1.009,
+              "[domain_medicine]  37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time,"
+            ],
+            [
+              0.815,
+              "[domain_medicine]  of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative disease that has been linked to multiple concussions. "
+            ],
+            [
+              0.77,
+              "[domain_medicine]  Click for Case Counts Pertussis is a highly contagious disease caused by a bacteria that affects the lungs. While"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 30720,
+      "active_neurons": 24038,
+      "base_domain_nll": 4.2439,
+      "base_ctrl_nll": {
+        "general_edu": 4.1955,
+        "domain_medicine": 4.0755,
+        "domain_astrophysics": 4.0593
+      },
+      "top10_layers": {
+        "5": 1,
+        "8": 5,
+        "11": 4
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 4.3037,
+        "delta_domain": 0.0598,
+        "delta_coll": 0.0128,
+        "ratio": 4.676,
+        "rand_delta_domain": 0.0118
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 4.2439,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 4.2521,
+          "delta_domain": 0.0082,
+          "delta_coll": 0.0001,
+          "ratio": 0.816,
+          "rand_delta_domain": 0.0005
+        },
+        {
+          "dose": 64,
+          "domain_nll": 4.2574,
+          "delta_domain": 0.0135,
+          "delta_coll": 0.0001,
+          "ratio": 1.351,
+          "rand_delta_domain": 0.0013
+        },
+        {
+          "dose": 128,
+          "domain_nll": 4.2653,
+          "delta_domain": 0.0214,
+          "delta_coll": 0.0011,
+          "ratio": 2.138,
+          "rand_delta_domain": 0.0045
+        },
+        {
+          "dose": 256,
+          "domain_nll": 4.2803,
+          "delta_domain": 0.0364,
+          "delta_coll": 0.0027,
+          "ratio": 3.636,
+          "rand_delta_domain": 0.0058
+        },
+        {
+          "dose": 512,
+          "domain_nll": 4.3037,
+          "delta_domain": 0.0598,
+          "delta_coll": 0.0128,
+          "ratio": 4.676,
+          "rand_delta_domain": 0.0118
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 4.341,
+          "delta_domain": 0.097,
+          "delta_coll": 0.03,
+          "ratio": 3.23,
+          "rand_delta_domain": 0.0439
+        },
+        {
+          "dose": 2048,
+          "domain_nll": 4.4861,
+          "delta_domain": 0.2422,
+          "delta_coll": 0.1318,
+          "ratio": 1.838,
+          "rand_delta_domain": 0.0959
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          129.04,
+          94.82,
+          158.52,
+          186.46,
+          210.95,
+          364.4,
+          262.5,
+          258.12,
+          360.52,
+          360.37,
+          448.72,
+          378.74
+        ],
+        "eff_per_layer": [
+          9.5,
+          6.48,
+          12.39,
+          18.58,
+          28.05,
+          42.65,
+          25.56,
+          20.49,
+          45.41,
+          27.65,
+          42.84,
+          40.41
+        ],
+        "eff_mean": 26.67,
+        "eff_last": 40.41
+      },
+      "top20_autointerp": [
+        {
+          "layer": 11,
+          "unit": 833,
+          "score": 3.1969,
+          "top_contexts": [
+            [
+              1.036,
+              "[domain_aerospace] itted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign"
+            ],
+            [
+              1.018,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              1.007,
+              "[domain_aerospace]  that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-"
+            ],
+            [
+              0.674,
+              "[domain_aerospace]  (GLONASS), under the control of the Russian military, has been in use since 1993, and is based"
+            ],
+            [
+              0.609,
+              "[domain_aerospace] . Similarly, cosmonauts and astronauts could use either American or Russian launch and entry space suits (suits that"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 833,
+          "score": 2.236,
+          "top_contexts": [
+            [
+              1.076,
+              "[domain_aerospace]  that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-"
+            ],
+            [
+              1.061,
+              "[domain_aerospace]  a campaign that has been dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped"
+            ],
+            [
+              0.999,
+              "[domain_aerospace]  dominated by laser- and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''d"
+            ],
+            [
+              0.768,
+              "[domain_aerospace]  the knowledge, the experience, and the technology base to begin developing an outpost on Mars. Ride Report Mission"
+            ],
+            [
+              0.707,
+              "[domain_aerospace]  with more than one in a week. SpaceX launched four astronauts on a flight to the International"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1126,
+          "score": 1.4312,
+          "top_contexts": [
+            [
+              1.253,
+              "[domain_aerospace]  firing a thruster too close to a solar panel could damage the energy-gathering solar cells or cause the array to"
+            ],
+            [
+              1.12,
+              "[domain_aerospace]  and safety. Space stations are composed of very fragile and sensitive components such as optics and solar arrays; space vehicles working"
+            ],
+            [
+              1.119,
+              "[domain_aerospace]  of efficiency and safety. Space stations are composed of very fragile and sensitive components such as optics and solar arrays; space"
+            ],
+            [
+              1.009,
+              "[domain_aerospace]  was approximately one year. All of the hardware elements except for the Mars lander, and cargo vehicle structure and aeroshell"
+            ],
+            [
+              0.94,
+              "[domain_aerospace]  Colorado when a bird pierced its fuselage and ripped its hydraulic lines apart. In 1991, a study concluded that"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1261,
+          "score": 1.4064,
+          "top_contexts": [
+            [
+              0.745,
+              "[domain_aerospace] - and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones"
+            ],
+            [
+              0.737,
+              "[domain_aerospace] yan soldiers killed four suspected al-Shabaab fighters and captured another after they attempted to attack a bus in Lam"
+            ],
+            [
+              0.47,
+              "[domain_aerospace] irstrip. AFRICOM announced that one US service member and two departments of Defense contractors were killed in the attack."
+            ],
+            [
+              0.41,
+              "[domain_aerospace] , and despite all the disasters which have beset air travel for over a century, flight has remained and grown to be"
+            ],
+            [
+              0.41,
+              "[domain_aerospace]  allowed NASA to fine-tune its approach and docking protocols for the ISS. NASA has chosen to adapt a Russian docking"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 420,
+          "score": 1.3824,
+          "top_contexts": [
+            [
+              0.997,
+              "[domain_aerospace]  bomber. President Reagan gave it new life in 1981 after using its demise during his election campaign to attack Mr. Carter as"
+            ],
+            [
+              0.847,
+              "[domain_aerospace]  with the ISS. We also learned that a series of externally mounted tracking lights on the station could greatly increase visibility during docking"
+            ],
+            [
+              0.805,
+              "[domain_aerospace]  kg (200 lb). The Small Probes were equipped with a mechanism that deployed two 2.4-m (8"
+            ],
+            [
+              0.8,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              0.798,
+              "[domain_aerospace]  have been modified to add this feature. NASA also used the Phase I experience to modify activities that occur after flight."
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1835,
+          "score": 1.2383,
+          "top_contexts": [
+            [
+              0.586,
+              "[domain_aerospace]  bombs, the two bombers dropped old-fashioned ''dumb'' ones in what is traditionally known as ''carpet bombing"
+            ],
+            [
+              0.577,
+              "[domain_aerospace]  and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones in what is traditionally known as"
+            ],
+            [
+              0.559,
+              "[domain_aerospace]  mission. The long, sleek bombers, with swept-back wings for supersonic flight at low or high altitudes, was"
+            ],
+            [
+              0.441,
+              "[domain_aerospace]  burr. We were ordered to go out on a patrol by Cronin, but nobody's going. And we"
+            ],
+            [
+              0.262,
+              "[domain_aerospace]  90 kg (200 lb). The Small Probes were equipped with a mechanism that deployed two 2.4-m ("
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1539,
+          "score": 1.1717,
+          "top_contexts": [
+            [
+              0.819,
+              "[domain_aerospace]  have flight-proven this type of docking mechanism, along with a number of sensors that will enhance rendezvous"
+            ],
+            [
+              0.787,
+              "[domain_aerospace] ous capability with the ISS. We also learned that a series of externally mounted tracking lights on the station could greatly increase visibility"
+            ],
+            [
+              0.704,
+              "[domain_aerospace] proven this type of docking mechanism, along with a number of sensors that will enhance rendezvous capability with the"
+            ],
+            [
+              0.608,
+              "[domain_aerospace]  should be especially timely considering John Glenn's upcoming second space flight and NASA's 40th anniversary. Special thanks to volunteer Scott"
+            ],
+            [
+              0.57,
+              "[domain_aerospace] rip time for this scenario was approximately one year. All of the hardware elements except for the Mars lander, and cargo vehicle"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 2342,
+          "score": 1.1618,
+          "top_contexts": [
+            [
+              0.968,
+              "[domain_aerospace]  burr. We were ordered to go out on a patrol by Cronin, but nobody's going. And we"
+            ],
+            [
+              0.811,
+              "[general_edu]  where he established the Irish Transport and General Worker\u2019s Union. James Larkin had one purpose when creating"
+            ],
+            [
+              0.801,
+              "[domain_aerospace] ants were only managed to reach the airstrip as the US and Kenya Defense Forces (KDF) repelled the"
+            ],
+            [
+              0.747,
+              "[domain_aerospace]  at the airstrip. AFRICOM announced that one US service member and two departments of Defense contractors were killed in"
+            ],
+            [
+              0.659,
+              "[domain_aerospace]  camp, alias Simba Camp, a shared camp with US and Kenyan troops. The militants were only managed"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 721,
+          "score": 0.9616,
+          "top_contexts": [
+            [
+              0.332,
+              "[domain_aerospace]  have much of a mission. The long, sleek bombers, with swept-back wings for supersonic flight at low or"
+            ],
+            [
+              0.29,
+              "[domain_aerospace]  with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price of $"
+            ],
+            [
+              0.276,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              0.269,
+              "[domain_aerospace] The Douglas Aircraft Co. ... Building Up for War Although separated by miles and communities, we are one in purpose"
+            ],
+            [
+              0.234,
+              "[domain_aerospace]  aerobraking into an elliptical earth orbit. An OTV would dock with the ERV and maneuver it"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 477,
+          "score": 0.9491,
+          "top_contexts": [
+            [
+              0.993,
+              "[domain_aerospace]  would be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and a conical Earth"
+            ],
+            [
+              0.931,
+              "[domain_aerospace]  vehicle. The personnel transport would also include four living modules housing six crew; and a conical Earth Return Vehicle,"
+            ],
+            [
+              0.805,
+              "[domain_aerospace]  be the sprint vehicle. The personnel transport would also include four living modules housing six crew; and a conical Earth Ret"
+            ],
+            [
+              0.719,
+              "[domain_aerospace]  flexibility. For instance, NASA astronauts were trained to use the Soyuz return vehicle if the need arose. Similarly, cosmon"
+            ],
+            [
+              0.678,
+              "[domain_aerospace]  were then jettisoned. Each Small Probe carried three scientific instruments. ANOMALOUS GRA"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1853,
+          "score": 0.9019,
+          "top_contexts": [
+            [
+              0.63,
+              "[domain_aerospace]  assembly line in 1961 and 1962 and are expected to fly well into the 21st century.) By 1977, with the"
+            ],
+            [
+              0.412,
+              "[domain_aerospace] itted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign"
+            ],
+            [
+              0.37,
+              "[domain_aerospace]  long, sleek bombers, with swept-back wings for supersonic flight at low or high altitudes, was designed to penetrate"
+            ],
+            [
+              0.334,
+              "[domain_aerospace] ridge when he flew with Orville Wright and their aircraft crashed in 1908, and the status that Selfridge achieved as the"
+            ],
+            [
+              0.307,
+              "[domain_aerospace]  shelter. Once the personnel transport had aerobraked into Mars orbit, it would rendezvous with the"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1293,
+          "score": 0.823,
+          "top_contexts": [
+            [
+              0.671,
+              "[domain_aerospace]  President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission underscored its ongoing"
+            ],
+            [
+              0.628,
+              "[domain_aerospace]  on defense. The Air Force rolled out the first of 100 B-1's in 1986, but problems had only"
+            ],
+            [
+              0.465,
+              "[domain_aerospace]  too expensive to ever risk losing in combat.The Douglas Aircraft Co. ... Building Up for War Although separated by"
+            ],
+            [
+              0.376,
+              "[domain_aerospace]  achieved as the first fatality in powered flight some five years after its invention, and despite all the disasters which have beset"
+            ],
+            [
+              0.325,
+              "[domain_aerospace]  that Selfridge achieved as the first fatality in powered flight some five years after its invention, and despite all the disasters which"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1267,
+          "score": 0.7875,
+          "top_contexts": [
+            [
+              1.186,
+              "[domain_aerospace] , with swept-back wings for supersonic flight at low or high altitudes, was designed to penetrate Soviet airspace to deliver"
+            ],
+            [
+              1.155,
+              "[domain_aerospace] ek bombers, with swept-back wings for supersonic flight at low or high altitudes, was designed to penetrate Soviet airspace"
+            ],
+            [
+              0.848,
+              "[domain_aerospace]  low or high altitudes, was designed to penetrate Soviet airspace to deliver nuclear weapons, but President Bush ordered it refitted"
+            ],
+            [
+              0.825,
+              "[domain_aerospace]  of $250,000, while only for a short sub-orbital flight, is a remarkably more affordable way to"
+            ],
+            [
+              0.719,
+              "[domain_aerospace]  price of $250,000, while only for a short sub-orbital flight, is a remarkably more affordable way"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1567,
+          "score": 0.7712,
+          "top_contexts": [
+            [
+              0.866,
+              "[domain_aerospace]  hardware elements except for the Mars lander, and cargo vehicle structure and aeroshell, would be available at the space station"
+            ],
+            [
+              0.657,
+              "[domain_aerospace]  stations are composed of very fragile and sensitive components such as optics and solar arrays; space vehicles working near or docking with stations"
+            ],
+            [
+              0.633,
+              "[general_edu] This guide describes the principles of operation of heat pump systems and gives some advice as to how owners can use them to"
+            ],
+            [
+              0.585,
+              "[domain_aerospace]  year. All of the hardware elements except for the Mars lander, and cargo vehicle structure and aeroshell, would be"
+            ],
+            [
+              0.583,
+              "[domain_aerospace] pin system five minutes before atmospheric entry. The cables and weights reduced the spin rate of the probes from 48 to 15 r"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 881,
+          "score": 0.7655,
+          "top_contexts": [
+            [
+              0.767,
+              "[domain_aerospace]  weights as a yo-yo despin system five minutes before atmospheric entry. The cables and weights reduced the spin rate"
+            ],
+            [
+              0.448,
+              "[domain_aerospace]  adrenaline was pumping,'' he said on the phone from Oman after his flight on Thursday. ''There was a certain amount"
+            ],
+            [
+              0.433,
+              "[domain_aerospace]  long, sleek bombers, with swept-back wings for supersonic flight at low or high altitudes, was designed to penetrate"
+            ],
+            [
+              0.415,
+              "[domain_aerospace]  then re-rendezvous with the Sprint Vehicle for the trip back to Earth orbit. This would leave Mars"
+            ],
+            [
+              0.412,
+              "[domain_aerospace]  as a yo-yo despin system five minutes before atmospheric entry. The cables and weights reduced the spin rate of"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1917,
+          "score": 0.7592,
+          "top_contexts": [
+            [
+              0.708,
+              "[domain_aerospace]  to reach Mars orbit, or other problem occurred. The spacecraft would reach Mars on 3 July 2005. The personnel transport"
+            ],
+            [
+              0.624,
+              "[domain_aerospace]  Earth. Over the course of Phase I, crew members designated to participate in EVAs were also trained to use both types"
+            ],
+            [
+              0.62,
+              "[domain_aerospace]  the next few years, all the B-1's will be adapted to carry the ''smart'' weapons. V"
+            ],
+            [
+              0.616,
+              "[domain_aerospace]  probe the second panet out from the Sun. The spacecraft will explore the Venutian atmosphere where scientists want to understand"
+            ],
+            [
+              0.611,
+              "[domain_aerospace]  wings for supersonic flight at low or high altitudes, was designed to penetrate Soviet airspace to deliver nuclear weapons, but President"
+            ]
+          ]
+        },
+        {
+          "layer": 8,
+          "unit": 1506,
+          "score": 0.7391,
+          "top_contexts": [
+            [
+              1.305,
+              "[domain_aerospace]  approximately one year. All of the hardware elements except for the Mars lander, and cargo vehicle structure and aeroshell,"
+            ],
+            [
+              1.232,
+              "[domain_aerospace]  surface. The landing party would spend 10 to 20 days on the Martian surface, and then re-rendezvous"
+            ],
+            [
+              1.186,
+              "[domain_aerospace]  cargo vehicle, refuel, and prepare for descent of the Mars Lander to the surface. The landing party would spend"
+            ],
+            [
+              0.779,
+              "[domain_aerospace] agues With the exception of the Apollo-Soyuz Test Project in 1975, U.S.-Soviet"
+            ],
+            [
+              0.708,
+              "[domain_aerospace]  with Mir allowed NASA to fine-tune its approach and docking protocols for the ISS. NASA has chosen to adapt a"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 1293,
+          "score": 0.7368,
+          "top_contexts": [
+            [
+              0.441,
+              "[domain_aerospace]  Persian Gulf war because of engine problems. Even now, some question whether the 92 B-1's left have much"
+            ],
+            [
+              0.421,
+              "[domain_aerospace] The Douglas Aircraft Co. ... Building Up for War Although separated by miles and communities, we are one in purpose"
+            ],
+            [
+              0.416,
+              "[domain_aerospace]  on defense. The Air Force rolled out the first of 100 B-1's in 1986, but problems had only"
+            ],
+            [
+              0.244,
+              "[domain_aerospace]  status that Selfridge achieved as the first fatality in powered flight some five years after its invention, and despite all the disasters"
+            ],
+            [
+              0.186,
+              "[domain_aerospace]  and the status that Selfridge achieved as the first fatality in powered flight some five years after its invention, and despite all"
+            ]
+          ]
+        },
+        {
+          "layer": 10,
+          "unit": 670,
+          "score": 0.7036,
+          "top_contexts": [
+            [
+              0.656,
+              "[domain_aerospace]  Qunyo Barrow, and one airstrike killed two (2) terrorists in Caliyoow"
+            ],
+            [
+              0.594,
+              "[domain_aerospace]  that one US service member and two departments of Defense contractors were killed in the attack. Two additional Department of Defense members were"
+            ],
+            [
+              0.587,
+              "[domain_aerospace]  soldiers killed four suspected al-Shabaab fighters and captured another after they attempted to attack a bus in Lamu"
+            ],
+            [
+              0.178,
+              "[general_edu]  at least 19 people. Almost 1,700 Afghan civilians were killed by conflict in the first half of 2018\u2013the highest"
+            ],
+            [
+              0.178,
+              "[general_edu]  people, and an attack by the Islamic State (IS) targeted Afghanistan\u2019s Sikh minority, killing at least 19 people"
+            ]
+          ]
+        },
+        {
+          "layer": 11,
+          "unit": 658,
+          "score": 0.674,
+          "top_contexts": [
+            [
+              0.961,
+              "[domain_aerospace] uits that provide an individual life support system and are worn inside the spacecraft) and other support equipment while traveling between the ISS"
+            ],
+            [
+              0.876,
+              "[domain_aerospace]  NASA and other governmental space agencies have been instrumental in paving the way for private corporations by risk, research, and space"
+            ],
+            [
+              0.863,
+              "[domain_aerospace] 250,000, while only for a short sub-orbital flight, is a remarkably more affordable way to reach space"
+            ],
+            [
+              0.848,
+              "[domain_aerospace]  docking mechanism for the ISS, saving time and development costs for the ISS program. Phase I operations have flight-proven"
+            ],
+            [
+              0.818,
+              "[domain_aerospace]  these activities. For example, we have been able to modify the astronauts' rehabilitation programs upon their return to the gravity environment"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 347.83
+}
