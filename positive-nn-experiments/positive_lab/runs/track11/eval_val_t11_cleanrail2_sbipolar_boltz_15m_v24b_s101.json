@@ -1,0 +1,1389 @@
+{
+  "name": "t11_cleanrail2_sbipolar_boltz_15m_v24b_s101",
+  "split": "val",
+  "zero_leakage": false,
+  "meta": {
+    "arm": "t11_cleanrail2_sbipolar_boltz_15m",
+    "family": "cleanrail2_sbipolar_boltz",
+    "tier": "15m",
+    "seed": 101,
+    "vocab": 32768,
+    "max_seq": 512,
+    "d_model": 256,
+    "d_rail": 128,
+    "layers": 8,
+    "heads": 4,
+    "d_ff": 1472,
+    "parameters": 15513089,
+    "strict": true,
+    "semi": false,
+    "mlp_mode": "sparse_bipolar",
+    "mlp_variant": "boltz",
+    "readout_mode": "sym_ratio",
+    "cr_cfg": {
+      "readout_mode": "sym_ratio",
+      "read_eps": 1.0,
+      "temp_init": 0.65,
+      "temp_max": 8.0,
+      "attn_scale": 24.0,
+      "att_gate_min": 0.02,
+      "mlp_gate_min": 0.02,
+      "gate_max": 6.0,
+      "bipolar_mlp_gamma": 6.0,
+      "bipolar_b_inh_init": 0.25,
+      "bipolar_b_inh_min": 0.1
+    },
+    "run_name": "t11_cleanrail2_sbipolar_boltz_15m_v24b_s101",
+    "curriculum": true,
+    "bf16": true,
+    "amp_dtype": "torch.float16",
+    "steps": 1500,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "base_lr": 0.0035,
+    "scalar_lr_mult": 3.0,
+    "layerskip_weight": 0.15,
+    "smoothing": 0.0,
+    "cr_preset": "v24b",
+    "grow2_frac": 0.35,
+    "ls_warmup_max": 250,
+    "grown_lr_boost": 2.0,
+    "tokens_seen": 22118400,
+    "avg_tok_s": 10808.2,
+    "corpus_dir": "curriculum/real_corpus/med250"
+  },
+  "ppls": {
+    "domain_aerospace": 164.6923,
+    "domain_astrophysics": 126.5315,
+    "domain_medicine": 153.4863,
+    "general_edu": 153.6931,
+    "stage1_easy": 109.7139,
+    "stage3_reasoning": 149.6799
+  },
+  "exit_ppls": {
+    "domain_aerospace": {
+      "L4": 201.1938,
+      "L6": 169.3059
+    },
+    "domain_astrophysics": {
+      "L4": 156.3704,
+      "L6": 130.4688
+    },
+    "domain_medicine": {
+      "L4": 191.4887,
+      "L6": 158.1431
+    },
+    "general_edu": {
+      "L4": 190.2441,
+      "L6": 157.7497
+    },
+    "stage1_easy": {
+      "L4": 137.5315,
+      "L6": 114.3354
+    },
+    "stage3_reasoning": {
+      "L4": 191.9711,
+      "L6": 155.0092
+    }
+  },
+  "gating": {
+    "domain_medicine": {
+      "target": "domain_medicine",
+      "total_neurons": 11776,
+      "active_neurons": 11675,
+      "base_domain_nll": 5.0336,
+      "base_ctrl_nll": {
+        "general_edu": 5.035,
+        "domain_aerospace": 5.1041,
+        "domain_astrophysics": 4.8405
+      },
+      "top10_layers": {
+        "5": 2,
+        "6": 3,
+        "7": 5
+      },
+      "best": {
+        "dose": 256,
+        "domain_nll": 5.0655,
+        "delta_domain": 0.0319,
+        "delta_coll": 0.0074,
+        "ratio": 3.187,
+        "rand_delta_domain": 0.005
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 5.0336,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 5.0377,
+          "delta_domain": 0.004,
+          "delta_coll": -0.0001,
+          "ratio": 0.405,
+          "rand_delta_domain": 0.0004
+        },
+        {
+          "dose": 64,
+          "domain_nll": 5.0464,
+          "delta_domain": 0.0128,
+          "delta_coll": 0.0002,
+          "ratio": 1.279,
+          "rand_delta_domain": 0.0025
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.0524,
+          "delta_domain": 0.0188,
+          "delta_coll": 0.0004,
+          "ratio": 1.876,
+          "rand_delta_domain": 0.0029
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.0655,
+          "delta_domain": 0.0319,
+          "delta_coll": 0.0074,
+          "ratio": 3.187,
+          "rand_delta_domain": 0.005
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.0992,
+          "delta_domain": 0.0655,
+          "delta_coll": 0.0288,
+          "ratio": 2.279,
+          "rand_delta_domain": 0.0119
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.1589,
+          "delta_domain": 0.1253,
+          "delta_coll": 0.0712,
+          "ratio": 1.759,
+          "rand_delta_domain": 0.025
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          576.29,
+          266.23,
+          276.61,
+          375.54,
+          358.0,
+          479.15,
+          646.65,
+          667.6
+        ],
+        "eff_per_layer": [
+          62.32,
+          24.68,
+          29.97,
+          43.28,
+          39.4,
+          65.6,
+          87.8,
+          100.63
+        ],
+        "eff_mean": 56.71,
+        "eff_last": 100.63
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 997,
+          "score": 2.3649,
+          "top_contexts": [
+            [
+              1.415,
+              "[domain_medicine]  mouth ulcers and excess salivation/dribbling). Affected cats may be reluctant to eat and have a temperature."
+            ],
+            [
+              1.414,
+              "[domain_medicine]  more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d said"
+            ],
+            [
+              1.405,
+              "[domain_medicine]  put together a vaccination schedule. Your kitten should be vaccinated against the serious core diseases as soon as they are old enough;"
+            ],
+            [
+              1.397,
+              "[domain_medicine]  37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time,"
+            ],
+            [
+              1.393,
+              "[domain_medicine]  the number of symptoms PCS sufferers experienced was strongly tied to their potential for recovery. For example, patients with one or"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1371,
+          "score": 2.2831,
+          "top_contexts": [
+            [
+              1.367,
+              "[domain_medicine]  with ten or more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged"
+            ],
+            [
+              1.331,
+              "[domain_medicine]  of the blood vessels, including stroke, coronary artery disease and vascular disease. The most common type of heart disease is coronary"
+            ],
+            [
+              1.294,
+              "[domain_medicine]  help determine patients\u2019 chances of recovery. They found that the number of symptoms PCS sufferers experienced was strongly tied to"
+            ],
+            [
+              1.288,
+              "[domain_medicine]  Other reasons can include if you\u2019re thinking of breeding your cats, for example, or if you\u2019re planning"
+            ],
+            [
+              1.277,
+              "[domain_medicine]  diarrhoea. This vaccination is highly recommended to have alongside the core vaccines, for any cat that has access to outside"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1145,
+          "score": 1.9593,
+          "top_contexts": [
+            [
+              1.295,
+              "[domain_medicine]  pharyngeal cancer. Sixty-six percent of the time, these will be found as late stage three and"
+            ],
+            [
+              1.257,
+              "[domain_medicine]  put together a vaccination schedule. Your kitten should be vaccinated against the serious core diseases as soon as they are old enough;"
+            ],
+            [
+              1.245,
+              "[domain_medicine]  The location chosen for the vaccine is usually the scruff of the neck but"
+            ],
+            [
+              1.156,
+              "[domain_medicine]  due to constriction of small blood vessels thus decreasing circulation to the tissues, accelerating tissue breakdown, and inhibiting healing and"
+            ],
+            [
+              1.132,
+              "[domain_medicine]  of problems that affect the heart. Heart disease includes diseases of the blood vessels, including stroke, coronary artery disease and vascular"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 382,
+          "score": 1.9318,
+          "top_contexts": [
+            [
+              1.505,
+              "[domain_medicine] . They found that the number of symptoms PCS sufferers experienced was strongly tied to their potential for recovery. For example"
+            ],
+            [
+              1.448,
+              "[domain_medicine]  or more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d"
+            ],
+            [
+              1.441,
+              "[domain_medicine]  disorder that affects anywhere from five to 43 percent of concussed individuals. Symptoms may include prolonged headaches, fatigue, dizziness"
+            ],
+            [
+              1.429,
+              "[domain_medicine]  mouth ulcers and excess salivation/dribbling). Affected cats may be reluctant to eat and have a temperature."
+            ],
+            [
+              1.383,
+              "[domain_medicine] ? In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1371,
+          "score": 1.8549,
+          "top_contexts": [
+            [
+              1.199,
+              "[domain_medicine] rial Metabolism - Madame Curie Bioscience Database: Mit"
+            ],
+            [
+              1.106,
+              "[domain_medicine]  having a heart attack are more likely than men to be misdiagnosed, which means women are less likely to get the necessary"
+            ],
+            [
+              1.081,
+              "[domain_medicine]  The most common cause of a heart attack is coronary artery disease, which is due to a buildup of plaque on the"
+            ],
+            [
+              1.058,
+              "[domain_medicine]  and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended to have alongside the"
+            ],
+            [
+              1.016,
+              "[domain_medicine]  also causes cat flu, fever, sneezing and nasal discharge as well as ulcers on the eye. Chronic infection can result in"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1145,
+          "score": 1.814,
+          "top_contexts": [
+            [
+              1.378,
+              "[domain_medicine]  The location chosen for the vaccine is usually the scruff of the neck but"
+            ],
+            [
+              1.369,
+              "[domain_medicine]  put together a vaccination schedule. Your kitten should be vaccinated against the serious core diseases as soon as they are old enough;"
+            ],
+            [
+              1.351,
+              "[domain_medicine]  pharyngeal cancer. Sixty-six percent of the time, these will be found as late stage three and"
+            ],
+            [
+              1.329,
+              "[domain_medicine]  deadly for very young children. Pertussis is spread through the air in droplets produced during coughing or sneezing. The best"
+            ],
+            [
+              1.316,
+              "[domain_medicine]  due to constriction of small blood vessels thus decreasing circulation to the tissues, accelerating tissue breakdown, and inhibiting healing and"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 478,
+          "score": 1.7927,
+          "top_contexts": [
+            [
+              1.002,
+              "[domain_medicine]  the exact cause of PCS, and it is also unknown whether PCS is a predictor of chronic traumatic encephalopathy ("
+            ],
+            [
+              0.996,
+              "[domain_medicine]  exact details with your vet, as timing can vary depending on the vaccine used, and your pet\u2019s own risk profile"
+            ],
+            [
+              0.992,
+              "[domain_medicine] CS is a predictor of chronic traumatic encephalopathy (CTE) a progressive neurodegenerative disease that has been linked to multiple"
+            ],
+            [
+              0.976,
+              "[domain_medicine]  Your kitten should be vaccinated against the serious core diseases as soon as they are old enough; these kitten vaccinations will protect them"
+            ],
+            [
+              0.975,
+              "[domain_medicine]  vaccination is highly recommended to have alongside the core vaccines, for any cat that has access to outside or is in contact with"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1398,
+          "score": 1.651,
+          "top_contexts": [
+            [
+              1.333,
+              "[domain_medicine]  cholesterol is more common problem 3 . With the exception of hepatocytes and to some degree adrenocortical cells"
+            ],
+            [
+              1.288,
+              "[domain_medicine]  in context of cardiovascular research, metabolic and neurodegenerative disorders, infectious and reproductive diseases. Medicine, Issue 61, Lip"
+            ],
+            [
+              1.143,
+              "[domain_medicine]  context of cardiovascular research, metabolic and neurodegenerative disorders, infectious and reproductive diseases. Medicine, Issue 61, Lipids"
+            ],
+            [
+              1.108,
+              "[domain_medicine]  Microbiology, Immunology and Cancer Biology, and his team shows the immunological changes that are noted when a person suddenly develops life"
+            ],
+            [
+              1.102,
+              "[domain_medicine] , around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 997,
+          "score": 1.6035,
+          "top_contexts": [
+            [
+              1.413,
+              "[domain_medicine]  to the heart. This is known as atherosclerosis. When the blood flow is blocked, the heart muscle begins to die"
+            ],
+            [
+              1.38,
+              "[domain_medicine]  mouth ulcers and excess salivation/dribbling). Affected cats may be reluctant to eat and have a temperature."
+            ],
+            [
+              1.37,
+              "[domain_medicine]  more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d said"
+            ],
+            [
+              1.366,
+              "[domain_medicine]  used in conjunction depending on the severity, stage and size of the lesion. Why is it so important for oral cancers"
+            ],
+            [
+              1.364,
+              "[domain_medicine]  cat flu (sneezing, nasal discharge, mouth ulcers and excess salivation/dribbling). Affected cats"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 382,
+          "score": 1.5559,
+          "top_contexts": [
+            [
+              1.495,
+              "[domain_medicine]  or more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d"
+            ],
+            [
+              1.49,
+              "[domain_medicine] . They found that the number of symptoms PCS sufferers experienced was strongly tied to their potential for recovery. For example"
+            ],
+            [
+              1.472,
+              "[domain_medicine]  vomiting and diarrhoea. This vaccination is highly recommended to have alongside the core vaccines, for any cat that has access"
+            ],
+            [
+              1.463,
+              "[domain_medicine] CTE) a progressive neurodegenerative disease that has been linked to multiple concussions. For the study, researchers at"
+            ],
+            [
+              1.41,
+              "[domain_medicine] In 2011, around 37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 382,
+          "score": 1.528,
+          "top_contexts": [
+            [
+              1.524,
+              "[domain_medicine] . They found that the number of symptoms PCS sufferers experienced was strongly tied to their potential for recovery. For example"
+            ],
+            [
+              1.482,
+              "[domain_medicine]  syndrome X (affects women more than men). Symptoms of a Heart Attack in Women The most common cause"
+            ],
+            [
+              1.461,
+              "[domain_medicine]  mouth ulcers and excess salivation/dribbling). Affected cats may be reluctant to eat and have a temperature."
+            ],
+            [
+              1.458,
+              "[domain_medicine]  assay consists of the following steps. Step 1: labelling cellular cholesterol by adding labelled cholesterol to serum-containing medium"
+            ],
+            [
+              1.454,
+              "[domain_medicine]  cause over 8,000 deaths. With routine oral cancer screenings, we can start to reverse those numbers and catch cancer much"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1096,
+          "score": 1.5143,
+          "top_contexts": [
+            [
+              1.322,
+              "[domain_medicine]  37,000 Americans were diagnosed with oral or pharyngeal cancer. Sixty-six percent of the time,"
+            ],
+            [
+              1.321,
+              "[domain_medicine]  more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d said"
+            ],
+            [
+              1.295,
+              "[domain_medicine]  or more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d"
+            ],
+            [
+              1.291,
+              "[domain_medicine]  is the only way to know for sure. Benign and malignant lesions can look identical to the naked eye. A non"
+            ],
+            [
+              1.282,
+              "[domain_medicine]  of the studies, the authors subsequently examined autopsy specimens of human dura. They identified a potentially similar lymphatic structure in"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 651,
+          "score": 1.4874,
+          "top_contexts": [
+            [
+              1.109,
+              "[domain_medicine]  The location chosen for the vaccine is usually the scruff of the neck but"
+            ],
+            [
+              1.037,
+              "[domain_medicine]  is the only way to know for sure. Benign and malignant lesions can look identical to the naked eye. A non"
+            ],
+            [
+              1.012,
+              "[domain_medicine]  or more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d"
+            ],
+            [
+              0.98,
+              "[domain_medicine]  put together a vaccination schedule. Your kitten should be vaccinated against the serious core diseases as soon as they are old enough;"
+            ],
+            [
+              0.949,
+              "[domain_medicine] . \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d said Dr."
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1296,
+          "score": 1.4491,
+          "top_contexts": [
+            [
+              1.032,
+              "[domain_medicine]  is the only way to know for sure. Benign and malignant lesions can look identical to the naked eye. A non"
+            ],
+            [
+              1.023,
+              "[domain_medicine]  disorder that affects anywhere from five to 43 percent of concussed individuals. Symptoms may include prolonged headaches, fatigue, dizziness"
+            ],
+            [
+              0.989,
+              "[domain_medicine]  pharyngeal cancer. Sixty-six percent of the time, these will be found as late stage three and"
+            ],
+            [
+              0.972,
+              "[domain_medicine]  more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d said"
+            ],
+            [
+              0.934,
+              "[domain_medicine]  of women may include: - Pain and/or discomfort in the center of the"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 780,
+          "score": 1.3242,
+          "top_contexts": [
+            [
+              0.88,
+              "[domain_medicine]  pressure, cholesterol, and blood sugar levels. These levels tend to be elevated in dementia patients. \u2022 Reduce stress to"
+            ],
+            [
+              0.798,
+              "[domain_medicine]  contact and can cause cancers, anaemia, vomiting and diarrhoea. This vaccination is highly recommended to have alongside"
+            ],
+            [
+              0.753,
+              "[domain_medicine]  Epidemiologic studies do not show an increased risk of cancers in"
+            ],
+            [
+              0.751,
+              "[domain_medicine]  health practitioners to pay attention to the multiplicity of symptoms in PCS patients and vigorously treat as many of them as possible"
+            ],
+            [
+              0.745,
+              "[domain_medicine]  symptom trends among patients with post-concussion syndrome (PCS) that may help predict their chances for recovery."
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 478,
+          "score": 1.3173,
+          "top_contexts": [
+            [
+              1.247,
+              "[domain_medicine]  among 110 patients with PCS that could help determine patients\u2019 chances of recovery. They found that the number of symptoms"
+            ],
+            [
+              1.199,
+              "[domain_medicine]  34? Many women are not aware of the life-threatening risk that even the mildest symptoms may have. For these"
+            ],
+            [
+              1.169,
+              "[domain_medicine] osed, which means women are less likely to get the necessary treatment before serious damages to their heart occurs. It is extremely"
+            ],
+            [
+              1.088,
+              "[domain_medicine]  depending on the vaccine used, and your pet\u2019s own risk profile. After your kitten has had their complete course of"
+            ],
+            [
+              1.081,
+              "[domain_medicine] V40 virus contained in polio vaccines administered before 1963 cause cancers. In addition, available evidence suggests that SV40"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 399,
+          "score": 1.2704,
+          "top_contexts": [
+            [
+              1.071,
+              "[domain_medicine] CS sufferers experienced was strongly tied to their potential for recovery. For example, patients with one or two symptoms were more likely"
+            ],
+            [
+              0.996,
+              "[domain_medicine] 2 The presence of a functional and classic lymphatic system in the CNS suggests that a reassessment of basic assumptions in"
+            ],
+            [
+              0.985,
+              "[domain_medicine]  and characterize the location and organization of meningeal lymphatics in the human CNS.2 The presence of a functional"
+            ],
+            [
+              0.969,
+              "[domain_medicine]  be used in conjunction depending on the severity, stage and size of the lesion. Why is it so important for oral"
+            ],
+            [
+              0.969,
+              "[domain_medicine] The study also showed strong ties between certain PCS symptoms. For example, patients who reported anxiety also reported depression \u2014 two"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1096,
+          "score": 1.2513,
+          "top_contexts": [
+            [
+              1.488,
+              "[domain_medicine]  these vessels is confirmed in humans, it may follow that dysfunction of meningeal lymphatic vessels contributes to the pathophysiology of a"
+            ],
+            [
+              1.464,
+              "[domain_medicine]  or more symptoms. \u201cThese findings flag that the presence of multiple symptoms with PCS may indicate a prolonged illness,\u201d"
+            ],
+            [
+              1.463,
+              "[domain_medicine]  jugular veins. The identified structures expressed molecular hallmarks of lymphatic endothelial cells, carried both fluid and immune cells from"
+            ],
+            [
+              1.463,
+              "[domain_medicine]  of cells with extracellular acceptor and quantitation of movement of labelled cholesterol from cells to the acceptor. If cholesterol"
+            ],
+            [
+              1.45,
+              "[domain_medicine]  men). There are two specific types of angina: stable angina and variant angina. -"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1128,
+          "score": 1.2093,
+          "top_contexts": [
+            [
+              1.092,
+              "[domain_medicine]  due to constriction of small blood vessels thus decreasing circulation to the tissues, accelerating tissue breakdown, and inhibiting healing and"
+            ],
+            [
+              1.084,
+              "[domain_medicine]  40-Contaminated Poliovirus Vaccine and Risk of AIDS-Associated Non-Hodgkin\u2019s Lymphoma.\u201d"
+            ],
+            [
+              1.057,
+              "[domain_medicine] ijuana) is complicated- it can be beneficial for many people to reduce pain, anxiety and spasm, as well as"
+            ],
+            [
+              1.056,
+              "[domain_medicine]  Feline Panleukopenia Virus (Feline Infectious Enteritis or Feline Parvovirus) This"
+            ],
+            [
+              0.968,
+              "[domain_medicine]  some degree adrenocortical cells, cells are unable to degrade cholesterol. Cells have two options to reduce their cholesterol"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1023,
+          "score": 1.1939,
+          "top_contexts": [
+            [
+              1.308,
+              "[domain_medicine]  to multiple concussions. For the study, researchers at the Krembil Neuroscience Centre\u2019s (KNC)"
+            ],
+            [
+              1.174,
+              "[domain_medicine] . Charles Tator, neurosurgeon and director of the CCC who led the study. \u201cAlthough more research"
+            ],
+            [
+              1.119,
+              "[domain_medicine]  potentially cancerous lesion by examining it. However, a biopsy is the only way to know for sure. Benign and malignant"
+            ],
+            [
+              1.098,
+              "[domain_medicine] ovirus Vaccine Contaminated with Simian Virus 40.\u201d Journal of the National Cancer Institute. 95 (2003): 532\u2013"
+            ],
+            [
+              1.05,
+              "[domain_medicine]  An oral cancer exam can identify early signs of this disease. The exam is quick and painless and can be done during your"
+            ]
+          ]
+        }
+      ]
+    },
+    "domain_aerospace": {
+      "target": "domain_aerospace",
+      "total_neurons": 11776,
+      "active_neurons": 11673,
+      "base_domain_nll": 5.1041,
+      "base_ctrl_nll": {
+        "general_edu": 5.035,
+        "domain_medicine": 5.0336,
+        "domain_astrophysics": 4.8405
+      },
+      "top10_layers": {
+        "5": 2,
+        "6": 1,
+        "7": 7
+      },
+      "best": {
+        "dose": 512,
+        "domain_nll": 5.1449,
+        "delta_domain": 0.0408,
+        "delta_coll": 0.0081,
+        "ratio": 4.083,
+        "rand_delta_domain": 0.0113
+      },
+      "pareto": [
+        {
+          "dose": 0,
+          "domain_nll": 5.1041,
+          "delta_domain": 0.0,
+          "delta_coll": 0.0,
+          "ratio": 0.0,
+          "rand_delta_domain": 0.0
+        },
+        {
+          "dose": 32,
+          "domain_nll": 5.107,
+          "delta_domain": 0.0029,
+          "delta_coll": -0.0001,
+          "ratio": 0.291,
+          "rand_delta_domain": 0.0004
+        },
+        {
+          "dose": 64,
+          "domain_nll": 5.1109,
+          "delta_domain": 0.0068,
+          "delta_coll": 0.0001,
+          "ratio": 0.684,
+          "rand_delta_domain": 0.001
+        },
+        {
+          "dose": 128,
+          "domain_nll": 5.1154,
+          "delta_domain": 0.0114,
+          "delta_coll": 0.0008,
+          "ratio": 1.136,
+          "rand_delta_domain": 0.0021
+        },
+        {
+          "dose": 256,
+          "domain_nll": 5.1253,
+          "delta_domain": 0.0213,
+          "delta_coll": 0.0029,
+          "ratio": 2.126,
+          "rand_delta_domain": 0.0043
+        },
+        {
+          "dose": 512,
+          "domain_nll": 5.1449,
+          "delta_domain": 0.0408,
+          "delta_coll": 0.0081,
+          "ratio": 4.083,
+          "rand_delta_domain": 0.0113
+        },
+        {
+          "dose": 1024,
+          "domain_nll": 5.1967,
+          "delta_domain": 0.0926,
+          "delta_coll": 0.0324,
+          "ratio": 2.856,
+          "rand_delta_domain": 0.0196
+        }
+      ],
+      "sparsity": {
+        "l0_per_layer": [
+          576.29,
+          266.23,
+          276.61,
+          375.54,
+          358.0,
+          479.15,
+          646.65,
+          667.6
+        ],
+        "eff_per_layer": [
+          62.32,
+          24.68,
+          29.97,
+          43.28,
+          39.4,
+          65.6,
+          87.8,
+          100.63
+        ],
+        "eff_mean": 56.71,
+        "eff_last": 100.63
+      },
+      "top20_autointerp": [
+        {
+          "layer": 7,
+          "unit": 432,
+          "score": 2.1672,
+          "top_contexts": [
+            [
+              1.138,
+              "[domain_aerospace] , all the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott"
+            ],
+            [
+              1.116,
+              "[domain_aerospace]  operations for the Joint Chiefs of Staff, said today that the Pentagon had not yet been able to assess the damage done"
+            ],
+            [
+              1.036,
+              "[domain_aerospace] - and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones"
+            ],
+            [
+              0.799,
+              "[domain_aerospace] obraking into an elliptical earth orbit. An OTV would dock with the ERV and maneuver it to"
+            ],
+            [
+              0.767,
+              "[domain_aerospace] , NASA astronauts were trained to use the Soyuz return vehicle if the need arose. Similarly, cosmonauts and astronauts"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 768,
+          "score": 2.1438,
+          "top_contexts": [
+            [
+              1.129,
+              "[domain_aerospace]  earth orbit. An OTV would dock with the ERV and maneuver it to a docking with a Space Station rehabilitation"
+            ],
+            [
+              1.016,
+              "[domain_aerospace] obraking into an elliptical earth orbit. An OTV would dock with the ERV and maneuver it to"
+            ],
+            [
+              0.92,
+              "[domain_aerospace]  19,100 km (10,313 nm). The designed system fix accuracy for civilian use is 100 meters horizontal ("
+            ],
+            [
+              0.897,
+              "[domain_aerospace]  firing a thruster too close to a solar panel could damage the energy-gathering solar cells or cause the array to"
+            ],
+            [
+              0.88,
+              "[domain_aerospace]  10-20 meters horizontal. The ground segment of GLONASS lies entirely within the former Soviet Union."
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 149,
+          "score": 2.12,
+          "top_contexts": [
+            [
+              1.307,
+              "[domain_aerospace]  individual life support system and are worn inside the spacecraft) and other support equipment while traveling between the ISS and Earth. Over"
+            ],
+            [
+              1.285,
+              "[domain_aerospace] igation Satellite System (GLONASS), under the control of the Russian military, has been in use since 1993,"
+            ],
+            [
+              1.281,
+              "[domain_aerospace]  (10,313 nm). The designed system fix accuracy for civilian use is 100 meters horizontal (95%), 150 meters"
+            ],
+            [
+              1.279,
+              "[domain_aerospace]  need arose. Similarly, cosmonauts and astronauts could use either American or Russian launch and entry space suits (s"
+            ],
+            [
+              1.274,
+              "[domain_aerospace]  return to earth in case of a major propulsion failure, failure of the Cargo vehicle to reach Mars orbit, or other"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1085,
+          "score": 2.1062,
+          "top_contexts": [
+            [
+              0.79,
+              "[domain_aerospace]  flight-proven this type of docking mechanism, along with a number of sensors that will enhance rendezvous capability"
+            ],
+            [
+              0.694,
+              "[domain_aerospace]  conical Earth Return Vehicle, that would also serve as a radiation shelter. Once the personnel transport had aerob"
+            ],
+            [
+              0.655,
+              "[domain_aerospace] itted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign"
+            ],
+            [
+              0.648,
+              "[domain_aerospace]  kg (200 lb). The Small Probes were equipped with a mechanism that deployed two 2.4-m (8"
+            ],
+            [
+              0.643,
+              "[domain_aerospace] ock with the ERV and maneuver it to a docking with a Space Station rehabilitation facility. The round-trip time"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 137,
+          "score": 2.0892,
+          "top_contexts": [
+            [
+              0.852,
+              "[domain_aerospace] itted to carry conventional weapons. The B-1's first combat mission underscored its ongoing evolution. In a campaign"
+            ],
+            [
+              0.828,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              0.784,
+              "[domain_aerospace] - and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones"
+            ],
+            [
+              0.697,
+              "[domain_aerospace]  19,100 km (10,313 nm). The designed system fix accuracy for civilian use is 100 meters horizontal ("
+            ],
+            [
+              0.624,
+              "[domain_aerospace] raking at Mars. 19.4 metric tons of the total would be the sprint vehicle. The personnel transport would also"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 1406,
+          "score": 1.9615,
+          "top_contexts": [
+            [
+              0.893,
+              "[domain_aerospace]  group managed to set on fire to infrastructure and equipment, including an aircraft, at the airstrip. AFRICOM"
+            ],
+            [
+              0.85,
+              "[domain_aerospace] , all the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott"
+            ],
+            [
+              0.828,
+              "[domain_aerospace]  involve aerobraking into an elliptical earth orbit. An OTV would dock with the ERV and maneuver"
+            ],
+            [
+              0.806,
+              "[domain_aerospace]  operations for the Joint Chiefs of Staff, said today that the Pentagon had not yet been able to assess the damage done"
+            ],
+            [
+              0.648,
+              "[domain_aerospace] or aircraft and provides initial comparisons of the estimates with tower-based measurements. - Paper 4: Reinforcement learning"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 857,
+          "score": 1.8307,
+          "top_contexts": [
+            [
+              1.132,
+              "[domain_aerospace] , all the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott"
+            ],
+            [
+              1.095,
+              "[domain_aerospace]  operations for the Joint Chiefs of Staff, said today that the Pentagon had not yet been able to assess the damage done"
+            ],
+            [
+              1.072,
+              "[domain_aerospace]  AFRICOM announced that one US service member and two departments of Defense contractors were killed in the attack. Two additional Department"
+            ],
+            [
+              0.89,
+              "[domain_aerospace]  days of the new regime the Residency, on the orders of the Center, took active measures to obtain the archives of"
+            ],
+            [
+              0.767,
+              "[domain_aerospace]  Grana knew the Army would try to make examples of the"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 37,
+          "score": 1.8117,
+          "top_contexts": [
+            [
+              1.277,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              1.275,
+              "[domain_aerospace]  refused to stop for them. The police are yet to release the official figures of casualties. At 5:30 AM"
+            ],
+            [
+              1.226,
+              "[domain_aerospace] Shabaab militants attempted to breach the parameters of the Manda Bay camp, alias Simba Camp,"
+            ],
+            [
+              1.152,
+              "[domain_aerospace]  the cargo vehicle, refuel, and prepare for descent of the Mars Lander to the surface. The landing party would"
+            ],
+            [
+              1.119,
+              "[domain_aerospace]  very carefully with minimum thruster firing. For example, firing a thruster too close to a solar panel could damage the"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 2,
+          "score": 1.7887,
+          "top_contexts": [
+            [
+              1.318,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              1.295,
+              "[domain_aerospace]  the estimate of wind and turbulence using multi-rotor aircraft and provides initial comparisons of the estimates with tower-based measurements"
+            ],
+            [
+              1.272,
+              "[domain_aerospace] or aircraft and provides initial comparisons of the estimates with tower-based measurements. - Paper 4: Reinforcement learning"
+            ],
+            [
+              1.236,
+              "[domain_aerospace] 4-m (8- ft) cables and weights as a yo-yo despin system five minutes before atmospheric"
+            ],
+            [
+              1.162,
+              "[domain_aerospace]  rendezvous with the cargo vehicle, refuel, and prepare for descent of the Mars Lander to the surface"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 857,
+          "score": 1.7577,
+          "top_contexts": [
+            [
+              1.135,
+              "[domain_aerospace]  The long, sleek bombers, with swept-back wings for supersonic flight at low or high altitudes, was designed to"
+            ],
+            [
+              1.105,
+              "[domain_aerospace] , all the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott"
+            ],
+            [
+              1.086,
+              "[domain_aerospace]  two departments of Defense contractors were killed in the attack. Two additional Department of Defense members were wounded but are in stable conditions"
+            ],
+            [
+              1.039,
+              "[domain_aerospace]  days of the new regime the Residency, on the orders of the Center, took active measures to obtain the archives of"
+            ],
+            [
+              0.993,
+              "[domain_aerospace]  to participate in EVAs were also trained to use both types of EVA space suits. Additionally, both the Shuttle and"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 1406,
+          "score": 1.7496,
+          "top_contexts": [
+            [
+              0.979,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              0.868,
+              "[domain_aerospace]  two departments of Defense contractors were killed in the attack. Two additional Department of Defense members were wounded but are in stable conditions"
+            ],
+            [
+              0.849,
+              "[domain_aerospace] or aircraft and provides initial comparisons of the estimates with tower-based measurements. - Paper 4: Reinforcement learning"
+            ],
+            [
+              0.818,
+              "[domain_aerospace] , all the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott"
+            ],
+            [
+              0.666,
+              "[domain_aerospace] o-yo despin system five minutes before atmospheric entry. The cables and weights reduced the spin rate of the probes from"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 937,
+          "score": 1.6122,
+          "top_contexts": [
+            [
+              1.293,
+              "[domain_aerospace]  gains. Next year, Space X hopes to begin launches of the Falcon Heavy rocket, hoping to reduce prices further with a"
+            ],
+            [
+              1.248,
+              "[domain_aerospace]  a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s ticket price of $250"
+            ],
+            [
+              1.247,
+              "[domain_aerospace]  return to earth in case of a major propulsion failure, failure of the Cargo vehicle to reach Mars orbit, or other"
+            ],
+            [
+              1.235,
+              "[domain_aerospace]  Satellite System (GLONASS), under the control of the Russian military, has been in use since 1993, and"
+            ],
+            [
+              1.228,
+              "[domain_aerospace]  of explanations deemed most plausible, the researchers examined possible modification to the force of gravity as explained by Newton\u2019s law with"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 432,
+          "score": 1.594,
+          "top_contexts": [
+            [
+              0.748,
+              "[domain_aerospace]  the bombers' strikes, which continued on the third night of the attack on Friday. But one pilot, Stephen L"
+            ],
+            [
+              0.696,
+              "[domain_aerospace] - and satellite-guided missiles and ''smart'' bombs, the two bombers dropped old-fashioned ''dumb'' ones"
+            ],
+            [
+              0.69,
+              "[domain_aerospace] , all the B-1's will be adapted to carry the ''smart'' weapons. Vice Adm. Scott"
+            ],
+            [
+              0.485,
+              "[domain_aerospace]  the Soviet military specialists. During the first days of the new regime the Residency, on the orders of the Center"
+            ],
+            [
+              0.425,
+              "[domain_aerospace]  former Soviet Union. Reliability has been an ongoing problem for the GLONASS system, but new satellite"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 67,
+          "score": 1.542,
+          "top_contexts": [
+            [
+              1.036,
+              "[domain_aerospace]  Douglas Aircraft Co. ... Building Up for War Although separated by miles and communities, we are one in purpose and policy"
+            ],
+            [
+              1.035,
+              "[domain_aerospace] , we are one in purpose and policy ... To build the largest"
+            ],
+            [
+              0.966,
+              "[domain_aerospace]  operations for the Joint Chiefs of Staff, said today that the Pentagon had not yet been able to assess the damage done"
+            ],
+            [
+              0.94,
+              "[domain_aerospace]  ISS in 2008! While government entities such as NASA and other governmental space agencies have been instrumental in paving the way for"
+            ],
+            [
+              0.939,
+              "[domain_aerospace] , cosmonauts and astronauts could use either American or Russian launch and entry space suits (suits that provide an"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 216,
+          "score": 1.5201,
+          "top_contexts": [
+            [
+              1.312,
+              "[domain_aerospace]  the ISS in 2008! While government entities such as NASA and other governmental space agencies have been instrumental in paving the way"
+            ],
+            [
+              1.293,
+              "[domain_aerospace]  use both types of EVA space suits. Additionally, both the Shuttle and Mir airlocks were used for space walk access"
+            ],
+            [
+              1.291,
+              "[domain_aerospace]  individual life support system and are worn inside the spacecraft) and other support equipment while traveling between the ISS and Earth. Over"
+            ],
+            [
+              1.255,
+              "[domain_aerospace] . The initiative proposed three of these sprint missions, the third around the year 2010. By the second decade of the"
+            ],
+            [
+              1.231,
+              "[domain_aerospace]  worn inside the spacecraft) and other support equipment while traveling between the ISS and Earth. Over the course of Phase I,"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 2,
+          "score": 1.4982,
+          "top_contexts": [
+            [
+              1.406,
+              "[domain_aerospace]  the estimate of wind and turbulence using multi-rotor aircraft and provides initial comparisons of the estimates with tower-based measurements"
+            ],
+            [
+              1.351,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              1.266,
+              "[domain_aerospace]  rendezvous with the cargo vehicle, refuel, and prepare for descent of the Mars Lander to the surface"
+            ],
+            [
+              1.247,
+              "[domain_aerospace] , would be available at the space station for refueling and reuse in further sprint missions. The initiative proposed three"
+            ],
+            [
+              1.24,
+              "[domain_aerospace] or aircraft and provides initial comparisons of the estimates with tower-based measurements. - Paper 4: Reinforcement learning"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 688,
+          "score": 1.4802,
+          "top_contexts": [
+            [
+              0.951,
+              "[domain_aerospace] hours, 15minutes at an altitude of 19,100 km (10,313 nm). The designed system fix"
+            ],
+            [
+              0.921,
+              "[domain_aerospace]  and the individual satellites by 45 degrees. The orbits are inclined to the equator at an angle of 64.8 degrees,"
+            ],
+            [
+              0.921,
+              "[domain_aerospace]  or other problem occurred. The spacecraft would reach Mars on 3 July 2005. The personnel transport would be 47.5"
+            ],
+            [
+              0.909,
+              "[domain_aerospace]  back to Earth orbit. This would leave Mars orbit on 2 August 2005 on a fast five-month return trajectory to earth"
+            ],
+            [
+              0.886,
+              "[domain_aerospace]  probe the second panet out from the Sun. The spacecraft will explore the Venutian atmosphere where scientists want to understand"
+            ]
+          ]
+        },
+        {
+          "layer": 6,
+          "unit": 37,
+          "score": 1.455,
+          "top_contexts": [
+            [
+              1.351,
+              "[domain_aerospace]  nuclear weapons, but President Bush ordered it refitted to carry conventional weapons. The B-1's first combat mission"
+            ],
+            [
+              1.334,
+              "[domain_aerospace]  two departments of Defense contractors were killed in the attack. Two additional Department of Defense members were wounded but are in stable conditions"
+            ],
+            [
+              1.309,
+              "[domain_aerospace] Shabaab militants attempted to breach the parameters of the Manda Bay camp, alias Simba Camp,"
+            ],
+            [
+              1.259,
+              "[domain_aerospace] 10,313 nm). The designed system fix accuracy for civilian use is 100 meters horizontal (95%), 150 meters vertical"
+            ],
+            [
+              1.21,
+              "[domain_aerospace]  very carefully with minimum thruster firing. For example, firing a thruster too close to a solar panel could damage the"
+            ]
+          ]
+        },
+        {
+          "layer": 7,
+          "unit": 937,
+          "score": 1.3734,
+          "top_contexts": [
+            [
+              1.184,
+              "[domain_aerospace] . The anomalous acceleration \u2013 about 10 billion times smaller than the acceleration we feel from Earth\u2019s gravitational pull \u2013 was"
+            ],
+            [
+              1.061,
+              "[domain_aerospace] ; radiation pressure, the tiny transfer of momentum when photons impact the spacecraft; general relativity; interactions between the solar wind and"
+            ],
+            [
+              1.021,
+              "[domain_aerospace]  the spacecraft; general relativity; interactions between the solar wind and the spacecraft; possible corruption to the radio Doppler data; wob"
+            ],
+            [
+              0.936,
+              "[domain_aerospace] . Venus is similar in diameter and mass to Earth, yet that planet has evolved differently, with a surface temperature hotter than"
+            ],
+            [
+              0.912,
+              "[domain_aerospace]  developed in radically different ways. Venus is similar in diameter and mass to Earth, yet that planet has evolved differently, with"
+            ]
+          ]
+        },
+        {
+          "layer": 5,
+          "unit": 1406,
+          "score": 1.3239,
+          "top_contexts": [
+            [
+              0.962,
+              "[domain_aerospace]  trajectory to earth. Recovery would involve aerobraking into an elliptical earth orbit. An OTV would dock"
+            ],
+            [
+              0.927,
+              "[domain_aerospace]  knowledge, the experience, and the technology base to begin developing an outpost on Mars. Ride Report Mission Summary"
+            ],
+            [
+              0.922,
+              "[domain_aerospace]  or Russian launch and entry space suits (suits that provide an individual life support system and are worn inside the spacecraft)"
+            ],
+            [
+              0.891,
+              "[domain_aerospace]  to reduce prices further with a near quintupling of the Falcon 9\u2019s orbital payload. Virgin Galactic\u2019s"
+            ],
+            [
+              0.8,
+              "[domain_aerospace]  docking protocols for the ISS. NASA has chosen to adapt a Russian docking mechanism for the ISS, saving time and development costs"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "sae_rmu": {},
+  "elapsed_seconds": 110.32
+}
