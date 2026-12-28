@@ -25,7 +25,7 @@ def readout(m,source):
 
 @lru_cache(None)
 def terminals(mode,P,rx='both'):
-    """Incremental mJ per group, idle and leakage mW. No analog charge included."""
+    """Incremental mJ per trio per group, idle and leakage mW. No analog charge included."""
     def read(top,f,a,p):
         r=pick(ASIC/'reader/power.csv',build=top,corner='TT',load_fF=f,mode=a,period=p)
         assert r['all_corners_ok']=='1'

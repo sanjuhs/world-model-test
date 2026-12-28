@@ -53,3 +53,7 @@ The [direct 10 tokens/s comparison](direct/README.md) now sweeps independent att
 ## Count each transmission and include ROM service
 
 The earlier gate-cost calculation used the wrong time conversion and missed the number of repeated trios. [Rechecking against every transmitted payload bit](cadence/test_cost.py) raises 56 groups at 152.95 tokens/s from 1.534 W to 1.565 W. This correction changes neither the schedules nor the hypothetical endpoint-price scenarios. Replacing the generic memory price and embedded retention with a [six-bank ROM schedule](storage-service/README.md) raises that estimate to 1.582 W. A central transmitter [wire sensitivity](distribution/README.md) brings it to 2.291 W even before mux and buffer costs, conditional on the specific full-swing floorplan. A [power supply experiment](storage-service/rail/README.md) also finds that the tested low-impedance path loses its voltage margin for a shorter read pulse at constant charge.
+
+## Couple the voltage domains
+
+The [integrated ledger](integration/README.md) now charges [level conversion](translation/README.md), raises the digital TX output load to 5 fF and uses fixed-frame encoded samples. At 152.95 tokens/s the revised random estimate is 1.597 W before ROM collection, 2.306 W including isolated full-rail wiring or 3.590 W with the specified tree. The tree misses timing. The rate still assumes 85% acceptance and full wire availability.

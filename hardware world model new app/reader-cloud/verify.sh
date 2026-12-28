@@ -42,3 +42,5 @@ python3 -B cadence/test_cost.py
 python3 -B storage-service/test_service.py
 python3 -B storage-service/rail/test_rail.py
 python3 -B distribution/verify.py
+python3 -B translation/test_translation.py
+python3 -B integration/test_balance.py
