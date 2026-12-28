@@ -4,6 +4,8 @@
 
 [![Open silver tabletop player with the model disc being exchanged](renders/tabletop-open-disc-swap.png)](renders/tabletop-open-disc-swap.png)
 
+**[Simulation results and reproducible experiments](experiments/README.md)** · In the modeled 8B case the storage-only design reaches 10.51 tokens/s. The [eight-lane study](experiments/slice.md) estimates how much of the power budget the removable contact path could consume. Both studies use assumed hardware parameters.
+
 ## Design notebook
 
 | Question | Start here |
