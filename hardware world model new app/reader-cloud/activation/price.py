@@ -27,7 +27,7 @@ def geometry(model,g):
                 grouped_Gbit=replay/1e9,port_Gbit=3*replay/1e9,
                 port_to_fill=3*replay/(source*g),peak_read_GBs_group=96/8/6)
 
-def evaluate(model,g,sync):
+def baseline(model,g,sync):
     t,e,n=stress(model=model,g=g,burst=True,folds=4,util=.70,draft_sync=sync,return_trials=True)
     b=geometry(model,g)
     s=schedule(model,g)
@@ -39,6 +39,10 @@ def evaluate(model,g,sync):
     dyn=pad*(3*.2+4.25*(137*.07+138*.08)/136)
     base=.1+model*4.25*137/136/8*5/1024+.0016*g
     mJ=e+(dyn*n+dt*base+elapsed*pad*4.25*137/136/8*5/1024)/.9
+    return b,elapsed,mJ,n
+
+def evaluate(model,g,sync):
+    b,elapsed,mJ,n=baseline(model,g,sync)
     ok=elapsed<=5120
     # Find the largest incremental pJ/read bit consistent with mean 1 W.
     # A separate write charge applies only when the local buffer is excluded
