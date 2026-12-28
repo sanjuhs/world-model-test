@@ -4,6 +4,8 @@
 
 [![Open silver tabletop player with the model disc being exchanged](renders/tabletop-open-disc-swap.png)](renders/tabletop-open-disc-swap.png)
 
+**[Split-supply 55 nm reader and the 150-token/s goal](reader-recheck/README.md)** · At 10 tokens/s, the revised reader projects to 120–129 mW. At 150, the larger design exceeds one watt before ROM and attention. [Compare power and throughput](reader-recheck/study.png).
+
 **[14B at 100–150 tokens/s](reader-14b/README.md)** · Compare a flash cartridge that loads once with a mask-ROM disc that streams weights. See the [28 nm and 7 nm area estimates](reader-14b/area.csv) and [simulated token rates](reader-14b/schedule.csv).
 
 **[Shared clocks, lower voltage and 150+ tokens/s](reader-optimization/README.md)** · The 32-lane reader comes close to one watt including modeled inference at 10 tokens/s. The [faster design](reader-optimization/fast.md) loads weights into reusable player memory once. [Compare the simulations](reader-optimization/comparison.png).

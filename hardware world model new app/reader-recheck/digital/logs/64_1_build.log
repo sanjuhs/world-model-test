@@ -1,0 +1,49 @@
+Converted 1024 FFs.
+        5     33.6   ICGX3H7R
+   Chip area for module '\reader': 8172.640000
+Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)
+[WARNING STA-0419] transition time can not be specified for virtual clocks.
+[INFO CTS-0008] TritonCTS found 8 clock nets.
+[INFO CTS-0027] Generating H-Tree topology for net _0526_.
+[INFO CTS-0027] Generating H-Tree topology for net _0527_.
+[INFO CTS-0027] Generating H-Tree topology for net _0528_.
+[INFO CTS-0027] Generating H-Tree topology for net _0529_.
+[INFO CTS-0027] Generating H-Tree topology for net _0530_.
+[INFO CTS-0027] Generating H-Tree topology for net rx_fast.
+[INFO CTS-0027] Generating H-Tree topology for net tx_fast.
+[INFO CTS-0027] Generating H-Tree topology for net tx_word.
+[WARNING STA-0450] virtual clock rx_word can not be propagated.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[WARNING RSZ-0064] Unable to repair all hold checks within margin.
+[INFO RSZ-0032] Inserted 640 hold buffers.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0032] Inserted 216 hold buffers.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0032] Inserted 16 hold buffers.
+Design area 11680 um^2 42% utilization.
+worst slack max -0.00
+worst slack min 0.01
+PASS lanes=64 traffic=random used=425 received=425 bits=217600
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile random_425.raw opened for output.
+PASS lanes=64 traffic=random used=425 received=425 bits=217600
+tb.sv:80: $finish called at 5176000 (1ps)
+PASS lanes=64 traffic=random used=640 received=640 bits=327680
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile random_640.raw opened for output.
+PASS lanes=64 traffic=random used=640 received=640 bits=327680
+tb.sv:80: $finish called at 5176000 (1ps)
+PASS lanes=64 traffic=quantized used=425 received=425 bits=217600
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile quantized_425.raw opened for output.
+PASS lanes=64 traffic=quantized used=425 received=425 bits=217600
+tb.sv:80: $finish called at 5176000 (1ps)
+PASS lanes=64 traffic=quantized used=640 received=640 bits=327680
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile quantized_640.raw opened for output.
+PASS lanes=64 traffic=quantized used=640 received=640 bits=327680
+tb.sv:80: $finish called at 5176000 (1ps)
+CLOCK traffic=random used=425 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[425, 425, 425, 425, 425]
+CLOCK traffic=random used=640 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[640, 640, 640, 640, 640]
+CLOCK traffic=quantized used=425 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[425, 425, 425, 425, 425]
+CLOCK traffic=quantized used=640 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[640, 640, 640, 640, 640]

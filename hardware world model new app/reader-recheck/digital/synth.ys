@@ -1,0 +1,10 @@
+read_verilog reader.v
+chparam -set LANES WIDTH_TOKEN reader
+synth -top reader -noabc
+clockgate -pos ICGX3H7R E:CK:ECK -min_net_size 8
+dfflibmap -liberty tt.lib
+abc -liberty tt.lib -D 700
+hilomap -hicell TIEHIH7R Z -locell TIELOH7R Z
+clean
+stat -liberty tt.lib
+write_verilog -noattr -noexpr -nodec -nohex -simple-lhs synth.v

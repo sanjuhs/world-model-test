@@ -1,0 +1,119 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[WARNING STA-0419] transition time can not be specified for virtual clocks.
+[WARNING STA-0450] virtual clock rx_word can not be propagated.
+TX INTERFACE
+Startpoint: _1962_ (rising edge-triggered flip-flop clocked by tx_fast)
+Endpoint: tx_odd[11] (output port clocked by tx_fast)
+Path Group: tx_fast
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock tx_fast (rise edge)
+   0.154161    0.154161   clock network delay (propagated)
+   0.000000    0.154161 ^ _1962_/CK (DFFQX1H7R)
+   0.109553    0.263714 v _1962_/Q (DFFQX1H7R)
+   0.000024    0.263738 v tx_odd[11] (out)
+               0.263738   data arrival time
+
+   0.000000    0.000000   clock tx_fast (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.020000    0.020000   clock uncertainty
+   0.000000    0.020000   clock reconvergence pessimism
+   0.000000    0.020000   output external delay
+               0.020000   data required time
+-----------------------------------------------------------------
+               0.020000   data required time
+              -0.263738   data arrival time
+-----------------------------------------------------------------
+               0.243738   slack (MET)
+
+
+Startpoint: _1932_ (rising edge-triggered flip-flop clocked by tx_fast)
+Endpoint: tx_even[13] (output port clocked by tx_fast)
+Path Group: tx_fast
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock tx_fast (rise edge)
+   0.163418    0.163418   clock network delay (propagated)
+   0.000000    0.163418 ^ _1932_/CK (DFFQX1H7R)
+   0.216092    0.379510 ^ _1932_/Q (DFFQX1H7R)
+   0.000697    0.380207 ^ tx_even[13] (out)
+               0.380207   data arrival time
+
+   2.000000    2.000000   clock tx_fast (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -0.200000    1.750000   output external delay
+               1.750000   data required time
+-----------------------------------------------------------------
+               1.750000   data required time
+              -0.380207   data arrival time
+-----------------------------------------------------------------
+               1.369793   slack (MET)
+
+
+RX INTERFACE
+Startpoint: rx_odd[2] (input port clocked by rx_fast)
+Endpoint: _1663_ (rising edge-triggered flip-flop clocked by rx_fast)
+Path Group: rx_fast
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock rx_fast (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.300000    0.300000 v input external delay
+   0.000000    0.300000 v rx_odd[2] (in)
+   0.070491    0.370491 v _1035_/Y (MUX2X0P5H7R)
+   0.000000    0.370492 v _1663_/D (DFFQX1H7R)
+               0.370492   data arrival time
+
+   0.000000    0.000000   clock rx_fast (rise edge)
+   0.252860    0.252860   clock network delay (propagated)
+   0.020000    0.272860   clock uncertainty
+   0.000000    0.272860   clock reconvergence pessimism
+               0.272860 ^ _1663_/CK (DFFQX1H7R)
+   0.013884    0.286743   library hold time
+               0.286743   data required time
+-----------------------------------------------------------------
+               0.286743   data required time
+              -0.370492   data arrival time
+-----------------------------------------------------------------
+               0.083748   slack (MET)
+
+
+Startpoint: rx_even[18] (input port clocked by rx_fast)
+Endpoint: _1822_ (rising edge-triggered flip-flop clocked by rx_fast)
+Path Group: rx_fast
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock rx_fast (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.400000    0.400000 v input external delay
+   0.000000    0.400000 v rx_even[18] (in)
+   0.088032    0.488032 v _0876_/Y (MUX2X0P5H7R)
+   0.000016    0.488048 v _1822_/D (DFFQX1H7R)
+               0.488048   data arrival time
+
+   2.000000    2.000000   clock rx_fast (rise edge)
+   0.223340    2.223340   clock network delay (propagated)
+  -0.050000    2.173340   clock uncertainty
+   0.000000    2.173340   clock reconvergence pessimism
+               2.173340 ^ _1822_/CK (DFFQX1H7R)
+  -0.028453    2.144887   library setup time
+               2.144887   data required time
+-----------------------------------------------------------------
+               2.144887   data required time
+              -0.488048   data arrival time
+-----------------------------------------------------------------
+               1.656839   slack (MET)

@@ -1,0 +1,146 @@
+Converted 512 FFs.
+        5     33.6   ICGX3H7R
+   Chip area for module '\reader': 4140.640000
+Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)
+[WARNING STA-0419] transition time can not be specified for virtual clocks.
+[INFO CTS-0008] TritonCTS found 8 clock nets.
+[INFO CTS-0027] Generating H-Tree topology for net _0270_.
+[INFO CTS-0027] Generating H-Tree topology for net _0271_.
+[INFO CTS-0027] Generating H-Tree topology for net _0272_.
+[INFO CTS-0027] Generating H-Tree topology for net _0273_.
+[INFO CTS-0027] Generating H-Tree topology for net _0274_.
+[INFO CTS-0027] Generating H-Tree topology for net rx_fast.
+[INFO CTS-0027] Generating H-Tree topology for net tx_fast.
+[INFO CTS-0027] Generating H-Tree topology for net tx_word.
+[WARNING STA-0450] virtual clock rx_word can not be propagated.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0032] Inserted 320 hold buffers.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+Design area 5450 um^2 40% utilization.
+worst slack max 0.02
+worst slack min 0.08
+SS ECO
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[WARNING STA-0419] transition time can not be specified for virtual clocks.
+[WARNING STA-0450] virtual clock rx_word can not be propagated.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1701
+    final |     +0.3% |      41 |       0 |            43 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 41 slew violations.
+[INFO RSZ-0036] Found 30 capacitance violations.
+[INFO RSZ-0039] Resized 41 instances.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0046] Found 220 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.077 |  -4.282 | _1156_/D
+    final |       0 |     220 |            0 |   +11.3% |   0.015 |   0.000 | _0979_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 220 hold buffers.
+Placement Analysis
+---------------------------------
+total displacement       8406.6 u
+average displacement        5.3 u
+max displacement           51.8 u
+original HPWL           32590.2 u
+legalized HPWL          42381.5 u
+delta HPWL                   30 %
+
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1921
+    final |     +0.0% |      12 |       0 |            38 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 12 slew violations.
+[INFO RSZ-0036] Found 38 capacitance violations.
+[INFO RSZ-0039] Resized 12 instances.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0046] Found 4 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.032 |  -0.058 | _1023_/D
+    final |       0 |       4 |            0 |    +0.2% |   0.015 |   0.000 | _1059_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 4 hold buffers.
+Placement Analysis
+---------------------------------
+total displacement        549.2 u
+average displacement        0.3 u
+max displacement           52.8 u
+original HPWL           42389.2 u
+legalized HPWL          42821.0 u
+delta HPWL                    1 %
+
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1925
+    final |     +0.0% |       0 |       0 |            38 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 38 capacitance violations.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0033] No hold violations found.
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           42821.0 u
+legalized HPWL          42821.0 u
+delta HPWL                    0 %
+
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1925
+    final |     +0.0% |       0 |       0 |            38 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 38 capacitance violations.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0033] No hold violations found.
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           42821.0 u
+legalized HPWL          42821.0 u
+delta HPWL                    0 %
+
+Design area 6097 um^2 45% utilization.
+worst slack max 0.194241
+worst slack min 0.015470
+
+PASS lanes=32 traffic=random used=425 received=425 bits=108800
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile random_425.raw opened for output.
+PASS lanes=32 traffic=random used=425 received=425 bits=108800
+tb.sv:80: $finish called at 5176000 (1ps)
+PASS lanes=32 traffic=random used=640 received=640 bits=163840
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile random_640.raw opened for output.
+PASS lanes=32 traffic=random used=640 received=640 bits=163840
+tb.sv:80: $finish called at 5176000 (1ps)
+PASS lanes=32 traffic=quantized used=425 received=425 bits=108800
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile quantized_425.raw opened for output.
+PASS lanes=32 traffic=quantized used=425 received=425 bits=108800
+tb.sv:80: $finish called at 5176000 (1ps)
+PASS lanes=32 traffic=quantized used=640 received=640 bits=163840
+tb.sv:80: $finish called at 5176000 (1ps)
+VCD info: dumpfile quantized_640.raw opened for output.
+PASS lanes=32 traffic=quantized used=640 received=640 bits=163840
+tb.sv:80: $finish called at 5176000 (1ps)
+
+CLOCK traffic=random used=425 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[425, 425, 425, 425, 425]
+CLOCK traffic=random used=640 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[640, 640, 640, 640, 640]
+CLOCK traffic=quantized used=425 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[425, 425, 425, 425, 425]
+CLOCK traffic=quantized used=640 tx_fast=2560 rx_fast=2560 tx_word=640 ECK=[640, 640, 640, 640, 640]
