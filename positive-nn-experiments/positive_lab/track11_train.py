@@ -194,7 +194,10 @@ def train_t11(
     ls_warmup_max: int = 400,
     grown_lr_boost: float = 1.0,
     resume_from: Path | None = None,
+    allow_gpu_change: bool = False,
 ) -> dict:
+    if allow_gpu_change and resume_from is None:
+        raise ValueError('--allow-gpu-change requires --resume-from')
     if min(steps, batch_size, grad_accum, log_every, seq_s1, seq_s2) <= 0:
         raise ValueError('Steps, batch size, accumulation, log interval and sequence lengths must be positive')
     dev = resolve_device(device)
@@ -294,15 +297,20 @@ def train_t11(
     rng = random.Random(seed * 1009 + 17)
 
     history, validation_history, skipped_updates = [], [], []
+    gpu_changes = []
     tokens_seen, last_step, prior_elapsed = 0, 0, 0.0
     if resume_from is not None:
-        progress = load_resume(Path(resume_from), config, net, opt, scaler, rng)
+        progress = load_resume(Path(resume_from), config, net, opt, scaler, rng,
+                               allow_gpu_change=allow_gpu_change)
+        gpu_changes = progress.get('gpu_changes', [])
         last_step, tokens_seen = progress['step'], progress['tokens_seen']
         active_layers = progress['active_layers']
         layer_scales, skip_scales = progress['layer_scales'], progress['skip_scales']
         history, validation_history = progress['history'], progress['validation_history']
         skipped_updates, prior_elapsed = progress['skipped_updates'], progress['elapsed']
         print(f'[RESUME {run_name}] completed step {last_step}, next step {last_step + 1}', flush=True)
+    # Provenance travels with results and progress, outside the strict run config.
+    provenance = {'gpu_changes': gpu_changes} if gpu_changes else {}
     t0 = time.monotonic() - prior_elapsed
     print(f'[T11 START {run_name}] params={meta["parameters"]:,} strict={meta["strict"]} '
           f'semi={meta["semi"]} cr={cr_preset or "default"} amp={amp_dtype if amp_ok else "fp32"} '
@@ -438,8 +446,9 @@ def train_t11(
                 step=step, stage=stage, active_layers=active_layers, layer_scales=layer_scales,
                 skip_scales=skip_scales, tokens_seen=tokens_seen, elapsed=time.monotonic() - t0,
                 history=history, validation_history=validation_history, skipped_updates=skipped_updates,
+                **provenance,
             ))
-            save_weights(target_dir / f'{run_name}_step{step}.pt', {**config, 'step': step}, net)
+            save_weights(target_dir / f'{run_name}_step{step}.pt', {**config, **provenance, 'step': step}, net)
 
     if len(skipped_updates) == steps:
         raise RuntimeError('No optimizer step completed')
@@ -451,6 +460,7 @@ def train_t11(
     ckpt_path = target_dir / f'{run_name}.pt'
     run_meta = {
         **config,
+        **provenance,
         'optimizer_updates': steps - len(skipped_updates),
         'tokens_seen': tokens_seen,
         'avg_tok_s': avg_tok_s,
@@ -491,6 +501,9 @@ def main() -> None:
     parser.add_argument('--tag', type=str, default='')
     parser.add_argument('--save-every', type=int, default=0)
     parser.add_argument('--resume-from', type=Path, help='Restore an interrupted run from its .resume.pt file')
+    parser.add_argument('--allow-gpu-change', action='store_true',
+                        help='Allow --resume-from on another CUDA GPU with automatic FP16/BF16 selection. '
+                             'Numerical results may differ.')
     parser.add_argument('--log-every', type=int, default=50)
     parser.add_argument('--eval-every', type=int, default=200)
     parser.add_argument('--seq-s1', type=int, default=256)
@@ -502,6 +515,8 @@ def main() -> None:
     parser.add_argument('--out-dir', type=str, default=str(OUT_DIR))
     parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
+    if args.allow_gpu_change and args.resume_from is None:
+        parser.error('--allow-gpu-change requires --resume-from')
 
     train_t11(
         arm=args.arm,
@@ -519,6 +534,7 @@ def main() -> None:
         tag=args.tag,
         save_every=args.save_every,
         resume_from=args.resume_from,
+        allow_gpu_change=args.allow_gpu_change,
         log_every=args.log_every,
         eval_every=args.eval_every,
         seq_s1=args.seq_s1,
