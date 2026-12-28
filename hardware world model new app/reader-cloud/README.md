@@ -6,6 +6,8 @@
 
 **The best candidate for a first faster design is 48 groups of 32 wires.** Under [aggressive mixed-node assumptions](sustained.md), dense 8B projects **115.3 tokens/s at 0.891 W** across simulated 512-token replies. 4,085 of 4,096 trials met 100 tokens/s below 1 W. At 64 groups the average rises to **150.3 tokens/s and 1.125 W**. This assumes a 28 nm storage-only disc and reusable 7 or 12 nm player can meet specific energy goals. None of these three nodes was simulated. No real model acceptance or physical power was measured.
 
+**Power margin.** The 48-group design allows less than 3.645 mW of fixed power per group at its original ROM and link targets. The 55 nm analog idle and clock comparison already reaches 4.579 mW. [Check the paired memory and clock sensitivities](margins.md).
+
 [Continuous results](continuous.csv) · [Reported corrections and reply-level tests](sustained.md) · [Revised 55 nm schedule](retimed.csv)
 
 ![Simulated block estimates and mixed-node throughput sensitivity for dense 8B](design.png)

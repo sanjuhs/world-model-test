@@ -5,7 +5,7 @@ from system import save
 
 # Process-independent objectives, no feature-size multipliers.
 def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
-           start=2048,length=512,burst=False,limit=150,trials=4096,seed=5443,folds=1,util=1.,continuous=False):
+           start=2048,length=512,burst=False,limit=150,trials=4096,seed=5443,folds=1,util=1.,continuous=False,return_trials=False):
     if p2 is None: p2=p
     layers,width,ffn={8:(32,4096,14336),14:(48,5120,13824)}[model]
     dl,dw={100:(8,768),200:(12,1024)}[draft]
@@ -72,6 +72,8 @@ def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
         passes[live]+=1
     assert np.all(at>=length)
     deadline=1000*length/limit
+    if return_trials:
+        return elapsed, energy, passes
     # Grant ideal slack pacing to the requested average. Pay clocked idle.
     paced=energy+fixed/.90*np.maximum(0,deadline-elapsed)
     ready=elapsed<=deadline
