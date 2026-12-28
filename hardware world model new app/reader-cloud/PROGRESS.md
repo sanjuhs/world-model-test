@@ -57,3 +57,7 @@ The earlier gate-cost calculation used the wrong time conversion and missed the 
 ## Couple the voltage domains
 
 The [integrated ledger](integration/README.md) now charges [level conversion](translation/README.md), raises the digital TX output load to 5 fF and uses fixed-frame encoded samples. At 152.95 tokens/s the revised random estimate is 1.597 W before ROM collection, 2.306 W including isolated full-rail wiring or 3.590 W with the specified tree. The tree misses timing. The rate still assumes 85% acceptance and full wire availability.
+
+## Put a local transmitter beside each ROM stripe
+
+The [striped design](striped/README.md) preserves the contact count, checks staggered 64-bit launches and replaces the central data tree with 32 smaller independent trees per group. At 152.95 tokens/s, random input drops from 3.590 W for the timing-failing central tree to 2.322 W before long clock wiring. The [external clock](striped/clocked.md) brings it to 3.205 W continuously clocked or 2.853 W with free stops during attention and drafting. Remaining uncertainties include clock skew, startup, power delivery, thermal behavior, draft accuracy and physical feasibility. At 10 tokens/s the 320-wire random case moves from 0.862 W on assumed cartridge costs to 1.290 W with modeled collection, transmitters and continuous distribution clock. The [resident storage comparison](resident/README.md) gives the required memory price if an inexpensive cartridge is read only at insertion.

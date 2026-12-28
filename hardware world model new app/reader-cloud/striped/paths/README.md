@@ -1,0 +1,34 @@
+# One 64-bit ROM tree per 2 Gb/s contact
+
+[Selected 5 fF](choice.csv) · [Selected 10 fF](choice10.csv) · [Extra margin at 10 fF](reserve10.csv) · [Unchanged designs under stress](stress.csv) · [Resized for longer wires](choice_detour.csv)
+
+**At 192 sites, the lowest-energy candidate adds 0.1453 pJ/read bit at TT with a 10 fF gearbox load.** It has just 0.81 fF of internal load margin. Shortening the repeater spacing to 150 µm raises the estimate to 0.1504 pJ/bit and protects against the 20% wire detour tested here. Use that second design when budgeting before placement. This simulation covers an internal selected data path. The ROM's internal read, gearbox, pad, connector and processor remain separate charges.
+
+The [offset schedule](../offset.py) staggers the first nibble of each 64-bit stream. Each of 32 stripes requires a new 64-bit word every 32 ns during uninterrupted operation. One active bank per stripe feeds one local transmitter. The scheduled issue occurs **30 ns before take**, leaving at least 2 ns after the previous take before a new read. The calculations below reserve an additional 1 ns for setup and uncertainty at the consuming end.
+
+## Results at 10 fF
+
+Each row picks the lowest maximum TT dynamic pJ/read bit among the tested driver strengths and spacing choices passing all samples. The candidate uses one common drive strength throughout a tree. The last two columns report worst sampled SS timing. Selecting by dynamic energy excludes the effect of idle duration on lifetime energy.
+
+| Sites | Cells and maximum segment µm | Long path mm | TT wire pJ/bit | TT total pJ/bit | TT static µW/stripe | SS Q plus path ns | SS output slew ps |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 128 | X1, 220 | 1.816 | 0.09863 | 0.11883 | 2.415 | 10.085 | 235.9 |
+| 192 | X1, 220 | 2.148 | 0.12159 | 0.14529 | 3.704 | 11.349 | 235.9 |
+| 256 | X1, 220 | 2.477 | 0.14440 | 0.16939 | 4.882 | 12.458 | 237.6 |
+| 1,024 | X2, 225 | 5.119 | 0.29843 | 0.34729 | 28.747 | 16.933 | 180.8 |
+
+**Do not infer signoff from the cycle margin.** All four selected designs fail their load and slew checks when interconnect R and C both rise 20%, leaving repeater count unchanged. The shortest three miss by 5.55 fF and 45.6 ps. A separate [selection](reserve10.csv) requires at least 5 fF and 100 ps unused margin at nominal geometry. This selects X1 at 150 µm for the smaller grids, all of which pass the detour test unchanged. At 1,024 sites the 460 µm X4 reserve candidate still fails the detour. Using X4 at 410 µm before detours passes at 0.4117 pJ/bit on the longer route. These spacings are search limits. Each branch is split into equal-length segments and keeps the same number of segments during stress.
+
+## Modeled circuit and accounting
+
+- One [2048 × 64 macro](../../storage-service/limits.csv) per square-equivalent site occupies 0.0245413386 mm². A 90% local fill assumption gives 165.13 µm pitch. Every pair of adjacent nodes drives a midpoint mux. Alternate horizontal and vertical merges and double the span each round. The 12 × 16 layout first groups 2 × 3 sites, merging two outer rows and then the middle row with a 1 µm local selector link. Both middle and outer paths are tested. Unpopulated sites retain their circuitry. Whether all tiles, wiring channels and contacts fit the disc needs a floorplan.
+- [OpenROAD sweep](sweep.py) constructs disjoint one-bit Verilog chains and SPEF π sections with the [nominal MET5/MET4 RC model](../../distribution/README.md). It uses the [ICsprout55 H7CR preview](../../../reader-prototype/digital/README.md) BUFX and MUX2X cells at X1, X2, X4 and X8. The cell corners are TT 1.20 V 25 °C, SS 1.08 V 125 °C and FF 1.32 V −40 °C. Cell corners share nominal metal values, with a separate 1.2× detour sensitivity. The estimates use ideal isolation, a fixed selector and real Liberty timing arcs. They sample all-A and all-B data arcs, with sibling data held low. Mixed selection sequences, asynchronous switching of selects, simultaneous aggressors and contact effects remain untested.
+- The stage consumes one 64-bit read at 31.25 MHz during a continuous train. Activity is explicitly set on every data input and output in the selected chain, 0.5 transitions/read and 50% duty, and zero on controls and inactive siblings. This avoids silently losing propagation on a tied-high B select. Summed per-instance switched power must reproduce 0.25 × C × V² within 0.3% using terminal, wire and pin capacitances. Dynamic energy includes switched and internal cell energy, the gearbox input load and 5 fF per bit on the ROM Q launch including the first buffer input. The source load adds 0.0018 pJ/read bit at TT. Do not count that launch or the gearbox input twice.
+- To estimate average dynamic watts, multiply `tt_pJ_bit` by aggregate **read** Tb/s and by the [observed rise fraction](../offset_activity.csv) divided by 0.25. Idle periods do not get extra dynamic charges. Add `tt_leak_mW_stripe` once per installed stripe, using library-average leakage over all 64 copies, including inactive branches. No per-bank mux leakage is needed elsewhere for the same tree. This charge excludes address, power isolation, select distribution, clocking and any local regulator loss.
+- The maximum clock-to-Q and output slew from the saved ROM tables are used independently at each corner. This over-reserves the 5 fF source by applying the worst listed load/slew timing. Both output transitions and every stage are checked against the library capacitance and 795.659 ps slew limits. `max_ss_ns` includes the 4.0603 ns SS Q delay. `min_slack_ns` uses 32 ns less the 1 ns guard and Q plus path. The [fixed-design stress table](stress.csv) also reports `offset_slack_ns` after reducing the deadline to 30 ns. A separate gearbox check must account for the first-nibble timing, actual input load/slew, clock alignment, hold and bank handover. There are no pipeline registers in these paths.
+
+## Reproduction
+
+Run `python3 -B choose.py`, `python3 -B stress.py` and `python3 -B verify.py` locally. These use the archived [5 fF](paths.csv), [10 fF](paths10.csv) and [10 fF with longer wires](detour.csv) samples. The [baseline](candidates.csv), [10 fF](candidates10.csv) and [detour](candidates_detour.csv) summaries include rejected candidates. Extra-margin alternatives at [5 fF](reserve.csv) and [10 fF with longer wires](reserve_detour.csv) use the same rule as the 10 fF reserve.
+
+For a fresh offline run first set `PDK` to the existing external cache of the [hash-pinned libraries](../../../reader-prototype/digital/fetch_pdk.py) and `OR_BIN` to OpenROAD, then run `python3 -B sweep.py`. Tested using Python 3.12 and OpenROAD `dcf36133a369abc8f3c5e5738cd4d82e4903c0e0`. The [shared kit reader](../../distribution/characterize.py) checks its inputs locally. Each run writes generated netlists and parasitics in a temporary directory. Duplicate spacing choices that produce the same circuit are skipped.

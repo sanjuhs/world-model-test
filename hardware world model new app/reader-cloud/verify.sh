@@ -44,3 +44,5 @@ python3 -B storage-service/rail/test_rail.py
 python3 -B distribution/verify.py
 python3 -B translation/test_translation.py
 python3 -B integration/test_balance.py
+sh striped/verify.sh
+python3 -B resident/test_resident.py
