@@ -11,6 +11,7 @@ Stage schedule (default curriculum enabled; override with --no-curriculum):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import random
@@ -21,12 +22,22 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from .gpu_utils import configure_runtime, resolve_device, save_checkpoint
+from .gpu_utils import configure_runtime, resolve_device
 from .progression import RUNS, write_json
 from .track11_real_arch import CR_PRESETS, assert_strict_v2_nonneg, build_t11_model, grow_layers_v2_
+from .track11_state import load_resume, runtime_identity, save_resume, save_weights
 
 DEFAULT_CORPUS = Path(__file__).resolve().parent.parent / 'curriculum' / 'real_corpus' / 'smoke'
 OUT_DIR = RUNS / 'track11'
+EVAL_SEED = 31415
+
+
+def evaluation_starts(token_count: int, seq_len: int, window_count: int) -> list[int]:
+    """Draw disjoint prediction windows, using every full window on a small shard."""
+    if seq_len < 1 or window_count < 1 or token_count <= seq_len:
+        raise ValueError('Need a positive window count, context length and at least one full prediction window')
+    candidates = range(0, token_count - seq_len, seq_len)
+    return sorted(random.Random(EVAL_SEED).sample(candidates, min(window_count, len(candidates))))
 
 
 class MemmapSlicePool:
@@ -34,26 +45,43 @@ class MemmapSlicePool:
         self.arrays: dict[str, np.memmap] = {}
         for sl in slices:
             p = corpus_dir / f'{split}_{sl}.bin'
-            if p.exists() and p.stat().st_size > 0:
-                self.arrays[sl] = np.memmap(p, dtype=np.uint16, mode='r')
+            if not p.is_file():
+                raise FileNotFoundError(p)
+            if not p.stat().st_size or p.stat().st_size % 2:
+                raise ValueError(f'Invalid uint16 shard: {p}')
+            self.arrays[sl] = np.memmap(p, dtype='<u2', mode='r')
         if not self.arrays:
             raise FileNotFoundError(f'No {split}_*.bin shards found in {corpus_dir}')
 
+    def require_slice(self, sl: str, seq_len: int) -> np.memmap:
+        if sl not in self.arrays or len(self.arrays[sl]) <= seq_len:
+            raise ValueError(f'Missing or short slice {sl!r}: need at least {seq_len + 1} tokens')
+        return self.arrays[sl]
+
+    def evaluation_batches(self, sl: str, batch_size: int, seq_len: int, window_count: int,
+                           device: torch.device):
+        arr = self.require_slice(sl, seq_len)
+        starts = evaluation_starts(len(arr), seq_len, window_count)
+        for i in range(0, len(starts), batch_size):
+            windows = np.stack([arr[s:s + seq_len + 1] for s in starts[i:i + batch_size]])
+            tokens = torch.from_numpy(windows.astype(np.int64)).to(device, non_blocking=True)
+            yield tokens[:, :-1].contiguous(), tokens[:, 1:].contiguous()
+
     def sample_batch(self, weights: dict[str, float], batch_size: int, seq_len: int,
                      rng: random.Random, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
-        avail = [(sl, w) for sl, w in weights.items() if sl in self.arrays and len(self.arrays[sl]) > seq_len + 2]
-        if not avail:
-            avail = [(sl, 1.0) for sl, arr in self.arrays.items() if len(arr) > seq_len + 2]
-        names = [a[0] for a in avail]
-        probs = [a[1] for a in avail]
-        total = sum(probs)
-        probs = [p / total for p in probs]
-        chosen = rng.choices(names, weights=probs, k=batch_size)
+        for sl, weight in weights.items():
+            if weight > 0:
+                self.require_slice(sl, seq_len)
+        total = sum(weights.values())
+        if total <= 0 or any(w < 0 for w in weights.values()):
+            raise ValueError('Sampling weights must be nonnegative with a positive sum')
+        chosen = rng.choices(list(weights), weights=[w / total for w in weights.values()], k=batch_size)
         xs = np.empty((batch_size, seq_len), dtype=np.int64)
         ys = np.empty((batch_size, seq_len), dtype=np.int64)
         for i, sl in enumerate(chosen):
             arr = self.arrays[sl]
-            st = rng.randint(0, len(arr) - seq_len - 2)
+            # Preserve the historical sampling range for replay of archived schedules.
+            st = rng.randint(0, max(0, len(arr) - seq_len - 2))
             seg = np.asarray(arr[st:st + seq_len + 1], dtype=np.int64)
             xs[i] = seg[:-1]
             ys[i] = seg[1:]
@@ -63,23 +91,55 @@ class MemmapSlicePool:
         )
 
 
+def load_verified_corpus(corpus_dir: Path, split: str = 'val') -> tuple[dict, MemmapSlicePool, MemmapSlicePool, dict]:
+    """Read only training and the requested evaluation split. Flag unpinned legacy inputs."""
+    if split not in ('val', 'test'):
+        raise ValueError('Evaluation split must be val or test')
+    raw = (corpus_dir / 'manifest.json').read_bytes()
+    manifest = json.loads(raw)
+    tok_sha = hashlib.sha256((corpus_dir / manifest['tokenizer']).read_bytes()).hexdigest()
+    if 'tokenizer_sha256' in manifest and tok_sha != manifest['tokenizer_sha256']:
+        raise ValueError('Tokenizer SHA-256 mismatch')
+    slices = manifest['slices']
+    train_pool = MemmapSlicePool(corpus_dir, 'train', slices)
+    eval_pool = MemmapSlicePool(corpus_dir, split, slices)
+    hashes, lengths = {}, {}
+    for prefix, pool in (('train', train_pool), (split, eval_pool)):
+        for sl, arr in pool.arrays.items():
+            key = f'{prefix}_{sl}'
+            hashes[key] = hashlib.sha256(arr).hexdigest()
+            lengths[key] = len(arr)
+            if 'shards' in manifest:
+                saved = manifest['shards'].get(key, {})
+                if lengths[key] != saved.get('tokens') or hashes[key] != saved.get('sha256'):
+                    raise ValueError(f'Shard length or SHA-256 mismatch for {key}')
+    identity = dict(
+        manifest_sha256=hashlib.sha256(raw).hexdigest(),
+        tokenizer_sha256=tok_sha, tokenizer_manifest_verified='tokenizer_sha256' in manifest,
+        shard_sha256=hashes, shard_tokens=lengths, shards_manifest_verified='shards' in manifest,
+    )
+    return manifest, train_pool, eval_pool, identity
+
+
+def perplexity(mean_nll: float) -> float:
+    if not math.isfinite(mean_nll):
+        raise ValueError('Non-finite evaluation loss')
+    return round(math.exp(min(20.0, mean_nll)), 4)
+
+
 def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
-                  device: torch.device, use_bf16: bool, batches_per_slice: int = 8,
+                  device: torch.device, use_bf16: bool, windows_per_slice: int = 128,
                   batch_size: int = 8, active_layers: int | None = None,
                   layer_scales: list[float] | None = None,
                   skip_scales: list[float] | None = None,
                   strict: bool = False,
                   amp_dtype: torch.dtype = torch.bfloat16) -> dict[str, float]:
     net.eval()
-    rng = random.Random(777)
     out = {}
     with torch.inference_mode():
         for sl in sorted(pool.arrays.keys()):
-            if len(pool.arrays[sl]) <= seq_len + 2:
-                continue
             tot_nll, tot_tok = 0.0, 0
-            for _ in range(batches_per_slice):
-                bx, by = pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, device)
+            for bx, by in pool.evaluation_batches(sl, batch_size, seq_len, windows_per_slice, device):
                 with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=use_bf16):
                     if strict:
                         states = net.encode_partial(
@@ -95,7 +155,7 @@ def _eval_val_ppl(net: torch.nn.Module, pool: MemmapSlicePool, seq_len: int,
                 loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), by.reshape(-1), reduction='sum')
                 tot_nll += float(loss.item())
                 tot_tok += int(by.numel())
-            out[sl] = round(math.exp(min(20.0, tot_nll / max(1, tot_tok))), 4)
+            out[sl] = perplexity(tot_nll / tot_tok)
     net.train()
     return out
 
@@ -133,7 +193,10 @@ def train_t11(
     grow2_frac: float = 0.45,
     ls_warmup_max: int = 400,
     grown_lr_boost: float = 1.0,
+    resume_from: Path | None = None,
 ) -> dict:
+    if min(steps, batch_size, grad_accum, log_every, seq_s1, seq_s2) <= 0:
+        raise ValueError('Steps, batch size, accumulation, log interval and sequence lengths must be positive')
     dev = resolve_device(device)
     configure_runtime(dev)
     if use_bf16 and dev.type == 'cuda':
@@ -148,14 +211,13 @@ def train_t11(
     target_dir = OUT_DIR if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest = json.loads((corpus_dir / 'manifest.json').read_text())
+    manifest, train_pool, val_pool, identity = load_verified_corpus(corpus_dir)
     vocab = int(manifest['vocab_size'])
-    slices = list(manifest['slices'])
-    train_pool = MemmapSlicePool(corpus_dir, 'train', slices)
-    val_pool = MemmapSlicePool(corpus_dir, 'val', slices)
 
     cr_cfg = CR_PRESETS[cr_preset]
     net, meta = build_t11_model(arm, seed=seed, vocab=vocab, max_seq=512, use_triton=True, cr_cfg=cr_cfg)
+    meta.update(corpus_identity=identity, sampler='global_batch_v1', eval_seed=EVAL_SEED,
+                seq_s1=seq_s1, seq_s2=seq_s2, interim_val_windows=32, final_val_windows=128)
     net.to(dev)
     total_layers = meta['layers']
     l_half = max(2, total_layers // 2)
@@ -213,20 +275,41 @@ def train_t11(
     w_flat = dict(stage1_easy=0.15, general_edu=0.48, domain_medicine=0.10, domain_aerospace=0.10, domain_astrophysics=0.09, stage3_reasoning=0.08)
 
     run_name = f'{arm}{"_" + tag if tag else ""}{"" if curriculum else "_nocurr"}_s{seed}'
+    resume_path = target_dir / f'{run_name}.resume.pt'
+    if (target_dir / f'{run_name}.json').exists() or (target_dir / f'{run_name}.pt').exists():
+        raise FileExistsError(f'Run {run_name} exists. Choose a new --tag or --out-dir.')
+    if resume_path.exists() and (resume_from is None or Path(resume_from).resolve() != resume_path.resolve()):
+        raise FileExistsError(f'Unfinished run {run_name} exists. Use --resume-from {resume_path} or a new directory.')
+    config = dict(
+        **meta, run_name=run_name, curriculum=curriculum, bf16=amp_ok, amp_dtype=str(amp_dtype),
+        steps=steps, batch_size=batch_size, grad_accum=grad_accum, base_lr=base_lr,
+        scalar_lr_mult=s_mult, layerskip_weight=layerskip_weight, smoothing=smoothing,
+        cr_preset=cr_preset, grow2_frac=grow2_frac, ls_warmup_max=ls_warmup_max,
+        grown_lr_boost=grown_lr_boost, eval_every=eval_every, log_every=log_every,
+        runtime=runtime_identity(dev), fused_optimizer=bool(opt.defaults.get('fused')),
+    )
     layer_scales = [1.0] * total_layers
     skip_scales = [0.0] * total_layers
     active_layers = l_half if curriculum else total_layers
     rng = random.Random(seed * 1009 + 17)
 
-    history = []
-    tokens_seen = 0
-    t0 = time.monotonic()
+    history, validation_history, skipped_updates = [], [], []
+    tokens_seen, last_step, prior_elapsed = 0, 0, 0.0
+    if resume_from is not None:
+        progress = load_resume(Path(resume_from), config, net, opt, scaler, rng)
+        last_step, tokens_seen = progress['step'], progress['tokens_seen']
+        active_layers = progress['active_layers']
+        layer_scales, skip_scales = progress['layer_scales'], progress['skip_scales']
+        history, validation_history = progress['history'], progress['validation_history']
+        skipped_updates, prior_elapsed = progress['skipped_updates'], progress['elapsed']
+        print(f'[RESUME {run_name}] completed step {last_step}, next step {last_step + 1}', flush=True)
+    t0 = time.monotonic() - prior_elapsed
     print(f'[T11 START {run_name}] params={meta["parameters"]:,} strict={meta["strict"]} '
           f'semi={meta["semi"]} cr={cr_preset or "default"} amp={amp_dtype if amp_ok else "fp32"} '
           f'curr={curriculum} steps={steps} lr={base_lr} g2={grow2_frac} gboost={grown_lr_boost}', flush=True)
 
     net.train()
-    for step in range(1, steps + 1):
+    for step in range(last_step + 1, steps + 1):
         # Progressive layer growth transitions (only when curriculum=True).
         if curriculum and step == grow1_step and active_layers < l_threeq:
             grow_layers_v2_(net, active_layers, l_threeq)
@@ -284,8 +367,9 @@ def train_t11(
 
         opt.zero_grad(set_to_none=True)
         step_loss = 0.0
-        for _ in range(grad_accum):
-            bx, by = train_pool.sample_batch(weights, batch_size, seq_len, rng, dev)
+        # Draw a global batch once so changing the microbatch partition preserves the stream.
+        xs, ys = train_pool.sample_batch(weights, batch_size * grad_accum, seq_len, rng, dev)
+        for bx, by in zip(xs.split(batch_size), ys.split(batch_size)):
             tokens_seen += int(bx.numel())
             with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=amp_ok):
                 if meta['strict']:
@@ -316,10 +400,15 @@ def train_t11(
             step_loss += float(loss_main.item()) / grad_accum
 
         scaler.unscale_(opt)
-        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
-        scaler.step(opt)
+        grad_norm = float(torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0))
+        if math.isfinite(grad_norm):
+            scaler.step(opt)
+            net.constrain()
+        else:
+            skipped_updates.append(dict(step=step, reason='nonfinite_grad_norm', scale=scaler.get_scale()))
+            print(f'[SKIP {run_name}] non-finite gradient norm at step {step}', flush=True)
+        # Even a skipped FP16 step must update the scaler using the recorded overflow.
         scaler.update()
-        net.constrain()
 
         if step == 1 or step % log_every == 0 or step == steps:
             elapsed = time.monotonic() - t0
@@ -328,46 +417,46 @@ def train_t11(
                   f'loss={step_loss:.4f} lr={cur_lr:.5f} tok/s={tok_s:,.0f} t={elapsed:.1f}s', flush=True)
             history.append(dict(step=step, stage=stage, active_layers=active_layers, seq_len=seq_len,
                                 loss=round(step_loss, 5), lr=round(cur_lr, 6), tok_s=round(tok_s, 1),
+                                grad_norm=grad_norm if math.isfinite(grad_norm) else None,
+                                skipped_updates=len(skipped_updates),
                                 tokens_seen=tokens_seen, elapsed_s=round(elapsed, 2)))
+            if meta['strict']:
+                capped = [layer.mlp_gate.detach() >= layer.gate_max for layer in net.layers[:active_layers]]
+                history[-1]['mlp_gate_cap_fraction'] = float(torch.cat(capped).float().mean())
 
         if eval_every > 0 and (step % eval_every == 0) and step < steps:
             vppl = _eval_val_ppl(
-                net, val_pool, seq_s2, dev, amp_ok, batches_per_slice=4, batch_size=batch_size,
+                net, val_pool, seq_s2, dev, amp_ok, windows_per_slice=meta['interim_val_windows'], batch_size=batch_size,
                 active_layers=active_layers, layer_scales=layer_scales,
                 skip_scales=skip_scales, strict=bool(meta['strict']), amp_dtype=amp_dtype,
             )
+            validation_history.append(dict(step=step, active_layers=active_layers, val_ppl=vppl))
             print(f'  [VAL {run_name} @ {step}] {vppl}', flush=True)
 
         if save_every > 0 and step % save_every == 0 and step < steps:
-            save_checkpoint(target_dir / f'{run_name}_step{step}.pt', meta, net)
+            save_resume(resume_path, config, net, opt, scaler, rng, dict(
+                step=step, stage=stage, active_layers=active_layers, layer_scales=layer_scales,
+                skip_scales=skip_scales, tokens_seen=tokens_seen, elapsed=time.monotonic() - t0,
+                history=history, validation_history=validation_history, skipped_updates=skipped_updates,
+            ))
+            save_weights(target_dir / f'{run_name}_step{step}.pt', {**config, 'step': step}, net)
 
+    if len(skipped_updates) == steps:
+        raise RuntimeError('No optimizer step completed')
     assert_strict_v2_nonneg(net)
-    final_val_ppl = _eval_val_ppl(net, val_pool, seq_s2, dev, amp_ok, batches_per_slice=12, batch_size=batch_size, amp_dtype=amp_dtype)
+    final_val_ppl = _eval_val_ppl(net, val_pool, seq_s2, dev, amp_ok, windows_per_slice=meta['final_val_windows'],
+                                  batch_size=batch_size, amp_dtype=amp_dtype)
     elapsed = round(time.monotonic() - t0, 2)
     avg_tok_s = round(tokens_seen / max(1e-6, elapsed), 1)
     ckpt_path = target_dir / f'{run_name}.pt'
     run_meta = {
-        **meta,
-        'run_name': run_name,
-        'curriculum': curriculum,
-        'bf16': amp_ok,
-        'amp_dtype': str(amp_dtype),
-        'steps': steps,
-        'batch_size': batch_size,
-        'grad_accum': grad_accum,
-        'base_lr': base_lr,
-        'scalar_lr_mult': s_mult,
-        'layerskip_weight': layerskip_weight,
-        'smoothing': smoothing,
-        'cr_preset': cr_preset,
-        'grow2_frac': grow2_frac,
-        'ls_warmup_max': ls_warmup_max,
-        'grown_lr_boost': grown_lr_boost,
+        **config,
+        'optimizer_updates': steps - len(skipped_updates),
         'tokens_seen': tokens_seen,
         'avg_tok_s': avg_tok_s,
         'corpus_dir': str(corpus_dir),
     }
-    save_checkpoint(ckpt_path, run_meta, net)
+    save_weights(ckpt_path, run_meta, net)
     res = dict(
         run_name=run_name,
         meta=run_meta,
@@ -376,6 +465,8 @@ def train_t11(
         tokens_seen=tokens_seen,
         avg_tok_s=avg_tok_s,
         history=history,
+        validation_history=validation_history,
+        skipped_updates=skipped_updates,
         ckpt=str(ckpt_path),
     )
     write_json(target_dir / f'{run_name}.json', res)
@@ -399,6 +490,7 @@ def main() -> None:
     parser.add_argument('--smoothing', type=float, default=0.0)
     parser.add_argument('--tag', type=str, default='')
     parser.add_argument('--save-every', type=int, default=0)
+    parser.add_argument('--resume-from', type=Path, help='Restore an interrupted run from its .resume.pt file')
     parser.add_argument('--log-every', type=int, default=50)
     parser.add_argument('--eval-every', type=int, default=200)
     parser.add_argument('--seq-s1', type=int, default=256)
@@ -426,6 +518,7 @@ def main() -> None:
         smoothing=args.smoothing,
         tag=args.tag,
         save_every=args.save_every,
+        resume_from=args.resume_from,
         log_every=args.log_every,
         eval_every=args.eval_every,
         seq_s1=args.seq_s1,

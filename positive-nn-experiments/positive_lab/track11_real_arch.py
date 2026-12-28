@@ -333,8 +333,11 @@ class TopKSparseLM(nn.Module):
 # ---------------------------------------------------------------------------
 
 class SemiSwiGLUBlock(nn.Module):
-    def __init__(self, d_model: int, heads: int, d_ff: int):
+    """ReLU × ReLU block shared by the original Semi arm and its matched signed control."""
+
+    def __init__(self, d_model: int, heads: int, d_ff: int, *, nonnegative_down: bool = True):
         super().__init__()
+        self.nonnegative_down = nonnegative_down
         self.d_model = d_model
         self.heads = heads
         self.head_dim = d_model // heads
@@ -352,7 +355,8 @@ class SemiSwiGLUBlock(nn.Module):
 
     @torch.no_grad()
     def constrain(self) -> None:
-        self.w_down.clamp_(min=0.0)
+        if self.nonnegative_down:
+            self.w_down.clamp_(min=0.0)
         self.w_down.div_(self.w_down.norm(dim=0, keepdim=True).clamp_min(1e-8))
         self.down_scale.clamp_(0.05, 4.0)
 
@@ -376,7 +380,8 @@ class SemiSwiGLUBlock(nn.Module):
 
 class SemiSwiGLULM(nn.Module):
     def __init__(self, kind: str, vocab: int, d_model: int = 256, layers: int = 8,
-                 heads: int = 4, d_ff: int = 768, max_seq: int = 512):
+                 heads: int = 4, d_ff: int = 768, max_seq: int = 512, *,
+                 nonnegative_down: bool = True):
         super().__init__()
         self.kind = kind
         self.vocab = vocab
@@ -386,9 +391,12 @@ class SemiSwiGLULM(nn.Module):
         self.d_ff = d_ff
         self.max_seq = max_seq
         self.strict = False
-        self.semi = True
+        self.semi = nonnegative_down
         self.emb = nn.Embedding(vocab, d_model)
-        self.layers = nn.ModuleList([SemiSwiGLUBlock(d_model, heads, d_ff) for _ in range(layers)])
+        self.layers = nn.ModuleList([
+            SemiSwiGLUBlock(d_model, heads, d_ff, nonnegative_down=nonnegative_down)
+            for _ in range(layers)
+        ])
         self.norm_f = RMSNorm(d_model)
         cos, sin = standard_rope_tables(max_seq, d_model // heads)
         self.register_buffer('rope_cos', cos, persistent=False)
@@ -801,6 +809,7 @@ FAMILIES = (
     'swiglu',
     'topk',
     'semi_swiglu',
+    'signed_relu',
     'cleanrail2_hybrid_boltz',
     'cleanrail2_hybrid_cswiglu',
     'cleanrail2_sbipolar_boltz',
@@ -878,9 +887,11 @@ def build_t11_model(arm: str, seed: int = 101, vocab: int = 32768,
     elif fam == 'topk':
         net = TopKSparseLM(arm, vocab, d_model=d_model, layers=layers, heads=heads,
                            d_ff=cfg['dff_topk'], max_seq=max_seq)
-    elif fam == 'semi_swiglu':
+    elif fam in ('semi_swiglu', 'signed_relu'):
+        # Match initialization and normalization. Only Semi projects negative weights to zero.
         net = SemiSwiGLULM(arm, vocab, d_model=d_model, layers=layers, heads=heads,
-                           d_ff=cfg['dff_swiglu'], max_seq=max_seq)
+                           d_ff=cfg['dff_swiglu'], max_seq=max_seq,
+                           nonnegative_down=(fam == 'semi_swiglu'))
     elif fam == 'cleanrail2_hybrid_boltz':
         net = CleanRailV2LM(arm, vocab, d_rail=d_rail, layers=layers, heads=heads,
                             d_ff=cfg['dff_cr_b'], max_seq=max_seq,

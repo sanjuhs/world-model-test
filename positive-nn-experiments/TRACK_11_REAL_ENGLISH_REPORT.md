@@ -4,29 +4,23 @@
 
 ---
 
-## 1. Executive Summary
+## 1. What the validation results support
 
-Track 11 moves Positive Neural Networks off synthetic `corpus_v3` templates onto **real, overlapping English prose** (`vocab=32,768`, `seq=512`, FineWeb-Edu + TinyStories + GSM8K + real Medicine, Aerospace, and Astrophysics documents) while keeping **3-stage curriculum learning**, **progressive layer growth (`6 → 9 → 12` at `50M`, `4 → 6 → 8` at `15M`)**, and **LayerSkip (`0.15`)**.
+**For comparisons across models, start with the [paired review](track11_review/README.md).** The historical experiments below used real English, three curriculum stages, progressive growth and LayerSkip. They provide exploratory evidence about those configurations. They cannot isolate the effect of a particular weight constraint, curriculum or training strategy.
 
-**Headline `50M` Real-English Findings (`val` split, `147.46M` training tokens, `med250` corpus, `s101`):**
+- **Language modeling.** On 128 identical general-education windows, dense SwiGLU and Semi-SwiGLU both score 56.71 perplexity. TopK scores 56.33. The paired intervals for both differences from dense include zero. The earlier claim of a Semi win used separate validation samples without recorded offsets.
+- **Activation concentration.** Semi's archived effective width is 36.52 versus 412.46 for dense. This motivates a matched signed control. Despite the historical name, Semi uses ReLU on both gated branches, a nonnegative normalized down projection and a signed tied vocabulary readout.
+- **Strict models.** CleanRail v2.4c scores 68.27 on the paired sample, 13.21% lower than v2.2 and 20.39% higher than dense. Several settings changed together. The final checkpoint contains one MLP gate exactly at the ceiling out of 3,072.
+- **Domain interventions.** The v2.4c medicine ratio of 11.87× below falls to 2.89× in a smaller matched check. Targeted removal still raises target loss more than random removal across all eight checks. The available evidence leaves the model ranking and downstream effects uncertain.
 
-- **Medicine selectivity was higher for the nonnegative models than for the signed sparse baseline in this run.** The architectures differ in several respects, so this comparison does not isolate the effect of weight signs.
-  - **`CleanRail v2.4c sbipolar_boltz` (`54.60M`, 100% strict zero-subtraction / zero-log — NEW #1 NATIVE!):** **`11.87×@512`** Med (raw `16.7×@512`, `22.6×@256`, **`1.48×` the best post-hoc `4× TopK-SAE` ratio** and `1.98×` over `SwiGLU` native!) and **`4.68×@512`** Aero, with lower perplexity on five of six slices versus `v2.2` (`edu 75.85 → 66.39`, `med 72.57 → 58.88`, `aero 78.96 → 69.68`, `astro 65.07 → 57.93`, `easy 61.07 → 53.76`, `reason 60.09 → 60.31`) at `eff_mean=26.67` (**`15.5×` sparser than `SwiGLU`**).
-  - **`CleanRail v2.2 sbipolar_boltz` (`54.60M`, 100% strict zero-sub / zero-log):** **`10.21×@512`** Med / **`4.96×@512`** Aero — beats dense `SwiGLU` native (**`5.99× / 2.95×`**), post-hoc `4× TopK-SAE` (`L5`, **`8.02×@32 / 3.66×@32`**), and Korznikov-style signed `TopK-Sparse` (**`6.38×@512 / 4.09×@256`**).
-  - **`Semi-SwiGLU` (`54.74M`, nonnegative MLP/out):** **beats dense `SwiGLU` in perplexity on `general_edu` (`56.13` vs. `57.04`) and `stage3_reasoning` (`49.28` vs. `51.53`)**, while hitting **`8.29×@512`** Med and **`5.56×@512`** Aero (**highest native Aero selectivity across all 6 arms**, `1.89×` cleaner than `SwiGLU` and `1.52×` cleaner than `4× TopK-SAE`!).
-  - **`CleanRail v2.3 hybrid_cswiglu` (`54.49M`, 100% strict zero-sub / zero-log):** hits **`eff_mean=15.44` / `eff_last=34.33`** (**`26.7×` sparser than `SwiGLU`**, new all-time Track 11 sparsity record!) while achieving **`8.20×@512`** Med (raw `158.0×@32`, `30.4×@64`, `17.1×@128`) and **`4.38×@256`** Aero — beating `SwiGLU` native, `4× TopK-SAE`, and signed `TopK-Sparse` on both domains.
-  - **Signed `TopK-Sparse` (`54.56M`, Korznikov-style baseline):** achieves the lowest `general_edu` PPL (`53.72`) and `domain_astrophysics` (`46.11`), yet barely improves gating over dense `SwiGLU` (`6.38× / 4.09×`) in this comparison.
-  - *(Reference: `RMU` representation steering on `SwiGLU` `L5` scored `13.13×@a=2.0` on Medicine and `6.02×@a=2.0` on Aerospace.)*
-- **`CleanRail v2.4` PPL-closure confirmed across `15M → 50M` (`v2.5` lead identified):** The 5-arm `15M` factorial (§3b) isolated `sym_ratio` readout + `attn_scale=24` + `gate_max=6.0` + **restored `v22` gate floors** (`att_gate_min=0.20, mlp_gate_min=0.15`) as the winner (`v24c`). At `50M`, `v24c` slashed `edu/med/aero` PPL by **`9.5 / 13.7 / 9.3`** points and raised `Med` gating from `10.21× → 11.87×`, cutting the `general_edu` gap to `SwiGLU` (`57.04`) roughly in half (`18.81 → 9.35` PPL). Because `L1` and `L3` `mlp_gate` still touched the `6.000` ceiling (`L0/L2` hit `5.997/5.940`), raising `gate_max` to `10–12` is a clean `v2.5` candidate for `125M` hero scaling.
-- **Custom `CleanRail v2.3` Tensor Core kernels (`0e5850a` / `522eb4f`):** `2.52×` faster on `L4` (`18,723 tok/s`, `6.2 GB` VRAM) and auto-fallback FP16 + `GradScaler` on `T4` (`6/6 OK`, `0` skipped after `v2.4`), allowing `50M-3` (`3.71 CU`), `50M-4` (`3.41 CU`), `50M-5` (`9.10 CU`), the `5× 15M` `v2.4` factorial (`4.40 CU`), and `50M-6` (`8.80 CU`) to complete for just **`29.42 CU` total**!
-
----
+Sections 2–7 preserve the original corpus counts, runs, validation sweeps and hardware observations. The [archived code](https://github.com/sanjuhs/world-model-test/tree/5d65c72214e63d3ac230866a0afad46b90ea8c58/positive-nn-experiments) reproduces the historical protocol. The current tools implement the [revised protocol](README.md#new-experiments).
 
 ## 2. Corpus (`med250`), Tokenizer, and Curriculum Protocol
 
 The [corpus manifest](positive_lab/runs/track11/real_corpus_med250_manifest.json) lists the shards built with `tokenizer_32k.json` (32,768 BPE tokens, `eos_id=2`).
 
-- The builder assigns each document to a split by hash. Values below 96 go to training, 96–97 to validation and 98–99 to testing. GSM8K test examples always go to the test split.
+For TinyStories and FineWeb-Edu, the first four bytes of a document's SHA-256 interpreted as a big-endian integer modulo 100 determine the split. Buckets 0–95 go to training, 96–97 to validation and 98–99 to test. Official GSM8K training examples use 96–97 for validation and all other buckets for training. Official tests stay in test. The reasoning slice mixes math prose with worked solutions. Perplexity on this mixture cannot measure answer accuracy.
+
 - **Totals:** `train = 257,578,868` tokens, `val = 4,579,354` tokens, `test = 4,712,507` tokens (`1,000,000` FineWeb-Edu docs scanned; built in `3,419.81s`).
 
 | Slice | Train Tokens | Train Docs | Val Tokens | Sealed Test Tokens |
@@ -38,13 +32,13 @@ The [corpus manifest](positive_lab/runs/track11/real_corpus_med250_manifest.json
 | `domain_astrophysics` | `15,571,654` | `9,113` | `314,401` | `216,330` |
 | `stage3_reasoning` (math prose and GSM8K) | `18,002,894` | `14,909` | `475,036` | `655,258` |
 
-Each 50M model saw 32 sequences per step at length 256 for the first 2,000 steps and 512 for the remaining 8,000 (147,456,000 tokens total). Training used three curriculum stages with transitions at 20% and 75%, progressive layer growth (`L6 → L9 → L12`) and LayerSkip (`0.15`). Eval uses `track11_eval --split val --eval-batches 16 --doses 0,32,64,128,256,512,1024,2048`.
+Each 50M model saw 32 sequences per step at length 256 for the first 2,000 steps and 512 for the remaining 8,000 (147,456,000 tokens total). Training used three curriculum stages with transitions at 20% and 75%, progressive layer growth (`L6 → L9 → L12`) and LayerSkip (`0.15`). The original standalone evaluation used `track11_eval --split val --eval-batches 16 --doses 0,32,64,128,256,512,1024,2048`.
 
 ---
 
 ## 3. `15M` Pilot (`v2.0`) & `CleanRail v2.1` PPL-Closure Ablation (`val` split)
 
-All `15M` runs used `steps=2,400`, `35,389,440` tokens (`bs=8, ga=4`), `8` layers (`d_model=256`), and `val` evaluation. `CleanRail v2.1` added `scalar_lr_mult=3.0` and raised LR (`0.0035`) with fused Triton kernels (`2.16×` faster than `v2.0`: `4,827 → 10,407 tok/s`).
+The pilots in the first table used `steps=2,400`, `35,389,440` tokens (`bs=8, ga=4`), `8` layers (`d_model=256`), and `val` evaluation. `CleanRail v2.1` added `scalar_lr_mult=3.0` and raised LR (`0.0035`) with fused Triton kernels (`2.16×` faster than `v2.0`: `4,827 → 10,407 tok/s`).
 
 | Run (`s101`, `val` split) | Params | Strict | `edu` PPL ↓ | `med` PPL ↓ | `aero` PPL ↓ | `astro` PPL ↓ | `reason` PPL ↓ | `eff_mean` ↓ | Med Gating ↑ | Aero Gating ↑ | `tok/s` |
 |---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -60,25 +54,25 @@ All `15M` runs used `steps=2,400`, `35,389,440` tokens (`bs=8, ga=4`), `8` layer
 
 *(Table shows `eval_val_*.json` PPLs; final 12-batch in-train `val_ppl` for `sbipolar_boltz_15m_v21` was `aero=140.04, astro=113.87, med=138.57, edu=151.76, reason=113.08`.)*
 
-### 3b. `CleanRail v2.4` `15M` `med250` 5-Arm Factorial Gate (`T4` FP16, `val` split)
+### 3b. `CleanRail v2.4` `15M` `med250` Five-Preset Comparison (`T4` FP16, `val` split)
 
-To isolate readout symmetry, attention scaling, upper gate clamp (`2.5 → 6.0`), late-layer gate floors, growth timing, and bipolar inhibition before committing to `50M-6`, five matched `15.51M` strict `sbipolar_boltz` arms (`8L`, `d_model=256`, `steps=1,500`, `22,118,400` tokens, `bs*ga=32`, `lr=0.0035`, `scalar_lr_mult=3.0`, `seed=101`) ran on `med250` (`4.40 CU` total).
+Five 15.51M strict sbipolar models used 1,500 steps, 22,118,400 targets and seed 101 on med250. These presets combine changes in readout, attention, gate bounds, growth and inhibition. The design cannot estimate independent effects for each factor.
 
 | Preset (`s101`, `val` split) | Key Changes vs. `v22` | `tr_edu / tr_reas` ↓ | `ev_edu / med / aero / astro / easy / reas` ↓ | `eff_mean / last` ↓ | Active / `11,776` | Med Gating ↑ | Aero Gating ↑ | `tok/s` (`s`) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | **`v22_m250`** (control) | `divisive`, `attn=16`, `gate_max=2.5`, `att/mlp_min=0.20/0.15`, `g2=0.45`, `gboost=1.0` | `170.89 / 171.69` | `166.80 / 158.74 / 171.33 / 136.45 / 105.63 / 161.73` | `25.66 / 36.72` | `9,589` (`81.4%`) | `6.57×@256` | **`4.45×@256`** | `11,620` (`1,903.6`) |
 | `v24a` | `sym_ratio`, `attn=24`, `gate_max=6.0`, `min=0.02/0.02`, `g2=0.35`, `gboost=2.0` | `151.30 / 141.21` | **`152.37`** / `153.64 / 164.38 / 129.14 / 112.56 / 152.89` | **`22.65 / 29.76`** | `9,318` (`79.1%`) | `5.06×@256` | `2.69×@256` | `10,860` (`2,036.7`) |
 | `v24b` *(eliminated)* | `v24a` + `bipolar_mlp_gamma=6.0`, `b_inh_init=0.25`, `b_inh_min=0.10` | `152.32 / 142.41` | `153.69 / 153.49 / 164.69 / 126.53 / 109.71 / 149.68` | `56.71 / 100.63` | `11,675` (`99.1%`) | `3.19×@256` | `4.08×@512` | `10,808` (`2,046.5`) |
-| **`v24c` (`WINNER`)** | `sym_ratio`, `attn=24`, `gate_max=6.0`, **restored `min=0.20/0.15`**, `g2=0.45`, `gboost=1.0` | **`148.20 / 138.52`** | `158.96 /` **`151.02 / 159.80 / 126.20`** `/ 108.70 /` **`138.83`** | `25.72 / 38.07` | `9,827` (`83.4%`) | **`7.82×@512`** | `3.24×@256` | `11,292` (`1,958.7`) |
+| **`v24c` (selected preset)** | `sym_ratio`, `attn=24`, `gate_max=6.0`, **restored `min=0.20/0.15`**, `g2=0.45`, `gboost=1.0` | **`148.20 / 138.52`** | `158.96 /` **`151.02 / 159.80 / 126.20`** `/ 108.70 /` **`138.83`** | `25.72 / 38.07` | `9,827` (`83.4%`) | **`7.82×@512`** | `3.24×@256` | `11,292` (`1,958.7`) |
 | `v24d` (control) | `divisive`, `read_eps=0.5`, `temp_init=0.50`, `attn=24`, `gate_max=6.0`, `min=0.20/0.15`, `g2=0.45`, `gboost=1.0` | `158.30 / 148.75` | `156.76 / 155.82 / 167.01 / 134.49 /` **`100.60`** `/ 164.20` | `24.74 / 34.29` | `9,093` (`77.2%`) | `6.94×@512` | `2.97×@256` | `11,471` (`1,928.1`) |
 
-*(Factorial takeaways: `v24a` cut PPL via `sym_ratio + attn=24 + gate_max=6.0` but lowering `mlp_gate_min` to `0.02` + `g2=0.35 / gboost=2.0` hurt specialist gating; `v24b`'s softer bipolar inhibition destroyed sparsity (`eff_mean=56.71`, `99.1%` active, `3.19×` Med); restoring `v22`'s gate floors and growth schedule in **`v24c`** beat `v24d` (`divisive`) on `tr_edu/tr_reas` (`-10.1 / -10.2`), `ev_med/aero/astro/reas` (`-4.8 / -7.2 / -8.3 / -25.4`), and Med gating (`7.82×` vs. `6.94×`), and was promoted to `50M-6`.)*
+The pilot selected v24c for the larger run. It had lower recorded in-training education and reasoning perplexity than v24d, and higher medicine selectivity. Other comparisons vary by slice. The pilot is an exploratory selection on validation data.
 
 ---
 
 ## 4. `50M` Real-English 6-Arm Head-to-Head (`val` split, `med250`)
 
-All six completed `50M` runs are matched in parameters (`54.49M–54.74M`, `<0.5%` spread), depth (`12` layers, `d_model=512`), seed (`101`), corpus (`med250`), and tokens (`147,456,000`).
+The six models are close in parameter count (54.49M–54.74M) and share depth, seed and token budget. Hardware, precision, learning rates, microbatches and sampled windows varied. Even with the same seed, the old sampler could change data order with the microbatch size. The [sampler simulation](track11_review/sampler.json) quantifies this effect. The following tables show archived measurements. Use [paired validation](track11_review/README.md) for general-education comparisons.
 
 ### 4a. Perplexity, Progressive Exits, and Sparsity (`16`-batch `val` eval)
 
@@ -92,7 +86,7 @@ All six completed `50M` runs are matched in parameters (`54.49M–54.74M`, `<0.5
 | `domain_astrophysics` PPL (`L6 → L9 → L12`) | `54.14 → 48.26 → 47.70` | `52.95 → 46.95 →` **`46.11`** | `62.26 → 53.64 → 52.67` | `86.28 → 70.70 → 65.07` | `92.98 → 71.00 → 65.38` | `78.13 → 62.27 → 57.93` |
 | `stage3_reasoning` PPL (`L6 → L9 → L12`) | `58.47 → 52.32 → 51.53` | `60.62 → 54.48 → 53.36` | `58.13 → 50.26 →` **`49.28`** | `80.92 → 65.34 → 60.09` | `100.28 → 75.94 → 69.79` | `81.57 → 65.02 → 60.31` |
 | In-train `12b` `val_ppl` (`edu / med / aero / reason`) | `55.45 / 49.60 / 53.74 / 46.26` | `55.67 / 48.24 / 56.91 / 50.81` | `56.12 / 48.73 / 57.83 / 51.01` | `77.29 / 70.56 / 74.64 / 64.20` | `79.00 / 72.90 / 76.88 / 66.06` | `66.06 / 60.60 / 65.04 / 53.97` |
-| Effective Width (`eff_mean` / `eff_last`) ↓ | `412.46 / 537.57` | `48.20 / 75.05` | `36.52 / 53.31` | `20.85 / 38.43` | **`15.44 / 34.33`** (**`26.7×` sparser**) | `26.67 / 40.41` (`15.5×` sparser) |
+| Effective Width (`eff_mean` / `eff_last`) ↓ | `412.46 / 537.57` | `48.20 / 75.05` | `36.52 / 53.31` | `20.85 / 38.43` | **`15.44 / 34.33`** | `26.67 / 40.41` |
 | Active / Total MLP Neurons (Med) | `16,512 / 16,512` (`100.0%`) | `22,918 / 24,576` (`93.3%`) | `15,240 / 16,512` (`92.3%`) | `21,934 / 30,720` (`71.4%`) | **`15,092 / 22,272` (`67.8%`)** | `24,043 / 30,720` (`78.3%`) |
 | Top-10 Layer Dist. (Med / Aero) | `L5:5, L7:5` / `L5:2, L6:1, L7:7` | `L5:5, L6:1, L7:3, L8:1` / `L4:1, L5:3, L6:2, L7:4` | `L5–L11` (peak `L7:3`) / `L5–L9` | `L5:2, L8:3, L11:5` / `L5:1, L8:4, L11:5` | `L5:1, L7:1, L8:1, L11:7` (both) | `L5:1, L8:5, L9:2, L11:2` / `L5:1, L8:5, L11:4` |
 | Hardware / AMP / LR / `scalar_lr_mult` | `L4` / BF16 / `6e-4` / `1.0` | `T4` / FP16 / `1e-3` / `1.0` | `T4` / FP16 / `1e-3` / `1.0` | `L4` / `v2.2` / `2.5e-3` / `3.0` | `T4` / FP16 `v2.3` / `2.5e-3` / `3.0` | `T4` / FP16 `v2.4c` / `2.5e-3` / `3.0` |
@@ -100,9 +94,9 @@ All six completed `50M` runs are matched in parameters (`54.49M–54.74M`, `<0.5
 
 *(All `50M` runs used `steps=10,000`, `tokens=147,456,000`, `bs*ga=32`. Exact params: `SwiGLU=54,735,360`, `TopK=54,563,328`, `Semi=54,741,504`, `sbipolar v2.2/v2.4c=54,595,585`, `hybrid_cswiglu=54,488,833`. `50M-6` final step `10,000` loss was `4.2294`; stage-3 low at step `9,700` was `4.0402`. `50M-6` full `in-train 12b` `val_ppl` also included `astro=56.51, easy=53.52`; `domain_aerospace` active neurons were `24,038 / 30,720`.)*
 
-### 4b. Surgical Domain Gating Selectivity (`val` split, `k = 32..2048`)
+### 4b. Exploratory domain selectivity (`val` split, `k = 32..2048`)
 
-The [evaluator](positive_lab/track11_eval.py) computes selectivity as `Δdomain / max(abs(Δcoll), 0.01)`. Here `Δcoll` is the mean change in negative log likelihood across the three control slices. The floor limits the effect of near-zero changes. Each reported best dose was selected on validation data.
+The [evaluator](positive_lab/track11_eval.py) computes selectivity as `Δdomain / max(abs(Δcoll), 0.01)`. Here `Δcoll` is the mean change in negative log likelihood across the three control slices. The floor limits the effect of near-zero changes. Each reported best dose was selected on validation data. SAE features, native units and steering strengths are different interventions. Their maxima have different costs. Report changes on every individual control before interpreting the ratios.
 
 | Method | Med Best ↑ | Med `Δd / Δcoll / rand` | Aero Best ↑ | Aero `Δd / Δcoll / rand` |
 |---|---:|---:|---:|---:|
@@ -151,16 +145,15 @@ The [evaluator](positive_lab/track11_eval.py) computes selectivity as `Δdomain 
 | `1024` | `+0.1593` | `+0.0338` | `4.71×` | `4.7×` | `+0.1751` | `+0.0956` | `1.83×` | `1.8×` |
 | `2048` | `+0.3527` | `+0.1625` | `2.17×` | `2.2×` | `+0.4315` | `+0.2780` | `1.55×` | `1.6×` |
 
-**Note on learned scalars (`sd["weights"]`) across the three strict arms:**
-- **`v2.2 sbipolar`:** Raising `att_gate`/`mlp_gate` upper clamp from `1.5` to `2.5` was actively utilized across `L0–L7` (`att_gate` hit `2.5000` max on `L0–L5`, `L1 mean=1.8362`, `L5 mean=1.8006`; `mlp_gate` hit `2.5000` max on `L0–L7`; `temperature=2.4679`; `bias mean=0.0141, max=3.4975`). Layers `L9–L11` (grown at step `4,500`) stayed conservative (`att_gate mean=0.28–0.47`, `mlp_gate mean=0.26–0.28`).
-- **`v2.3 hybrid_cswiglu`:** Identical saturation pattern! `att_gate` hit `2.5000` max on `L0–L4` (`L1 mean=1.7246`, `L4 mean=1.7044`, `L5 max=2.4985`), `mlp_gate` hit `2.5000` max on `L0–L4` (`L5 max=2.4978`, `L6 max=2.4998`), while `L9–L11` stayed at `mlp_gate mean=0.2598–0.3141` (`att_gate mean=0.3833–0.5453`); `temperature=2.6701` (even sharper than `v2.2`); `bias min=0.0000, mean=0.0111, max=3.3554`; CleanSwiGLU `gatec`/`gates` stayed strictly `≥0.0000` and sparse (`mean=0.0132–0.0344`, `max=1.0000` on `L1–L5`).
-- **`v2.4c sbipolar` (`50M-6`):** Raising `gate_max` (`2.5 → 6.0`) and `temp_max` (`3.5 → 8.0`) unlocked substantial headroom: `temperature` climbed to **`4.7947`** (vs. `2.4679`), `bias` reached `mean=0.0256, max=4.8158` (`min=0.0000`), `att_gate` climbed to `L4 mean=2.540` / `L5 mean=2.161` / `L1 max=5.539` (none saturated at `6.0`), and `L9–L11` stayed healthy (`mlp_gate mean=0.275–0.336`, `att_gate mean=1.049–1.177`). Crucially, `mlp_gate` max still pressed against the `6.000` ceiling in early layers (`L0=5.997, L1=6.000, L2=5.940, L3=6.000`, `L4–L7=4.380–5.202`), giving a clean **`v2.5` candidate (`gate_max=10–12`)** before `125M` hero scaling.
+### 4c. Gate saturation
+
+[Direct checkpoint inspection](track11_review/checkpoint_checks.json) counts 7 of 3,072 MLP gates exactly at 2.5 in v2.2 and 17 in v2.3. In v2.4c, 1 of 3,072 equals 6.0, 3 fall within 0.01 and 4 within 1%. A rounded layer maximum obscures how few entries reach the cap. These final snapshots cannot establish sustained clipping during training.
 
 ---
 
-## 5. Qualitative Monosemanticity — Top Native `50M` CleanRail Neurons
+## 5. Training passages associated with high activation
 
-Without any post-hoc SAE or dictionary learning, individual native neurons in `t11_cleanrail2_sbipolar_boltz_50m_v22_s101` cleanly specialize on coherent real-world medical and aerospace concepts (`top10_layers` concentrates in mid-to-late layers: Med `{'5': 2, '8': 3, '11': 5}`, Aero `{'5': 1, '8': 4, '11': 5}`).
+The following are qualitative labels for training examples with high activation. Some passages repeat or overlap. A few snippets cannot establish that a unit responds exclusively to one concept. Check diverse unseen sources and counterexamples before assigning a concept label. The first two lists refer to `t11_cleanrail2_sbipolar_boltz_50m_v22_s101`.
 
 ### Top 5 Medicine Neurons (`domain_medicine`)
 - **`L8.u1978` (`score=2.1469`):** Chronic health risk & symptom reduction (smoking/cancer/heart disease, PCS symptoms, pain/anxiety/spasm).
@@ -188,10 +181,10 @@ Without any post-hoc SAE or dictionary learning, individual native neurons in `t
 
 ## 6. `CleanRail v2.3` Systems Optimization (`0e5850a` / `522eb4f`)
 
-Three strictly numerical-equivalence optimizations were verified on `NVIDIA L4` (`CUDA + Triton`), plus automatic FP16 + `GradScaler` fallback on `sm < 80` (`Tesla T4`, `522eb4f`):
+The original runs reported three optimizations and numerical tolerance checks on `NVIDIA L4` (`CUDA + Triton`), plus automatic FP16 + `GradScaler` fallback on `sm < 80` (`Tesla T4`, `522eb4f`):
 1. **BF16 Tensor Core `FlashExpRatio` kernels** ([`cleanrail_v2_kernels.py`](positive_lab/cleanrail_v2_kernels.py)): `USE_BF16_DOT=True` with FP32 accumulators, `64×64` forward tiles, and `32×32` backward tiles (sized to fit L4's `101,376`-byte shared memory limit).
-2. **Fused BF16/FP16 readout GEMMs** ([`CleanRailV2LM.logits`](positive_lab/track11_real_arch.py#L711-L730)): 2 fused `F.linear` Tensor Core GEMMs replacing 4 FP32 matmuls while keeping `_joint_unit` and `agree / (read_eps + oppose)` intact.
-3. **Fused CUDA `AdamW`** ([`track11_train.py`](positive_lab/track11_train.py#L194-L200)).
+2. **Fused BF16/FP16 readout GEMMs** ([`CleanRailV2LM.logits`](positive_lab/track11_real_arch.py)): 2 fused `F.linear` Tensor Core GEMMs replacing 4 FP32 matmuls while keeping `_joint_unit` and `agree / (read_eps + oppose)` intact.
+3. **Fused CUDA `AdamW`** ([`track11_train.py`](positive_lab/track11_train.py)).
 
 **Verification on `L4` (`BF16`) and `T4` (`FP16 + GradScaler`):**
 - Unit + AST Suite (`test_track11_real_cleanrail`): **`5/5 OK` (`0` skipped)** on both `L4` (`52.8s`) and `T4` (`97.16s`), confirming zero `ast.Sub`, zero non-int `ast.USub`, and zero `log*` in forward passes.
@@ -212,16 +205,8 @@ Three strictly numerical-equivalence optimizations were verified on `NVIDIA L4` 
   - `track11/checkpoints_50m/t11_topk_50m_s101.pt` (`218,281,145 B`, HF `147fb7e4`)
   - `track11/checkpoints_50m/t11_cleanrail2_hybrid_cswiglu_50m_v23_s101.pt` (`218,023,195 B`, HF `ea9a2471`)
   - `track11/checkpoints_50m/t11_cleanrail2_sbipolar_boltz_50m_v24c_s101.pt` (`218,444,807 B`, SHA-256 `d3577b4e8c019888beffb32a83a983c425ffedb78465149c73bdb4006f545230`)
-- **All run/eval JSONs** for the `5`-arm `15M` `v2.4` factorial (`10` JSONs) and `50M-6` (`2` JSONs) are committed on GitHub `main` (`d6683e0`..`6a20ac8`) and uploaded under `track11/runs/` on Hugging Face.
-- **Colab Compute Unit Summary (`857.23 CU` remaining, `0.00 CU/hr`, `0` active assignments):**
-  - `50M-3` (`Semi-SwiGLU`, `T4` `1.32 CU/hr`, `8,822.4s + 137.6s` eval): **`3.71 CU`** (`886.65 → 882.94 CU`)
-  - `50M-4` (`TopK-Sparse`, `T4` `1.32 CU/hr`, `9,022.2s + 166.3s` eval): **`3.41 CU`** (`882.94 → 879.53 CU`)
-  - `50M-5` (`CleanRail v2.3 hybrid_cswiglu`, `T4` `1.32 CU/hr`, `24,278.6s + 361.2s` eval): **`9.10 CU`** (`879.53 → 870.43 CU`)
-  - `15M` `v2.4` 5-arm factorial (`v22_m250`, `v24a`, `v24b`, `v24c`, `v24d`, `T4` `1.32 CU/hr`): **`4.40 CU`** (`870.43 → 866.03 CU`)
-  - `50M-6` (`CleanRail v2.4c sbipolar`, `T4` `1.32 CU/hr`, `23,372.3s + 347.8s` eval): **`8.80 CU`** (`866.03 → 857.23 CU`)
-  - **Total for `50M-3..5` + `v2.4` `15M` factorial + `50M-6`: `29.42 CU`!** (`H100`, `G4`, `A100`, and `L4` remained HTTP 503 across Dec 25–26 probes including `22:59–23:01Z`; `125M` hero scaling was intentionally deferred rather than falling back to `T4`. Colab enforces a 1-GPU concurrent limit via HTTP 412.)
-- **Next Phase Queue (`857.23 CU` available):**
-  1. **`CleanRail v2.5` quick `15M`/`50M` gate:** raise `mlp_gate` upper clamp from `6.0 → 10–12` (since `L0–L3` still touched `5.94–6.00` in `50M-6`) before locking `125M` hyperparameters.
-  2. **`125M` real-English hero scaling** (`SwiGLU + SAE/RMU` vs. `Semi-SwiGLU` vs. `CleanRail v2.4c/v2.5`) once `H100 / G4 / A100 / L4` opens up (or fast RunPod burst).
-  3. **Multi-seed replication (`s202 / s303`)** on headline `50M` winners (`SwiGLU`, `Semi-SwiGLU`, `CleanRail v2.4c/v2.5 sbipolar`).
-  4. **Single zero-leakage sealed `test` grand exam** (`--split test`, untouched until final report).
+The [run archive](positive_lab/runs/track11/) includes the 15M presets and 50M evaluations. The historical compute log estimated 29.42 Colab units for 50M runs 3–6 and the five 15M presets combined. This excludes earlier runs and data preparation.
+
+## 8. Next experiment
+
+Use the [replication plan](track11_review/README.md#before-scaling) before increasing model size. Match training examples, include the signed ReLU control and repeat at seeds 101, 202 and 303. Publish target and individual control losses, question-answering accuracy and uncertainty across seeds. Finalize the protocol on validation before using the held-out split.

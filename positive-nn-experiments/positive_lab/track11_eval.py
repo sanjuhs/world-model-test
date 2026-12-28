@@ -1,18 +1,19 @@
 """Track 11 real-English evaluation suite:
-  1. Zero-leakage per-slice PPL (`val` for Go/No-Go; `test` strictly for final exam)
+  1. Matched per-slice PPL (`val` for selection, `test` for a single fixed dose)
      + early-exit PPL at L//2, 3L//4, L.
   2. Real-text surgical domain gating on `domain_medicine` and `domain_aerospace`
      (neurons scored strictly on `train` split; collateral = mean of `general_edu`
      + other two domains; 3 random seeds per dose).
   3. Post-hoc TopK-SAE (4x expansion, k=32) + RMU-style misdirection baselines for
      `SwiGLULM` (`--run-sae-rmu`) evaluated on the exact same domain/collateral curves.
-  4. Monosemanticity sparsity stats (`eff_units`, `L0` active fraction) and top-5
-     max-activating real-English snippets for the top-20 selective neurons (AutoInterp ready).
+  4. Activation concentration (`eff_units`, `L0` active count) and top-5
+     max-activating training snippets for the top 20 ranked neurons.
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 import math
 import random
@@ -26,16 +27,17 @@ from torch.nn import functional as F
 from tokenizers import Tokenizer
 
 from .gpu_utils import configure_runtime, resolve_device
-from .progression import RUNS, write_json
+from .progression import RUNS
 from .track11_real_arch import assert_strict_v2_nonneg, build_t11_model
-from .track11_train import DEFAULT_CORPUS, MemmapSlicePool
+from .track11_train import (DEFAULT_CORPUS, EVAL_SEED, MemmapSlicePool, evaluation_starts,
+                            load_verified_corpus, perplexity)
 
 EVAL_DOMAINS = ('domain_medicine', 'domain_aerospace')
 ALL_DOMAINS = ('general_edu', 'domain_medicine', 'domain_aerospace', 'domain_astrophysics')
 
 
 def _load_t11(ckpt_path: Path, dev: torch.device):
-    ck = torch.load(ckpt_path, map_location='cpu', weights_only=False)
+    ck = torch.load(ckpt_path, map_location='cpu', weights_only=True)
     meta = ck['meta']
     net, built = build_t11_model(
         meta['arm'], seed=int(meta['seed']), vocab=int(meta['vocab']),
@@ -53,8 +55,8 @@ def _eval_slice_nll(net: nn.Module, pool: MemmapSlicePool, sl: str, seq_len: int
                     mlp_masks: dict[int, torch.Tensor] | None = None,
                     exits: list[int] | None = None,
                     hook_fn=None,
-                    amp_dtype: torch.dtype = torch.bfloat16) -> tuple[float, dict[int, float]]:
-    rng = random.Random(31415 + hash(sl) % 997)
+                    amp_dtype: torch.dtype = torch.bfloat16,
+                    window_nll: list[float] | None = None) -> tuple[float, dict[int, float]]:
     tot_nll, tot_tok = 0.0, 0
     exit_nll = {e: 0.0 for e in (exits or [])}
     handles = []
@@ -63,21 +65,25 @@ def _eval_slice_nll(net: nn.Module, pool: MemmapSlicePool, sl: str, seq_len: int
         handles.append(net.layers[layer_idx].register_forward_hook(fn))
     try:
         with torch.inference_mode():
-            for _ in range(n_batches):
-                bx, by = pool.sample_batch({sl: 1.0}, batch_size, seq_len, rng, dev)
+            for bx, by in pool.evaluation_batches(sl, batch_size, seq_len, n_batches * batch_size, dev):
                 with torch.amp.autocast('cuda', dtype=amp_dtype, enabled=bf16):
                     states = net.encode_partial(bx, mlp_masks=mlp_masks)
                     lg = net.logits(states[-1]).float()
                     elgs = [(e, net.logits(states[e]).float()) for e in (exits or [])]
-                tot_nll += float(F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction='sum').item())
+                losses = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction='none')
+                if window_nll is not None:
+                    window_nll.extend(losses.reshape_as(by).mean(1).tolist())
+                tot_nll += float(losses.sum().item())
                 tot_tok += int(by.numel())
                 for e, elg in elgs:
                     exit_nll[e] += float(F.cross_entropy(elg.reshape(-1, elg.size(-1)), by.reshape(-1), reduction='sum').item())
     finally:
         for h in handles:
             h.remove()
-    mean_nll = tot_nll / max(1, tot_tok)
-    ex_out = {e: exit_nll[e] / max(1, tot_tok) for e in (exits or [])}
+    if not math.isfinite(tot_nll) or not all(map(math.isfinite, exit_nll.values())):
+        raise ValueError(f'Non-finite evaluation loss for {sl}')
+    mean_nll = tot_nll / tot_tok
+    ex_out = {e: exit_nll[e] / tot_tok for e in (exits or [])}
     return mean_nll, ex_out
 
 
@@ -189,14 +195,17 @@ def _build_masks(coords: list[tuple[int, int]], widths: list[int], dev: torch.de
 def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSlicePool,
                 target_sl: str, doses: list[int], random_seeds: int, seq_len: int,
                 batch_size: int, eval_batches: int, dev: torch.device, bf16: bool,
-                tok: Tokenizer | None = None, name: str = '',
+                baseline_windows: dict, tok: Tokenizer | None = None, name: str = '',
                 amp_dtype: torch.dtype = torch.bfloat16) -> dict:
     ranked, active, widths, sparsity, snippets = _score_train_neurons(
         net, train_pool, target_sl, seq_len, batch_size, max(8, eval_batches), dev, bf16, tok=tok, amp_dtype=amp_dtype,
     )
-    ctrl_slices = [s for s in ALL_DOMAINS if s != target_sl and s in eval_pool.arrays]
-    base_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)
-    base_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)[0] for s in ctrl_slices}
+    ctrl_slices = [s for s in ALL_DOMAINS if s != target_sl]
+    # Reuse the unmasked baseline already scored with exits. Each removal is
+    # paired with the very same targets and can be bootstrapped after the run.
+    base = {s: np.asarray(baseline_windows[s]['nll'], dtype=np.float64) for s in ALL_DOMAINS}
+    base_d = float(base[target_sl].mean())
+    base_c = {s: float(base[s].mean()) for s in ctrl_slices}
 
     rows = []
     for k in doses:
@@ -204,12 +213,21 @@ def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSl
             rows.append(dict(dose=0, domain_nll=round(base_d, 4), delta_domain=0.0,
                              delta_coll=0.0, ratio=0.0, rand_delta_domain=0.0))
             continue
+        if k > len(ranked) and len(doses) == 1:
+            raise ValueError(f'Fixed dose {k} exceeds the {len(ranked)} active neurons on {target_sl}')
         k_eff = min(k, len(ranked))
         sel_masks = _build_masks([(l, j) for l, j, _ in ranked[:k_eff]], widths, dev)
-        sel_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=sel_masks, amp_dtype=amp_dtype)
-        sel_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, mlp_masks=sel_masks, amp_dtype=amp_dtype)[0] for s in ctrl_slices}
-        dd = sel_d - base_d
-        dc = sum(sel_c[s] - base_c[s] for s in ctrl_slices) / max(1, len(ctrl_slices))
+        deltas = {}
+        for sl in ALL_DOMAINS:
+            masked = []
+            _eval_slice_nll(net, eval_pool, sl, seq_len, batch_size, eval_batches, dev, bf16,
+                            mlp_masks=sel_masks, amp_dtype=amp_dtype, window_nll=masked)
+            if len(masked) != len(base[sl]):
+                raise ValueError(f'Window count mismatch on {sl}')
+            deltas[sl] = np.asarray(masked) - base[sl]
+        dd = float(deltas[target_sl].mean())
+        control_means = {s: float(deltas[s].mean()) for s in ctrl_slices}
+        dc = sum(control_means.values()) / len(ctrl_slices)
         ratio = dd / max(0.01, abs(dc))
 
         r_dds = []
@@ -221,12 +239,16 @@ def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSl
             r_dds.append(rd - base_d)
         r_mean = sum(r_dds) / max(1, len(r_dds))
         rec = dict(
+            requested_dose=k,
             dose=k_eff,
-            domain_nll=round(sel_d, 4),
+            domain_nll=round(base_d + dd, 4),
             delta_domain=round(dd, 4),
             delta_coll=round(dc, 4),
+            delta_controls=control_means,
+            delta_by_window={s: values.tolist() for s, values in deltas.items()},
             ratio=round(ratio, 3),
             rand_delta_domain=round(r_mean, 4),
+            random_target_deltas=r_dds,
         )
         rows.append(rec)
         print(f'  [GATE {name} {target_sl}] k={k_eff:4d} Δd={dd:+.4f} coll={dc:+.4f} ratio={ratio:.2f}x rand={r_mean:+.4f}', flush=True)
@@ -237,6 +259,8 @@ def _run_gating(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: MemmapSl
         target=target_sl,
         total_neurons=sum(widths),
         active_neurons=len(active),
+        # Dose k removes the first k coordinates in this ordered list.
+        ranked_layer_unit=[(i, j) for i, j, _ in ranked[:max(doses)]],
         base_domain_nll=round(base_d, 4),
         base_ctrl_nll={s: round(v, 4) for s, v in base_c.items()},
         top10_layers=top10_layers,
@@ -317,7 +341,7 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
     scores = (sum_t / max(1, cnt_t)) - (sum_g / max(1, cnt_g))
     top_lat = torch.argsort(scores, descending=True).tolist()
 
-    ctrl_slices = [s for s in ALL_DOMAINS if s != target_sl and s in eval_pool.arrays]
+    ctrl_slices = [s for s in ALL_DOMAINS if s != target_sl]
     base_d, _ = _eval_slice_nll(net, eval_pool, target_sl, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)
     base_c = {s: _eval_slice_nll(net, eval_pool, s, seq_len, batch_size, eval_batches, dev, bf16, amp_dtype=amp_dtype)[0] for s in ctrl_slices}
 
@@ -373,10 +397,16 @@ def _run_sae_and_rmu(net: nn.Module, train_pool: MemmapSlicePool, eval_pool: Mem
 
 def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
                  doses: list[int] | None = None, random_seeds: int = 3,
-                 seq_len: int = 512, batch_size: int = 8, eval_batches: int = 10,
+                 seq_len: int = 512, batch_size: int = 8, eval_batches: int = 16,
                  run_sae_rmu: bool = False, out_path: Path | None = None,
                  device: str = 'auto') -> dict:
     t0 = time.monotonic()
+    doses = [0, 32, 64, 128, 256, 512, 1024] if doses is None else doses
+    if (not doses or any(type(k) is not int or k < 0 for k in doses)
+            or min(seq_len, batch_size, eval_batches, random_seeds) <= 0):
+        raise ValueError('Use nonnegative doses and positive batch, sequence and random control counts')
+    if split == 'test' and (len(doses) != 1 or doses[0] <= 0 or run_sae_rmu):
+        raise ValueError('Test requires one positive dose selected in advance and no SAE/RMU sweep')
     dev = resolve_device(device)
     configure_runtime(dev)
     bf16 = (dev.type == 'cuda')
@@ -385,35 +415,47 @@ def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
         if (dev.type == 'cuda' and torch.cuda.get_device_capability(dev)[0] >= 8 and torch.cuda.is_bf16_supported())
         else torch.float16
     )
-    doses = [0, 32, 64, 128, 256, 512, 1024] if doses is None else doses
-
     net, meta = _load_t11(ckpt_path, dev)
     name = meta.get('run_name', ckpt_path.stem)
-    manifest = json.loads((corpus_dir / 'manifest.json').read_text())
-    slices = list(manifest['slices'])
+    target = (RUNS / 'track11' / 'paired' / f'eval_{split}_{name}.json') if out_path is None else Path(out_path)
+    if target.exists():
+        raise FileExistsError(f'{target} exists. Choose a new --out path.')
+    manifest, train_pool, eval_pool, identity = load_verified_corpus(corpus_dir, split)
+    expected = meta.get('corpus_identity')
+    if expected and (identity['tokenizer_sha256'] != expected['tokenizer_sha256']
+                     or identity['manifest_sha256'] != expected['manifest_sha256']
+                     or any(identity['shard_sha256'].get(k) != v for k, v in expected['shard_sha256'].items()
+                            if k.startswith(('train_', f'{split}_')))):
+        raise ValueError('Corpus does not match checkpoint identity')
+    if manifest['vocab_size'] != meta['vocab'] or seq_len > meta['max_seq']:
+        raise ValueError('Checkpoint vocabulary or context length incompatible with evaluation')
     tok = Tokenizer.from_file(str(corpus_dir / manifest['tokenizer']))
-    train_pool = MemmapSlicePool(corpus_dir, 'train', slices)
-    eval_pool = MemmapSlicePool(corpus_dir, split, slices)
+    for sl in ALL_DOMAINS:
+        eval_pool.require_slice(sl, seq_len)
+    for sl in ('general_edu', *EVAL_DOMAINS):
+        train_pool.require_slice(sl, seq_len)
+    with ckpt_path.open('rb') as stream:
+        checkpoint_sha256 = hashlib.file_digest(stream, 'sha256').hexdigest()
 
     n_layers = len(net.layers)
     exits = sorted({max(1, n_layers // 2) - 1, max(1, (3 * n_layers) // 4) - 1})
     ppls = {}
     exit_ppls = {}
+    windows = {}
     for sl in sorted(eval_pool.arrays.keys()):
-        if len(eval_pool.arrays[sl]) <= seq_len + 2:
-            continue
-        mn, ex = _eval_slice_nll(net, eval_pool, sl, seq_len, batch_size, eval_batches, dev, bf16, exits=exits, amp_dtype=amp_dtype)
-        ppls[sl] = round(math.exp(min(20.0, mn)), 4)
-        exit_ppls[sl] = {f'L{e + 1}': round(math.exp(min(20.0, v)), 4) for e, v in ex.items()}
+        starts = evaluation_starts(len(eval_pool.arrays[sl]), seq_len, batch_size * eval_batches)
+        windows[sl] = dict(starts=starts, nll=[])
+        mn, ex = _eval_slice_nll(net, eval_pool, sl, seq_len, batch_size, eval_batches, dev, bf16,
+                                 exits=exits, amp_dtype=amp_dtype, window_nll=windows[sl]['nll'])
+        ppls[sl] = perplexity(mn)
+        exit_ppls[sl] = {f'L{e + 1}': perplexity(v) for e, v in ex.items()}
 
     gating = {}
     sae_rmu = {}
     for dom in EVAL_DOMAINS:
-        if dom not in eval_pool.arrays:
-            continue
         gating[dom] = _run_gating(
             net, train_pool, eval_pool, dom, doses, random_seeds, seq_len, batch_size,
-            eval_batches, dev, bf16, tok=tok, name=name, amp_dtype=amp_dtype,
+            eval_batches, dev, bf16, baseline_windows=windows, tok=tok, name=name, amp_dtype=amp_dtype,
         )
         if run_sae_rmu and not meta.get('strict', False) and not meta.get('semi', False):
             sae_rmu[dom] = _run_sae_and_rmu(
@@ -424,7 +466,18 @@ def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
     res = dict(
         name=name,
         split=split,
-        zero_leakage=(split == 'test'),
+        # A split name cannot certify that the upstream data or model selection were leak-free.
+        zero_leakage=None,
+        protocol=dict(
+            sampler='aligned_without_replacement_v1', eval_seed=EVAL_SEED, seq_len=seq_len,
+            batch_size=batch_size, eval_batches=eval_batches, doses=doses, random_seeds=random_seeds,
+            selection='fixed' if len(doses) == 1 else 'validation_sweep', run_sae_rmu=run_sae_rmu,
+            device=str(dev), dtype=str(amp_dtype if bf16 else torch.float32), torch=str(torch.__version__),
+            evaluator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            checkpoint_sha256=checkpoint_sha256, corpus_identity=identity,
+            checkpoint_corpus_verified=expected is not None,
+        ),
+        windows=windows,
         meta=meta,
         ppls=ppls,
         exit_ppls=exit_ppls,
@@ -432,8 +485,10 @@ def evaluate_t11(ckpt_path: Path, corpus_dir: Path, split: str = 'val',
         sae_rmu=sae_rmu,
         elapsed_seconds=round(time.monotonic() - t0, 2),
     )
-    target = (RUNS / 'track11' / f'eval_{split}_{name}.json') if out_path is None else Path(out_path)
-    write_json(target, res)
+    payload = json.dumps(res, indent=2, allow_nan=False) + '\n'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open('x') as stream:
+        stream.write(payload)
     print(f'[DONE T11 EVAL {name} ({split})] ppls={ppls} t={res["elapsed_seconds"]}s', flush=True)
     return res
 
@@ -447,7 +502,7 @@ def main() -> None:
     parser.add_argument('--random-seeds', type=int, default=3)
     parser.add_argument('--seq-len', type=int, default=512)
     parser.add_argument('--batch-size', type=int, default=8)
-    parser.add_argument('--eval-batches', type=int, default=10)
+    parser.add_argument('--eval-batches', type=int, default=16)
     parser.add_argument('--run-sae-rmu', action='store_true')
     parser.add_argument('--out', type=str, default='')
     parser.add_argument('--device', type=str, default='auto')

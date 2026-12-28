@@ -40,25 +40,31 @@ hf download sanjuhs/positive-nn-experiments-checkpoints \
 
 ## Track 11
 
-The [report](TRACK_11_REAL_ENGLISH_REPORT.md) summarizes the [saved runs](positive_lab/runs/track11/). The [six 50M checkpoints](https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/tree/d5130f1a00e58a382bc1fee917b4163d35b42876/track11/checkpoints_50m) are separate from the earlier manifest.
+Start with the [paired review and replay instructions](track11_review/README.md). They cover the six public checkpoints, seven checksummed inputs and offline arithmetic checks. The [historical report](TRACK_11_REAL_ENGLISH_REPORT.md) retains the original sweeps and [saved runs](positive_lab/runs/track11/).
 
-```bash
-python -m pip install huggingface_hub
-hf download sanjuhs/positive-nn-experiments-checkpoints \
-  --revision d5130f1a00e58a382bc1fee917b4163d35b42876 \
-  --include 'track11/checkpoints_50m/*.pt' --local-dir .
-```
+### Building a new corpus
 
-The published archives omit the original 32k tokenizer and token shards. To build a new corpus from TinyStories, FineWeb-Edu and GSM8K, run the following in a fresh environment with the project dependencies. This streams substantial data and trains a tokenizer.
+The original archives omit the full corpus and tokenizer hash. The [current builder](curriculum/real_corpus.py) pins TinyStories, FineWeb-Edu and GSM8K revisions. It records the tokenizer hash, document hashes and offsets, split rules, excluded cross-split duplicates and shard checksums. It compares case-folded text with whitespace collapsed. Related passages and answers expressed in different words can still cross splits. Externally supplied tokenizers have independent provenance.
+
+This optional command streams substantial data. Use a fresh destination. Omit `--tokenizer` to fit a new vocabulary on training documents, which can change the meaning of the token IDs.
 
 ```bash
 python -m pip install datasets
-python -B -m curriculum.real_corpus --tier med250 --max-edu-scan 1000000
+python -B -m curriculum.real_corpus --tier med250 --max-edu-scan 1000000 \
+  --tokenizer track11_review/tokenizer_32k.json --out-dir curriculum/real_corpus/med250
 ```
 
-The [builder](curriculum/real_corpus.py) streams unpinned upstream revisions. Compare shard hashes with the [saved manifest](positive_lab/runs/track11/real_corpus_med250_manifest.json) before interpreting new scores. A different tokenizer can assign different IDs to the same words, making the saved weights incompatible. The trainer and evaluator default to the smaller smoke corpus. Pass `--corpus-dir curriculum/real_corpus/med250` to target the larger build. Set `PYTHONHASHSEED=0` before starting Python for repeatable sampling in new evaluations.
+Check the actual counts and hashes against the [archived manifest](positive_lab/runs/track11/real_corpus_med250_manifest.json). A scan limit can leave nonempty shards below their target. Keep the exact generated manifest alongside checkpoints. The reviewed prefixes are sufficient only for the replay tools.
+
+### New experiments
+
+- Pass `--corpus-dir curriculum/real_corpus/med250` to both `python -m positive_lab.track11_train` and `python -m positive_lab.track11_eval`. Both default to the smaller smoke corpus. Use `--help` for run settings. Use a fresh `--out-dir` or `--tag` for training and a new `--out` path for evaluation.
+- Compare `--arm t11_signed_relu_50m` with `--arm t11_semi_swiglu_50m` under identical settings. The trainer draws all sequences for an optimizer step before splitting the batch. Logs include validation history, skipped steps and gate saturation. With `--save-every N`, the trainer writes periodic weights and a rolling `<run>.resume.pt`. Restart with the same configuration, runtime, source files and manifest using `--resume-from PATH`. Historical weights lack optimizer state.
+- Compare models on identical validation windows with the same context length and total window count. The evaluator records offsets, baseline window losses, ranked units, per-window loss changes, precision and checksums. Legacy checkpoints cannot prove their original corpus identity. Use `--split val` to choose a dose. A held-out evaluation requires a single positive dose, for example `--split test --doses 512` if 512 was fixed in advance. The test path rejects sweeps and exploratory SAE/RMU. A split label alone cannot establish that a test was used only once.
 
 ## Key Reports & Interactive Dashboards
+
+- [Paired validation and replication plan](track11_review/README.md) · [Earlier audits and synthetic sampling](EARLIER_REVIEW.md)
 
 - [Track 11 real-English scaling](TRACK_11_REAL_ENGLISH_REPORT.md) · [Track 11 run data](positive_lab/runs/track11/)
 - **Track 10 Hybrid, Scaled Sparse-Bipolar (`10.98M`) & Triton:** [TRACK_10_HYBRID_TRITON_REPORT.md](TRACK_10_HYBRID_TRITON_REPORT.md)
