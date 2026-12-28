@@ -31,3 +31,7 @@ The [fused arithmetic engine](arithmetic/README.md) cuts the 48-group random cas
 At 150 outputs/s, the energy limit is 6.67 mJ per output. The compact 72-group design projects 8.95 mJ per output at design goals, before several unresolved costs. It misses the 150 tokens/s threshold on part of the simulated reply population.
 
 The next evidence needed includes a jointly routed network with an implemented calendar, data from a real trained draft and target, a sufficiently large KV store with a measured access and standby budget, wake and supply stability, and a jointly routed interface. The [cache experiment](cache-study/precision/README.md) describes a possible trade between precision and traffic. Nothing in these tests demonstrates a complete 28 nm ROM, a 7 or 12 nm player, or a reliable removable connector.
+
+## Direct decode without proposals
+
+[The one-position design](direct/README.md) adds a 24-word serializer, an activation controller with finite descriptors and a scheduled carry between groups. At 196 cycles and 8B the 256-wire version misses 10 tokens/s. With 384 data wires the input estimate is 0.883–0.898 W paced to ten. The 8B random case crosses 1 W at 6 mW per clock phase endpoint or a 4,096-token starting prefix. The 14B design still misses 1 W. This comparison has a separate cost basis from the high-rate three-position verifier.

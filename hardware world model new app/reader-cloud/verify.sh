@@ -30,3 +30,4 @@ sh activation/storage/issued/verify.sh
 sh reduction/verify.sh
 
 sh arithmetic/verify.sh
+sh direct/verify.sh
