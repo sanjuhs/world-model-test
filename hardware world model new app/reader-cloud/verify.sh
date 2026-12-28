@@ -20,3 +20,10 @@ sh activation/verify.sh
 (cd activation/storage && python3 replay.py --check && python3 -m unittest -v test_service)
 sh activation/storage/controller/verify.sh
 (cd cache-study/precision && python3 -m unittest -v test_precision)
+(cd stream/clocked && python3 -B -m unittest -v test_clocked)
+(cd activation/storage/controller/loads && python3 -B -m unittest -v test_loads)
+(cd activation/storage/address && python3 -B schedule.py)
+(cd activation/storage/ownership && python3 -B -m unittest -v test_owners)
+sh activation/storage/compact/verify.sh
+python3 -B activation/storage/compact/sta.py
+sh activation/storage/issued/verify.sh

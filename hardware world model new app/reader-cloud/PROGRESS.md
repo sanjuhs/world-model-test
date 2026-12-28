@@ -1,0 +1,20 @@
+# Evidence behind the changing estimates
+
+[Current estimates](activation/storage/issued/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
+
+The table follows one design, a storage-only W4 disc feeding a 48-group reusable player with 1,536 data wires. It assumes an aggressive storage, link and computation budget plus 85% conditional draft acceptance. Each row represents a different set of costs or a different implementation. The values cannot be interpreted as measured gains on the same hardware.
+
+| Change | 8B aggregate tokens/s | Projected input W | Evidence |
+|---|---:|---:|---|
+| Charge the draft state catch-up and frame padding | 112.73 | 0.890 | [Draft replay](restart.md) |
+| Add selector, assumed SRAM costs and local writes | 112.73 | 0.987 | [Selector layout](activation/physical/README.md) |
+| Limit the local fill to one 128-bit word per 6 ns and price each SRAM event | 108.33 | 0.938 | [Before packing and control](activation/storage/README.md) |
+| Include a circular queue, bank mux, steering and 20 fF Q loads | 108.33 | 0.985 | [Gated waveforms](activation/storage/controller/README.md) |
+| Add finite address logic, eleven banks, 112 fF Q and 0.20 pJ/bit-hop | 108.33 | 1.026 | [Eleven-bank result](activation/storage/issued/player.csv) |
+| Assign input columns to groups, use one bank and 56 fF Q, same network fee | 108.33 | 0.986 | [Repaired one-bank design](activation/storage/issued/README.md) |
+| Substitute 55 nm reader and small ROM event | 108.33 | 1.342–1.382 | [Comparison](activation/storage/issued/player.csv) |
+| Also substitute 55 nm arithmetic and data handoff | 108.33 | 3.614–3.724 | [Replayed engine](stream/clocked/README.md) |
+
+The 1 W requirement applies to the whole input. The last two substitutions retain optimistic assumptions elsewhere. At 150 outputs/s, the energy limit is 6.67 mJ per output. The compact 72-group design projects 8.81 mJ per output at design goals, before several unresolved costs. It misses the 150 tokens/s threshold on part of the simulated reply population.
+
+The next evidence needed includes a timed network for the partial sums, data from a real trained draft and target, a sufficiently large KV store with a measured access and standby budget, wake and supply stability, and a jointly routed interface. The [cache experiment](cache-study/precision/README.md) describes a possible trade between precision and traffic. Nothing in these tests demonstrates a complete 28 nm ROM, a 7 or 12 nm player, or a reliable removable connector.

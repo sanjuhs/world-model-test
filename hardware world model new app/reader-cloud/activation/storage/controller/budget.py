@@ -21,7 +21,7 @@ def basecase(model,g):
     return baseline(model,g,'serial')
 
 
-def evaluate(model,g,layout='split16',corner=TT,clocks='edges',q_load=20,front='goal'):
+def evaluate(model,g,layout='split16',corner=TT,clocks='edges',q_load=20,front='goal',before_local=False):
     b,t,energy,n=basecase(model,g)
     packed=not layout.startswith('raw')
     template=pick(HERE.parent/'service.csv',groups=48 if model==8 else 96,
@@ -73,6 +73,10 @@ def evaluate(model,g,layout='split16',corner=TT,clocks='edges',q_load=20,front='
         dur=dur+wake
         diff=size*4.25*(137*(REFERENCE_ROM-.07)+138*(a['frame_pJ']+a['data_pJ']-.08))/136
         rail=rail+common*wake+n*diff+((on-1)*dur-(on-off)*eligible)*g*.001
+    if before_local:
+        # Feed alternate activation implementations before any local memory,
+        # steering, SRAM pin or read-controller charge is applied.
+        return b,dur,rail,n
     initial=rail.sum()
     rail=rail+n*(sram+q+incr)+dur*(idle+leak+clk)
     e=rail/ETA
