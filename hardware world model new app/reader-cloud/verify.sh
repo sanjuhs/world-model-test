@@ -33,3 +33,9 @@ sh arithmetic/verify.sh
 sh direct/verify.sh
 (cd idle-reader && python3 -B -m unittest -v test_idle test_system_rx)
 sh predictive/verify.sh
+python3 -B arithmetic/tree/boundary.py
+python3 -B predictive/activation/test_activation.py
+python3 -B predictive/reader/test_reader.py
+sh acceptance/verify.sh
+sh cadence/verify.sh
+python3 -B cadence/test_cost.py

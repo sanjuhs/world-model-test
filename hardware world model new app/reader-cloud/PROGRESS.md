@@ -1,6 +1,6 @@
 # Evidence behind the changing estimates
 
-[Current estimates](predictive/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
+[Current estimates](cadence/findings.md) · [Source and verification](verify.sh) · [Overview](README.md)
 
 The table follows one design, a storage-only W4 disc feeding a 48-group reusable player with 1,536 data wires. It assumes an aggressive storage, link and computation budget plus 85% conditional draft acceptance. Each row represents a different set of costs or a different implementation. The values cannot be interpreted as measured gains on the same hardware.
 
@@ -39,3 +39,9 @@ The next evidence needed includes a jointly routed network with an implemented c
 ## Clocked idle and the predictive player
 
 At 152.56 tokens/s, holding idle RX registers [saves 35.3 mW](idle-reader/README.md) on the original 55 nm player at eight sinks per gate. The separate [ASAP7 simulation](predictive/README.md) remaps the bridge, arithmetic, folding and serializer. Its random activity estimate is 2.108 W with 55 nm reader and storage costs. With the aggressive reader and storage targets it is 1.441 W. At 48 groups the logic comes close to the 0.20 pJ/MAC active target but requires 1.579 mW/group while clocked idle. The revised 1.047 W result is above the system limit. A [load check](predictive/load_check.csv) confirms dynamic output units to within 0.87 nW.
+
+## Faster scheduling, controller costs and acceptance
+
+The [new cadence study](cadence/findings.md) retains release at slot 196, prices full drains and uses the [remapped digital endpoints](predictive/reader/README.md) with a [predictive controller](predictive/activation/README.md). At 48 groups and 107.93 tokens/s, replacing only the controller removes 57.2 mW from the earlier optimistic 1.047 W case. Using the component reader and ROM estimate yields 1.187 W on random traffic. At 56 groups and full occupancy, 152.95 tokens/s costs 1.534 W. [Published first-two-position rates](acceptance/README.md) bring the projected rate to 135–143 tokens/s at the same draft cost. Larger actual draft costs would need their own evaluation.
+
+An [expanded activation transition check](arithmetic/tree/boundary.csv) preserves +60.5 ps setup after testing the 55 nm engine through 500 ps activation slew. The prior 300 ps input test alone did not cover the issued controller at its slow corner.

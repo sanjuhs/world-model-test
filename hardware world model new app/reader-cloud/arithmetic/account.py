@@ -12,6 +12,8 @@ RAM=HERE.parent/'activation/storage'
 @lru_cache(maxsize=3)
 def sequences(p,seed=5443):
     """Per-reply visits to the target and the skipped draft position, in token order."""
+    p,p2=p if isinstance(p,tuple) else (p,p)
+    assert 0<=p<=1 and 0<=p2<=1
     rng=np.random.default_rng(seed)
     at=np.zeros(4096,int)
     difficult=rng.random(4096)<.2
@@ -25,7 +27,7 @@ def sequences(p,seed=5443):
         used[1,j,at[j]]=pending[j]
         first,second,state=rng.random((3,len(j)))
         ok=first<(p+np.where(difficult[j],-delta,delta/4))
-        pending[j]=ok&(second<p)
+        pending[j]=ok&(second<p2)
         at[j]+=1+ok.astype(int)+pending[j].astype(int)
         difficult[j]=state<np.where(difficult[j],.9,.025)
     assert at.min()>=512 and at.max()<=514

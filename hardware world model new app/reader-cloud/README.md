@@ -2,6 +2,15 @@
 
 [Player project](../README.md) · [Cloud evidence](cloud/README.md) · [55 nm budgets](system.csv) · [Mixed-node study](targets.md) · [Fixed hardware stress tests](boundary.csv) · [Reproduce](verify.sh)
 
+**A 56-group design averages 152.95 tokens/s at 1.49–1.53 W projected input.** It needs full service on 1,792 data wires and seven parallel destinations. Only 2,892 of 4,096 synthetic replies sustain 150 tokens/s. With 72 groups and 84.7% wire occupancy, 4,082 replies clear 150 tokens/s at 1.71–1.77 W. The [latest comparison](cadence/findings.md) includes the draft, cache and inference. All estimates are pre-silicon.
+
+**The closest 1 W case depends on unverified prices.** At 48 groups the new [predictive activation logic](predictive/activation/README.md) and optimistic storage and reader prices give **107.93 tokens/s at 0.982–0.989 W**. Substituting component estimates raises input to **1.153–1.187 W**. At 14B and 114.92 tokens/s the corresponding estimate is 2.08–2.14 W. The [direct 8B comparison](direct/README.md) at 10 tokens/s projects 0.883–0.898 W before further receiver gating.
+
+[Timing and terminal bottlenecks](cadence/README.md) · [Endpoint timing](predictive/reader/README.md) · [Draft-rate evidence](acceptance/README.md) · [Per-reply thresholds](cadence/deadlines.csv) · [Earlier experiments](PROGRESS.md)
+
+<details>
+<summary>Earlier estimates and the costs that changed them</summary>
+
 **Predictive 7 nm study.** At 152.56 tokens/s the [ASAP7 logic simulation](predictive/README.md) puts dense 8B at **2.05–2.11 W** with the 55 nm reader and ROM estimates. Even assuming aggressive link and storage targets it needs **1.43–1.44 W**. At about 108 tokens/s those targets give **1.04–1.05 W**, exceeding the earlier 0.996 W once local idle power is counted. The academic model covers four logic blocks. The [55 nm RX experiment](idle-reader/README.md) separately tests what clock gating saves on the original design.
 
 **Full-width 55 nm projection.** The [fused arithmetic engine](arithmetic/README.md) saves 0.85–0.87 W at 152.56 tokens/s. Projected 8B input is **4.89–5.01 W**, falling to 4.53–4.65 W if independent local clocks can stop in all eligible gaps. Only 2,853 of 4,096 synthetic replies sustain 150 tokens/s. At 107.95 tokens/s input is **3.44–3.52 W**. The 14B comparison is 114.92 tokens/s at **6.46–6.61 W**. These are component simulations combined with optimistic assumptions. See the [input breakdown](arithmetic/ledger.csv) and [sensitivity to draft acceptance](arithmetic/sensitivity.csv).
@@ -31,6 +40,8 @@ After pricing the [65-bit reduction network](reduction/README.md), the dense 8B 
 [Earlier memory and clock sensitivities](margins.md) · [Continuous results](continuous.csv) · [Reported corrections and reply-level tests](sustained.md) · [Revised 55 nm schedule](retimed.csv)
 
 ![Simulated block estimates and mixed-node throughput sensitivity for dense 8B](design.png)
+
+</details>
 
 ## What changed in the hardware
 

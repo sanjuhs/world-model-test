@@ -34,3 +34,9 @@ Pay the quiet cost continuously while clocked plus the increment for issued MACs
 ## Reproduce
 
 Run `sh verify.sh` for RTL and numerical tests. Use Python 3.12.13, Icarus 13.0, Yosys c12172f, OpenROAD dcf36133 and the [same external ICsprout55 library](../../../reader-prototype/digital/README.md). Set absolute `PDK` and `OR_BIN` and run `sh run.sh` for all layouts. Optionally set `TAP16` to an existing tap16 directory ending in `deep16/repaired/fix/output`. The script prints a scratch root. Re-extract with `python3 -B extract.py "$ROOT"` and `python3 -B extract_slew.py "$ROOT"`. To build only the fused layouts invoke `sh /path/to/tree/build.sh fused` in an empty scratch directory. The two usable netlists are in `repaired/fix/close/final` and its `wide` child.
+
+## Activation slew follow-up
+
+The three-position [issued controller](../../activation/storage/issued/timing.csv) reaches 355.746 ps at its slow corner. The earlier 300 ps activation screen alone was insufficient. The [expanded test](boundary.csv) applies 300, 360, 400 and 500 ps ceilings while retaining 3.9 ns latest activation, 25–500 ps receiver slew, and the same input phase sweep. At a 1.50 ns latest bridge arrival the slow-corner setup margin remains +60.50 ps at each ceiling. A 1.75 ns arrival still fails by 189.5 ps. The extra screen changes timing evidence only. No additional switching estimate is inferred.
+
+Run `python3 -B boundary.py` for the saved comparison. Pass the full path to the external wide engine directory as the first argument for a fresh OpenROAD run with the same PDK environment.
