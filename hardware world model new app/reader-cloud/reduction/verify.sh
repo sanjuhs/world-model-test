@@ -14,3 +14,10 @@ python3 -B join/check.py
 python3 -B check_network.py
 python3 -B replay.py
 python3 -B -m unittest -v test_network
+(cd fixed && python3 -B verify.py && python3 -B -m unittest -v test_fixed)
+python3 -B phy/check.py
+python3 -B phy/drive/check.py
+sh narrow/verify.sh
+(cd samples && python3 -B -m unittest -v test_sample)
+sh handoff/verify.sh
+(cd splice && python3 -B -m unittest -v test_splice)

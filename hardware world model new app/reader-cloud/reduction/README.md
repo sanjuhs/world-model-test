@@ -1,6 +1,6 @@
 # The cost of collecting the answers
 
-[Project](../README.md) · [History](../PROGRESS.md) · [Power model](system_cost.py) · [All 144 cases](system_cost.csv) · [Energy limits](ceilings.csv) · [Verify](verify.sh)
+[Updated reader and bridge](handoff/README.md) · [Gate assembly](splice/README.md) · [Project](../README.md) · [History](../PROGRESS.md) · [Power model](system_cost.py) · [All 144 cases](system_cost.csv) · [Energy limits](ceilings.csv) · [Verify](verify.sh)
 
 **The simulated 55 nm blocks are too expensive for 1 W at 100–150 tokens/s.** At 8B and 152.56 tokens/s, the reader, small-ROM event, handoff and local arithmetic substitutions bring projected input to **5.86–5.99 W**, with several other components still at optimistic prices. Cooling, packaging, peak current and real full-model throughput have yet to be tested.
 
