@@ -15,6 +15,8 @@ A lane's [gearbox](../gear/gear.v) provides four bits every 2 ns. Running it at 
 
 All 2,048 simulated bit decisions passed the wide timing and pad checks. The SS rows exceed the earlier nominal 430 ps and 50 ps bounds. Quantized SS has only 1.99 mV of pad margin above the required 25 mV. The held output briefly reaches 10.2% above the lower supply. The receiver's voltage tolerance is unverified. The original model's negative Dvt0 warning is retained in [the results](channel.csv).
 
+The [additional FF test](fast/README.md) crosses the original 270 ps arrival bound. The [expanded receiver check](aperture/README.md) tests earlier data against each independent player corner and gives two candidate timing settings.
+
 ## Comparison and load accounting
 
 [The reference](../../translation/encoded.csv) uses 0.70 V digital logic at both endpoints and two converters. This test restores the native pair of inverter stages at the multiplexer input, drives them from the [55 nm output timing reports](../gear/ports.csv), and leaves the receiver unchanged. The change in analog power includes both the circuit and input waveform changes. It excludes digital launch energy. Positive deltas mean higher energy than the original two-converter circuit.

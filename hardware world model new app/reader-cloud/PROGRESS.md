@@ -1,6 +1,6 @@
 # Evidence behind the changing estimates
 
-[Current estimates](cadence/findings.md) · [Source and verification](verify.sh) · [Overview](README.md)
+[Current estimates](striped/clocked.md) · [Source and verification](verify.sh) · [Overview](README.md)
 
 The table follows one design, a storage-only W4 disc feeding a 48-group reusable player with 1,536 data wires. It assumes an aggressive storage, link and computation budget plus 85% conditional draft acceptance. Each row represents a different set of costs or a different implementation. The values cannot be interpreted as measured gains on the same hardware.
 
@@ -61,3 +61,15 @@ The [integrated ledger](integration/README.md) now charges [level conversion](tr
 ## Put a local transmitter beside each ROM stripe
 
 The [striped design](striped/README.md) preserves the contact count, checks staggered 64-bit launches and replaces the central data tree with 32 smaller independent trees per group. At 152.95 tokens/s, random input drops from 3.590 W for the timing-failing central tree to 2.322 W before long clock wiring. The [external clock](striped/clocked.md) brings it to 3.205 W continuously clocked or 2.853 W with free stops during attention and drafting. Remaining uncertainties include clock skew, startup, power delivery, thermal behavior, draft accuracy and physical feasibility. At 10 tokens/s the 320-wire random case moves from 0.862 W on assumed cartridge costs to 1.290 W with modeled collection, transmitters and continuous distribution clock. The [resident storage comparison](resident/README.md) gives the required memory price if an inexpensive cartridge is read only at insertion.
+
+## Check the minimum rate and the load-once option
+
+The [fixed design search](striped/clocked.md#if-150-tokenss-is-a-minimum) replays 15 configurations under three acceptance profiles. With random switching the lowest worst-case mean input among designs clearing 100 tokens/s in every sampled reply is 2.815 W. For 150 it is 4.166 W. With 15% issue headroom no design clears 150 in every trial.
+
+The [resident memory experiment](resident/README.md) compares 1,152 scenarios. Charging a hypothetical 50 mW of standby and one 0.1 J insertion, the 48-group 85% draft case needs less than 0.10428 pJ/read bit to meet 100 tokens/s and 1 W together on 99% of replies. Allowing a powered wait relaxes that to 0.13983 pJ/bit but spends an additional 0.427 mJ/token. The comparable 64-group 150-token/s case cannot pass at any positive read cost. These are targets for memory measurements.
+
+The [55 nm SRAM comparison](resident/README.md#could-we-use-the-55-nm-sram-we-already-modeled) shows that simply copying the 8B image into the characterized 256 × 128 blocks would cost 2.075 W in standby alone at 25 °C for 56 groups.
+
+## Test early arrivals
+
+Four [fast-corner ngspice arrays](striped/link/fast/README.md) show that the 475 / 400 ps setting violates the old arrival limit by 39.99 ps despite decoding every tested bit. The [540 receiver timing cases](striped/link/aperture/README.md) support a 260–515 ps arrival window on the unchanged predictive layout. Calculated capture settings retain about 53–58 ps of margin for the tested traces. Lane alignment, clock recovery and physical timing remain open.

@@ -8,3 +8,6 @@ python3 -B loop.py
 python3 -B test_striped.py
 python3 -B clock/verify.py
 python3 -B test_clocked.py
+python3 -B test_floors.py
+python3 -B link/fast/test_fast.py
+python3 -B link/aperture/test_aperture.py
