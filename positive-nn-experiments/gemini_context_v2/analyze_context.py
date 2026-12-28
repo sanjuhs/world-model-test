@@ -6,17 +6,12 @@ Compares 15 frozen stage-4 (8-layer, width-64) checkpoints:
   - mixed64   : C, signed (seeds 101, 202, 303)
   - tied64    : tied_B    (seeds 101, 202, 303)
 
-Uses strictly VALIDATION-only data from corpus_v1 (val_1..val_4; test split never opened),
-1 CPU thread, project .venv, and zero weight updates:
-  1. Single shared forward pass over ALL 4,225 validation records (256,834 targets) for exact
-     full-validation CE (by lesson/mode) and exact matched-suffix prefix-permutation gains
-     (last-1: 189,920 targets; last-4: 91,074 targets; last-8: 45,429 targets; parity-checked
-     against frozen positive_lab/runs/context_check & long_context).
-  2. Common stratified validation sample (first 200 records per lesson = 800 records across
-     val_1..val_4) for detailed per-layer/per-head attention geometry, representation rank/cosine
-     diagnostics, MLP threshold alignment, and 13 frozen causal counterfactual interventions
-     (including surgical avg_earlier_ge5, horizon_d1/d4/d4+bos/d8, no_bos, zero_content,
-     zero_bias, no_attention all/early/late, no_mlp, and noop_mask control).
+Scores val_1..val_4 with frozen weights on one CPU thread. Only the suffix
+controls use train_1. The test split is never opened.
+  1. Full-validation CE and matched-suffix prefix-permutation gains.
+  2. Common stratified sample for attention, representation and MLP diagnostics
+     and causal interventions. The output records actual sample sizes and splits
+     initial from continuation windows. Only initial windows start with BOS.
 """
 from __future__ import annotations
 
@@ -57,6 +52,8 @@ from positive_lab.progression import ProgressiveLM, RUNS, VOCAB
 from positive_lab.tied_lm import TiedLM
 
 OUT_DIR = Path(__file__).resolve().parent
+DEFAULT_OUTPUT = OUT_DIR / "results_bos_v2.json"
+DEFAULT_SAMPLE_PER_STAGE = 150
 
 MODEL_SPECS: List[Tuple[str, str]] = [
     ("growing64", "C"),
@@ -114,7 +111,19 @@ def _batch_windows(rows, window_indices: List[int], batch_size: int = 24):
     return out
 
 
-def load_validation_data(sample_per_stage: int = 200):
+def _window_counts(batches):
+    counts = {k: dict(windows=0, targets=0, p9_targets=0) for k in ("initial", "continuation")}
+    for _, x, y, _, _ in batches:
+        initial = x[:, 0] == BOS
+        for kind, selected in (("initial", initial), ("continuation", ~initial)):
+            valid = y[selected] != IGNORE
+            counts[kind]["windows"] += int(selected.sum())
+            counts[kind]["targets"] += int(valid.sum())
+            counts[kind]["p9_targets"] += int(valid[:, 9:].sum())
+    return counts
+
+
+def load_validation_data(sample_per_stage: int = DEFAULT_SAMPLE_PER_STAGE):
     """Load full val_1..val_4 (manifest-verified, zero test access) + stratified common sample."""
     manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
     verified_hashes = {}
@@ -173,7 +182,7 @@ def load_validation_data(sample_per_stage: int = 200):
     wmap8, n8 = _build_probe_window_map(rows, 8)
     assert n1 == len(probe1.gold) and n4 == len(probe4.gold) and n8 == len(probe8.gold)
 
-    # Also build matched-prefix probes strictly on the 800-record stratified sample for counterfactual probe deltas
+    # Build matched-prefix probes on the stratified sample for counterfactual probe deltas.
     sample_rows = [rows[i] for i in sample_window_indices]
     s_probe1 = make_probe(sample_rows)
     s_probe4, s_suf4 = suffix_probe(sample_rows, 4)
@@ -233,6 +242,7 @@ def load_validation_data(sample_per_stage: int = 200):
         },
         "common_stratified_sample": {
             "selection_rule": f"first {sample_per_stage} records per validation stage (val_1..val_4) in build order",
+            "by_window": _window_counts(sample_batches),
             "records_by_stage": {str(k): int(v) for k, v in sorted(sample_record_counts.items())},
             "total_records": int(sum(sample_record_counts.values())),
             "total_windows": len(sample_window_indices),
@@ -280,6 +290,7 @@ def block_forward_instrumented(
     x: torch.Tensor,
     *,
     mode: str = "clean",
+    bos_keys: Optional[torch.Tensor] = None,
     return_details: bool = False,
 ):
     n, t, d = x.shape
@@ -305,11 +316,17 @@ def block_forward_instrumented(
     mask = layer.mask[:t, :t]
     if mode == "noop_mask":
         mask = mask * (dist_mat < 128).to(mask.dtype)
-    elif mode == "no_bos":
-        m = mask.clone()
-        if t > 2:
-            m[2:, 0] = 0.0
-        mask = m
+    elif mode in ("no_bos", "horizon_d4_plus_bos"):
+        if bos_keys is None:
+            raise ValueError("BOS interventions require a key mask computed from input token IDs")
+        # (batch, 1, query, key). A continuation starts with an ordinary token.
+        causal = mask.bool()
+        if mode == "no_bos":
+            keep = causal & ~bos_keys
+            # At positions 0 and 1, key 0 is the only allowed key.
+            mask = torch.where(keep.any(dim=-1, keepdim=True), keep, causal)
+        else:
+            mask = causal & ((dist_mat <= 4) | bos_keys)
     elif mode == "horizon_d1":
         m = mask * (dist_mat <= 1).to(mask.dtype)
         m[0, 0] = 1.0
@@ -320,12 +337,6 @@ def block_forward_instrumented(
         mask = m
     elif mode == "horizon_d8":
         m = mask * (dist_mat <= 8).to(mask.dtype)
-        m[0, 0] = 1.0
-        mask = m
-    elif mode == "horizon_d4_plus_bos":
-        keep = (dist_mat <= 4)
-        keep[:, 0] = True
-        m = mask * keep.to(mask.dtype)
         m[0, 0] = 1.0
         mask = m
 
@@ -382,11 +393,12 @@ def encode_with_intervention(
     return_details: bool = False,
 ):
     x = rms(net.embedding[ids])
+    bos_keys = (ids == BOS)[:, None, None, :]
     states = []
     details = []
     for i, layer in enumerate(net.layers):
         l_mode = mode if (layer_subset is None or i in layer_subset) else "clean"
-        z, det = block_forward_instrumented(layer, x, mode=l_mode, return_details=return_details)
+        z, det = block_forward_instrumented(layer, x, mode=l_mode, bos_keys=bos_keys, return_details=return_details)
         g = net.gain[i].item()
         x = z if g == 1.0 else (1.0 - g) * x + g * z
         states.append(x)
@@ -504,7 +516,7 @@ def run_full_val_and_probes(net, full_batches, full_gathers) -> Tuple[Dict[str, 
 
 
 # ---------------------------------------------------------------------------
-# Pass 2: Detailed Mechanistic Audit on Common Stratified Sample (800 records)
+# Pass 2: Detailed Mechanistic Audit on Common Stratified Sample
 # ---------------------------------------------------------------------------
 
 def _effective_rank_from_cov(sum_x: torch.Tensor, sum_xx: torch.Tensor, count: int) -> float:
@@ -519,6 +531,20 @@ def _effective_rank_from_cov(sum_x: torch.Tensor, sum_xx: torch.Tensor, count: i
     return (s1 * s1 / s2) if s2 > 1e-18 else 0.0
 
 
+def _logit_stats(s):
+    """Keep the historical scale proxy separate from matched within-query moments."""
+    sc, sb = s[10] ** 2, s[11] ** 2
+    return {
+        "std_content_logits": float(s[10]),
+        "std_bias_logits": float(s[11]),
+        "content_scale_proxy": float(sc / (sc + sb)) if sc + sb > 1e-18 else 0.0,
+        "var_content_logits": float(s[12]),
+        "var_bias_logits": float(s[13]),
+        "cov_content_bias_logits": float(s[14]),
+        "var_combined_logits": float(s[12] + s[13] + 2 * s[14]),
+    }
+
+
 @torch.inference_mode()
 def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
     n_layers = len(net.layers)
@@ -530,7 +556,10 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
     exit_tok_cnt = np.zeros(5, dtype=np.int64)
 
     # Attention distance & BOS stats on pos >= 9 (all bins exist) and all pos >= 1
-    attn_p9 = np.zeros((n_layers, n_heads, 12), dtype=np.float64)
+    attn_p9 = np.zeros((n_layers, n_heads, 15), dtype=np.float64)
+    counts = _window_counts(sample_batches)
+    distance_fields = ("mass_bos", "mass_d9_plus", "mass_d9_plus_non_bos", "mean_dist", "mean_dist_non_bos")
+    distance_sums = {k: np.zeros((n_layers, len(distance_fields)), dtype=np.float64) for k in counts}
     p9_count = 0
     attn_p1 = np.zeros((n_layers, n_heads, 6), dtype=np.float64)
     p1_count = 0
@@ -565,10 +594,7 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
         m_d2_4 = causal_valid & (dist >= 2) & (dist <= 4)
         m_d5_8 = causal_valid & (dist >= 5) & (dist <= 8)
         m_d9p = causal_valid & (dist >= 9)
-        m_bos = causal_valid.clone()
-        m_bos[:, 1:] = False
-        m_d9p_nobos = m_d9p.clone()
-        m_d9p_nobos[:, 0] = False
+        bos_keys = (x == BOS)[:, None, None, :]
 
         states, details = encode_with_intervention(net, x, mode="clean", return_details=True)
 
@@ -593,6 +619,8 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
 
         vp1 = valid & (pos_idx.unsqueeze(0) >= 1)
         vp9 = valid & (pos_idx.unsqueeze(0) >= 9)
+        initial = x[:, :1] == BOS
+        p9_by_window = {"initial": vp9 & initial, "continuation": vp9 & ~initial}
         n_p1 = int(vp1.sum().item())
         n_p9 = int(vp9.sum().item())
         p1_count += n_p1
@@ -624,11 +652,10 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
             d24_m = (a * m_d2_4).sum(dim=-1)
             d58_m = (a * m_d5_8).sum(dim=-1)
             d9p_m = (a * m_d9p).sum(dim=-1)
-            bos_m = (a * m_bos).sum(dim=-1)
-            d9p_nb_m = (a * m_d9p_nobos).sum(dim=-1)
+            bos_m = (a * bos_keys).sum(dim=-1)
+            a_nb = a.masked_fill(bos_keys, 0.0)
+            d9p_nb_m = (a_nb * m_d9p).sum(dim=-1)
             mean_d = (a * dist_f).sum(dim=-1)
-            a_nb = a.clone()
-            a_nb[:, :, :, 0] = 0.0
             mean_d_nb = (a_nb * dist_f).sum(dim=-1) / a_nb.sum(dim=-1).clamp(min=1e-12)
 
             if n_p1 > 0:
@@ -641,11 +668,21 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
                     attn_p1[l_idx, hi, 5] += float(kl[:, hi][vp1].sum().item())
 
             if n_p9 > 0:
+                distances = torch.stack((bos_m, d9p_m, d9p_nb_m, mean_d, mean_d_nb), dim=-1).mean(dim=1)
+                for kind, selected in p9_by_window.items():
+                    distance_sums[kind][l_idx] += distances[selected].sum(dim=0).numpy()
+
+                # Population moments over the same causal keys per head and query.
                 cs_mean = (cs * cm).sum(dim=-1) / key_cnt
-                cs_std = (((cs - cs_mean.unsqueeze(-1)).square()) * cm).sum(dim=-1).div(key_cnt).clamp(min=0.0).sqrt()
+                cs_centered = (cs - cs_mean.unsqueeze(-1)) * cm
+                cs_var = cs_centered.square().sum(dim=-1) / key_cnt
+                cs_std = cs_var.sqrt()
                 bs_e = bs.unsqueeze(0)
                 bs_mean = (bs_e * cm).sum(dim=-1) / key_cnt
-                bs_std = (((bs_e - bs_mean.unsqueeze(-1)).square()) * cm).sum(dim=-1).div(key_cnt).clamp(min=0.0).sqrt().expand(B, n_heads, T)
+                bs_centered = (bs_e - bs_mean.unsqueeze(-1)) * cm
+                bs_var = (bs_centered.square().sum(dim=-1) / key_cnt).expand(B, n_heads, T)
+                bs_std = bs_var.sqrt()
+                cov = (cs_centered * bs_centered).sum(dim=-1) / key_cnt
                 max_e9 = max_ent_pos.unsqueeze(0).expand(B, T)[vp9]
                 for hi in range(n_heads):
                     attn_p9[l_idx, hi, 0] += float(d1_m[:, hi][vp9].sum().item())
@@ -660,6 +697,9 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
                     attn_p9[l_idx, hi, 9] += float(kl[:, hi][vp9].sum().item())
                     attn_p9[l_idx, hi, 10] += float(cs_std[:, hi][vp9].sum().item())
                     attn_p9[l_idx, hi, 11] += float(bs_std[:, hi][vp9].sum().item())
+                    attn_p9[l_idx, hi, 12] += float(cs_var[:, hi][vp9].sum())
+                    attn_p9[l_idx, hi, 13] += float(bs_var[:, hi][vp9].sum())
+                    attn_p9[l_idx, hi, 14] += float(cov[:, hi][vp9].sum())
 
             xv = det["x_out"][valid].double()
             av = det["att_update"][valid].double()
@@ -699,7 +739,6 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
         for hi in range(n_heads):
             b_h = bias_raw[hi]
             s = attn_p9[l_idx, hi] / max(1, p9_count)
-            vc, vb = s[10] ** 2, s[11] ** 2
             heads_p9.append({
                 "head": hi,
                 "mass_d1": float(s[0]),
@@ -712,9 +751,7 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
                 "mean_dist_non_bos": float(s[7]),
                 "ent_norm": float(s[8]),
                 "kl_to_bias_only": float(s[9]),
-                "std_content_logits": float(s[10]),
-                "std_bias_logits": float(s[11]),
-                "content_var_share": float(vc / (vc + vb)) if (vc + vb) > 1e-18 else 0.0,
+                **_logit_stats(s),
                 "q_pairwise_cos": float(q_cos_sum[l_idx, hi] / max(1, cos_seq_count)),
                 "bias_profile": {
                     "d1": float(b_h[1].item()),
@@ -749,10 +786,11 @@ def run_sample_mechanistic_audit(net, sample_batches) -> Dict[str, object]:
                 "mean_dist_non_bos": float(s_mean[7]),
                 "ent_norm": float(s_mean[8]),
                 "kl_to_bias_only": float(s_mean[9]),
-                "std_content_logits": float(s_mean[10]),
-                "std_bias_logits": float(s_mean[11]),
-                "content_var_share": float((s_mean[10] ** 2) / (s_mean[10] ** 2 + s_mean[11] ** 2))
-                if (s_mean[10] ** 2 + s_mean[11] ** 2) > 1e-18 else 0.0,
+                **_logit_stats(s_mean),
+            },
+            "attn_p9_by_window": {
+                kind: dict(zip(distance_fields, (distance_sums[kind][l_idx] / count["p9_targets"]).tolist()))
+                for kind, count in counts.items() if count["p9_targets"]
             },
             "attn_all_p1_mean": {
                 "mass_d1": float(s_all[0]),
@@ -811,6 +849,8 @@ def run_sample_counterfactual(
     cnt_stage = np.zeros(5, dtype=np.int64)
     ce_mode = defaultdict(float)
     cnt_mode = defaultdict(int)
+    ce_window = defaultdict(float)
+    cnt_window = defaultdict(int)
     ce_p9 = 0.0
     cnt_p9 = 0
 
@@ -849,6 +889,9 @@ def run_sample_counterfactual(
             bm = val_np[bi]
             ce_mode[md] += float(loss_mat[bi, bm].sum())
             cnt_mode[md] += int(bm.sum())
+            kind = "initial" if x[bi, 0] == BOS else "continuation"
+            ce_window[kind] += float(loss_mat[bi, bm].sum())
+            cnt_window[kind] += int(bm.sum())
         if T > 9:
             m9 = val_np[:, 9:]
             if m9.any():
@@ -885,6 +928,7 @@ def run_sample_counterfactual(
         "ce_p9": float(ce_p9 / max(1, cnt_p9)),
         "ce_by_stage": {str(s_id): float(ce_stage[s_id] / cnt_stage[s_id]) for s_id in (1, 2, 3, 4)},
         "ce_by_mode": {md: float(ce_mode[md] / cnt_mode[md]) for md in sorted(ce_mode)},
+        "ce_by_window": {k: ce_window[k] / n for k, n in cnt_window.items() if n},
         "sample_probes": sample_probe_gains,
     }
 
@@ -904,11 +948,15 @@ def compute_weight_comparison(net_grow, net_mix) -> Dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Read-only mechanistic audit of frozen positive_lab checkpoints.")
-    parser.add_argument("--out", type=str, default=str(OUT_DIR / "results.json"))
-    parser.add_argument("--sample-per-stage", type=int, default=200)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="New results file. Existing files are protected.")
+    parser.add_argument("--sample-per-stage", type=int, default=DEFAULT_SAMPLE_PER_STAGE)
     parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     parser.add_argument("--models", type=str, nargs="+", default=[f"{t}:{k}" for t, k in MODEL_SPECS])
     args = parser.parse_args()
+    if args.out.exists():
+        parser.error(f"{args.out} already exists. Choose a new --out path.")
+    if args.sample_per_stage < 1:
+        parser.error("--sample-per-stage must be positive")
 
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
@@ -976,10 +1024,10 @@ def main() -> None:
                     assert abs(full_probes["last4"]["total"]["gain"] - lc["suffix"]["4"]["total"]["gain"]) < 1e-4
                     assert abs(full_probes["last8"]["total"]["gain"] - lc["suffix"]["8"]["total"]["gain"]) < 1e-4
 
-            # 2. Detailed mechanistic audit on stratified 800-record sample
+            # 2. Detailed mechanistic audit on the stratified sample
             sample_mech = run_sample_mechanistic_audit(net, sample_batches)
 
-            # 3. 14 modes (clean + noop_mask + 12 counterfactuals) on stratified 800-record sample
+            # 3. Counterfactuals and controls on the same sample
             cf_raw = {}
             for cf_name, cf_mode, l_sub in interventions:
                 cf_raw[cf_name] = run_sample_counterfactual(net, sample_batches, sample_gathers, mode=cf_mode, layer_subset=l_sub)
@@ -999,6 +1047,9 @@ def main() -> None:
                     },
                     "delta_ce_by_mode": {
                         md: res["ce_by_mode"][md] - base_s["ce_by_mode"][md] for md in res["ce_by_mode"]
+                    },
+                    "delta_ce_by_window": {
+                        k: ce - base_s["ce_by_window"][k] for k, ce in res["ce_by_window"].items()
                     },
                     "delta_sample_gain_last1": res["sample_probes"]["last1"]["gain"] - base_s["sample_probes"]["last1"]["gain"],
                     "delta_sample_gain_last4": res["sample_probes"]["last4"]["gain"] - base_s["sample_probes"]["last4"]["gain"],
@@ -1024,14 +1075,14 @@ def main() -> None:
             l_d1 = float(np.mean([ly["attn_p9_mean"]["mass_d1"] for ly in sample_mech["layers"]]))
             l_d9nb = float(np.mean([ly["attn_p9_mean"]["mass_d9_plus_non_bos"] for ly in sample_mech["layers"]]))
             l_bos = float(np.mean([ly["attn_p9_mean"]["mass_bos"] for ly in sample_mech["layers"]]))
-            l_cs = float(np.mean([ly["attn_p9_mean"]["content_var_share"] for ly in sample_mech["layers"]]))
+            l_cs = float(np.mean([ly["attn_p9_mean"]["content_scale_proxy"] for ly in sample_mech["layers"]]))
             print(
                 f"[{tag:9s}/{kind:6s}/s{seed}] "
                 f"fullCE={full_val['ce_all']:.4f} (ppl={full_val['ppl_all']:.2f}) | "
                 f"gain(1/4/8)={full_probes['last1']['total']['gain']:.3f}/"
                 f"{full_probes['last4']['total']['gain']:.4f}/"
                 f"{full_probes['last8']['total']['gain']:.4f} | "
-                f"attn(d1/d9nb/bos)={l_d1:.2f}/{l_d9nb:.2f}/{l_bos:.2f} cs={l_cs:.2f} | "
+                f"attn(d1/d9nb/bos)={l_d1:.2f}/{l_d9nb:.2f}/{l_bos:.2f} content_scale_proxy={l_cs:.2f} | "
                 f"dCE(0c/0b/avg5/h4/nb)={cf_results['zero_content']['delta_ce_all']:+.3f}/"
                 f"{cf_results['zero_bias']['delta_ce_all']:+.3f}/"
                 f"{cf_results['avg_earlier_ge5']['delta_ce_all']:+.3f}/"
@@ -1121,7 +1172,11 @@ def main() -> None:
                 "kl_to_bias_only": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["attn_p9_mean"]["kl_to_bias_only"]),
                 "std_content_logits": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["attn_p9_mean"]["std_content_logits"]),
                 "std_bias_logits": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["attn_p9_mean"]["std_bias_logits"]),
-                "content_var_share": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["attn_p9_mean"]["content_var_share"]),
+                **{
+                    field: _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["attn_p9_mean"][field])
+                    for field in ("content_scale_proxy", "var_content_logits", "var_bias_logits",
+                                  "cov_content_bias_logits", "var_combined_logits")
+                },
                 "x_pairwise_cos": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["rep_health"]["x_pairwise_cos"]),
                 "att_update_pairwise_cos": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["rep_health"]["att_update_pairwise_cos"]),
                 "x_eff_rank": _mean(lambda r: r["sample_mechanistic"]["layers"][l_idx]["rep_health"]["x_eff_rank"]),
@@ -1166,7 +1221,17 @@ def main() -> None:
 
     payload = {
         "meta": {
-            "script": str(Path(__file__).resolve()),
+            "script": str(Path(__file__).resolve().relative_to(EXP_ROOT)),
+            "bos_protocol": "Token ID matches BOS. no_bos preserves the sole legal key at positions 0 and 1.",
+            "bos_token_id": BOS,
+            "content_scale_proxy": (
+                "Legacy content_var_share. Squared mean content SD divided by the sum of squared mean SDs. "
+                "This scale comparison ignores covariance and cannot measure variance explained."
+            ),
+            "logit_moments": (
+                "Population variances and covariance over the same causal keys, averaged over scored "
+                "queries at positions >=9. Combined variance includes twice the covariance."
+            ),
             "script_sha256": _sha256(Path(__file__).resolve()),
             "torch_version": str(torch.__version__),
             "numpy_version": str(np.__version__),
@@ -1183,9 +1248,11 @@ def main() -> None:
         "checkpoints": records,
     }
 
-    out_path = Path(args.out)
+    out_path = args.out
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    report = json.dumps(payload, indent=2, allow_nan=False) + "\n"
+    with out_path.open("x", encoding="utf-8") as stream:
+        stream.write(report)
     print(f"\nSaved complete audit to {out_path} ({payload['meta']['total_wall_sec']:.1f}s total)", flush=True)
 
 

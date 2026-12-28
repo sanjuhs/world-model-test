@@ -1,24 +1,37 @@
-# Mechanistic Audit: Why `C` Benefits from Shuffling and Underuses Earlier Context
+# Earlier context and training order in 15 frozen models
 
-**Model / Effort:** Gemini Neon (Extra High)  
-**Scope:** Read-only audit of 15 frozen 8-layer (`width=64`, `s4`) `positive_lab` checkpoints (`growing64` & `mixed64` for `C` and `signed`; `tied64` for `tied_B`; seeds `101, 202, 303`) on `corpus_v1` **VALIDATION splits only** (`val_1..val_4`; `test_*` never opened).  
-**Runtime / Controls:** CPU only, `1` intra-op / `1` inter-op thread, project `.venv` (`torch 2.8.0`, `numpy 2.2.6`), `440.9s` total, zero weight updates, zero edits outside `positive-nn-experiments/gemini_context_v2/`.
+The [original audit by Gemini Neon](https://github.com/sanjuhs/world-model-test/blob/d2bddf8/positive-nn-experiments/gemini_context_v2/REPORT.md) compared five model and training combinations at seeds 101, 202 and 303. The [archived results](results.json) cover eight-layer, width-64 checkpoints using corpus v1 validation. The suffix controls use the first training shard. The test split stays separate.
 
-## Executive Findings (Hypotheses Distinguished)
+## Corrected findings
 
-1. **Why `C` (and `tied_B`) underuse earlier context — NOT distance myopia and NOT a `BOS` sink:**
-   - **Refuted (Myopia / `BOS` sink):** Across layers 2–8 (`pos >= 9`), `growing64:C`, `mixed64:C`, and `tied_B` actually place **`50%–79%`** of attention mass on **earlier non-`BOS` tokens (`d >= 9`)** (`mean_dist_non_bos = 18–26` tokens, comparable to `signed`'s `57%–70%` and `20–25`), only **`0.1%–12%`** on `d = 1`, and only **`0.6%–6.5%`** on `BOS` (less than `signed`'s `2%–31%`). Masking `BOS` (`no_bos`) barely affects `C` (`+0.024` / `-0.005` nats vs `signed` `+0.128` / `+0.139`).
-   - **Supported (Symmetric nonnegative content-routing collapse + distance-bias dominance):** Because `C` and `tied_B` use symmetric nonnegative `q = k`, pairwise query cosine jumps to **`0.80–0.89`** in layers 2–6 (vs `0.29–0.38` in `signed`), crushing within-row `std(content_logits)` to `0.70–1.07` while `std(bias_logits)` grows to `1.62–2.08`. Content share of attention logit variance collapses to **`10%–27%`** in layers 2–6 (`~30–33%` mean across L1–L8, vs **`92%–93%`** in `signed`), and `KL(a || a_bias_only)` drops to `0.16–0.30` nats (vs `1.1–1.5` in `signed`).
-   - **Supported (Rank-1 positive-orthant `att_update` washout):** Even though `C` attends broadly to `d >= 9`, its attention output `att_update` collapses to nearly a **single shared positive vector** across tokens in layers 2–8 (`attCos = 0.996–1.000`, centered effective rank **`1.2–3.6`** in `growing64:C` and **`1.3–2.1`** in `tied_B`, vs **`10.0–16.3`** in `signed` layers 1–7).
-   - **Surgical counterfactual confirmation (`avg_earlier_ge5` vs `horizon_d4`):** Keeping `d <= 4` weights and total `d >= 5` mass exact while redistributing `d >= 5` mass uniformly (`avg_earlier_ge5`) costs `signed` **`+0.540` to `+0.587` nats** (destroying `85%` of `last-4` gain), but costs `C` only **`+0.148` to `+0.193` nats** (`3–4×` less). Hard truncation `horizon_d4` still costs `C` `+0.667–0.701` nats not because of selective earlier retrieval, but because removing the diffuse `d >= 5` positive average shifts the residual distribution—confirmed by `horizon_d4_plus_bos`, which **helps** `signed` (`+2.00 -> +1.27`) yet **worsens** `C` (`+0.67 -> +0.92`).
-   - **Shared CP-backbone effect (`C` vs `tied_B`):** `tied_B` (identical tied symmetric CP shapes, divisive competition instead of `tau` subtraction) exhibits the same content-collapse (`cShare 17%–50%` in L2–L8), rank-`1.3–2.1` `att_update`, and small `avg_earlier_ge5` cost (`+0.174`), with worse pooled CE (`4.630` vs `4.463`) and lower hidden rank (`8.2` vs `16.9`), though slightly higher `last-8` gain (`0.0208`, mostly seed 101 at `0.0400`, vs `C`'s `0.0039`).
+- **Training order.** Mixing lessons reduced C's mean validation loss from 4.4631 to 4.4214 nats per target. Two seeds improved and one worsened. The gain is clearest on prose and lessons 1–3. Writing and the fourth lesson became harder.
+- **Context.** C benefited less than signed models from preserving older context in the prefix probes. For C, the gain from preserving everything before the last token increased by 0.0495 nats with mixed training. Gains before the last four and eight tokens fell slightly. Those comparisons use 189,920, 91,074 and 45,429 targets. They cannot isolate a benefit at distances 2–4. That would require matched targets and permutations across cutoffs.
+- **Attention.** In the archived statistics for layers 2–8, mean attention at distance ≥9 excluding key zero spans 34.2–78.6% across the two C groups and tied B, and 27.5–69.6% across the two signed groups. The original lower bounds of 50% and 57% overstated consistency. The low effective rank of C's attention updates suggests a mechanism worth testing. Vary query/key tying and distance bias independently before drawing a causal conclusion.
+- **Interventions.** Uniformly redistributing attention at distances ≥5 increased loss by 0.148–0.193 nats in C and 0.540–0.587 nats in signed models. Hard truncation changes both the information available and the size of the update. Its effect alone cannot identify the mechanism.
 
-2. **Why `mixed64` shuffling improves `C` — Local/early-lesson recovery & short-range (`2–4` token) calibration, NOT long-range context:**
-   - **Refuted (Longer-range context recovery):** Shuffling **lowered** `C`'s `last-4` matched-prefix gain on **3/3 seeds** (`0.0410 -> 0.0335`, `-0.0075` nats), left `last-8` gain near zero (`0.0039 -> 0.0033`), and **reduced** `avg_earlier_ge5` sensitivity on **3/3 seeds** (`+0.193 -> +0.148`).
-   - **Supported (Short-range `2–4` token context + early-layer / early-lesson preservation):**
-     1. **Lesson-recency & prose concentration:** `mixed64:C` improves validation CE on lessons 1–3 (`L1 -0.073`, `L2 -0.116` on 3/3 seeds, `L3 -0.068`) while worsening lesson 4 (`+0.090` on 3/3 seeds). All pooled gain comes from **`lm` prose (`3.816 -> 3.677`, `-0.139` nats)** while `qa` is unchanged (`4.888 -> 4.886`) and `writing` worsens (`+0.338`). Note: on pooled validation, seed `202` was `+0.039` worse (`s101 -0.104`, `s303 -0.061`, mean `-0.042`).
-     2. **Immediate (`last-1`, i.e., `2–4` token) context boost via distance-bias + Layer 1–4:** `mixed64:C` increased `last-1` gain on **3/3 seeds** (`0.2653 -> 0.3148`, **`+0.0495` nats**, `2.2×` larger than `mixed64:signed`'s `+0.0220`), concentrated in lessons 1–3 (`+0.074 / +0.056 / +0.055`, vs `+0.009` on L4). Layer 1 exit CE alone improved **`-0.239` nats** (`5.065 -> 4.826`), layers 1–4 shifted more attention mass into `d = 1..4` (especially L4: `5.3% -> 34.3%`), and `last-1` gain under `zero_content` (bias-only) rose `+0.067` (`0.161 -> 0.228`) while `zero_bias` stayed flat (`0.124 -> 0.122`).
-     3. **Tighter EMA threshold alignment across lessons:** In `mixed64:C`, MLP preactivation-to-threshold mismatch `rmse(z_mean, tau)` dropped more than **2×** across all four lessons (`0.078–0.087 -> 0.032–0.044`; `mean(z - tau)` from `+0.048..+0.053` to `+0.009..+0.023`), yielding sparser firing (`42%–44%` vs `50%`) and slightly higher deep hidden rank (`19.3–21.5` vs `16.9–19.6`).
+### Rechecking beginning-of-sequence attention
+
+The original code treated key zero as the beginning-of-sequence token (BOS) in every window. The 600 records yielded **662 windows**, including **62 continuation windows** with ordinary content at position zero. These account for 1,941 of 38,321 scored targets. In all, 32,921 scored targets were at position 9 or later.
+
+The [corrected replay](bos_recheck.json) checks all 15 checkpoint hashes against the archive and verifies the unchanged clean and four-token baselines. The table shows mean increases in cross-entropy across three seeds. The corrected intervention uses the actual BOS token ID. It preserves the only legal key at positions zero and one.
+
+| Group | Remove key zero | Remove BOS | Last four plus key zero | Last four plus BOS |
+|---|---:|---:|---:|---:|
+| Growing C | +0.02396 | +0.02391 | +0.92189 | +0.92170 |
+| Mixed C | −0.00525 | −0.00532 | +1.04263 | +1.04126 |
+| Growing signed | +0.12833 | +0.12853 | +1.27157 | +1.28214 |
+| Mixed signed | +0.13859 | +0.13857 | +1.19889 | +1.20906 |
+| Tied B | +0.08159 | +0.08110 | +0.83331 | +0.83092 |
+
+The correction changes these averages by at most 0.011 nats. Removing BOS still affects signed models more than C in these runs. On continuation windows, removing BOS leaves the clean predictions unchanged and allowing BOS alongside the last four tokens preserves the four-token baseline.
+
+### Rechecking the attention ranges
+
+With the corrected token mask, the fraction of attention on non-BOS tokens at least nine positions away ranges from **34.3% to 78.7%** for C and tied B and **27.5% to 69.6%** for the signed groups. These ranges use the 32,921 targets at position ≥9 and take the minimum and maximum over layers 2–8 and training groups after averaging heads and seeds.
+
+We also measured content and positional logits on the same allowed keys per query. Across those layer and group means, content variance ranged from 0.58 to 2.27 for C and tied B and from 4.10 to 9.29 for signed models. Content and bias covariance ranged from −0.064 to +0.168 and −0.074 to +0.062 respectively. The [recorded moments](bos_recheck.json) support the observation of lower content variation. The design still leaves the effect of query/key tying unresolved.
+
+The remaining tables describe the original measurements. See the [wider review](../EARLIER_REVIEW.md) for implications for the other experiments.
 
 ---
 
@@ -42,9 +55,9 @@ All 8 `val_{1..4}.{bin,jsonl}` hashes matched `manifest.json`. All 15 checkpoint
 
 ## 2. Layer-by-Layer Attention & Representation Geometry (Stratified 600-Record Sample, `pos >= 9`)
 
-Common validation sample: first 150 records per lesson (`val_1..val_4`) = `600` records (`637` windows, `38,321` targets; `27,828` targets at `pos >= 9`). Values average 3 seeds and both heads per layer.
+The first 150 records per lesson yield 600 records, 662 windows, 38,321 targets and 32,921 targets at positions ≥9. Values average three seeds and both heads per layer. The archived scale proxy squares the mean standard deviations of content and positional logits and compares their magnitudes. It omits covariance and cannot measure the share of variance explained by content. New runs compute both variances and their covariance on the same allowed keys for each query.
 
-| Group | Layer | Exit CE | `d=1` | `d=2–4` | `d=5–8` | `d>=9` (non-`BOS`) | `BOS` | `KL(a\|\|bias)` | `stdC / stdB` | Content Share | `xCos` | `attCos` | `xRank` | `attRank` |
+| Group | Layer | Exit CE | `d=1` | `d=2–4` | `d=5–8` | `d>=9` (excluding key zero) | Key zero | `KL(a\|\|bias)` | `stdC / stdB` | Scale proxy | `xCos` | `attCos` | `xRank` | `attRank` |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |
 | **`growing64:C`** | L1 | 5.065 | .257 | .301 | .142 | .294 | .006 | 0.733 | `1.50 / 1.21` | 60.5% | .713 | .846 | 22.0 | 10.3 |
 | | L2–4 | 4.532 | .043 | .033 | .291 | .599 | .034 | 0.165 | `0.72 / 2.05` | **11.6%** | .851 | **.999** | 20.9 | **1.5** |
@@ -83,7 +96,7 @@ Entries show mean $\Delta\text{CE}$ (`intervention - clean`, in nats; positive =
 | `avg_earlier_ge5` (uniform on `d>=5`) | **+0.193** | **+0.148** | **+0.587** | **+0.540** | **+0.174** |
 | `horizon_d8` (mask `d>=9`) | +0.300 | +0.352 | +0.944 | +1.000 | +0.319 |
 | `horizon_d4` (mask `d>=5`) | +0.667 | +0.701 | +2.002 | +2.115 | +0.740 |
-| `horizon_d4_plus_bos` (`d<=4` or `BOS`) | **+0.922** | **+1.043** | **+1.272** | **+1.199** | +0.833 |
+| `horizon_d4_plus_bos` (`d<=4` or key zero) | **+0.922** | **+1.043** | **+1.272** | **+1.199** | +0.833 |
 | `horizon_d1` (keep `d==1` only) | +1.999 | +1.774 | +5.319 | +5.213 | +2.245 |
 | `no_bos` (mask `pos=0` for `t>=2`) | +0.024 | -0.005 | +0.128 | +0.139 | +0.082 |
 | `no_attention` (all 8 layers) | +2.754 | +2.001 | +2.845 | +2.581 | +5.260 |
@@ -100,17 +113,14 @@ Entries show mean $\Delta\text{CE}$ (`intervention - clean`, in nats; positive =
 
 ---
 
-## 4. Scope Limits & Reproducibility
+## 4. Reproduce the comparison
 
-- **Scope limits:** Findings apply to these 15 frozen width-64, 8-layer, 2-head checkpoints (3 seeds) trained on `corpus_v1`. Hard ablations (`horizon_d4`, `no_attention`, `no_mlp`) shift internal activations off-manifold; combining them with the mass-preserving `avg_earlier_ge5` intervention and matched-prefix permutation gains (`context_check` / `long_context`) avoids relying on raw ΔCE magnitudes alone.
-- **Artifacts:**
-  - Script: `positive-nn-experiments/gemini_context_v2/analyze_context.py`
-  - Raw machine-readable audit (all 15 checkpoints, per-layer/per-head metrics, counterfactuals, checkpoint & data SHA-256s): `positive-nn-experiments/gemini_context_v2/results.json`
-  - Report: `positive-nn-experiments/gemini_context_v2/REPORT.md`
+Start in `positive-nn-experiments/` with the [project dependencies](../../README.md#quick-start). The optional context restore includes the additional mixed-training checkpoints. The focused replay checks the archived baselines and writes a separate result. The full analysis also computes prefix probes and other interventions. Use a fresh output filename when repeating a run.
 
 ```bash
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
-PYTHONDONTWRITEBYTECODE=1 positive-nn-experiments/.venv/bin/python -B \
-  positive-nn-experiments/gemini_context_v2/analyze_context.py \
-  --sample-per-stage 150 --out positive-nn-experiments/gemini_context_v2/results.json
+python -B restore_artifacts.py --context
+python -B gemini_context_v2/recheck_bos.py --out bos_replay.json
+python -B gemini_context_v2/analyze_context.py --sample-per-stage 150
 ```
+
+The full analysis defaults to `results_bos_v2.json` beside the [analysis script](analyze_context.py). The [original results](results.json) remain available for comparison.

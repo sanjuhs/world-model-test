@@ -35,13 +35,14 @@ CURL = ["curl", "-q", "--fail", "--silent", "--show-error", "--location",
         "--proto", "=https", "--retry", "3", "--connect-timeout", "15", "--max-time", "600"]
 
 
-def entries(full):
+def entries(full, context=False):
+    patterns = TEST_INPUTS + (("positive_lab/runs/mixed64/*_s4.pt",) if context else ())
     for base, manifest, digest in ARCHIVES:
         raw = subprocess.check_output([*CURL, base + manifest])
         if sha256(raw).hexdigest() != digest:
             raise ValueError(f"Checksum mismatch for {manifest}")
         for item in json.loads(raw)["files"]:
-            if full or any(fnmatchcase(item["path"], p) for p in TEST_INPUTS):
+            if full or any(fnmatchcase(item["path"], p) for p in patterns):
                 yield base, item
 
 
@@ -72,7 +73,9 @@ def restore(job):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Restore every file in both pinned manifests")
-    jobs = list(entries(parser.parse_args().full))
+    parser.add_argument("--context", action="store_true", help="Include mixed64 for the 15-checkpoint context audit")
+    args = parser.parse_args()
+    jobs = list(entries(args.full, args.context))
     size = sum(item["bytes"] for _, item in jobs)
     print(f"Checking {len(jobs)} files ({size / 2**20:.1f} MiB), downloading missing files.", flush=True)
     with ThreadPoolExecutor(max_workers=6) as pool:
