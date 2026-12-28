@@ -6,7 +6,8 @@ python3 cloud/verify.py
 for dir in analog stream overlap bridge-eco; do
   (cd "$dir" && python3 -m unittest discover -v)
 done
-python3 -m unittest -v test_system test_followup test_margins
+python3 -m unittest -v test_system test_followup test_margins test_gate test_draft
+(cd cache-study && python3 -m unittest -v test_cache test_tile)
 python3 idle-eco/report.py
 sh digital/rtl.sh
 sh digital/check/rtl.sh

@@ -2,6 +2,8 @@
 
 [Overview](README.md) · [Current results](continuous.csv) · [Simulation](challenge.py) · [Service sweep](continuous.py) · [Regression tests](test_followup.py)
 
+**Earlier baseline.** See the [revised results](restart.md) for draft state recovery, complete stripes and clock gating. This page preserves the original two-step draft calculation for comparison.
+
 **Start at 100 tokens/s.** Test a 48-group player with 1,536 data wires first. It uses 25% fewer data wires than the 64-group design, with more projected power margin than 52 groups. In the table below, 48 groups clear both 100 tokens/s and 1 W in 4,085 of 4,096 trials. The highest-speed case averages 150.3 tokens/s but exceeds one watt. These projections assume a separately fabricated storage disc and a reusable player can achieve aggressive energy goals. They are not silicon results.
 
 ## Continuous decode, no added idle interval

@@ -5,7 +5,12 @@ from system import save
 
 # Process-independent objectives, no feature-size multipliers.
 def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
-           start=2048,length=512,burst=False,limit=150,trials=4096,seed=5443,folds=1,util=1.,continuous=False,return_trials=False):
+           start=2048,length=512,burst=False,limit=150,trials=4096,seed=5443,folds=1,util=1.,continuous=False,return_trials=False,
+           kv_reads=1,kv_GBs=256,kv_pJ=.50,draft_sync='omitted',return_counts=False):
+    if draft_sync not in ('omitted','serial','fused'):
+        raise ValueError('invalid draft synchronization policy')
+    if kv_reads not in (1,2,3) or kv_GBs<=0 or kv_pJ<0:
+        raise ValueError('invalid KV traffic, bandwidth or energy')
     if p2 is None: p2=p
     layers,width,ffn={8:(32,4096,14336),14:(48,5120,13824)}[model]
     dl,dw={100:(8,768),200:(12,1024)}[draft]
@@ -24,10 +29,10 @@ def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
     core=min(3584.,g*replicas*group_rate*util)
     syst_ms=max(1000*wire*issues/wire_rate,1000*stored/(1600*8),
                 1000*model*n/core)
-    # Prefix is read once across all target positions. New KV appended for all.
-    kv=2*layers*1024*16*(token+n)/1e9
+    # Reread only the old prefix. Forward the three new positions locally.
+    kv=2*layers*1024*16*(kv_reads*token+n)/1e9
     att=2*width*layers*(n*token+n*(n+1)/2)/1e9
-    other_ms=np.maximum(kv/(256*8),att*folds/core)*1000+.002*(4*layers+1)
+    other_ms=np.maximum(kv/(kv_GBs*8),att*folds/core)*1000+.002*(4*layers+1)
     # Draft reads a separate W4 image and its own GQA cache for each proposal.
     # 128 GB/s shared draft memory port, 512 GMAC/s, 20 us dispatch per draft.
     dbits=draft*.00425
@@ -47,8 +52,13 @@ def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
     fixed=.1+stored/8*5/1024+g*(1+clock*(replicas-1))/1000
     pass_ms=syst_ms+other_ms+d_ms+extra_ms
     tx=wire*.03
-    rail_mJ=stored*.07+wire*(.03+.02)+model*n*.20+kv*.50+att*max(.5,folds*.20)+d_mJ+extra_mJ
+    rail_mJ=stored*.07+wire*(.03+.02)+model*n*.20+kv*kv_pJ+att*max(.5,folds*.20)+d_mJ+extra_mJ
     input_mJ=rail_mJ/.90+tx/txeff+fixed/.90*pass_ms
+    # The original two-step trace remains reproducible as 'omitted'.
+    # With two accepted proposals, process the uncached second proposal
+    # before (serial) or together with (fused) the bonus token next round.
+    if draft_sync!='omitted':
+        catch_ms,catch_mJ=catchup(token,draft,dl,dw,draft_sync)
     # Repeated rejection bursts use a persistent two-state sequence with
     # stationary 20% difficult passes. Preserve both conditional means by
     # modulating only proposal 1. p2 is independent given acceptance of p1.
@@ -59,12 +69,22 @@ def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
     elapsed=np.zeros(trials)
     energy=np.zeros(trials)
     passes=np.zeros(trials,dtype=int)
+    pending=np.zeros(trials,dtype=bool)
+    count=np.zeros(trials,dtype=int)
     for _ in range(length):
         live=at<length
         if not live.any():break
         index=at[live]
         a,b,c=rng.random((3,len(index)))
         prob=p+np.where(hard[live],-delta,delta/4) if burst else p
+        if draft_sync!='omitted' or return_counts:
+            due=pending[live]
+            count[live]+=due
+            if draft_sync!='omitted':
+                delay=catch_ms[index]*due
+                elapsed[live]+=delay
+                energy[live]+=(catch_mJ[index]*due+fixed*delay)/.90
+            pending[live]=(a<prob)&(b<p2)
         at[live]+=1+(a<prob)*(1+(b<p2).astype(int))
         hard[live]=c<np.where(hard[live],.9,.025)
         elapsed[live]+=pass_ms[index]
@@ -72,6 +92,8 @@ def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
         passes[live]+=1
     assert np.all(at>=length)
     deadline=1000*length/limit
+    if return_counts:
+        return elapsed, energy, passes, count
     if return_trials:
         return elapsed, energy, passes
     # Grant ideal slack pacing to the requested average. Pay clocked idle.
@@ -97,6 +119,24 @@ def stress(model=8,g=43,replicas=3,p=.85,p2=None,draft=100,clock=.3,txeff=.90,
                 full_input_W=energy.sum()/elapsed.sum(),mean_mJ_token=energy.mean()/length,
                 paced_input_W=paced.sum()/np.maximum(elapsed,deadline).sum(),
                 hit_rate=int(ready.sum()),hit_both=int(meets.sum()),fraction=meets.mean(),**more)
+
+def catchup(token,draft,dl,dw,mode):
+    # token = prefix length before the latest committed input. The missing
+    # penultimate position attends to token keys (own key included).
+    ops=draft/1000+2*dl*dw*token/1e9
+    mem=draft*.00425+2*dl*256*16*token/1e9
+    if mode=='serial':
+        return .02+1000*np.maximum(mem/1024,ops/512),.02+mem*.50+ops*.20
+    if mode!='fused':
+        raise ValueError('need serial or fused')
+    # The first normal step prices a read of token existing entries and
+    # one append. Instead read token-1 entries and append two, at equal
+    # byte count. Both queries share the same weight read and dispatch.
+    usual_ops=draft/1000+2*dl*dw*(token+1)/1e9
+    usual_mem=draft*.00425+2*dl*256*16*(token+1)/1e9
+    before=np.maximum(usual_mem/1024,usual_ops/512)
+    after=np.maximum(usual_mem/1024,(ops+usual_ops)/512)
+    return 1000*(after-before),ops*.20
 
 def cases():
     for m in [8,14]:

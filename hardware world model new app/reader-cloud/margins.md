@@ -2,6 +2,8 @@
 
 [Study](README.md) · [Simulation](margins.py) · [Paired results](margins.csv) · [Tests](test_margins.py)
 
+**Earlier baseline.** See the [revised results](restart.md) for draft state recovery, complete stripes and clock gating. This page preserves the original two-step draft calculation for comparison.
+
 **The projected 115 tokens/s at 0.891 W needs a substantially lower idle cost than the simulated 55 nm reader.** Reusing just that analog idle draw, the forwarded clock and the lowest phase allowance consumes 4.579 mW per group. Even granting free digital and replica clocks, this raises input to 1.050 W. That makes an idle-power measurement a priority before scaling the connector.
 
 ## Where the one-watt budget breaks

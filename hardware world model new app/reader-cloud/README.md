@@ -4,11 +4,11 @@
 
 **The 55 nm reader and arithmetic still exceed one watt at 100–150 tokens/s.** The reviewed budget for 8B at 10 tokens/s is **0.87–0.88 W with 256 wires**, or **1.17–1.19 W with 512 wires** when all groups stay clocked. The isolated, retimed bridge now passes three timing corners. The complete system remains unverified.
 
-**The best candidate for a first faster design is 48 groups of 32 wires.** Under [aggressive mixed-node assumptions](sustained.md), dense 8B projects **115.3 tokens/s at 0.891 W** across simulated 512-token replies. 4,085 of 4,096 trials met 100 tokens/s below 1 W. At 64 groups the average rises to **150.3 tokens/s and 1.125 W**. This assumes a 28 nm storage-only disc and reusable 7 or 12 nm player can meet specific energy goals. None of these three nodes was simulated. No real model acceptance or physical power was measured.
+**Updated dense 8B target.** With 48 groups of 32 data wires, the [revised simulation](restart.md) projects **112.7 tokens/s at 0.8905 W** under aggressive mixed-node goals. It now counts a missing draft step and whole groups of frames. Of 4,096 synthetic replies, 4,072 reached 100 tokens/s below 1 W. At 64 groups the estimate is **146.2 tokens/s at 1.120 W**. These goals assume a 28 nm storage-only disc and reusable 7 or 12 nm player. Those nodes, acceptance on a trained model and physical power remain unverified.
 
-**Power margin.** The 48-group design allows less than 3.645 mW of fixed power per group at its original ROM and link targets. The 55 nm analog idle and clock comparison already reaches 4.579 mW. [Check the paired memory and clock sensitivities](margins.md).
+**What breaks the target?** Using simulated 55 nm front-end costs and a small ROM reference with the same optimistic compute raises the 48-group result to **1.246–1.287 W** even with clock gating. [52 clock restart runs](phase/restart.csv) show that a persistent 1% supply shift still fails the timing screen. [Sharing one cache read](cache-study/README.md) cut counted prefix traffic threefold while preserving the synthetic attention outputs to within 4.77 × 10⁻⁷.
 
-[Continuous results](continuous.csv) · [Reported corrections and reply-level tests](sustained.md) · [Revised 55 nm schedule](retimed.csv)
+[Earlier memory and clock sensitivities](margins.md) · [Continuous results](continuous.csv) · [Reported corrections and reply-level tests](sustained.md) · [Revised 55 nm schedule](retimed.csv)
 
 ![Simulated block estimates and mixed-node throughput sensitivity for dense 8B](design.png)
 
