@@ -5,3 +5,4 @@ cd "$(dirname "$0")"
 python3 -B activation/test_activation.py
 sh packing/verify.sh
 python3 -B test_direct.py
+python3 -B test_attention.py

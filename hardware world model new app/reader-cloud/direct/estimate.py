@@ -41,13 +41,35 @@ def attention_price(m,mode):
     return forecast(m,10,mode)['attention_pJ']
 
 @lru_cache(None)
-def service(m,g,p,overlap,start,kv_bits):
+def route_plan(m,g,p):
+    """Repeat the independent physical checks when extending the archived grid."""
+    existing=[x for x in rows(HERE/'route/passes.csv') if int(x['model_B'])==m and
+              int(x['groups'])==g and int(x['period'])==p and x['positions']=='1']
+    if existing:
+        row,=existing
+        return row
+    from route.route import shapes,projection,summarize
+    from route.validate import verify
+    assert m==8 and 8<=g<=12 and 138<=p<=196
+    projections=[projection(m,g,p,1,*shape) for shape in shapes(m)]
+    for r in projections:
+        assert verify(r)==r['live_chunks']
+    row,=summarize(projections)
+    assert row['guard_ok'] and row['dwell_ok'] and row['single_sink_tail_cycles']==row['tail_cycles']
+    return row
+
+@lru_cache(None)
+def service(m,g,p,overlap,start,kv_bits,attention_util=None):
     """Shared capacity, four W4 issue slots per attention MAC."""
-    q=pick(HERE/'route/passes.csv',model_B=m,groups=g,period=p,positions=1)
+    q=route_plan(m,g,p)
     L={8:32,14:48}[m]
     kv,att,dispatch=workload(m,start+np.arange(512),kv_precision=kv_bits)
     x=kv*1000/min(256,4*g)
-    y=att*1000/min(2000,g*3*4096/(p*6*4))
+    # None explicitly reproduces the initial issue-throttled reference.
+    # A fixed utilization separates local attention from cartridge stalls.
+    u=137/p if attention_util is None else attention_util
+    assert 0<u<=1
+    y=att*1000/min(2000,g*3*4096*u/(137*6*4))
     rest=np.maximum(x,y) if overlap else x+y
     # Add two cycles for SRAM prime per projection. Keep the conservative
     # 72-slot tail even with a new 24-slot packer. Charge 50 us miscellaneous.
@@ -55,8 +77,8 @@ def service(m,g,p,overlap,start,kv_bits):
     return q,kv*8,att,x,y,rest+base
 
 def player(m,g,p,mode='random',rom=.30,overlap=True,start=2048,kv_bits=16,phase=2.,q_fF=112,
-           kv_fee=4.,trace=False):
-    q,kv,att,x,y,ms=service(m,g,p,overlap,start,kv_bits)
+           kv_fee=4.,trace=False,attention_util=None):
+    q,kv,att,x,y,ms=service(m,g,p,overlap,start,kv_bits,attention_util)
     trios=int(q['trios'])
     n=g*trios
     w=int(q['padded_weights'])*1e-9

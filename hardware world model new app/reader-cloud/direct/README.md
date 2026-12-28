@@ -2,9 +2,27 @@
 
 [Project overview](../README.md) · [Operating points](systems.csv) · [Sensitivities](stress.csv) · [Calculator](estimate.py) · [Checks](test_direct.py)
 
-**The strongest low-speed candidate here is dense 8B on 384 data wires at a 196-cycle issue period.** It projects 10 tokens/s at **0.883–0.898 W input**, including modeled inference and 90% conversion. Its slowest token takes 86.0 ms with concurrent KV access and attention, or 93.0 ms when these are serial. There is no measured device, and there is no allowance for every physical integration risk. This pace is a reference for the [100–150 tokens/s target](../arithmetic/README.md).
+**A 320-wire option projects 10 tokens/s at 0.847–0.862 W input** with 70% attention utilization and a 163-cycle transfer period. The 55 nm arithmetic and storage assumptions include 90% conversion. With serial KV and attention the worst token takes 98.50 ms, leaving 1.50 ms against the deadline. The 384-wire option at a more relaxed 196-cycle issue period reaches 92.94 ms at 0.883–0.898 W. These are estimates for a direct decoder without draft or prefill. The faster [100–150 tokens/s study](../cadence/findings.md) uses a different three-position verifier.
 
-## Single-sequence test
+## Attention independent of the reader
+
+The original estimate throttled attention to the external issue period P. That silently assumed utilization 137/P, which is 99.28% at P=138 and 69.90% at P=196. The [revised comparison](attention.csv) fixes utilization independently at 70%, 85% or 100%. For this model the local attention capacity is groups × 3 × 4,096 × utilization / (137 × 6 × 4) GMAC/s. Four slots per attention MAC remain an assumption. Real dispatch and memory conflicts could lower utilization. The [compact sweep](compact.csv) tests seven additional cadences or controls with 8–12 groups. All use at most 85% of raw wire capacity.
+
+| Groups, P | Wire use | Minimum utilization for serial service | Worst overlap / serial at 70% | Serial deadlines met | Input at 10 tokens/s |
+|---|---:|---:|---:|---:|---:|
+| 9, 163 | 84.66% | 104.33% | 100.06 / 109.38 ms | 0 / 512 | Miss |
+| 10, 163 | 84.66% | 66.13% | 90.11 / 98.50 ms | 512 / 512 | 0.847–0.862 W |
+| 10, 196 | 70.41% | 125.77% | 102.99 / 111.38 ms | 0 / 512 | Miss |
+| 11, 196 | 70.41% | 74.51% | 93.78 / 101.41 ms | 395 / 512 | Miss |
+| 12, 196 | 70.41% | 52.61% | 85.95 / 92.94 ms | 512 / 512 | 0.883–0.898 W |
+
+The 10-group candidate saves 64 data contacts and about 36 mW against 12 groups, in exchange for much less tolerance to stalls. The 9-group case misses six deadlines even with overlap. At 10 groups and P=196, overlapping cache service needs at least 79.23% attention utilization. With ideal utilization it meets all 512 deadlines at 95.29 ms worst, but serial service still misses 358. At 12 groups and a 4,096-token prefix, ideal utilization and overlap restore the deadline at 91.50 ms. Random traffic then needs 1.016 W and correlated traffic leaves less than 0.1 mW headroom. No savings are claimed by missing deadlines. Each 512-token FIFO check charges through the later of the last completion and the end of the final 100 ms interval.
+
+The 0.30 pJ/bit cartridge charge below includes an assumed distribution network. An implementation with longer wiring or additional switching may exceed it. Physical area, per-pin cost and wake current also require checks before reducing the number of groups.
+
+## Original issue-linked reference
+
+The following table preserves the first calculation for comparison. The linked rate applies only here and in the original [operating points](systems.csv) and [stress cases](stress.csv).
 
 Each new token requires one full pass over the target and no draft. Start from a 2,048-token prefix and generate 512 more. One group contains 32 data wires at 2 Gb/s each, three [signed W4 by I8 engines](../arithmetic/tree/README.md), three exact local folds, a one-position [24-word packer](packing/README.md), one [activation controller](activation/README.md) and a 65-bit reduction hop. The cartridge stores weights, binary16 scales, masks and XOR trailers. Arithmetic and mutable state are in the player.
 
@@ -41,8 +59,8 @@ The representative 12-group random case takes 64.26 ms for the [dense pass](rout
 
 The model uses 0.30 pJ per stored bit for ROM and delivery within the cartridge, 2 mW phase circuitry per end and group, 4 pJ per KV bit, a four-slot service proxy for each attention MAC and the earlier [attention energy assumption](../system.py). SRAM readout sees 112 fF external Q loading. The dynamic estimates use the driven controller's worst observed read and write increments, TT SRAM tables, launch activity and scheduled event counts. The endpoints and bridge use the [fixed-frame design](../reduction/handoff/README.md). Quiet power applies throughout service. Incremental cost per trio at periods 150 and 160 interpolates between the 138- and 196-cycle replays. Each loaded physical output is charged once.
 
-- At 12 groups the 1 W limit requires ROM delivery **below 0.567 pJ per stored bit** if every other term stays unchanged. Raising the phase allowance to 6 mW per end instead gives 1.005 W. A 4,096-token starting prefix misses both limits at the original phase allowance. The 14B case on 20 groups already exceeds 1 W even if ROM dynamic reads were free.
+- At 12 groups the 1 W limit requires ROM delivery **below 0.567 pJ per stored bit** if every other term stays unchanged. Raising the phase allowance to 6 mW per end instead gives 1.005 W. At the issue-linked rate and original phase allowance a 4,096-token prefix misses both limits on random traffic. The 14B case on 20 groups already exceeds 1 W even if ROM dynamic reads were free.
 - A literal replication of the [small ROM reference](../../reader-prototype/rom/README.md) would occupy about **6,423 mm²** for 8B and **11,247 mm²** for 14B. A 120 mm circle has 11,310 mm² before holes, pads, dicing, decoupling or routing. Both exceed 50% area coverage. This is an area warning about that specific macro. A different large ROM organization or stacked dies require new timing, yield, cost and power evidence.
 - The route still retains a 72-cycle drain reservation, two SRAM prime cycles per projection and the stated dispatch cost. The shorter packer fits all one-position dwell times. The controller and packer have separate gate replays. Whole-player timing, cross-chip phase recovery, terminal writeback, a real address map, analog reliability, a full KV memory and trained-model latency remain open.
 
-Run `python3 -B estimate.py` and `sh verify.sh` here. The first script produces 960 operating points and 88 stresses. The second rechecks the [route counts](route/README.md), [controller](activation/README.md), [packer](packing/README.md), table identities, saturated rates and power thresholds.
+Run `python3 -B estimate.py`, `python3 -B attention.py` and `sh verify.sh` here. The scripts produce 960 earlier operating points, 88 stresses, [1,280 deadline comparisons](attention.py) and 210 compact cases. The [new tests](test_attention.py) check the FIFO deadlines, energy and analytical utilization threshold. The shell script also rechecks the [route counts](route/README.md), [controller](activation/README.md), [packer](packing/README.md), table identities, saturated rates and power thresholds.

@@ -4,7 +4,7 @@
 
 **A 56-group design averages 152.95 tokens/s at 1.49–1.53 W projected input.** It needs full service on 1,792 data wires and seven parallel destinations. Only 2,892 of 4,096 synthetic replies sustain 150 tokens/s. With 72 groups and 84.7% wire occupancy, 4,082 replies clear 150 tokens/s at 1.71–1.77 W. The [latest comparison](cadence/findings.md) includes the draft, cache and inference. All estimates are pre-silicon.
 
-**The closest 1 W case depends on unverified prices.** At 48 groups the new [predictive activation logic](predictive/activation/README.md) and optimistic storage and reader prices give **107.93 tokens/s at 0.982–0.989 W**. Substituting component estimates raises input to **1.153–1.187 W**. At 14B and 114.92 tokens/s the corresponding estimate is 2.08–2.14 W. The [direct 8B comparison](direct/README.md) at 10 tokens/s projects 0.883–0.898 W before further receiver gating.
+**The closest 1 W case depends on unverified prices.** At 48 groups the new [predictive activation logic](predictive/activation/README.md) and optimistic storage and reader prices give **107.93 tokens/s at 0.982–0.989 W**. Substituting component estimates raises input to **1.153–1.187 W**. At 14B and 114.92 tokens/s the corresponding estimate is 2.08–2.14 W. The [direct 8B comparison](direct/README.md) at 10 tokens/s projects 0.847–0.862 W with 320 data wires and 70% attention utilization. That case assumes an all-in cartridge read of 0.30 pJ/bit.
 
 [Timing and terminal bottlenecks](cadence/README.md) · [Endpoint timing](predictive/reader/README.md) · [Draft-rate evidence](acceptance/README.md) · [Per-reply thresholds](cadence/deadlines.csv) · [Earlier experiments](PROGRESS.md)
 
