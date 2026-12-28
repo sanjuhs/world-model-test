@@ -28,3 +28,5 @@ sh activation/storage/compact/verify.sh
 python3 -B activation/storage/compact/sta.py
 sh activation/storage/issued/verify.sh
 sh reduction/verify.sh
+
+sh arithmetic/verify.sh

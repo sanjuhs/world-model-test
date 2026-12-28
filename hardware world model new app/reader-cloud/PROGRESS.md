@@ -1,6 +1,6 @@
 # Evidence behind the changing estimates
 
-[Current estimates](reduction/handoff/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
+[Current estimates](arithmetic/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
 
 The table follows one design, a storage-only W4 disc feeding a 48-group reusable player with 1,536 data wires. It assumes an aggressive storage, link and computation budget plus 85% conditional draft acceptance. Each row represents a different set of costs or a different implementation. The values cannot be interpreted as measured gains on the same hardware.
 
@@ -25,6 +25,8 @@ The 1 W requirement applies to the whole input. The last two substitutions retai
 | Grant clean local clock stops during gaps and filling | 107.95 | 3.783–3.877 | [Sensitivity](reduction/park.csv) |
 
 The [fixed reader and gated handoff](reduction/handoff/README.md) subsequently replaced both digital framing charges and the bridge. At 48 groups, random activity saves 127.68 mW in the bridge, adds 64.76 mW in the reader, and adds 0.11 mW of mask storage and reads. Input drops from 4.196 to **4.133 W** before additional clock stops. At 72 groups the corresponding change is from 5.989 to **5.877 W**. The [full group gate replay](reduction/splice/README.md) checks logical operation. It cannot provide a full-system power measurement.
+
+The [fused arithmetic engine](arithmetic/README.md) cuts the 48-group random case from 4.133 W to **3.523 W**. At 72 groups it cuts 5.877 W to **5.008 W**. The slow-corner test failed on broad input slews before six cells were resized. Both timing screens and the gate replay are archived. A second calculation rebuilds the energy and time from events for every reply. With 70% conditional acceptance, even the aggressive 48-group case falls to 92.47 tokens/s.
 
 At 150 outputs/s, the energy limit is 6.67 mJ per output. The compact 72-group design projects 8.95 mJ per output at design goals, before several unresolved costs. It misses the 150 tokens/s threshold on part of the simulated reply population.
 
