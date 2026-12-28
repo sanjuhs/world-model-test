@@ -14,7 +14,7 @@ CASES=((8,48),(8,56),(8,64),(8,72),(8,84),(14,96))
 def engine(activity):
     return pick(MAC,method='vcd_clock',variant='tap16',corner='tt',activity=activity)
 
-def finite(m,g,compact=True,front='goal',logic='goal',price=.2,cap=56,corner=TT):
+def finite(m,g,compact=True,front='goal',logic='goal',price=.2,cap=56,corner=TT,return_trials=False):
     b,dur,rail,n=evaluate(m,g,front=front,before_local=True)
     work=pick(HERE.parent/'ownership/budget.csv',model_B=m,groups=g,corner=corner,
               mode='ring' if compact else 'broadcast')
@@ -49,6 +49,8 @@ def finite(m,g,compact=True,front='goal',logic='goal',price=.2,cap=56,corner=TT)
         mac=n*b['padded_B']*3*(busy-.20)+dur*g*(9*quiet-.6)*.001
         bridge=dur*g*qbridge*.001+n*b['padded_B']*(abridge-qbridge)/(3*float(e['offered_GMAC_s']))
     totals=rail+static+controller+n*(ram+net)+mac+bridge
+    if return_trials:
+        return b,dur,totals,n
     energy=totals/ETA
     tps=512000/dur.mean()
     power=energy.sum()/dur.sum()

@@ -1,6 +1,6 @@
 # Evidence behind the changing estimates
 
-[Current estimates](activation/storage/issued/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
+[Current estimates](reduction/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
 
 The table follows one design, a storage-only W4 disc feeding a 48-group reusable player with 1,536 data wires. It assumes an aggressive storage, link and computation budget plus 85% conditional draft acceptance. Each row represents a different set of costs or a different implementation. The values cannot be interpreted as measured gains on the same hardware.
 
@@ -15,6 +15,15 @@ The table follows one design, a storage-only W4 disc feeding a 48-group reusable
 | Substitute 55 nm reader and small ROM event | 108.33 | 1.342–1.382 | [Comparison](activation/storage/issued/player.csv) |
 | Also substitute 55 nm arithmetic and data handoff | 108.33 | 3.614–3.724 | [Replayed engine](stream/clocked/README.md) |
 
-The 1 W requirement applies to the whole input. The last two substitutions retain optimistic assumptions elsewhere. At 150 outputs/s, the energy limit is 6.67 mJ per output. The compact 72-group design projects 8.81 mJ per output at design goals, before several unresolved costs. It misses the 150 tokens/s threshold on part of the simulated reply population.
+The 1 W requirement applies to the whole input. The last two substitutions retain optimistic assumptions elsewhere. The next table replaces the earlier 32-bit network surcharge and updates the cadence for the same replies.
 
-The next evidence needed includes a timed network for the partial sums, data from a real trained draft and target, a sufficiently large KV store with a measured access and standby budget, wake and supply stability, and a jointly routed interface. The [cache experiment](cache-study/precision/README.md) describes a possible trade between precision and traffic. Nothing in these tests demonstrates a complete 28 nm ROM, a 7 or 12 nm player, or a reliable removable connector.
+| Updated 48-group case | 8B aggregate tokens/s | Projected input W | Evidence |
+|---|---:|---:|---|
+| Charge a 65-bit ring, single-port buffers and write-through activity at design goals | 107.96 | 0.996 | [Schedule and costs](reduction/README.md) |
+| Replace reader and ROM prices | 107.95 | 1.353–1.392 | [Component substitutions](reduction/system_cost.csv) |
+| Also replace the local arithmetic, reduction, serialization and bridge | 107.95 | 4.102–4.196 | [Loaded interfaces](reduction/join/README.md) |
+| Grant clean local clock stops during gaps and filling | 107.95 | 3.783–3.877 | [Sensitivity](reduction/park.csv) |
+
+At 150 outputs/s, the energy limit is 6.67 mJ per output. The compact 72-group design projects 8.95 mJ per output at design goals, before several unresolved costs. It misses the 150 tokens/s threshold on part of the simulated reply population.
+
+The next evidence needed includes a jointly routed network with an implemented calendar, data from a real trained draft and target, a sufficiently large KV store with a measured access and standby budget, wake and supply stability, and a jointly routed interface. The [cache experiment](cache-study/precision/README.md) describes a possible trade between precision and traffic. Nothing in these tests demonstrates a complete 28 nm ROM, a 7 or 12 nm player, or a reliable removable connector.
