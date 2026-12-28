@@ -1,0 +1,158 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+worst slack max 0.124148
+worst slack min 0.027611
+tns max 0.000000
+tns min 0.000000
+Startpoint: rst_n (input port clocked by launch)
+Endpoint: _1201_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v rst_n (in)
+   0.08318    0.18318 ^ _0953_/Y (NAND2X0P5H7R)
+   0.07437    0.25755 v _1113_/Y (NOR2X0P5H7R)
+   0.00000    0.25755 v _1201_/D (DFFQX3H7R)
+              0.25755   data arrival time
+
+   0.00000    0.00000   clock launch (rise edge)
+   0.18324    0.18324   clock network delay (propagated)
+   0.02000    0.20324   clock uncertainty
+   0.00000    0.20324   clock reconvergence pessimism
+              0.20324 ^ _1201_/CK (DFFQX3H7R)
+   0.02671    0.22994   library hold time
+              0.22994   data required time
+---------------------------------------------------------------
+              0.22994   data required time
+             -0.25755   data arrival time
+---------------------------------------------------------------
+              0.02761   slack (MET)
+
+
+Startpoint: _1128_ (rising edge-triggered flip-flop clocked by capture)
+Endpoint: _1133_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.37674    0.37674   clock network delay (propagated)
+   0.00000    0.37674 ^ _1128_/CK (DFFQX1H7R)
+   0.31763    0.69437 v _1128_/Q (DFFQX1H7R)
+   0.74082    1.43519 ^ _1114_/Y (NOR4X0P5H7R)
+   0.41754    1.85273 v _1115_/Y (OAI21X0P5H7R)
+   0.22789    2.08062 ^ _1116_/Y (AOI21X0P5H7R)
+   0.00002    2.08063 ^ _1133_/D (DFFQX1H7R)
+              2.08063   data arrival time
+
+   2.00000    2.00000   clock capture (rise edge)
+   0.33667    2.33667   clock network delay (propagated)
+  -0.05000    2.28667   clock uncertainty
+   0.02230    2.30897   clock reconvergence pessimism
+              2.30897 ^ _1133_/CK (DFFQX1H7R)
+  -0.10419    2.20478   library setup time
+              2.20478   data required time
+---------------------------------------------------------------
+              2.20478   data required time
+             -2.08063   data arrival time
+---------------------------------------------------------------
+              0.12415   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _1132_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v rst_n (in)
+   0.26683    0.36683 v hold54/Y (BUFX8H7R)
+   0.12439    0.49122 ^ _1100_/Y (AOAI211X0P5H7R)
+   0.06045    0.55167 v _1101_/Y (AOI2BB1X0P5H7R)
+   0.00000    0.55167 v _1132_/D (DFFQX3H7R)
+              0.55167   data arrival time
+
+   0.00000    0.00000   clock capture (rise edge)
+   0.37794    0.37794   clock network delay (propagated)
+   0.02000    0.39794   clock uncertainty
+   0.00000    0.39794   clock reconvergence pessimism
+              0.39794 ^ _1132_/CK (DFFQX3H7R)
+   0.01657    0.41450   library hold time
+              0.41450   data required time
+---------------------------------------------------------------
+              0.41450   data required time
+             -0.55167   data arrival time
+---------------------------------------------------------------
+              0.13717   slack (MET)
+
+
+Startpoint: _1198_ (rising edge-triggered flip-flop clocked by launch)
+Endpoint: _1190_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.18325    0.18325   clock network delay (propagated)
+   0.00000    0.18325 ^ _1198_/CK (DFFQX3H7R)
+   0.31049    0.49374 ^ _1198_/Q (DFFQX3H7R)
+   0.30039    0.79413 ^ _0637_/Y (NOR4BX4H7R)
+   0.29643    1.09056 ^ rebuffer43/Y (BUFX2P5H7R)
+   0.45168    1.54225 v _0960_/Y (NAND2X1P4H7R)
+   0.30215    1.84440 ^ _0975_/Y (AOI21X0P5H7R)
+   0.00001    1.84441 ^ _1190_/D (DFFQX1H7R)
+              1.84441   data arrival time
+
+   2.00000    2.00000   clock launch (rise edge)
+   0.17473    2.17473   clock network delay (propagated)
+  -0.05000    2.12473   clock uncertainty
+   0.00835    2.13308   clock reconvergence pessimism
+              2.13308 ^ _1190_/CK (DFFQX1H7R)
+  -0.12924    2.00384   library setup time
+              2.00384   data required time
+---------------------------------------------------------------
+              2.00384   data required time
+             -1.84441   data arrival time
+---------------------------------------------------------------
+              0.15943   slack (MET)
+
+
+max slew
+
+Pin                                       Limit       Slew      Slack
+---------------------------------------------------------------------
+_1114_/Y                                0.79566    1.10005   -0.30439 (VIOLATED)
+_1115_/A1                               0.79566    1.10005   -0.30439 (VIOLATED)
+_1116_/A1                               0.79566    1.10005   -0.30439 (VIOLATED)
+_0962_/Y                                0.79566    0.98257   -0.18691 (VIOLATED)
+_0963_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_0965_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_0967_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_0969_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_0971_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_0973_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_0975_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+_1120_/B0                               0.79566    0.98257   -0.18691 (VIOLATED)
+
+max capacitance
+
+Pin                                       Limit        Cap      Slack
+---------------------------------------------------------------------
+_0962_/Y                                0.01562    0.02185   -0.00623 (VIOLATED)
+_1114_/Y                                0.00485    0.00777   -0.00292 (VIOLATED)
+_0563_/Y                                0.06949    0.07050   -0.00101 (VIOLATED)
+_0635_/Y                                0.09273    0.09273   -0.00001 (VIOLATED)

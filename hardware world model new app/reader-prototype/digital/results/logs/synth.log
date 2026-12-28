@@ -1,0 +1,789 @@
+/----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)
+
+-- Executing script file `synth.ys' --
+
+1. Executing Verilog-2005 frontend: reader.v
+Parsing Verilog input from `reader.v' to AST representation.
+Generating RTLIL representation for module `\reader'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \reader
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \reader
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 12 switch rules as full_case in process $proc$reader.v:51$13 in module reader.
+Marked 3 switch rules as full_case in process $proc$reader.v:26$6 in module reader.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 2 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\reader.$proc$reader.v:51$13'.
+     1/25: $0\rx_word[55:0] [55:49]
+     2/25: $0\rx_word[55:0] [48:42]
+     3/25: $0\out_data[63:0] [55:48]
+     4/25: $0\rx_word[55:0] [41:35]
+     5/25: $0\out_data[63:0] [47:40]
+     6/25: $0\rx_word[55:0] [34:28]
+     7/25: $0\out_data[63:0] [39:32]
+     8/25: $0\rx_word[55:0] [27:21]
+     9/25: $0\out_data[63:0] [31:24]
+    10/25: $0\rx_word[55:0] [20:14]
+    11/25: $0\out_data[63:0] [23:16]
+    12/25: $0\rx_word[55:0] [13:7]
+    13/25: $0\out_data[63:0] [15:8]
+    14/25: $0\rx_word[55:0] [6:0]
+    15/25: $0\out_data[63:0] [7:0]
+    16/25: $3\j[31:0]
+    17/25: $2\j[31:0]
+    18/25: $0\out_valid[0:0]
+    19/25: $0\frame_error[0:0]
+    20/25: $0\rx_phase[3:0]
+    21/25: $1\j[31:0]
+    22/25: $0\out_data[63:0] [63:56]
+    23/25: $0\first_zero[0:0]
+    24/25: $0\rx_active[0:0]
+    25/25: $4\j[31:0]
+Creating decoders for process `\reader.$proc$reader.v:26$6'.
+     1/21: $0\tx_word[63:0] [63:56]
+     2/21: $0\tx_word[63:0] [55:48]
+     3/21: $0\tx_data[7:0] [6]
+     4/21: $0\tx_word[63:0] [47:40]
+     5/21: $0\tx_data[7:0] [5]
+     6/21: $0\tx_word[63:0] [39:32]
+     7/21: $0\tx_data[7:0] [4]
+     8/21: $0\tx_word[63:0] [31:24]
+     9/21: $0\tx_data[7:0] [3]
+    10/21: $0\tx_word[63:0] [23:16]
+    11/21: $0\tx_data[7:0] [2]
+    12/21: $0\tx_word[63:0] [15:8]
+    13/21: $0\tx_data[7:0] [1]
+    14/21: $0\tx_word[63:0] [7:0]
+    15/21: $0\tx_data[7:0] [0]
+    16/21: $2\i[31:0]
+    17/21: $3\i[31:0]
+    18/21: $0\tx_phase[3:0]
+    19/21: $1\i[31:0]
+    20/21: $0\tx_data[7:0] [7]
+    21/21: $0\tx_active[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\reader.\out_data' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$533' with positive edge clock.
+Creating register for signal `\reader.\out_valid' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$534' with positive edge clock.
+Creating register for signal `\reader.\frame_error' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$535' with positive edge clock.
+Creating register for signal `\reader.\rx_phase' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$536' with positive edge clock.
+Creating register for signal `\reader.\rx_active' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$537' with positive edge clock.
+Creating register for signal `\reader.\first_zero' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$538' with positive edge clock.
+Creating register for signal `\reader.\rx_word' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$539' with positive edge clock.
+Creating register for signal `\reader.\j' using process `\reader.$proc$reader.v:51$13'.
+  created $dff cell `$procdff$540' with positive edge clock.
+Creating register for signal `\reader.\i' using process `\reader.$proc$reader.v:26$6'.
+  created $dff cell `$procdff$541' with positive edge clock.
+Creating register for signal `\reader.\tx_data' using process `\reader.$proc$reader.v:26$6'.
+  created $dff cell `$procdff$542' with positive edge clock.
+Creating register for signal `\reader.\tx_phase' using process `\reader.$proc$reader.v:26$6'.
+  created $dff cell `$procdff$543' with positive edge clock.
+Creating register for signal `\reader.\tx_active' using process `\reader.$proc$reader.v:26$6'.
+  created $dff cell `$procdff$544' with positive edge clock.
+Creating register for signal `\reader.\tx_word' using process `\reader.$proc$reader.v:26$6'.
+  created $dff cell `$procdff$545' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 12 empty switches in `\reader.$proc$reader.v:51$13'.
+Removing empty process `reader.$proc$reader.v:51$13'.
+Found and cleaned up 4 empty switches in `\reader.$proc$reader.v:26$6'.
+Removing empty process `reader.$proc$reader.v:26$6'.
+Cleaned up 16 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+<suppressed ~51 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 20 unused cells and 238 unused wires.
+<suppressed ~23 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module reader...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 193 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Computing hashes of 183 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~193 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 183 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~193 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 183 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 183 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~193 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 183 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$545 ($dff) from module reader (D = { $procmux$352_Y $procmux$363_Y $procmux$383_Y $procmux$403_Y $procmux$423_Y $procmux$443_Y $procmux$463_Y $procmux$483_Y }, Q = \tx_word, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$546 ($sdff) from module reader (D = { $procmux$352_Y $procmux$363_Y $procmux$383_Y $procmux$403_Y $procmux$423_Y $procmux$443_Y $procmux$463_Y $procmux$483_Y }, Q = \tx_word).
+Adding SRST signal on $procdff$544 ($dff) from module reader (D = $procmux$528_Y, Q = \tx_active, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$554 ($sdff) from module reader (D = \in_valid, Q = \tx_active).
+Adding SRST signal on $procdff$533 ($dff) from module reader (D = { $procmux$314_Y $procmux$77_Y $procmux$107_Y $procmux$137_Y $procmux$167_Y $procmux$197_Y $procmux$227_Y $procmux$257_Y }, Q = \out_data, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$556 ($sdff) from module reader (D = { \rx_data [7] \rx_word [55:49] \rx_data [6] \rx_word [48:42] \rx_data [5] \rx_word [41:35] \rx_data [4] \rx_word [34:28] \rx_data [3] \rx_word [27:21] \rx_data [2] \rx_word [20:14] \rx_data [1] \rx_word [13:7] \rx_data [0] \rx_word [6:0] }, Q = \out_data).
+Adding SRST signal on $procdff$543 ($dff) from module reader (D = $add$reader.v:33$9_Y [3:0], Q = \tx_phase, rval = 4'0000).
+Adding SRST signal on $procdff$542 ($dff) from module reader (D = { $procmux$519_Y $procmux$369_Y $procmux$389_Y $procmux$409_Y $procmux$429_Y $procmux$449_Y $procmux$469_Y $procmux$489_Y }, Q = \tx_data, rval = 8'00000000).
+Adding SRST signal on $procdff$539 ($dff) from module reader (D = { $procmux$47_Y $procmux$62_Y $procmux$92_Y $procmux$122_Y $procmux$152_Y $procmux$182_Y $procmux$212_Y $procmux$242_Y }, Q = \rx_word, rval = 56'00000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$574 ($sdff) from module reader (D = { \rx_data [7] \rx_word [55:50] \rx_data [6] \rx_word [48:43] \rx_data [5] \rx_word [41:36] \rx_data [4] \rx_word [34:29] \rx_data [3] \rx_word [27:22] \rx_data [2] \rx_word [20:15] \rx_data [1] \rx_word [13:8] \rx_data [0] \rx_word [6:1] }, Q = \rx_word).
+Adding SRST signal on $procdff$538 ($dff) from module reader (D = $procmux$320_Y, Q = \first_zero, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$584 ($sdff) from module reader (D = $eq$reader.v:65$19_Y, Q = \first_zero).
+Adding SRST signal on $procdff$537 ($dff) from module reader (D = $procmux$329_Y, Q = \rx_active, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$586 ($sdff) from module reader (D = $logic_and$reader.v:67$22_Y, Q = \rx_active).
+Adding SRST signal on $procdff$536 ($dff) from module reader (D = $add$reader.v:61$16_Y [3:0], Q = \rx_phase, rval = 4'0000).
+Adding SRST signal on $procdff$535 ($dff) from module reader (D = $logic_or$reader.v:68$27_Y, Q = \frame_error, rval = 1'0).
+Adding SRST signal on $procdff$534 ($dff) from module reader (D = $eq$reader.v:61$15_Y, Q = \out_valid, rval = 1'0).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 122 unused cells and 94 unused wires.
+<suppressed ~123 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 85 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Computing hashes of 77 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 77 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from port Y of cell reader.$add$reader.v:33$9 ($add).
+Removed top 3 bits (of 4) from port B of cell reader.$eq$reader.v:38$12 ($eq).
+Removed top 28 bits (of 32) from port Y of cell reader.$add$reader.v:61$16 ($add).
+Removed top 3 bits (of 4) from port B of cell reader.$eq$reader.v:66$20 ($eq).
+Removed top 28 bits (of 32) from wire reader.$add$reader.v:61$16_Y.
+Removed top 28 bits (of 32) from wire reader.$add$reader.v:33$9_Y.
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module reader:
+  creating $macc model for $add$reader.v:61$16 ($add).
+  creating $macc model for $add$reader.v:33$9 ($add).
+  creating $alu model for $macc $add$reader.v:33$9.
+  creating $alu model for $macc $add$reader.v:61$16.
+  creating $alu cell for $add$reader.v:61$16: $auto$alumacc.cc:548:replace_alu$613
+  creating $alu cell for $add$reader.v:33$9: $auto$alumacc.cc:548:replace_alu$616
+  created 2 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 77 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 77 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+<suppressed ~16 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 61 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 61 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reader.
+Performed a total of 0 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 61 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+
+2.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~325 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reader.
+<suppressed ~171 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reader'.
+Computing hashes of 394 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Computing hashes of 380 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Computing hashes of 376 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+Computing hashes of 375 cells of `\reader'.
+Finding duplicate cells in `\reader'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reader..
+Removed 9 unused cells and 132 unused wires.
+<suppressed ~10 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `reader'. Setting top module to reader.
+
+2.22.1. Analyzing design hierarchy..
+Top module:  \reader
+
+2.22.2. Analyzing design hierarchy..
+Top module:  \reader
+Removed 0 unused modules.
+
+2.23. Printing statistics.
+
+=== reader ===
+
+        +----------Local Count, excluding submodules.
+        |
+       99 wires
+      459 wire bits
+       19 public wires
+      283 public wire bits
+       12 ports
+      152 port bits
+      366 cells
+       22   $_AND_
+       72   $_MUX_
+       22   $_NOT_
+       39   $_OR_
+      187   $_SDFFE_PN0P_
+       18   $_SDFF_PP0_
+        6   $_XOR_
+
+2.24. Executing CHECK pass (checking for obvious problems).
+Checking module reader...
+Found and reported 0 problems.
+
+3. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFFNQX2H7R (noninv, pins=3, area=6.44) is a direct match for cell type $_DFF_N_.
+  cell DFFQX1H7R (noninv, pins=3, area=6.16) is a direct match for cell type $_DFF_P_.
+  cell DFFNRX0P5H7R (noninv, pins=5, area=8.40) is a direct match for cell type $_DFF_NN0_.
+  cell DFFNSX2H7R (noninv, pins=5, area=9.24) is a direct match for cell type $_DFF_NN1_.
+  cell DFFRQX2H7R (noninv, pins=4, area=7.84) is a direct match for cell type $_DFF_PN0_.
+  cell DFFSQX2H7R (noninv, pins=4, area=8.12) is a direct match for cell type $_DFF_PN1_.
+  cell DFFNSRX2H7R (noninv, pins=6, area=10.08) is a direct match for cell type $_DFFSR_NNN_.
+  cell DFFSRQX1H7R (noninv, pins=5, area=9.24) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    \DFFNQX2H7R _DFF_N_ (.CKN( C), .D( D), .Q( Q));
+    \DFFQX1H7R _DFF_P_ (.CK( C), .D( D), .Q( Q));
+    \DFFNRX0P5H7R _DFF_NN0_ (.CKN( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFNSX2H7R _DFF_NN1_ (.CKN( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFRQX2H7R _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .RN( R));
+    \DFFSQX2H7R _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \DFFNSRX2H7R _DFFSR_NNN_ (.CKN( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFSRQX1H7R _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+3.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~37 debug messages>
+Mapping DFF cells in module `\reader':
+  mapped 205 $_DFF_P_ cells to \DFFQX1H7R cells.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\reader' to `<abc-temp-dir>/input.blif'..
+
+4.1.1. Executed ABC.
+Extracted 553 gates and 824 wires to a netlist network with 270 inputs and 207 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif
+ABC: + read_scl CACHE/yosys_merged_a3eec9fa.scl
+ABC: Warning: Detected 6 multi-output cells (for example, "ADDFX1H7R").
+ABC: + strash
+ABC: + &get -n
+ABC: + &fraig -x
+ABC: + &put
+ABC: + scorr
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2
+ABC: + dretime
+ABC: + retime -o -D 700
+ABC: + strash
+ABC: + &get -n
+ABC: + &dch -f
+ABC: + &nf -D 700
+ABC: + &put
+ABC: + write_blif <abc-temp-dir>/output.blif
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:       AO21X0P5H7R cells:        1
+ABC RESULTS:    AOAI211X0P5H7R cells:       59
+ABC RESULTS:     AOI211X0P5H7R cells:       72
+ABC RESULTS:      AOI21X0P5H7R cells:       75
+ABC RESULTS:    AOI2BB1X0P5H7R cells:       57
+ABC RESULTS:        INVX0P5H7R cells:       75
+ABC RESULTS:      MUXI2X0P5H7R cells:       56
+ABC RESULTS:     NAND2BX0P5H7R cells:        8
+ABC RESULTS:      NAND2X0P5H7R cells:        6
+ABC RESULTS:      NAND3X0P5H7R cells:        4
+ABC RESULTS:    NAND4BBX0P5H7R cells:        2
+ABC RESULTS:      NAND4X0P5H7R cells:        1
+ABC RESULTS:        NOR2BX1H7R cells:        3
+ABC RESULTS:       NOR2X0P5H7R cells:        6
+ABC RESULTS:       NOR3X0P5H7R cells:        4
+ABC RESULTS:     NOR4BBX0P5H7R cells:        1
+ABC RESULTS:      NOR4BX0P5H7R cells:        2
+ABC RESULTS:       NOR4X0P5H7R cells:        4
+ABC RESULTS:     OAI211X0P7H7R cells:        1
+ABC RESULTS:      OAI21X0P5H7R cells:        2
+ABC RESULTS:      OAI31X0P5H7R cells:       57
+ABC RESULTS:    OAOI211X0P5H7R cells:       64
+ABC RESULTS:        OR4X0P5H7R cells:        1
+ABC RESULTS:      XNOR2X0P5H7R cells:        1
+ABC RESULTS:       XOR2X0P5H7R cells:        2
+ABC RESULTS:        internal signals:      347
+ABC RESULTS:           input signals:      270
+ABC RESULTS:          output signals:      207
+Removing temp directory.
+Removing global temp directory.
+
+5. Executing HILOMAP pass (mapping to constant drivers).
+Removed 0 unused cells and 744 unused wires.
+
+6. Printing statistics.
+
+=== reader ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        |
+      581        - wires
+      845        - wire bits
+       19        - public wires
+      283        - public wire bits
+       12        - ports
+      152        - port bits
+      769  2306.92 cells
+        1     2.24   AO21X0P5H7R
+       59   115.64   AOAI211X0P5H7R
+       72   141.12   AOI211X0P5H7R
+       75      105   AOI21X0P5H7R
+       57   111.72   AOI2BB1X0P5H7R
+      205   1262.8   DFFQX1H7R
+       75       63   INVX0P5H7R
+       56   172.48   MUXI2X0P5H7R
+        8     11.2   NAND2BX0P5H7R
+        6     6.72   NAND2X0P5H7R
+        4      5.6   NAND3X0P5H7R
+        2      5.6   NAND4BBX0P5H7R
+        1     1.96   NAND4X0P5H7R
+        3      4.2   NOR2BX1H7R
+        6     6.72   NOR2X0P5H7R
+        4      5.6   NOR3X0P5H7R
+        1      2.8   NOR4BBX0P5H7R
+        2     4.48   NOR4BX0P5H7R
+        4     7.84   NOR4X0P5H7R
+        1     1.68   OAI211X0P7H7R
+        2      2.8   OAI21X0P5H7R
+       57   111.72   OAI31X0P5H7R
+       64   143.36   OAOI211X0P5H7R
+        1     2.24   OR4X0P5H7R
+        1      2.8   XNOR2X0P5H7R
+        2      5.6   XOR2X0P5H7R
+
+   Chip area for module '\reader': 2306.920000
+     of which used for sequential elements: 1262.800000 (54.74%)
+
+7. Executing Verilog backend.
+Dumping module `\reader'.
+
+End of script. Logfile hash: e0d553024d, time: 3.84s, user: 0.86s, system: 0.12s, MEM: 171.41 MB peak
+Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)
+Time spent: 58% 1x abc (1 sec), 19% 2x stat (0 sec), ...
