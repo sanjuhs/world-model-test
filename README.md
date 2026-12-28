@@ -1,69 +1,49 @@
-# Nonnegative & Semi-Nonnegative Language Model Experiments
+# Nonnegative language model experiments
 
-Research workspace investigating strictly nonnegative, completely positive (CP), and semi-nonnegative causal Transformer language models — focusing on language modeling quality, sparse interpretable representations, and entity-value binding.
+How does constraining a Transformer’s weights affect what it learns and how selectively we can change its behavior? This repository compares signed, semi-nonnegative, strictly nonnegative and completely positive models on language modeling, entity binding and neuron ablation.
 
-## Public Hugging Face Artifacts (Weights & Datasets)
+## A result to explore
 
-All model weights and training/evaluation corpora for this experiment are hosted publicly side by side on Hugging Face, preserving exact relative paths under `positive-nn-experiments/` with full SHA-256 manifests:
+[Track 11](positive-nn-experiments/TRACK_11_REAL_ENGLISH_REPORT.md) compares six models of about 55 million parameters, each trained on 147,456,000 tokens. When researchers disabled 512 neurons associated with medical text, CleanRail’s loss rose more on medical text and less on the control domains than SwiGLU’s. Before the intervention, SwiGLU predicted general educational text more accurately.
 
-| Artifact | Public Hugging Face Repo | Contents | SHA-256 Manifest |
-|---|---|---|---|
-| **Model Checkpoints** | https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints | **876** `.pt` checkpoints (`3.71 GiB`) across overnight, Colab L4, Phase 2 legacy, Phase 0, 0.5, 1, 1.5, and balanced diagnostic | [`checkpoints_manifest.json`](https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/blob/main/checkpoints_manifest.json) |
-| **Datasets & Curricula** | https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora | **112** files (`1.28 GiB`) covering full `corpus_v1` (10M + binding/flex/social challenge/source) and `corpus_v2` (40M + sources + verification cache) | [`datasets_manifest.json`](https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora/blob/main/datasets_manifest.json) |
+| Validation metric | [CleanRail v2.4c](positive-nn-experiments/positive_lab/runs/track11/eval_val_t11_cleanrail2_sbipolar_boltz_50m_v24c_s101.json) | [SwiGLU](positive-nn-experiments/positive_lab/runs/track11/eval_val_t11_swiglu_50m_s101.json) |
+|---|---:|---:|
+| Increase in loss on medical text | 0.1187 | 0.0616 |
+| Mean increase in loss on three control domains | 0.0071 | 0.0103 |
+| Medicine selectivity at 512 neurons | 11.87× | 5.99× |
+| General education perplexity before ablation (lower is better) | 66.39 | 57.04 |
 
-## Cloud Environment Replication
+Selectivity divides the change in medical loss by the absolute mean change on the controls, with a minimum denominator of 0.01. The [evaluator](positive-nn-experiments/positive_lab/track11_eval.py) uses unrounded losses. The comparison uses one training seed (101) and validation data. Replication with more seeds and held-out testing remain open.
 
-Run the following commands on any fresh cloud machine to restore the complete workspace (code + datasets + all 876 checkpoints) in place:
+## Quick start
+
+Use Python 3.12 on macOS or Linux. This check trains and evaluates small models on temporary data. It needs no external checkpoints or GPU.
 
 ```bash
-# 1. Clone code, reports, dashboards, and provenance manifests
 git clone https://github.com/sanjuhs/world-model-test.git
 cd world-model-test/positive-nn-experiments
-
-# 2. Set up Python environment (verified with Python 3.11+, PyTorch 2.8.0)
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-pip install torch==2.8.0 tokenizers==0.22.2 numpy==2.2.6 huggingface_hub
-
-# 3. Restore all datasets (corpus_v1 + corpus_v2, 1.28 GiB) directly into place
-hf download sanjuhs/positive-nn-experiments-corpora \
-  --repo-type dataset \
-  --local-dir .
-
-# 4. Restore all 876 model checkpoints (3.71 GiB) directly into place
-hf download sanjuhs/positive-nn-experiments-checkpoints \
-  --repo-type model \
-  --local-dir .
+python -m pip install -r positive_lab/requirements.txt
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONHASHSEED=0
+python -B -m unittest positive_lab.test_network positive_lab.test_track11_real_cleanrail
 ```
 
-To restore a lighter subset on a smaller cloud disk:
+For the [full test suites](positive-nn-experiments/README.md#running-tests), restore the test inputs and build corpus v3 first. The offline explorers below open directly in a browser after cloning.
 
-```bash
-# Skip the 472 MiB TinyStories range-verification cache in corpus_v2
-hf download sanjuhs/positive-nn-experiments-corpora \
-  --repo-type dataset \
-  --exclude "corpus_v2/cache/**" \
-  --local-dir .
+## Public artifacts
 
-# Fetch Phase 1 and Phase 1.5 checkpoints only
-hf download sanjuhs/positive-nn-experiments-checkpoints \
-  --repo-type model \
-  --include "positive_lab/runs/phase1/**" \
-  --include "positive_lab/runs/phase15/**" \
-  --local-dir .
-```
-
-```bash
-# Verify automated test suites
-.venv/bin/python -B -m unittest discover -s positive_lab -t . -p 'test_*.py'
-.venv/bin/python -B -m unittest discover -s curriculum -t . -p 'test_*.py'
-```
+- [Datasets](https://huggingface.co/datasets/sanjuhs/positive-nn-experiments-corpora) include 112 files for corpus v1 and v2 (1.28 GiB). The [v3 builder](positive-nn-experiments/curriculum/corpus_v3.py) generates the synthetic splits locally.
+- [Checkpoints](https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints) include 876 earlier weights (3.71 GiB) and [six Track 11 models](https://huggingface.co/sanjuhs/positive-nn-experiments-checkpoints/tree/main/track11/checkpoints_50m) (1.22 GiB). The original Track 11 tokenizer and token shards are absent from these archives. See [reproduction limits and download instructions](positive-nn-experiments/README.md#track-11).
 
 ## Experiment Index
 
 | Phase / Artifact | Summary & Report |
 |---|---|
+| **Track 11** | [Real English and CleanRail v2](positive-nn-experiments/TRACK_11_REAL_ENGLISH_REPORT.md) · [Raw results](positive-nn-experiments/positive_lab/runs/track11/) |
+| **Tracks 7–10** | [GPU and CleanRail](positive-nn-experiments/TRACKS_7_9_GPU_REPORT.md) · [Hybrid models and Triton](positive-nn-experiments/TRACK_10_HYBRID_TRITON_REPORT.md) |
+| **Synthetic curricula** | [Corpus design](positive-nn-experiments/CURRICULUM.md) · [Corpus v3 data card and split audit](positive-nn-experiments/corpus_v3/DATASET_CARD.md) |
 | **Overview & Overnight Suite** | [positive-nn-experiments/README.md](positive-nn-experiments/README.md) · [MORNING_REPORT.md](positive-nn-experiments/MORNING_REPORT.md) · [EXPERIMENT_NOTES.md](positive-nn-experiments/EXPERIMENT_NOTES.md) |
 | **Interactive Offline Explorers** | [LAYER_EXPLORER.html](positive-nn-experiments/LAYER_EXPLORER.html) · [NAME_EXPLORER.html](positive-nn-experiments/NAME_EXPLORER.html) · [WORD_EXPLORER.html](positive-nn-experiments/WORD_EXPLORER.html) |
 | **Phase 0 (Architecture Repairs)** | [positive_lab/runs/phase0/README.md](positive-nn-experiments/positive_lab/runs/phase0/README.md) · [GEMINI_REVIEW.md](positive-nn-experiments/positive_lab/runs/phase0/GEMINI_REVIEW.md) |

@@ -1,34 +1,26 @@
-# Experiment Run Status
+# Archived Colab experiments
 
-- **Workspace:** `/Users/sanju/Desktop/coding/Aigen-code-video-and-more/world-model-test`
-- **Experiment Suite:** `positive-nn-experiments/`
-- **Version Control:** Private GitHub repository — https://github.com/sanjuhs/world-model-test (`isPrivate: true`, branch `main`)
-- **Code Review Threads:** Initial/pre-run clearance `01a29940-c45a-7461-8704-786626a92e40` | Post-run Max review `01a29a63-18d9-79c3-a12b-b9c9f5d473bf` (turn `01a29a63-18f3-7e60-8eef-d44d6501e56a`, `gpt-6.3-astra`, `effort=max`)
+These notes cover the original smoke and full runs on one NVIDIA L4. Both runs finished and the runtime was terminated after backup. No RunPod instance was launched. See the [experiment index](README.md) for later work.
 
-## Compute Policy & Budget (User-Confirmed)
-- **Primary provider:** **Google Colab Pro+** via official `colab` CLI (`sanjuhs123@gmail.com`, single L4 runtime default across all experiments & pilots — no concurrent jobs, no RunPod, no GPU upgrades without estimating memory/time/CU from measured throughput and reporting any bottleneck first).
-- **Backup / fallback provider:** **RunPod** authorized up to a strict **$20 total ceiling (including disk/volume storage)** — **not launched** (`0` pods, `$0.00`).
-- **Active compute right now:** **`0` RunPod pods (`$0.00`), `0` Colab runtimes (`Usage rate: 0.00/hr`, `posnn-l4` terminated cleanly after verified backup)**.
-
-## Current Pipeline State
+## Pipeline at the time of the run
 
 | Stage | Provider / Tool | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | Research findings & experiment plan | Local workspace | Done | `FINDINGS_AND_RESEARCH.md`, `EXPERIMENT_PLAN.md`, `pilot_configs.json`, `analyze_trajectories.py` |
 | Launcher & teardown clearance | Codex `gpt-6.3-astra` Max (`51166b8`) | **CLEARED** | 0 P0 blockers; `runpod_launch.sh` unchanged since `51166b8` |
 | Exp 1 post-space scorer clearance (`801e6c6`) | Codex `gpt-6.3-astra` Max | **CLEARED** | Verified with real Qwen tokenizer across all 3 × 239 cases |
-| Colab notebook uploaded (private) | Chrome Colab Pro+ | **Uploaded (`a4fa361`)** | `https://colab.research.google.com/drive/19Q93CuqFkNj1fwolJ0NnmHyBilCBVG9A` — untouched |
+| Colab notebook | Google Colab Pro+ | Uploaded (`a4fa361`) | [Notebook source](positive_nn_colab_experiments.ipynb) |
 | Isolated offline regression suite | `tests/test_regression.py` | Passing (11/11) | Zero live working-tree mutation |
 | Smoke Run (`--mode smoke`, Exp 1–3) | Google Colab CLI (`posnn-l4`) | **DONE & VERIFIED OFF-RUNTIME** | Exit `0`, `1288.99s`; SHA-256 `a30af486...` (`86.1 MB`, 26 members, all 4 `.pt`) |
 | Full Run (`--mode full`, Exp 1–3) | Google Colab CLI (`posnn-l4`) | **DONE & VERIFIED OFF-RUNTIME** | Exit `0` across all 3 stages (`1770s` compute total); SHA-256 `b0332ad1...` (`76.2 MB`, 28 members, all 4 `.pt`, `tokenizer.json`, `eval_bundle_snapshot.json`, combined `summary_report.md`) |
 | Runtime Teardown (`posnn-l4`) | Google Colab CLI | **TERMINATED & CONFIRMED** | `No active sessions`, `Active assignments: 0`, `Usage rate: 0.00/hr` |
-| Post-Run Max Review & Stabilization | Codex `gpt-6.3-astra` Max | **ACTIVE (`01a29a63-18d9-79c3-a12b-b9c9f5d473bf`)** | Reviewing full checkpoints, strict/CP attention+MLP collapse, logic copy-vs-reasoning, Exp 3 domain NLL, and L4 stabilization plan before any edits or scale-up |
+| Post-run review | Codex | In progress at the time | Checkpoint validation, strict and CP layer collapse, copying controls and L4 stability |
 
 ## Run Telemetry & Checkpoints
-- **Provider / Session:** Google Colab Pro+ CLI — session `posnn-l4` (`gpu-l4-s-ut-ass1b0-gernqm2ox6f0`, **TERMINATED**)
+- Google Colab Pro+ CLI, single L4 session (terminated)
 - **GPU Hardware:** NVIDIA L4 (`22.03 GB VRAM`, CC `(8, 9)`, `BF16` hardware supported; `torch 2.14.1+cu130`, `transformers 4.57.6`, `datasets 3.6.0`, `tokenizers 0.22.2`)
 - **Runtime Window (UTC):** `2026-12-21T19:47:39Z` → `2026-12-21T20:52:29Z` (~64.8 min total across smoke + full + archive transfers)
-- **Compute Units / Burn Rate:** Started `957.30 CU` → Ended **`954.42 CU`** (**`2.88 CU` total spent** = `0.30%` of balance; rate `2.73 CU/hr` while active, **`0.00/hr` now**)
+- The two runs used 2.88 compute units at 2.73 units per hour while active.
 - **Actual Precision Audit (Verified in Code):**
   - **Exp 1 (`Qwen2.5-3B-Instruct`):** `torch.bfloat16` backbone + `float32` low-rank Tuned Lens translators (`0` overflows, `80/80` steps).
   - **Exp 2 & Exp 3 (6.33M custom Transformers):** Default **`float32` (FP32, TF32 matmuls allowed on L4)** — `exp2_constrained_matrix.py` does **not** use `torch.amp.autocast(dtype=torch.bfloat16)` yet! Enabling L4 BF16 autocast (after parity validation) is a direct throughput/CU multiplier.

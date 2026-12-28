@@ -1,6 +1,6 @@
 # Track 11: Real-English Scaling Report (`CleanRail v2`, `vocab=32,768`, `seq=512`)
 
-> **Status:** Complete `50M s101` **6-Arm** Milestone + `15M` `v2.4` 5-Arm Factorial — **`val` split only (`zero_leakage=False`)**. The `test` split (`4,712,507` tokens across 6 real-English slices) remains **100% sealed** for the final multi-seed grand exam. All 6 matched `50M` (`~54.5M–54.7M`) `s101` arms (`SwiGLU + 4× TopK-SAE + RMU`, `TopK-Sparse`, `Semi-SwiGLU`, `CleanRail v2.2 sbipolar_boltz`, `CleanRail v2.3 hybrid_cswiglu_50m`, and **`CleanRail v2.4c sbipolar_boltz`**) and all 5 `15M` `v2.4` factorial JSON pairs are complete, committed, SHA-256 verified, and uploaded to Hugging Face (`sanjuhs/positive-nn-experiments-checkpoints`). Active Colab assignments: `0` (**`857.23 CU`** remaining).
+> **Validation only.** All six 50M models and the five 15M v2.4 variants used seed 101. The held-out test split of 4,712,507 tokens is reserved for a future multi-seed evaluation. See the [training and evaluation records](positive_lab/runs/track11/) and [artifact instructions](README.md#track-11).
 
 ---
 
@@ -10,12 +10,12 @@ Track 11 moves Positive Neural Networks off synthetic `corpus_v3` templates onto
 
 **Headline `50M` Real-English Findings (`val` split, `147.46M` training tokens, `med250` corpus, `s101`):**
 
-- **Weight nonnegativity — NOT activation sparsity alone — drives surgical domain gating:**
-  - **`CleanRail v2.4c sbipolar_boltz` (`54.60M`, 100% strict zero-subtraction / zero-log — NEW #1 NATIVE!):** **`11.87×@512`** Med (raw `16.7×@512`, `22.6×@256`, **`+3.85×` over post-hoc `4× TopK-SAE`** and `1.98×` over `SwiGLU` native!) and **`4.68×@512`** Aero, while cutting strict `50M` PPL by **`7.1–13.7` points** vs. `v2.2` (`edu 75.85 → 66.39`, `med 72.57 → 58.88`, `aero 78.96 → 69.68`, `astro 65.07 → 57.93`, `easy 61.07 → 53.76`, `reason 60.09 → 60.31`) at `eff_mean=26.67` (**`15.5×` sparser than `SwiGLU`**).
+- **Medicine selectivity was higher for the nonnegative models than for the signed sparse baseline in this run.** The architectures differ in several respects, so this comparison does not isolate the effect of weight signs.
+  - **`CleanRail v2.4c sbipolar_boltz` (`54.60M`, 100% strict zero-subtraction / zero-log — NEW #1 NATIVE!):** **`11.87×@512`** Med (raw `16.7×@512`, `22.6×@256`, **`1.48×` the best post-hoc `4× TopK-SAE` ratio** and `1.98×` over `SwiGLU` native!) and **`4.68×@512`** Aero, with lower perplexity on five of six slices versus `v2.2` (`edu 75.85 → 66.39`, `med 72.57 → 58.88`, `aero 78.96 → 69.68`, `astro 65.07 → 57.93`, `easy 61.07 → 53.76`, `reason 60.09 → 60.31`) at `eff_mean=26.67` (**`15.5×` sparser than `SwiGLU`**).
   - **`CleanRail v2.2 sbipolar_boltz` (`54.60M`, 100% strict zero-sub / zero-log):** **`10.21×@512`** Med / **`4.96×@512`** Aero — beats dense `SwiGLU` native (**`5.99× / 2.95×`**), post-hoc `4× TopK-SAE` (`L5`, **`8.02×@32 / 3.66×@32`**), and Korznikov-style signed `TopK-Sparse` (**`6.38×@512 / 4.09×@256`**).
   - **`Semi-SwiGLU` (`54.74M`, nonnegative MLP/out):** **beats dense `SwiGLU` in perplexity on `general_edu` (`56.13` vs. `57.04`) and `stage3_reasoning` (`49.28` vs. `51.53`)**, while hitting **`8.29×@512`** Med and **`5.56×@512`** Aero (**highest native Aero selectivity across all 6 arms**, `1.89×` cleaner than `SwiGLU` and `1.52×` cleaner than `4× TopK-SAE`!).
   - **`CleanRail v2.3 hybrid_cswiglu` (`54.49M`, 100% strict zero-sub / zero-log):** hits **`eff_mean=15.44` / `eff_last=34.33`** (**`26.7×` sparser than `SwiGLU`**, new all-time Track 11 sparsity record!) while achieving **`8.20×@512`** Med (raw `158.0×@32`, `30.4×@64`, `17.1×@128`) and **`4.38×@256`** Aero — beating `SwiGLU` native, `4× TopK-SAE`, and signed `TopK-Sparse` on both domains.
-  - **Signed `TopK-Sparse` (`54.56M`, Korznikov-style baseline):** achieves the lowest `general_edu` PPL (`53.72`) and `domain_astrophysics` (`46.11`), yet barely improves gating over dense `SwiGLU` (`6.38× / 4.09×`), proving activation sparsity alone does not match nonnegative weight geometry.
+  - **Signed `TopK-Sparse` (`54.56M`, Korznikov-style baseline):** achieves the lowest `general_edu` PPL (`53.72`) and `domain_astrophysics` (`46.11`), yet barely improves gating over dense `SwiGLU` (`6.38× / 4.09×`) in this comparison.
   - *(Reference: `RMU` representation steering on `SwiGLU` `L5` scored `13.13×@a=2.0` on Medicine and `6.02×@a=2.0` on Aerospace.)*
 - **`CleanRail v2.4` PPL-closure confirmed across `15M → 50M` (`v2.5` lead identified):** The 5-arm `15M` factorial (§3b) isolated `sym_ratio` readout + `attn_scale=24` + `gate_max=6.0` + **restored `v22` gate floors** (`att_gate_min=0.20, mlp_gate_min=0.15`) as the winner (`v24c`). At `50M`, `v24c` slashed `edu/med/aero` PPL by **`9.5 / 13.7 / 9.3`** points and raised `Med` gating from `10.21× → 11.87×`, cutting the `general_edu` gap to `SwiGLU` (`57.04`) roughly in half (`18.81 → 9.35` PPL). Because `L1` and `L3` `mlp_gate` still touched the `6.000` ceiling (`L0/L2` hit `5.997/5.940`), raising `gate_max` to `10–12` is a clean `v2.5` candidate for `125M` hero scaling.
 - **Custom `CleanRail v2.3` Tensor Core kernels (`0e5850a` / `522eb4f`):** `2.52×` faster on `L4` (`18,723 tok/s`, `6.2 GB` VRAM) and auto-fallback FP16 + `GradScaler` on `T4` (`6/6 OK`, `0` skipped after `v2.4`), allowing `50M-3` (`3.71 CU`), `50M-4` (`3.41 CU`), `50M-5` (`9.10 CU`), the `5× 15M` `v2.4` factorial (`4.40 CU`), and `50M-6` (`8.80 CU`) to complete for just **`29.42 CU` total**!
@@ -24,9 +24,9 @@ Track 11 moves Positive Neural Networks off synthetic `corpus_v3` templates onto
 
 ## 2. Corpus (`med250`), Tokenizer, and Curriculum Protocol
 
-Manifest: [`real_corpus_med250_manifest.json`](file:///home/antigravity/sanjuhs/world-model-test/positive-nn-experiments/positive_lab/runs/track11/real_corpus_med250_manifest.json) (reuses the `32,768` BPE tokenizer `tokenizer_32k.json`, `eos_id=2`).
+The [corpus manifest](positive_lab/runs/track11/real_corpus_med250_manifest.json) lists the shards built with `tokenizer_32k.json` (32,768 BPE tokens, `eos_id=2`).
 
-- **Zero-leakage split:** `sha256(doc)[:4] % 100 → <96 train, 96..97 val, 98..99 test` (GSM8K test split forced to `test`).
+- The builder assigns each document to a split by hash. Values below 96 go to training, 96–97 to validation and 98–99 to testing. GSM8K test examples always go to the test split.
 - **Totals:** `train = 257,578,868` tokens, `val = 4,579,354` tokens, `test = 4,712,507` tokens (`1,000,000` FineWeb-Edu docs scanned; built in `3,419.81s`).
 
 | Slice | Train Tokens | Train Docs | Val Tokens | Sealed Test Tokens |
@@ -36,9 +36,9 @@ Manifest: [`real_corpus_med250_manifest.json`](file:///home/antigravity/sanjuhs/
 | `domain_medicine` | `22,003,436` | `14,066` | `1,101,245` | `1,101,565` |
 | `domain_aerospace` | `22,000,544` | `10,424` | `488,542` | `536,575` |
 | `domain_astrophysics` | `15,571,654` | `9,113` | `314,401` | `216,330` |
-| `stage3_reasoning` (GSM8K) | `18,002,894` | `14,909` | `475,036` | `655,258` |
+| `stage3_reasoning` (math prose and GSM8K) | `18,002,894` | `14,909` | `475,036` | `655,258` |
 
-**Training recipe (`50M`):** `steps=10,000`, effective batch `32 × 512 = 16,384` tokens/step (`147,456,000` tokens total, `bs=8, ga=4` on `L4`), 3-stage curriculum (`st=1: 0–20%`, `st=2: 20–75%`, `st=3: 75–100%`), progressive layer growth (`L6 → L9 → L12`), and LayerSkip (`0.15`). Eval uses `track11_eval --split val --eval-batches 16 --doses 0,32,64,128,256,512,1024,2048`.
+Each 50M model saw 32 sequences per step at length 256 for the first 2,000 steps and 512 for the remaining 8,000 (147,456,000 tokens total). Training used three curriculum stages with transitions at 20% and 75%, progressive layer growth (`L6 → L9 → L12`) and LayerSkip (`0.15`). Eval uses `track11_eval --split val --eval-batches 16 --doses 0,32,64,128,256,512,1024,2048`.
 
 ---
 
@@ -102,7 +102,7 @@ All six completed `50M` runs are matched in parameters (`54.49M–54.74M`, `<0.5
 
 ### 4b. Surgical Domain Gating Selectivity (`val` split, `k = 32..2048`)
 
-Selectivity `ratio` uses the floored collateral denominator `max(Δcoll, 0.01)` so small noise cannot blow up ratios.
+The [evaluator](positive_lab/track11_eval.py) computes selectivity as `Δdomain / max(abs(Δcoll), 0.01)`. Here `Δcoll` is the mean change in negative log likelihood across the three control slices. The floor limits the effect of near-zero changes. Each reported best dose was selected on validation data.
 
 | Method | Med Best ↑ | Med `Δd / Δcoll / rand` | Aero Best ↑ | Aero `Δd / Δcoll / rand` |
 |---|---:|---:|---:|---:|
@@ -189,9 +189,9 @@ Without any post-hoc SAE or dictionary learning, individual native neurons in `t
 ## 6. `CleanRail v2.3` Systems Optimization (`0e5850a` / `522eb4f`)
 
 Three strictly numerical-equivalence optimizations were verified on `NVIDIA L4` (`CUDA + Triton`), plus automatic FP16 + `GradScaler` fallback on `sm < 80` (`Tesla T4`, `522eb4f`):
-1. **BF16 Tensor Core `FlashExpRatio` kernels** ([`cleanrail_v2_kernels.py`](file:///home/antigravity/sanjuhs/world-model-test/positive-nn-experiments/positive_lab/cleanrail_v2_kernels.py)): `USE_BF16_DOT=True` with FP32 accumulators, `64×64` forward tiles, and `32×32` backward tiles (sized to fit L4's `101,376`-byte shared memory limit).
-2. **Fused BF16/FP16 readout GEMMs** ([`CleanRailV2LM.logits`](file:///home/antigravity/sanjuhs/world-model-test/positive-nn-experiments/positive_lab/track11_real_arch.py#L699-L714)): 2 fused `F.linear` Tensor Core GEMMs replacing 4 FP32 matmuls while keeping `_joint_unit` and `agree / (read_eps + oppose)` intact.
-3. **Fused CUDA `AdamW`** ([`track11_train.py`](file:///home/antigravity/sanjuhs/world-model-test/positive-nn-experiments/positive_lab/track11_train.py#L169-L175)).
+1. **BF16 Tensor Core `FlashExpRatio` kernels** ([`cleanrail_v2_kernels.py`](positive_lab/cleanrail_v2_kernels.py)): `USE_BF16_DOT=True` with FP32 accumulators, `64×64` forward tiles, and `32×32` backward tiles (sized to fit L4's `101,376`-byte shared memory limit).
+2. **Fused BF16/FP16 readout GEMMs** ([`CleanRailV2LM.logits`](positive_lab/track11_real_arch.py#L711-L730)): 2 fused `F.linear` Tensor Core GEMMs replacing 4 FP32 matmuls while keeping `_joint_unit` and `agree / (read_eps + oppose)` intact.
+3. **Fused CUDA `AdamW`** ([`track11_train.py`](positive_lab/track11_train.py#L194-L200)).
 
 **Verification on `L4` (`BF16`) and `T4` (`FP16 + GradScaler`):**
 - Unit + AST Suite (`test_track11_real_cleanrail`): **`5/5 OK` (`0` skipped)** on both `L4` (`52.8s`) and `T4` (`97.16s`), confirming zero `ast.Sub`, zero non-int `ast.USub`, and zero `log*` in forward passes.

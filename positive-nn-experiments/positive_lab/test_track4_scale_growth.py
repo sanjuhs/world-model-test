@@ -31,12 +31,14 @@ class Track4ScaleGrowthTests(unittest.TestCase):
 
             if meta['grow_ls']:
                 L = int(meta['layers'])
-                scales = [1.0] * L
                 for old_n, new_n in tuple((k, k + 2) for k in range(2, L, 2)):
+                    # Earlier layers have finished their warmup by the next growth event.
+                    scales = [1.0] * L
                     with torch.inference_mode():
                         pre = float(F.cross_entropy(net.logits(t4c.encode_partial(net, x, old_n, scales)[-1]).reshape(-1, c3.VOCAB), y.reshape(-1)))
                         t4c.grow_layers_(net, old_n, new_n)
-                        if not meta['strict']:
+                        # CleanRail ramps residuals externally, while DualRail resets its gates.
+                        if not meta['strict'] or isinstance(net, t2a.PGDCleanRailLM):
                             for idx_g in range(old_n, new_n):
                                 scales[idx_g] = 0.08
                         t2a.assert_effective_nonneg(net)
