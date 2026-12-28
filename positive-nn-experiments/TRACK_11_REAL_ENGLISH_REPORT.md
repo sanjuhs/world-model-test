@@ -12,6 +12,7 @@
 - **Activation concentration.** Semi's archived effective width is 36.52 versus 412.46 for dense. This motivates a matched signed control. Despite the historical name, Semi uses ReLU on both gated branches, a nonnegative normalized down projection and a signed tied vocabulary readout.
 - **Strict models.** CleanRail v2.4c scores 68.27 on the paired sample, 13.21% lower than v2.2 and 20.39% higher than dense. Several settings changed together. The final checkpoint contains one MLP gate exactly at the ceiling out of 3,072.
 - **Domain interventions.** The v2.4c medicine ratio of 11.87× below falls to 2.89× in a smaller matched check. Targeted removal still raises target loss more than random removal across all eight checks. The available evidence leaves the model ranking and downstream effects uncertain.
+- **Revised-protocol validation (Section 8).** Under the deterministic paired protocol (`EVAL_SEED=31415`, full `med250` validation shards), all six archived 50M checkpoints were re-evaluated on identical windows; a matched 15M single-variable check (`v25a`, `gate_max=12.0`) produced a null result (`0` capped gates across 1,500 steps); and matched `50M s101` runs on identical global batches isolated `w_down >= 0` (`Semi-SwiGLU` vs. `signed_relu` vs. `SwiGLU + SAE/RMU`).
 
 Sections 2–7 preserve the original corpus counts, runs, validation sweeps and hardware observations. The [archived code](https://github.com/sanjuhs/world-model-test/tree/5d65c72214e63d3ac230866a0afad46b90ea8c58/positive-nn-experiments) reproduces the historical protocol. The current tools implement the [revised protocol](README.md#new-experiments).
 
@@ -207,6 +208,60 @@ The original runs reported three optimizations and numerical tolerance checks on
   - `track11/checkpoints_50m/t11_cleanrail2_sbipolar_boltz_50m_v24c_s101.pt` (`218,444,807 B`, SHA-256 `d3577b4e8c019888beffb32a83a983c425ffedb78465149c73bdb4006f545230`)
 The [run archive](positive_lab/runs/track11/) includes the 15M presets and 50M evaluations. The historical compute log estimated 29.42 Colab units for 50M runs 3–6 and the five 15M presets combined. This excludes earlier runs and data preparation.
 
-## 8. Next experiment
+## 8. Revised-Protocol Paired Validation Results (`val` split)
 
-Use the [replication plan](track11_review/README.md#before-scaling) before increasing model size. Match training examples, include the signed ReLU control and repeat at seeds 101, 202 and 303. Publish target and individual control losses, question-answering accuracy and uncertainty across seeds. Finalize the protocol on validation before using the held-out split.
+> **Validation only, single seed (`s101`).** All runs below use the revised `4c4a580` deterministic global-batch sampler (where trained from scratch) and the `EVAL_SEED=31415` paired evaluator on full `med250` validation shards (`split="val"`, `zero_leakage=null`). The held-out `test` split (`4,712,507` tokens) remains sealed. The FP64 loss-accumulation fix (`39e8da4`, [`track11_eval.py`](positive_lab/track11_eval.py#L73)) aligns `window_nll` and `tot_nll` exactly in FP64 (`19/19` local tests, `12/12` CUDA T4 tests).
+
+### 8a. Full-`med250` Paired Re-Evaluation of All 6 Archived `50M s101` Models (`89757fb`)
+
+All six public archived `.pt` checkpoints matched the SHA-256 hashes in [`track11_review/weights.json`](track11_review/weights.json) and were re-evaluated on identical `128`-window `val` draws (`positive_lab/runs/track11/paired/*_full_med250.json`, HF `track11/runs/paired/`). Because these historical checkpoints pre-date embedded `corpus_identity` metadata, `checkpoint_corpus_verified=false`.
+
+| Model (archived `s101`) | `edu / med / aero / astro / easy / reas` PPL ↓ | `eff_mean / last` ↓ | Med Best (`Δd / Δcoll / rand`) ↑ | Med Controls (`edu / aero / astro`) | Aero Best (`Δd / Δcoll / rand`) ↑ | Aero Controls (`edu / med / astro`) |
+|---|---|---:|---:|---:|---:|---:|
+| `SwiGLU` (`54.74M`) | `56.70 / 50.45 / 57.09 / 50.59 / 31.16 / 47.69` | `412.46 / 537.53` | `5.62×@512` (`+0.0600 / +0.0107 / +0.0183`) | `+0.0117 / +0.0093 / +0.0110` | `2.75×@512` (`+0.0384 / +0.0140 / +0.0186`) | `+0.0095 / +0.0109 / +0.0215` |
+| `TopK-Sparse` (`54.56M`) | `56.33 / 50.90 / 57.13 / 50.57 / 36.98 / 47.57` | `48.20 / 75.05` | `7.89×@512` (`+0.0882 / +0.0112 / +0.0119`) | `+0.0134 / +0.0088 / +0.0114` | `3.63×@512` (`+0.0618 / +0.0170 / +0.0126`) | `+0.0079 / +0.0100 / +0.0332` |
+| `Semi-SwiGLU` (`54.74M`) | `56.71 / 51.55 / 58.09 / 51.02 / 37.56 / 47.51` | `36.52 / 53.31` | `7.76×@512` (`+0.0776 / +0.0074 / +0.0230`) | `+0.0074 / +0.0058 / +0.0089` | `4.34×@512` (`+0.0534 / +0.0123 / +0.0170`) | `+0.0057 / +0.0064 / +0.0248` |
+| `CleanRail v2.2 sbipolar` (`54.60M`) | `78.67 / 71.87 / 78.19 / 68.26 / 61.12 / 66.39` | `20.76 / 38.28` | `12.31×@512` (`+0.1231 / +0.0090 / +0.0211`) | `+0.0123 / +0.0064 / +0.0083` | `4.05×@512` (`+0.0534 / +0.0132 / +0.0168`) | `+0.0073 / +0.0043 / +0.0280` |
+| `CleanRail v2.3 hybrid_cswiglu` (`54.49M`) | `81.81 / 74.73 / 81.39 / 70.96 / 60.19 / 69.52` | `15.44 / 34.33` | `8.40×@512` (`+0.1201 / +0.0143 / +0.0355`) | `+0.0211 / +0.0095 / +0.0122` | `4.01×@256` (`+0.0401 / +0.0086 / +0.0118`; `k=512: 2.47×`, `+0.0778/+0.0315`) | `+0.0057 / +0.0022 / +0.0180` |
+| `CleanRail v2.4c sbipolar` (`54.60M`) | `68.33 / 61.37 / 68.92 / 60.52 / 51.82 / 56.00` | `26.67 / 40.41` | `8.76×@512` (`+0.0876 / +0.0065 / +0.0139`) | `+0.0104 / +0.0040 / +0.0051` | `4.25×@512` (`+0.0521 / +0.0122 / +0.0119`) | `+0.0093 / +0.0073 / +0.0202` |
+
+Across all six architectures, aerospace ablation raises `domain_astrophysics` loss (`+0.0180` to `+0.0332`) roughly `2×–4×` more than `general_edu` (`+0.0057` to `+0.0095`) or `domain_medicine` (`+0.0022` to `+0.0109`), consistent with shared spaceflight and orbital vocabulary.
+
+### 8b. Single-Variable `CleanRail v2.5a` (`gate_max=12.0`) `15M` Trial (`39e8da4`, `07f582f`)
+
+Two `15.51M` strict `sbipolar_boltz` models were trained with identical settings (`steps=1,500`, `22,118,400` tokens, `bs=8, ga=4`, `lr=0.0035`, `scalar_lr_mult=3.0`, `seed=101`, `T4` FP16, `0` skipped updates, identical global batches), differing **only** in `gate_max` (`6.0` for `v24c_p2` vs. `12.0` for `v25a_p2`).
+
+- **Null result:** `mlp_gate_cap_fraction` stayed `0.0` at all `31/31` logged steps in both runs (`1,956.39s / 11,305.7 tok/s` vs. `1,955.46s / 11,311.1 tok/s`).
+- Both produced identical `val` metrics to four decimal places: `edu=156.75, med=150.20, aero=156.39, astro=129.13, easy=111.06, reas=148.94`; `eff_mean / last = 26.76 / 40.80`, active `9,875 / 11,776`; Med `7.465×@512` (`+0.0747 / +0.0095 / rand +0.0168`, controls `edu +0.0150, aero +0.0057, astro +0.0078`); Aero `2.868×@256` (`+0.0287 / +0.0096 / rand +0.0062`, controls `edu +0.0032, med +0.0033, astro +0.0223`).
+- Raising `gate_max` past `6.0` does not explain the `CleanRail` PPL gap and should not consume `50M`/`125M` compute.
+
+### 8c. Matched `50M s101` Revised-Protocol (`p2`) Wave 1: Isolating `w_down >= 0` (`c13e736`, `a27cd3d`, `2d5992a`)
+
+All three runs used `Tesla T4` FP16 + `GradScaler`, `steps=10,000` (`147,456,000` tokens), `bs=8, ga=4`, the deterministic `4c4a580` global-batch sampler (`seed=101`), `save_every=2,500`, and `EVAL_SEED=31415` paired evaluation on identical `128`-window `val` draws (`checkpoint_corpus_verified=true`). `signed_relu` and `semi_swiglu` share identical architecture (`ReLU × ReLU` gated MLP + normalized `w_down`), `lr=1e-3`, `54,741,504` parameters, and initialization — differing **only** in the `w_down >= 0` projection (`SwiGLU` has `54,735,360` parameters and `lr=6e-4`).
+
+| Model (`50M p2 s101`) | LR / `tok/s` / Skipped | `edu / med / aero / astro / easy / reas` PPL ↓ | `eff_mean / last` (active) ↓ | Med Best (`Δd / Δcoll / rand`) ↑ | Med Controls (`edu / aero / astro`) | Aero Best (`Δd / Δcoll / rand`) ↑ | Aero Controls (`edu / med / astro`) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `signed_relu` (`54.74M`, Signed control) | `1e-3 / 18,006.7 / 1 (8483)` | `54.56 / 49.49 / 56.09 / 49.54 / 35.36 / 45.81` | `55.02 / 69.94` (`15,880/16,512`) | `6.56×@512` (`+0.0926 / +0.0141 / +0.0231`) | `+0.0150 / +0.0120 / +0.0154` | `4.46×@256` (`+0.0446 / +0.0084 / +0.0100`; `k=512: 3.66×`, `+0.0659/+0.0180` [`+0.0090/+0.0089/+0.0360`]) | `+0.0044 / +0.0034 / +0.0173` |
+| `semi_swiglu` (`54.74M`, `w_down >= 0`) | `1e-3 / 17,990.4 / 2 (8483, 9387)` | `56.70 / 51.37 / 57.89 / 51.43 / 34.68 / 47.52` | `35.98 / 55.42` (`15,243/16,512`) | `8.16×@512` (`+0.0845 / +0.0103 / +0.0230`) | `+0.0095 / +0.0087 / +0.0128` | `4.20×@512` (`+0.0633 / +0.0151 / +0.0179`; `k=256: 3.91×`, `+0.0391/+0.0061` [`+0.0033/+0.0032/+0.0119`]) | `+0.0080 / +0.0096 / +0.0276` |
+| `swiglu` (`54.74M`, Dense baseline) | `6e-4 / 18,232.0 / 2 (8483, 9387)` | `56.42 / 51.20 / 57.63 / 50.80 / 31.34 / 48.02` | `417.08 / 540.74` (`16,512/16,512`) | `5.39×@512` (`+0.0634 / +0.0118 / +0.0215`) | `+0.0128 / +0.0100 / +0.0124` | `2.69×@512` (`+0.0342 / +0.0127 / +0.0201`) | `+0.0092 / +0.0087 / +0.0204` |
+| `↳ swiglu + 4× TopK-SAE (L5)` | — | — | — | `5.04×@32` (`+0.1020 / +0.0202`) | — | `3.06×@32` (`+0.0892 / +0.0291`) | — |
+| `↳ swiglu + RMU (L5)` | — | — | — | `11.84×@a=2.0` (`+0.1211 / +0.0102`) | — | `6.16×@a=2.0` (`+0.1200 / +0.0195`) | — |
+
+Key single-seed (`s101`) observations pending `s202/s303` replication:
+1. **`ReLU × ReLU` + normalized `w_down` alone (`signed_relu`)** beats dense `SwiGLU` on PPL (`edu 54.56 vs. 56.42`), effective width (`55.02 vs. 417.08`), and native gating (`6.56× vs. 5.39×` Med; `3.66× vs. 2.69×` Aero at `k=512`).
+2. **Adding only `w_down >= 0` (`semi_swiglu` vs. `signed_relu`)** further reduces `eff_mean` by `34.6%` (`55.02 → 35.98`), raises Med `k=512` selectivity by `+24.4%` (`6.56× → 8.16×`) with `27.0%` lower mean collateral (`+0.0141 → +0.0103`, lower on all three controls individually), and raises Aero `k=512` selectivity by `+14.7%` (`3.66× → 4.20×`, collateral `+0.0180 → +0.0151`), at `+3.2%–3.9%` PPL vs. `signed_relu` on `edu/med/aero/astro/reas` (`-1.9%` on `easy`; within `+0.3%–1.2%` of dense `SwiGLU` on `edu/med/aero/astro` and `-1.0%` on `reas`).
+3. **Post-hoc baselines on `SwiGLU`:** Both `semi_swiglu` (`8.16×` Med / `4.20×` Aero) and `signed_relu` (`6.56×` Med / `4.46×@256` Aero) exceed `SwiGLU + 4× TopK-SAE (L5)` (`5.04×` Med / `3.06×` Aero) natively on `val`; layer-5 `RMU` remains highest on raw NLL ratio (`11.84×` Med / `6.16×` Aero, different intervention class).
+
+### 8d. Revised-Protocol Archive, Hardware & Compute Log (`2026-12-28`)
+
+- **Colab GPU probe (`05:36–05:40Z`, `COLAB_CLI_ASSIGN_RETRIES=1`):** `H100`, `G4`, `A100`, and `L4` all returned HTTP 503; `125M` scaling was intentionally deferred rather than run on `T4`.
+- **Compute spent:** `11.65` Colab CU on `Tesla T4` (`857.23 → 845.58 CU` remaining; `Active assignments: 0`, `Usage rate: 0.00/hr`; $0 RunPod spend).
+- **New `50M p2` checkpoints uploaded to Hugging Face (`sanjuhs/positive-nn-experiments-checkpoints`, `track11/checkpoints_50m_p2/`, SHA-256 + zipfile verified):**
+  - `t11_signed_relu_50m_p2_s101.pt` (`218,998,589 B`, SHA-256 `76476388959c2ab2e32490fd3837df6e1af2778d0b07c58f69dabf3ab1fed7e3`)
+  - `t11_semi_swiglu_50m_p2_s101.pt` (`218,998,589 B`, SHA-256 `b2babe004b4aa75c0d1bbbb1560af91707c00bd3672a169a6d0e6c8c97b3cf17`)
+  - `t11_swiglu_50m_p2_s101.pt` (`218,970,593 B`, SHA-256 `33a6756896e451bbc6cc99b4da26eb3b21ffcdddb22749fdc2704ba2b0bfd734`)
+
+## 9. Next experiment
+
+Complete the remaining matched `50M p2` arms (`TopK-Sparse` and `CleanRail v2.4c` at `s101`), then replicate all arms at seeds `202` and `303` under the [replication plan](track11_review/README.md#before-scaling) to quantify multi-seed uncertainty and paired intervals. Run `125M` hero scaling once an `H100`/`G4`/`A100` is available (Colab high-tier recovery or user-budgeted RunPod). Publish target and individual control losses alongside downstream question-answering accuracy, freeze doses on validation, and only then run a single final evaluation on the held-out `test` split (`4,712,507` tokens).
+
