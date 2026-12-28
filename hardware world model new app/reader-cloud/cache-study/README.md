@@ -1,6 +1,6 @@
 # Can three verification positions share one cache read?
 
-[Study](../README.md) · [Decode model](../challenge.py) · [Sweep](cache.py) · [192 cases](cache.csv) · [Tests](test_cache.py)
+[Cache precision and accuracy](precision/README.md) · [Study](../README.md) · [Decode model](../challenge.py) · [Sweep](cache.py) · [192 cases](cache.csv) · [Tests](test_cache.py)
 
 **Losing cache reuse alone can break the 1 W target.** At 48 groups with a 2,048-token prefix, reading the same keys and values three times raises mean projected input from 0.891 W to 1.011 W. The output rate stays at 115.27 tokens/s. Arithmetic still determines attention time at 256 GB/s, so a throughput benchmark alone would miss this failure. At 52 groups, even a second read breaks the budget.
 

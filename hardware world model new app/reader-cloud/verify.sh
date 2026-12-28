@@ -18,3 +18,5 @@ sh activation/verify.sh
 (cd activation && python3 -m unittest -v test_price)
 (cd activation/physical && python3 -m unittest -v test_physical)
 (cd activation/storage && python3 replay.py --check && python3 -m unittest -v test_service)
+sh activation/storage/controller/verify.sh
+(cd cache-study/precision && python3 -m unittest -v test_precision)

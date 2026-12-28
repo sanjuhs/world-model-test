@@ -1,6 +1,6 @@
 # Can a single-port activation memory keep up?
 
-[Selector](../physical/README.md) · [Memory characterization](views.md) · [Functional replay](replay.csv) · [256 system cases](service.csv) · [Accounting](service.py)
+[Controller and revised power](controller/README.md) · [Selector](../physical/README.md) · [Memory characterization](views.md) · [Functional replay](replay.csv) · [256 system cases](service.csv) · [Accounting](service.py)
 
 **The earlier 112.7 tokens/s at 0.987 W assumed every group could absorb a 64 GB/s vector fill.** A single 128-bit port at one word every 6 ns can write only 2.667 GB/s. Charging the actual fill cycles lowers the 48-group estimate to **108.33 tokens/s**. Using typical public 55 nm memory events instead of a fixed energy per bit yields **0.9385 W before packing and controller costs**. A sensitivity case adding 0.05 pJ/bit for this work reaches 0.9573 W. These are hybrid projections with the [ambitious storage, compute and inference assumptions](../../restart.md) still in place.
 
