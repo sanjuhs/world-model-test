@@ -331,11 +331,12 @@ class Track11RealCleanRailTests(unittest.TestCase):
         bx_p[:, 14:] = (bx_p[:, 14:] + 17) % 128
         dev = torch.device('cpu')
 
-        for preset, exp_readout, exp_mlp_min in (
-            ('v24a', 'sym_ratio', 0.02),
-            ('v24b', 'sym_ratio', 0.02),
-            ('v24c', 'sym_ratio', 0.15),
-            ('v24d', 'divisive', 0.15),
+        for preset, exp_readout, exp_mlp_min, exp_gate_max in (
+            ('v24a', 'sym_ratio', 0.02, 6.0),
+            ('v24b', 'sym_ratio', 0.02, 6.0),
+            ('v24c', 'sym_ratio', 0.15, 6.0),
+            ('v24d', 'divisive', 0.15, 6.0),
+            ('v25a', 'sym_ratio', 0.15, 12.0),
         ):
             cfg = t11.CR_PRESETS[preset]
             net, meta = t11.build_t11_model(
@@ -353,6 +354,7 @@ class Track11RealCleanRailTests(unittest.TestCase):
             t11.assert_strict_v2_nonneg(net)
             self.assertEqual(meta['readout_mode'], exp_readout)
             self.assertEqual(net.layers[0].mlp_gate_min, exp_mlp_min)
+            self.assertEqual(net.layers[0].gate_max, exp_gate_max)
             self.assertEqual(meta['cr_cfg'], cfg)
 
             with tempfile.TemporaryDirectory() as td:
@@ -361,7 +363,7 @@ class Track11RealCleanRailTests(unittest.TestCase):
                 net2, _ = t11e._load_t11(ckpt, dev)
                 self.assertEqual(net2.readout_mode, exp_readout)
                 self.assertEqual(net2.layers[0].mlp_gate_min, exp_mlp_min)
-                self.assertEqual(net2.layers[0].gate_max, 6.0)
+                self.assertEqual(net2.layers[0].gate_max, exp_gate_max)
                 with torch.inference_mode():
                     lg2 = net2.logits(net2.encode_partial(bx)[-1])
                 self.assertLess(float((lg - lg2).abs().max()), 1e-6, f'reload {preset}')

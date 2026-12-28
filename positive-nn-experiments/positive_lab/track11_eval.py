@@ -70,7 +70,7 @@ def _eval_slice_nll(net: nn.Module, pool: MemmapSlicePool, sl: str, seq_len: int
                     states = net.encode_partial(bx, mlp_masks=mlp_masks)
                     lg = net.logits(states[-1]).float()
                     elgs = [(e, net.logits(states[e]).float()) for e in (exits or [])]
-                losses = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction='none')
+                losses = F.cross_entropy(lg.reshape(-1, lg.size(-1)), by.reshape(-1), reduction='none').double()
                 if window_nll is not None:
                     window_nll.extend(losses.reshape_as(by).mean(1).tolist())
                 tot_nll += float(losses.sum().item())

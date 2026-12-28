@@ -860,6 +860,16 @@ CR_PRESETS = {
         mlp_gate_min=0.15,
         gate_max=6.0,
     ),
+    'v25a': dict(
+        readout_mode='sym_ratio',
+        read_eps=1.0,
+        temp_init=0.65,
+        temp_max=8.0,
+        attn_scale=24.0,
+        att_gate_min=0.20,
+        mlp_gate_min=0.15,
+        gate_max=12.0,
+    ),
 }
 
 
