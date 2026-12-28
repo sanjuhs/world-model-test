@@ -1,0 +1,37 @@
+name: ICsprout55 four-phase taps and three-way striped MAC replay
+on:
+  push:
+    branches: [ 'sim/reader-stripe-*' ]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            hardware world model new app
+      - name: Install simulators
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ngspice python3-numpy iverilog
+      - name: Sweep the delay line and replay the interleaved link
+        working-directory: hardware world model new app/reader-cloud
+        run: |
+          set -eo pipefail
+          export PATH="/usr/bin:$PATH"
+          { ngspice --version; iverilog -V; python3 --version; } > versions.txt
+          python3 -B phase/taps.py --workers 4 --models "$RUNNER_TEMP/svt" | tee taps.log
+          sh stream/verify.sh | tee stream.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stripe
+          retention-days: 3
+          path: |
+            hardware world model new app/reader-cloud/*.log
+            hardware world model new app/reader-cloud/versions.txt
+            hardware world model new app/reader-cloud/phase/*.csv

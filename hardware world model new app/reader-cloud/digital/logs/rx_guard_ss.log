@@ -1,0 +1,204 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+JOINT slew_ns=0.005 min_ns=0.270 max_ns=0.430
+worst slack max 0.026440
+worst slack min 0.013229
+Startpoint: wire_data[8] (input port clocked by core)
+Endpoint: _126_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.270000    0.270000 v input external delay
+   0.000000    0.270000 v wire_data[8] (in)
+   0.132937    0.402937 v _103_/Y (XOR2X0P5H7R)
+   0.000029    0.402966 v _126_/D (DFFQX1H7R)
+               0.402966   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.374107    0.374107   clock network delay (propagated)
+   0.020000    0.394107   clock uncertainty
+   0.000000    0.394107   clock reconvergence pessimism
+               0.394107 ^ _126_/CK (DFFQX1H7R)
+  -0.004370    0.389737   library hold time
+               0.389737   data required time
+-----------------------------------------------------------------
+               0.389737   data required time
+              -0.402966   data arrival time
+-----------------------------------------------------------------
+               0.013229   slack (MET)
+
+
+Startpoint: wire_data[56] (input port clocked by core)
+Endpoint: _111_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.430000    0.430000 v input external delay
+   0.000000    0.430000 v wire_data[56] (in)
+   0.256019    0.686019 v _059_/Y (OR4X0P5H7R)
+   0.359305    1.045325 v _063_/Y (OR4X0P5H7R)
+   0.239131    1.284456 v _064_/Y (MUX2X1P4H7R)
+   0.282959    1.567415 ^ _068_/Y (NOR4BX4H7R)
+   0.245071    1.812486 ^ _069_/Y (AND2X3H7R)
+   0.125819    1.938305 v _075_/Y (AOI21X0P5H7R)
+   0.197382    2.135687 ^ _076_/Y (NOR3X0P7H7R)
+   0.000013    2.135700 ^ _111_/D (DFFQX1H7R)
+               2.135700   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.333624    2.333624   clock network delay (propagated)
+  -0.050000    2.283624   clock uncertainty
+   0.000000    2.283624   clock reconvergence pessimism
+               2.283624 ^ _111_/CK (DFFQX1H7R)
+  -0.121484    2.162140   library setup time
+               2.162140   data required time
+-----------------------------------------------------------------
+               2.162140   data required time
+              -2.135700   data arrival time
+-----------------------------------------------------------------
+               0.026440   slack (MET)
+
+
+JOINT slew_ns=0.034 min_ns=0.270 max_ns=0.430
+worst slack max 0.018355
+worst slack min 0.021728
+Startpoint: wire_data[56] (input port clocked by core)
+Endpoint: _111_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.430000    0.430000 v input external delay
+   0.000000    0.430000 v wire_data[56] (in)
+   0.264085    0.694085 v _059_/Y (OR4X0P5H7R)
+   0.359326    1.053410 v _063_/Y (OR4X0P5H7R)
+   0.239131    1.292541 v _064_/Y (MUX2X1P4H7R)
+   0.282959    1.575500 ^ _068_/Y (NOR4BX4H7R)
+   0.245071    1.820571 ^ _069_/Y (AND2X3H7R)
+   0.125819    1.946390 v _075_/Y (AOI21X0P5H7R)
+   0.197382    2.143773 ^ _076_/Y (NOR3X0P7H7R)
+   0.000013    2.143785 ^ _111_/D (DFFQX1H7R)
+               2.143785   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.333624    2.333624   clock network delay (propagated)
+  -0.050000    2.283624   clock uncertainty
+   0.000000    2.283624   clock reconvergence pessimism
+               2.283624 ^ _111_/CK (DFFQX1H7R)
+  -0.121484    2.162140   library setup time
+               2.162140   data required time
+-----------------------------------------------------------------
+               2.162140   data required time
+              -2.143785   data arrival time
+-----------------------------------------------------------------
+               0.018355   slack (MET)
+
+
+Startpoint: wire_data[8] (input port clocked by core)
+Endpoint: _126_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.270000    0.270000 v input external delay
+   0.000000    0.270000 v wire_data[8] (in)
+   0.141437    0.411437 v _103_/Y (XOR2X0P5H7R)
+   0.000029    0.411465 v _126_/D (DFFQX1H7R)
+               0.411465   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.374107    0.374107   clock network delay (propagated)
+   0.020000    0.394107   clock uncertainty
+   0.000000    0.394107   clock reconvergence pessimism
+               0.394107 ^ _126_/CK (DFFQX1H7R)
+  -0.004370    0.389737   library hold time
+               0.389737   data required time
+-----------------------------------------------------------------
+               0.389737   data required time
+              -0.411465   data arrival time
+-----------------------------------------------------------------
+               0.021728   slack (MET)
+
+
+JOINT slew_ns=0.050 min_ns=0.270 max_ns=0.430
+worst slack max 0.013975
+worst slack min 0.026932
+Startpoint: wire_data[56] (input port clocked by core)
+Endpoint: _111_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.430000    0.430000 v input external delay
+   0.000000    0.430000 v wire_data[56] (in)
+   0.268459    0.698459 v _059_/Y (OR4X0P5H7R)
+   0.359330    1.057789 v _063_/Y (OR4X0P5H7R)
+   0.239131    1.296920 v _064_/Y (MUX2X1P4H7R)
+   0.282959    1.579880 ^ _068_/Y (NOR4BX4H7R)
+   0.245071    1.824950 ^ _069_/Y (AND2X3H7R)
+   0.125819    1.950770 v _075_/Y (AOI21X0P5H7R)
+   0.197382    2.148152 ^ _076_/Y (NOR3X0P7H7R)
+   0.000013    2.148164 ^ _111_/D (DFFQX1H7R)
+               2.148164   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.333624    2.333624   clock network delay (propagated)
+  -0.050000    2.283624   clock uncertainty
+   0.000000    2.283624   clock reconvergence pessimism
+               2.283624 ^ _111_/CK (DFFQX1H7R)
+  -0.121484    2.162140   library setup time
+               2.162140   data required time
+-----------------------------------------------------------------
+               2.162140   data required time
+              -2.148164   data arrival time
+-----------------------------------------------------------------
+               0.013975   slack (MET)
+
+
+Startpoint: wire_data[8] (input port clocked by core)
+Endpoint: _126_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.270000    0.270000 v input external delay
+   0.000000    0.270000 v wire_data[8] (in)
+   0.146641    0.416641 v _103_/Y (XOR2X0P5H7R)
+   0.000029    0.416669 v _126_/D (DFFQX1H7R)
+               0.416669   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.374107    0.374107   clock network delay (propagated)
+   0.020000    0.394107   clock uncertainty
+   0.000000    0.394107   clock reconvergence pessimism
+               0.394107 ^ _126_/CK (DFFQX1H7R)
+  -0.004370    0.389737   library hold time
+               0.389737   data required time
+-----------------------------------------------------------------
+               0.389737   data required time
+              -0.416669   data arrival time
+-----------------------------------------------------------------
+               0.026932   slack (MET)

@@ -1,0 +1,8 @@
+read_verilog -DPIPELINE stream.v
+synth -top stream -noabc
+dfflibmap -liberty tt.lib
+abc -liberty tt.lib -D 1300
+hilomap -hicell TIEHIH7R Z -locell TIELOH7R Z
+clean
+stat -liberty tt.lib
+write_verilog -noattr -noexpr -nodec -nohex -simple-lhs mapped.v

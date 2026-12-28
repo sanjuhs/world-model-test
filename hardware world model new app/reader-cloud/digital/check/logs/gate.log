@@ -1,0 +1,24 @@
+CASE 0 cumulative_accept=1 cumulative_reject=0
+CASE 1 cumulative_accept=1 cumulative_reject=1
+CASE 2 cumulative_accept=1 cumulative_reject=2
+CASE 3 cumulative_accept=2 cumulative_reject=2
+CASE 4 cumulative_accept=2 cumulative_reject=3
+CASE 5 cumulative_accept=3 cumulative_reject=3
+PASS mode=faults target=0 accept=3 reject=3 payload=816
+tb.sv:106: $finish called at 1738200 (1ps)
+VCD info: dumpfile random_0.raw opened for output.
+WINDOW mode=random target=0 cycles=690
+PASS mode=random target=0 accept=10 reject=0 payload=1360
+tb.sv:106: $finish called at 2780200 (1ps)
+VCD info: dumpfile random_1.raw opened for output.
+WINDOW mode=random target=1 cycles=2048
+PASS mode=random target=1 accept=10 reject=0 payload=1360
+tb.sv:106: $finish called at 8212200 (1ps)
+VCD info: dumpfile quantized_0.raw opened for output.
+WINDOW mode=quantized target=0 cycles=690
+PASS mode=quantized target=0 accept=10 reject=0 payload=1360
+tb.sv:106: $finish called at 2780200 (1ps)
+VCD info: dumpfile quantized_1.raw opened for output.
+WINDOW mode=quantized target=1 cycles=2048
+PASS mode=quantized target=1 accept=10 reject=0 payload=1360
+tb.sv:106: $finish called at 8212200 (1ps)

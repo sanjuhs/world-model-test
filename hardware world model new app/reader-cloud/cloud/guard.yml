@@ -1,0 +1,41 @@
+name: ICsprout55 supply integrity, frame parity and streaming replay
+on:
+  push:
+    branches: [ 'sim/reader-guard-*' ]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            hardware world model new app
+      - name: Install simulators
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ngspice python3-numpy iverilog
+      - name: Measure the ROM header and run the protocol and arithmetic tests
+        working-directory: hardware world model new app/reader-cloud
+        run: |
+          set -eo pipefail
+          export PATH="/usr/bin:$PATH"
+          { ngspice --version; iverilog -V; python3 --version; } > versions.txt
+          python3 -B rom/header.py --workers 4 --models "$RUNNER_TEMP/svt" | tee header.log
+          python3 -B rom/scale.py | tee capacity.log
+          python3 -B rom/pdn.py --workers 4 --models "$RUNNER_TEMP/svt" | tee supply.log
+          sh digital/check/rtl.sh | tee parity.log
+          sh digital/rtl.sh | tee frame.log
+          sh stream/verify.sh | tee stream.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: guard
+          retention-days: 3
+          path: |
+            hardware world model new app/reader-cloud/*.log
+            hardware world model new app/reader-cloud/versions.txt
+            hardware world model new app/reader-cloud/rom/*.csv

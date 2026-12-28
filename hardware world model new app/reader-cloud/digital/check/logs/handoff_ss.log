@@ -1,0 +1,135 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+ENVELOPE early_ns=0.563 late_ns=0.757 extra_ns=0.000
+worst slack max 0.007805
+worst slack min 0.026072
+Startpoint: rx_error (input port clocked by core)
+Endpoint: payload_valid (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.757000    0.757000 v input external delay
+   0.000000    0.757000 v rx_error (in)
+   0.371531    1.128531 v _0857_/Y (NAND3BX0P7H7R)
+   0.337413    1.465944 v _0858_/Y (AND2X0P5H7R)
+   0.275655    1.741600 ^ _0944_/Y (NOR2X4H7R)
+   0.000596    1.742195 ^ payload_valid (out)
+               1.742195   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -0.200000    1.750000   output external delay
+               1.750000   data required time
+-----------------------------------------------------------------
+               1.750000   data required time
+              -1.742195   data arrival time
+-----------------------------------------------------------------
+               0.007805   slack (MET)
+
+
+ENVELOPE early_ns=0.563 late_ns=0.757 extra_ns=0.025
+worst slack max -0.017195
+worst slack min 0.026072
+Startpoint: rx_error (input port clocked by core)
+Endpoint: payload_valid (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.782000    0.782000 v input external delay
+   0.000000    0.782000 v rx_error (in)
+   0.371531    1.153531 v _0857_/Y (NAND3BX0P7H7R)
+   0.337413    1.490944 v _0858_/Y (AND2X0P5H7R)
+   0.275655    1.766600 ^ _0944_/Y (NOR2X4H7R)
+   0.000596    1.767195 ^ payload_valid (out)
+               1.767195   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -0.200000    1.750000   output external delay
+               1.750000   data required time
+-----------------------------------------------------------------
+               1.750000   data required time
+              -1.767195   data arrival time
+-----------------------------------------------------------------
+              -0.017195   slack (VIOLATED)
+
+
+ENVELOPE early_ns=0.563 late_ns=0.757 extra_ns=0.050
+worst slack max -0.042195
+worst slack min 0.026072
+Startpoint: rx_error (input port clocked by core)
+Endpoint: payload_valid (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.807000    0.807000 v input external delay
+   0.000000    0.807000 v rx_error (in)
+   0.371531    1.178531 v _0857_/Y (NAND3BX0P7H7R)
+   0.337413    1.515944 v _0858_/Y (AND2X0P5H7R)
+   0.275655    1.791600 ^ _0944_/Y (NOR2X4H7R)
+   0.000596    1.792195 ^ payload_valid (out)
+               1.792195   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -0.200000    1.750000   output external delay
+               1.750000   data required time
+-----------------------------------------------------------------
+               1.750000   data required time
+              -1.792195   data arrival time
+-----------------------------------------------------------------
+              -0.042195   slack (VIOLATED)
+
+
+ENVELOPE early_ns=0.563 late_ns=0.757 extra_ns=0.100
+worst slack max -0.092195
+worst slack min 0.026072
+Startpoint: rx_error (input port clocked by core)
+Endpoint: payload_valid (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.857000    0.857000 v input external delay
+   0.000000    0.857000 v rx_error (in)
+   0.371531    1.228531 v _0857_/Y (NAND3BX0P7H7R)
+   0.337413    1.565944 v _0858_/Y (AND2X0P5H7R)
+   0.275655    1.841600 ^ _0944_/Y (NOR2X4H7R)
+   0.000596    1.842195 ^ payload_valid (out)
+               1.842195   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -0.200000    1.750000   output external delay
+               1.750000   data required time
+-----------------------------------------------------------------
+               1.750000   data required time
+              -1.842195   data arrival time
+-----------------------------------------------------------------
+              -0.092195   slack (VIOLATED)

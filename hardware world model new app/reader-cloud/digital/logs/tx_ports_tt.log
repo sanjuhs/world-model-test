@@ -1,0 +1,285 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Found 15 unannotated drivers.
+Found 0 partially unannotated drivers.
+worst slack max 0.549018
+worst slack min 0.130815
+tns max 0.000000
+tns min 0.000000
+Startpoint: in_data[16] (input port clocked by core)
+Endpoint: _338_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.300000    0.300000 v input external delay
+   0.000000    0.300000 v in_data[16] (in)
+   0.079257    0.379257 v _259_/Y (AOI2BB1X0P5H7R)
+   0.000008    0.379264 v _338_/D (DFFQX1H7R)
+               0.379264   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.220428    0.220428   clock network delay (propagated)
+   0.020000    0.240428   clock uncertainty
+   0.000000    0.240428   clock reconvergence pessimism
+               0.240428 ^ _338_/CK (DFFQX1H7R)
+   0.008022    0.248450   library hold time
+               0.248450   data required time
+-----------------------------------------------------------------
+               0.248450   data required time
+              -0.379264   data arrival time
+-----------------------------------------------------------------
+               0.130815   slack (MET)
+
+
+Startpoint: _365_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[25] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.218993    0.218993   clock network delay (propagated)
+   0.000000    0.218993 ^ _365_/CK (DFFQX1H7R)
+   0.181667    0.400659 ^ _365_/Q (DFFQX1H7R)
+   0.000323    0.400982 ^ tx_data[25] (out)
+               0.400982   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -1.000000    0.950000   output external delay
+               0.950000   data required time
+-----------------------------------------------------------------
+               0.950000   data required time
+              -0.400982   data arrival time
+-----------------------------------------------------------------
+               0.549018   slack (MET)
+
+
+PHASE 0
+Startpoint: _342_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[52] (output port clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.201218    0.201218   clock network delay (propagated)
+   0.000000    0.201218 ^ _342_/CK (DFFQX1H7R)
+   0.101839    0.303058 v _342_/Q (DFFQX1H7R)
+   0.000015    0.303072 v tx_data[52] (out)
+               0.303072   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.020000    0.020000   clock uncertainty
+   0.000000    0.020000   clock reconvergence pessimism
+   0.000000    0.020000   output external delay
+               0.020000   data required time
+-----------------------------------------------------------------
+               0.020000   data required time
+              -0.303072   data arrival time
+-----------------------------------------------------------------
+               0.283072   slack (MET)
+
+
+Startpoint: _435_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[100] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.219224    0.219224   clock network delay (propagated)
+   0.000000    0.219224 ^ _435_/CK (DFFQX1H7R)
+   0.172945    0.392170 ^ _435_/Q (DFFQX1H7R)
+   0.000304    0.392474 ^ tx_data[100] (out)
+               0.392474   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -1.000000    0.950000   output external delay
+               0.950000   data required time
+-----------------------------------------------------------------
+               0.950000   data required time
+              -0.392474   data arrival time
+-----------------------------------------------------------------
+               0.557526   slack (MET)
+
+
+PHASE 1
+Startpoint: _424_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[89] (output port clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.201488    0.201488   clock network delay (propagated)
+   0.000000    0.201488 ^ _424_/CK (DFFQX1H7R)
+   0.106222    0.307710 v _424_/Q (DFFQX1H7R)
+   0.000025    0.307735 v tx_data[89] (out)
+               0.307735   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.020000    0.020000   clock uncertainty
+   0.000000    0.020000   clock reconvergence pessimism
+   0.000000    0.020000   output external delay
+               0.020000   data required time
+-----------------------------------------------------------------
+               0.020000   data required time
+              -0.307735   data arrival time
+-----------------------------------------------------------------
+               0.287735   slack (MET)
+
+
+Startpoint: _365_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[25] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.218993    0.218993   clock network delay (propagated)
+   0.000000    0.218993 ^ _365_/CK (DFFQX1H7R)
+   0.181667    0.400659 ^ _365_/Q (DFFQX1H7R)
+   0.000323    0.400982 ^ tx_data[25] (out)
+               0.400982   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -1.000000    0.950000   output external delay
+               0.950000   data required time
+-----------------------------------------------------------------
+               0.950000   data required time
+              -0.400982   data arrival time
+-----------------------------------------------------------------
+               0.549018   slack (MET)
+
+
+PHASE 2
+Startpoint: _397_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[62] (output port clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.199932    0.199932   clock network delay (propagated)
+   0.000000    0.199932 ^ _397_/CK (DFFQX1H7R)
+   0.102047    0.301979 v _397_/Q (DFFQX1H7R)
+   0.000016    0.301996 v tx_data[62] (out)
+               0.301996   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.020000    0.020000   clock uncertainty
+   0.000000    0.020000   clock reconvergence pessimism
+   0.000000    0.020000   output external delay
+               0.020000   data required time
+-----------------------------------------------------------------
+               0.020000   data required time
+              -0.301996   data arrival time
+-----------------------------------------------------------------
+               0.281996   slack (MET)
+
+
+Startpoint: _351_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[10] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.220155    0.220155   clock network delay (propagated)
+   0.000000    0.220155 ^ _351_/CK (DFFQX1H7R)
+   0.178435    0.398590 ^ _351_/Q (DFFQX1H7R)
+   0.000285    0.398875 ^ tx_data[10] (out)
+               0.398875   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -1.000000    0.950000   output external delay
+               0.950000   data required time
+-----------------------------------------------------------------
+               0.950000   data required time
+              -0.398875   data arrival time
+-----------------------------------------------------------------
+               0.551125   slack (MET)
+
+
+PHASE 3
+Startpoint: _402_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[67] (output port clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.199931    0.199931   clock network delay (propagated)
+   0.000000    0.199931 ^ _402_/CK (DFFQX1H7R)
+   0.100960    0.300891 v _402_/Q (DFFQX1H7R)
+   0.000015    0.300905 v tx_data[67] (out)
+               0.300905   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.020000    0.020000   clock uncertainty
+   0.000000    0.020000   clock reconvergence pessimism
+   0.000000    0.020000   output external delay
+               0.020000   data required time
+-----------------------------------------------------------------
+               0.020000   data required time
+              -0.300905   data arrival time
+-----------------------------------------------------------------
+               0.280905   slack (MET)
+
+
+Startpoint: _370_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: tx_data[31] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.218160    0.218160   clock network delay (propagated)
+   0.000000    0.218160 ^ _370_/CK (DFFQX1H7R)
+   0.177866    0.396027 ^ _370_/Q (DFFQX1H7R)
+   0.000289    0.396316 ^ tx_data[31] (out)
+               0.396316   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -1.000000    0.950000   output external delay
+               0.950000   data required time
+-----------------------------------------------------------------
+               0.950000   data required time
+              -0.396316   data arrival time
+-----------------------------------------------------------------
+               0.553684   slack (MET)

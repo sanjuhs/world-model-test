@@ -1,0 +1,41 @@
+name: ICsprout55 shared reference array
+on:
+  push:
+    branches: [ 'sim/reader-array-*' ]
+permissions:
+  contents: read
+jobs:
+  transient:
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            hardware world model new app/reader-prototype/analog
+            hardware world model new app/reader-cloud/analog
+            hardware world model new app/experiments/data
+            hardware world model new app/reader-recheck/analog
+      - name: Install the simulator
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ngspice python3-numpy
+      - name: Check 32 physical lanes
+        working-directory: hardware world model new app/reader-cloud/analog
+        run: |
+          set -eo pipefail
+          mkdir runs
+          { ngspice --version; /usr/bin/python3 --version; /usr/bin/python3 -c 'import numpy; print(numpy.__version__)'; } > "runs/versions-${{ matrix.shard }}.txt"
+          /usr/bin/python3 -B array32.py --case all --workers 2 --shard "${{ matrix.shard }}/14" --out runs --models "$RUNNER_TEMP/svt" | tee "runs/execution-${{ matrix.shard }}.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: array-${{ matrix.shard }}
+          retention-days: 3
+          path: hardware world model new app/reader-cloud/analog/runs/

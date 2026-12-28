@@ -1,0 +1,41 @@
+name: ICsprout55 overlapping read and wake stress
+on:
+  push:
+    branches: [ 'sim/reader-joint-*' ]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            hardware world model new app
+      - name: Install simulators
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y ngspice python3-numpy iverilog
+      - name: Reproduce power budgets and test shared supplies
+        working-directory: hardware world model new app/reader-cloud
+        run: |
+          set -eo pipefail
+          export PATH="/usr/bin:$PATH"
+          { ngspice --version; iverilog -V; python3 --version; } > versions.txt
+          python3 -B system.py | tee device.log
+          python3 -B split.py | tee inverse.log
+          sha256sum *.csv > digests.log
+          python3 -B overlap/overlap.py --workers 4 --models "$RUNNER_TEMP/svt" | tee overlap.log
+          python3 -B overlap/stress.py --workers 4 --models "$RUNNER_TEMP/svt" | tee stress.log
+          python3 -B overlap/test_overlap.py -v 2>&1 | tee test.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: joint
+          retention-days: 3
+          path: |
+            hardware world model new app/reader-cloud/*.log
+            hardware world model new app/reader-cloud/versions.txt
+            hardware world model new app/reader-cloud/overlap/*.csv

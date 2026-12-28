@@ -1,0 +1,8 @@
+create_clock -name word -period 2.0 [get_ports clk]
+set_input_transition 0.050 [all_inputs]
+set_clock_transition 0.050 [all_clocks]
+set_input_delay -clock word -max 0.35 [get_ports {rx* x x_valid rst_n}]
+set_input_delay -clock word -min 0.10 [get_ports {rx* x x_valid rst_n}]
+set_output_delay -clock word -max 0.25 [all_outputs]
+set_output_delay -clock word -min 0 [all_outputs]
+set_load 0.005 [all_outputs]

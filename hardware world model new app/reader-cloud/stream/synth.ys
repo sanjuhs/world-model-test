@@ -1,0 +1,7 @@
+read_verilog stream.v
+synth -top stream -noabc
+dfflibmap -liberty tt.lib
+abc -liberty tt.lib
+clean
+stat -liberty tt.lib
+write_verilog -noattr -noexpr -nodec -nohex -simple-lhs mapped.v

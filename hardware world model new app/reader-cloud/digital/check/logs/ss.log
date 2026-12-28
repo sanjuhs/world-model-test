@@ -1,0 +1,130 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Found 15 unannotated drivers.
+Found 0 partially unannotated drivers.
+Design area 1808 um^2 42% utilization.
+worst slack max 0.064804
+worst slack min 0.026072
+Startpoint: rst_n (input port clocked by core)
+Endpoint: _0948_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.300000    0.300000 v input external delay
+   0.000000    0.300000 v rst_n (in)
+   0.069291    0.369291 ^ _0883_/Y (OAI21X0P5H7R)
+   0.075528    0.444819 v _0884_/Y (AOI2XB1X0P5H7R)
+   0.000010    0.444830 v _0948_/D (DFFQX1H7R)
+               0.444830   data arrival time
+
+   0.000000    0.000000   clock core (rise edge)
+   0.390288    0.390288   clock network delay (propagated)
+   0.020000    0.410288   clock uncertainty
+   0.000000    0.410288   clock reconvergence pessimism
+               0.410288 ^ _0948_/CK (DFFQX1H7R)
+   0.008469    0.418758   library hold time
+               0.418758   data required time
+-----------------------------------------------------------------
+               0.418758   data required time
+              -0.444830   data arrival time
+-----------------------------------------------------------------
+               0.026072   slack (MET)
+
+
+Startpoint: rx_error (input port clocked by core)
+Endpoint: payload_valid (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock core (rise edge)
+   0.000000    0.000000   clock network delay (propagated)
+   0.700000    0.700000 v input external delay
+   0.000000    0.700000 v rx_error (in)
+   0.371531    1.071531 v _0857_/Y (NAND3BX0P7H7R)
+   0.337413    1.408944 v _0858_/Y (AND2X0P5H7R)
+   0.275655    1.684600 ^ _0944_/Y (NOR2X4H7R)
+   0.000596    1.685195 ^ payload_valid (out)
+               1.685195   data arrival time
+
+   2.000000    2.000000   clock core (rise edge)
+   0.000000    2.000000   clock network delay (propagated)
+  -0.050000    1.950000   clock uncertainty
+   0.000000    1.950000   clock reconvergence pessimism
+  -0.200000    1.750000   output external delay
+               1.750000   data required time
+-----------------------------------------------------------------
+               1.750000   data required time
+              -1.685195   data arrival time
+-----------------------------------------------------------------
+               0.064804   slack (MET)
+
+
+ACTIVITY random_0
+Annotated 2183 pin activities.
+vcd          2183
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           8.18626606e-04 8.48083873e-05 9.58409828e-07 9.04393382e-04  59.5%
+Combinational        9.12582982e-05 1.33909809e-04 1.21895619e-06 2.26387056e-04  14.9%
+Clock                1.63076096e-04 2.26035205e-04 1.75947036e-07 3.89287219e-04  25.6%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                1.07296125e-03 4.44753445e-04 2.35331186e-06 1.52006804e-03 100.0%
+                              70.6%          29.3%           0.2%
+ACTIVITY random_1
+Annotated 2183 pin activities.
+vcd          2183
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           6.51554205e-04 2.85731403e-05 9.65530717e-07 6.81092904e-04  59.4%
+Combinational        3.07044065e-05 4.51161104e-05 1.21889991e-06 7.70394108e-05   6.7%
+Clock                1.63076096e-04 2.26035205e-04 1.75947036e-07 3.89287219e-04  33.9%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                8.45334609e-04 2.99724488e-04 2.36037772e-06 1.14741945e-03 100.0%
+                              73.7%          26.1%           0.2%
+ACTIVITY quantized_0
+Annotated 2183 pin activities.
+vcd          2183
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           7.88429403e-04 7.48982493e-05 9.58580586e-07 8.64286209e-04  59.2%
+Combinational        8.13221341e-05 1.22861922e-04 1.21876440e-06 2.05402830e-04  14.1%
+Clock                1.63076096e-04 2.26035205e-04 1.75947036e-07 3.89287219e-04  26.7%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                1.03282777e-03 4.23795427e-04 2.35329207e-06 1.45897653e-03 100.0%
+                              70.8%          29.0%           0.2%
+ACTIVITY quantized_1
+Annotated 2183 pin activities.
+vcd          2183
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           6.41380320e-04 2.52342834e-05 9.65533559e-07 6.67580171e-04  59.2%
+Combinational        2.73453243e-05 4.13939051e-05 1.21898154e-06 6.99582160e-05   6.2%
+Clock                1.63076096e-04 2.26035205e-04 1.75947036e-07 3.89287219e-04  34.5%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                8.31801561e-04 2.92663433e-04 2.36046208e-06 1.12682546e-03 100.0%
+                              73.8%          26.0%           0.2%
