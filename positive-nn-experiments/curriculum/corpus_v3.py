@@ -498,7 +498,7 @@ def train_tokenizer() -> Tokenizer:
 
 
 def audit_splits(split_records: dict[str, list[dict]]) -> dict:
-    """Automated shortcut & zero-leakage audit."""
+    """Check specific shortcuts, prompt overlap and exact text reuse, including prose."""
     def norm(s: str) -> str:
         return ' '.join(s.lower().split())
 
@@ -507,6 +507,13 @@ def audit_splits(split_records: dict[str, list[dict]]) -> dict:
         'train_val': len(prompts['train'] & prompts['val']),
         'train_test': len(prompts['train'] & prompts['test']),
         'val_test': len(prompts['val'] & prompts['test']),
+    }
+
+    # Count records in the later split, including repeated occurrences of the same text.
+    texts = {sp: {r['text'] for r in recs} for sp, recs in split_records.items()}
+    text_matches = {
+        f'{early}_{late}': sum(r['text'] in texts[early] for r in split_records[late])
+        for early, late in [('train', 'val'), ('train', 'test'), ('val', 'test')]
     }
 
     # Check binding 50/50 role balance and heuristic baselines on val.
@@ -560,6 +567,7 @@ def audit_splits(split_records: dict[str, list[dict]]) -> dict:
 
     report = dict(
         prompt_overlap=overlap,
+        exact_text_matches=text_matches,
         binding_train_roles=dict(train_roles),
         binding_val_families=len(by_fam_bind),
         binding_first_entity_whole_families=bind_heur_first_whole,
@@ -587,10 +595,10 @@ def write_dataset_card(manifest: dict, audit: dict) -> None:
         '- curriculum-learning',
         '- counterfactual-reasoning',
         '- completely-positive',
-        'pretty_name: Positive NN Experiments — Corpus v3 (Shortcut-Free Multi-Domain Curriculum)',
+        'pretty_name: Positive NN Experiments — Corpus v3 (Synthetic Multi-Domain Curriculum)',
         '---',
         '',
-        '# Corpus v3 · Shortcut-Free Multi-Stage Curriculum',
+        '# Corpus v3 · Synthetic Multi-Stage Curriculum',
         '',
         'Self-contained, deterministic (`seed=30301`), 4-stage × 7-source benchmark corpus designed for strictly nonnegative, completely positive (CP), semi-nonnegative, and unconstrained causal Transformer language models.',
         '',
@@ -616,11 +624,14 @@ def write_dataset_card(manifest: dict, audit: dict) -> None:
 
     lines += [
         '',
-        '## Automated Shortcut Audit',
+        '## Split and shortcut checks',
+        '',
+        'The prompt check covers nonempty questions. Prose can repeat across splits. The exact text check counts every matching record in the later split. See the [audit and revised evaluation](../EARLIER_REVIEW.md) before comparing scores.',
         '',
         '| Check | Result | Target |',
         '|---|---:|---:|',
         f"| Prompt overlap (train/val, train/test, val/test) | `{audit['prompt_overlap']}` | 0 |",
+        f"| Exact text matches (train/val, train/test, val/test) | `{audit['exact_text_matches']}` | report |",
         f"| Binding train roles | `{audit['binding_train_roles']}` | ~50/50 |",
         f"| Binding first-entity heuristic complete families | `{audit['binding_first_entity_whole_families']}/{audit['binding_val_families']}` | 0 |",
         f"| Belief surface-invariance violations | `{audit['belief_surface_violations']}` | 0 |",

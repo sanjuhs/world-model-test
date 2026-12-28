@@ -26,8 +26,8 @@ Checkpoints and experimental telemetry from `sanjuhs/world-model-test` exploring
 | `t5_dualrail_cp_divwta__smooth_curriculum_s101` | 443k | 100% strict zero-sub (`divwta g=16`) | 4.463 | 2.626 | Prose 4.184, Math 6/80, 2.55× gating, 57.8% excess steering |
 | `t4_dualrail_cp_w64_grow_ls_ext1800_s101` | 683k | 100% strict zero-sub + LayerSkip | 5.511 (L4: 5.572) | 3.305 | Dense strict Cen Rank 37.0 / Uncen 17.8, Bind 42.2% |
 | `t6_dualrail_cp_w64_divwta_grow_ls_s101` | 683k | 100% strict zero-sub (`divwta g=16`) + LayerSkip | 5.689 (L2: 5.940) | 3.227 | Record strict Cen Rank 40.0 / Uncen 18.9, eff_units 66.7 |
-| `t2_semi_down__smooth_curriculum_ext5400_s101` | 417k | Semi (`down >= 0`) | 4.887 | 2.194 | Belief 8/48 whole (75%), 7.79× gating, 78.1% steering |
-| `t4_semi_w128_grow_ls_ext2700_s101` | 1.40M | Semi (`down >= 0`) + LayerSkip | 4.575 (L4: 4.294) | 2.240 | Belief 13/48 whole (78.1%), 7.22× gating (coll=-0.002) |
+| `t2_semi_down__smooth_curriculum_ext5400_s101` | 417k | Semi (`down >= 0`) | 4.887 | 2.194 | Belief 8/48 complete families (16.7%), 144/192 prompts (75%), 7.79× gating, 78.1% steering |
+| `t4_semi_w128_grow_ls_ext2700_s101` | 1.40M | Semi (`down >= 0`) + LayerSkip | 4.575 (L4: 4.294) | 2.240 | Belief 13/48 complete families (27.1%), 150/192 prompts (78.1%), 7.22× gating (coll=-0.002) |
 | `t4_semi_w128_grow_ls_s202` | 1.40M | Semi (`down >= 0`) + LayerSkip | 4.429 (L4: 4.219) | 2.130 | Best LayerSkip L2=4.558 / L4=4.219, 80.4% steering |
 | `t6_semi_w128_8L_grow_ls_boost2700_s101` | 1.77M | Semi (`down >= 0`) 8L + LayerSkip + `reasoning_boost` | 4.762 (L4: 4.228) | 2.330 | Bind 19/80 s12 / 18/80 s34, Math 13/80, 11.48× gating |
 | `t6_semi_w192_grow_ls_s101` | 2.94M | Semi (`down >= 0`) 6L + LayerSkip | 4.677 (L2: 4.526) | 2.234 | 100.0% Drone QA, record Cen Rank 60.7, Math 6/80 |

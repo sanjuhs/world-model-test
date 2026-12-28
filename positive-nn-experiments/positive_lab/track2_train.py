@@ -21,6 +21,7 @@ from torch.nn import functional as F
 from tokenizers import Tokenizer
 
 from curriculum import corpus_v3 as c3
+from . import v3_sampling as sampling
 from . import phase0_health as health
 from . import track2_architectures as t2a
 from .gpu_utils import configure_runtime, model_device, resolve_device, save_checkpoint
@@ -28,7 +29,7 @@ from .network import rms
 from .progression import RUNS, write_json
 from .track1c_crack import TiedTrack1LM
 
-OUT = RUNS / 'track2'
+OUT = RUNS / 'track2' / 'balanced'
 BATCH = 48
 STEPS = 2200
 WARMUP = 180
@@ -221,13 +222,8 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
     # 3) Counterfactual greedy exact & whole-family probes on validation split.
     probes = {}
     for target_src in ('binding', 'belief', 'cognitive_core'):
-        fams = defaultdict(list)
-        for rec, ids in val_recs:
-            if rec['source'] == target_src and rec['prompt']:
-                fams[rec['family_id']].append((rec, ids))
-        # Evaluate up to 80 complete families per task for fast, crisp stats.
-        fam_items = sorted(fams.items())[:80]
-        flat = [(r, ids) for _, fl in fam_items for r, ids in fl]
+        candidates = [item for item in val_recs if item[0]['source'] == target_src and item[0]['prompt']]
+        flat = sampling.sample(candidates, max_families=80)
         hits_by_fam = defaultdict(list)
         for s0 in range(0, len(flat), 64):
             chunk = flat[s0:s0 + 64]
@@ -260,6 +256,7 @@ def evaluate_full(net, train_cal_batches, val_recs, tok: Tokenizer, strict: bool
         exact = sum(sum(v) for v in hits_by_fam.values())
         tot_p = sum(len(v) for v in hits_by_fam.values())
         probes[target_src] = dict(
+            selection=sampling.counts(flat),
             families=len(hits_by_fam),
             whole_families=whole,
             whole_rate=round(whole / max(1, len(hits_by_fam)), 4),
@@ -308,7 +305,7 @@ def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = N
 
     tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
-    val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
+    val_recs, selection = sampling.prepare_evaluation(train_recs, c3.load_stage_records('val'))
     seen_tok_ids = {tid for _, ids in train_recs for tid in ids}
     rng = random.Random(seed + 303)
     rng.shuffle(train_recs)
@@ -372,6 +369,7 @@ def run_arm(arm: str, seed: int, steps: int = STEPS, smoothing: float | None = N
         tokens_seen=toks_seen,
         elapsed_seconds=elapsed,
         history=history,
+        selection=selection,
         eval=eval_res,
         torch=str(torch.__version__),
     )

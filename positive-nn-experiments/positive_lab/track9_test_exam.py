@@ -1,14 +1,12 @@
-"""Track 9: Zero-leakage sealed `test`-split grand exam across champion checkpoints.
+"""Validation and test evaluation for Track 9 and Track 10 checkpoints.
 
-Evaluates the `corpus_v3` `test` split strictly once at the end of the campaign.
-All calibration batches, seen-token masks, gating neuron scores, and steering
-class prototypes are fit EXCLUSIVELY on the `train` split.
+Calibration, seen-token masks, neuron rankings and steering prototypes use
+training records. Tune on validation, then supply a single positive dose
+and alpha with zero baselines for test. Test sweeps require explicit opt-in.
 """
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
-import json
 import math
 from pathlib import Path
 import random
@@ -18,6 +16,7 @@ import torch
 from tokenizers import Tokenizer
 
 from curriculum import corpus_v3 as c3
+from . import v3_sampling as sampling
 from . import track2_architectures as t2a
 from . import track2_train as t2t
 from . import track3_curriculum as t3
@@ -27,9 +26,40 @@ from . import track4_steering as t4s
 from .gpu_utils import configure_runtime, resolve_device
 from .progression import RUNS, write_json
 
-OUT = RUNS / 'track9' / 'sealed_test'
-T10_OUT = RUNS / 'track10' / 'sealed_test'
-DEFAULT_SCALE_DIR = RUNS / 'track4' / 'scale'
+OUT = RUNS / 'track9' / 'balanced_test'
+T10_OUT = RUNS / 'track10' / 'balanced_test'
+DEFAULT_SCALE_DIR = t4c.OUT
+SWEEP_DOSES = '0,32,64,128,256,512,1024'
+SWEEP_ALPHAS = '0,0.5,1,2,4'
+
+
+def _selection_mode(split, doses, alphas, random_seeds, exploratory_sweep):
+    """Validate the grid before loading any split, including for Python callers."""
+    if split not in ('val', 'test'):
+        raise ValueError("split must be 'val' or 'test'")
+    if not isinstance(random_seeds, int) or random_seeds < 1:
+        raise ValueError('random_seeds must be a positive integer')
+    if any(type(k) is not int for k in doses):
+        raise ValueError('doses must be integers')
+    for name, values in (('doses', doses), ('alphas', alphas)):
+        if (0 not in values or len(values) < 2 or len(values) != len(set(values))
+                or any(not math.isfinite(x) or x < 0 for x in values)):
+            raise ValueError(f'{name} must include zero and distinct, finite positive values')
+    multiple = len(doses) > 2 or len(alphas) > 2
+    if split == 'val':
+        return 'validation_sweep' if multiple else 'fixed_validation'
+    if multiple and not exploratory_sweep:
+        raise ValueError('Test requires one positive dose and alpha plus zero baselines. '
+                         'Use --split val for tuning or --exploratory-sweep for exploratory test selection.')
+    return 'exploratory_test_sweep' if multiple else 'fixed_test'
+
+
+def _output_dir(test_dir, split, mode):
+    if split == 'val':
+        return test_dir.with_name('balanced_val')
+    if mode == 'exploratory_test_sweep':
+        return test_dir.with_name('balanced_exploratory_test')
+    return test_dir
 
 CHAMPIONS: list[tuple[str, str]] = [
     ('t8_signed_w256_8L_grow_ls_s101.pt', 'signed_w256_8L_s101'),
@@ -81,7 +111,7 @@ def _load_model(ckpt_path: Path, dev: torch.device):
 
 
 def _run_sealed_gating(net, train_recs, eval_recs, drone_qa, ctrl_qa, doses: list[int],
-                       random_seeds: int, dev: torch.device, name: str) -> dict:
+                       random_seeds: int, dev: torch.device, name: str, split: str = 'test') -> dict:
     ranked, active, widths = t4g.score_drone_neurons(net, train_recs)
     base = t4g.evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, None)
     results = []
@@ -92,6 +122,8 @@ def _run_sealed_gating(net, train_recs, eval_recs, drone_qa, ctrl_qa, doses: lis
                 delta_collateral_nll=0.0, selectivity_ratio=0.0,
             ))
             continue
+        if k > len(ranked) and len(doses) == 2:
+            raise ValueError(f'Fixed dose {k} exceeds the {len(ranked)} available ranked neurons')
         k_eff = min(k, len(ranked))
         sel_coords = [(l, j) for l, j, _ in ranked[:k_eff]]
         sel_m = t4g.evaluate_mask(net, eval_recs, drone_qa, ctrl_qa,
@@ -134,7 +166,7 @@ def _run_sealed_gating(net, train_recs, eval_recs, drone_qa, ctrl_qa, doses: lis
             random_control_qa_mean=round(r_cqa_mean, 4),
         )
         results.append(rec)
-        print(f'  [TEST GATE {name}] k={k_eff:4d} Δd={d_drone:+.3f} coll={d_coll:+.3f} '
+        print(f'  [{split.upper()} GATE {name}] k={k_eff:4d} Δd={d_drone:+.3f} coll={d_coll:+.3f} '
               f'ratio={ratio:.2f}x qa={sel_m["domain_drone_qa"]:.3f} cqa={sel_m["domain_control_qa"]:.3f}',
               flush=True)
 
@@ -170,6 +202,7 @@ def _summarize_one(res: dict) -> dict:
         domain_drone_nll=ev['domain_drone_nll'],
         eff_units_last=ev['eff_units_last'],
         dead_layers=ev['dead_layers'],
+        probe_counts={key: probe.get('selection', {}) for key, probe in pr.items()},
         binding_whole=pr['binding']['whole_families'],
         binding_s12_whole=pr['binding_s12']['whole_families'],
         binding_s12_exact=pr['binding_s12']['exact_rate'],
@@ -201,15 +234,19 @@ def _summarize_one(res: dict) -> dict:
 
 def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
                     alphas: list[float], random_seeds: int = 3,
-                    out_dir: Path | None = None, device: str = 'auto') -> dict:
+                    out_dir: Path | None = None, device: str = 'auto', *,
+                    split: str = 'test', exploratory_sweep: bool = False) -> dict:
+    mode = _selection_mode(split, doses, alphas, random_seeds, exploratory_sweep)
     dev = resolve_device(device)
     configure_runtime(dev)
-    target_dir = OUT if out_dir is None else Path(out_dir)
+    target_dir = _output_dir(OUT, split, mode) if out_dir is None else Path(out_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
 
     tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
-    test_recs = c3.load_stage_records('test', (1, 2, 3, 4))
+    held_out, selection = sampling.prepare_evaluation(train_recs, c3.load_stage_records(split))
+    selection.update(sweep=mode, doses=doses, alphas=alphas)
+    split_counts = {'train_count': len(train_recs), f'{split}_count': len(held_out)}
 
     seen_tok_ids = {tid for _, ids in train_recs for tid in ids}
     seen_mask = torch.zeros(c3.VOCAB, dtype=torch.bool)
@@ -223,21 +260,11 @@ def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
     rng.shuffle(flat_recs)
     cal_batches = [t2t.collate_records(flat_recs[i:i + 48]) for i in range(0, min(len(flat_recs), 48 * 8), 48)]
 
-    keep_srcs = ('domain_drone', 'stories', 'domain_culinary', 'domain_astronomy', 'binding', 'belief')
-    by_src = defaultdict(list)
-    for item in test_recs:
-        if item[0]['source'] in keep_srcs:
-            by_src[item[0]['source']].append(item)
-    eval_recs = []
-    for s in keep_srcs:
-        eval_recs.extend(sorted(by_src[s], key=lambda x: x[0]['family_id'])[:160])
-    drone_qa = sorted([x for x in by_src['domain_drone'] if x[0]['prompt']], key=lambda x: x[0]['family_id'])[:80]
-    ctrl_qa = sorted([x for x in by_src['domain_culinary'] + by_src['domain_astronomy'] if x[0]['prompt']],
-                     key=lambda x: x[0]['family_id'])[:80]
-    bel_test = [(r, ids) for r, ids in test_recs if r['source'] == 'belief' and r['prompt']]
+    eval_recs, drone_qa, ctrl_qa, selection['gating'] = sampling.gating_samples(held_out)
+    belief_rows = [(r, ids) for r, ids in held_out if r['source'] == 'belief' and r['prompt']]
 
-    print(f'[SEALED TEST EXAM] train={len(train_recs)} test={len(test_recs)} '
-          f'gate_slice={len(eval_recs)} bel_test={len(bel_test)} device={dev}', flush=True)
+    print(f'[{mode}] train={len(train_recs)} {split}={len(held_out)} '
+          f'gate_slice={len(eval_recs)} belief_rows={len(belief_rows)} device={dev}', flush=True)
 
     summaries = []
     for ckpt_path, name in ckpt_specs:
@@ -245,26 +272,26 @@ def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
             print(f'[MISSING] {name}: {ckpt_path}', flush=True)
             continue
         t0 = time.monotonic()
-        print(f'\n=== SEALED TEST: {name} ({ckpt_path.name}) ===', flush=True)
+        print(f'\n=== {mode}: {name} ({ckpt_path.name}) ===', flush=True)
         net, meta = _load_model(ckpt_path, dev)
         strict = bool(meta.get('strict', False))
 
-        eval_res = t3.evaluate_track3(net, cal_batches, test_recs, tok, strict, seen_tok_ids=seen_tok_ids)
-        early_exits = t4c.evaluate_early_exits(net, test_recs, seen_mask, strict)
+        eval_res = t3.evaluate_track3(net, cal_batches, held_out, tok, strict, seen_tok_ids=seen_tok_ids)
+        early_exits = t4c.evaluate_early_exits(net, held_out, seen_mask, strict)
         gating = _run_sealed_gating(net, train_recs, eval_recs, drone_qa, ctrl_qa,
-                                    doses, random_seeds, dev, name)
+                                    doses, random_seeds, dev, name, split)
         protos_excess, protos_raw, v_rand = t4s.extract_prototypes(net, train_recs, per_class=32)
-        rows_excess = t4s._sweep(net, tok, bel_test, protos_excess, v_rand, alphas, strict, 'test_excess', name)
-        rows_raw = t4s._sweep(net, tok, bel_test, protos_raw, v_rand, alphas, strict, 'test_raw', name)
+        rows_excess = t4s._sweep(net, tok, belief_rows, protos_excess, v_rand, alphas, strict, f'{split}_excess', name)
+        rows_raw = t4s._sweep(net, tok, belief_rows, protos_raw, v_rand, alphas, strict, f'{split}_raw', name)
 
         elapsed = round(time.monotonic() - t0, 2)
         res = dict(
             name=name,
-            split='test',
+            split=split,
             ckpt=str(ckpt_path),
             meta=meta,
-            train_count=len(train_recs),
-            test_count=len(test_recs),
+            **split_counts,
+            selection=selection,
             eval=eval_res,
             early_exits=early_exits,
             gating=gating,
@@ -275,9 +302,12 @@ def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
         write_json(target_dir / f'{name}.json', res)
         s = _summarize_one(res)
         summaries.append(s)
-        print(f'[DONE TEST {name}] ppl={s["overall_ppl"]:.3f} seen={s["seen_tok_ppl"]:.3f} '
-              f'bind={s["binding_s12_whole"]}/{s["binding_s34_whole"]} bel={s["belief_whole"]}/48 '
-              f'math={s["math_exact"]}/80 gate={s["gate_best_ratio"]:.2f}x@k={s["gate_best_dose"]} '
+        counts = s['probe_counts']
+        print(f'[DONE {mode} {name}] ppl={s["overall_ppl"]:.3f} seen={s["seen_tok_ppl"]:.3f} '
+              f'bind12={s["binding_s12_whole"]}/{counts["binding_s12"]["families"]} '
+              f'bind34={s["binding_s34_whole"]}/{counts["binding_s34"]["families"]} '
+              f'bel={s["belief_whole"]}/{counts["belief"]["families"]} '
+              f'math={s["math_exact"]}/{counts["math_skills"]["records"]} gate={s["gate_best_ratio"]:.2f}x@k={s["gate_best_dose"]} '
               f'steer={s["steer_excess_flip"]*100:.1f}%/{s["steer_raw_flip"]*100:.1f}% t={elapsed:.1f}s',
               flush=True)
         del net
@@ -285,10 +315,10 @@ def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
             torch.cuda.empty_cache()
 
     summary_obj = dict(
-        split='test',
-        zero_leakage=True,
-        train_count=len(train_recs),
-        test_count=len(test_recs),
+        split=split,
+        zero_leakage=None,
+        selection=selection,
+        **split_counts,
         doses=doses,
         alphas=alphas,
         random_seeds=random_seeds,
@@ -299,26 +329,48 @@ def run_sealed_exam(ckpt_specs: list[tuple[Path, str]], doses: list[int],
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description='Zero-leakage sealed corpus_v3 test-split grand exam.')
+    parser = argparse.ArgumentParser(description='Tune on validation and evaluate fixed interventions on corpus_v3.')
+    parser.add_argument('--split', choices=('val', 'test'), default='test')
+    parser.add_argument('--exploratory-sweep', action='store_true',
+                        help='Allow exploratory dose and alpha selection on test. Uses a separate default directory.')
     parser.add_argument('--suite', type=str, choices=('track9', 'track10'), default='track9')
-    parser.add_argument('--scale-dir', type=str, default=str(DEFAULT_SCALE_DIR))
+    parser.add_argument('--scale-dir', type=str, help='Checkpoint directory. Defaults to balanced_scale, then legacy scale.')
     parser.add_argument('--out-dir', type=str, default='')
-    parser.add_argument('--doses', type=str, default='0,32,64,128,256,512,1024')
-    parser.add_argument('--alphas', type=str, default='0.0,0.5,1.0,2.0,4.0')
+    parser.add_argument('--doses', help='Comma-separated mask sizes including zero, e.g. 0,64')
+    parser.add_argument('--alphas', help='Comma-separated steering strengths including zero, e.g. 0,1')
     parser.add_argument('--random-seeds', type=int, default=3)
     parser.add_argument('--only', type=str, default='', help='Comma-separated champion names to run')
     parser.add_argument('--device', type=str, default='auto')
     args = parser.parse_args()
 
-    scale_dir = Path(args.scale_dir)
+    if args.split == 'test' and not args.exploratory_sweep and (args.doses is None or args.alphas is None):
+        parser.error('Specify --doses 0,K and --alphas 0,A using settings chosen on validation, '
+                     'or use --split val to tune them.')
+    try:
+        doses = [int(x) for x in (SWEEP_DOSES if args.doses is None else args.doses).split(',')]
+        alphas = [float(x) for x in (SWEEP_ALPHAS if args.alphas is None else args.alphas).split(',')]
+        mode = _selection_mode(args.split, doses, alphas, args.random_seeds, args.exploratory_sweep)
+    except ValueError as exc:
+        parser.error(str(exc))
+
+    scale_dir = Path(args.scale_dir) if args.scale_dir else DEFAULT_SCALE_DIR
     roster = T10_CHAMPIONS if args.suite == 'track10' else CHAMPIONS
-    out_dir = Path(args.out_dir) if args.out_dir else (T10_OUT if args.suite == 'track10' else OUT)
+    test_dir = T10_OUT if args.suite == 'track10' else OUT
+    out_dir = Path(args.out_dir) if args.out_dir else _output_dir(test_dir, args.split, mode)
     only = {x.strip() for x in args.only.split(',') if x.strip()}
-    specs = [(scale_dir / fn, name) for fn, name in roster if not only or name in only]
-    doses = [int(x) for x in args.doses.split(',') if x.strip()]
-    alphas = [float(x) for x in args.alphas.split(',') if x.strip()]
+    specs = []
+    for fn, name in roster:
+        if only and name not in only:
+            continue
+        path = scale_dir / fn
+        if not args.scale_dir and not path.exists():
+            path = RUNS / 'track4' / 'scale' / fn
+        specs.append((path, name))
+    if not any(path.is_file() for path, _ in specs):
+        parser.error('No requested checkpoint files found. Supply --scale-dir or train the selected models first.')
     run_sealed_exam(specs, doses, alphas, random_seeds=args.random_seeds,
-                    out_dir=out_dir, device=args.device)
+                    out_dir=out_dir, device=args.device, split=args.split,
+                    exploratory_sweep=args.exploratory_sweep)
 
 
 if __name__ == '__main__':

@@ -11,10 +11,10 @@ tags:
 - curriculum-learning
 - counterfactual-reasoning
 - completely-positive
-pretty_name: Positive NN Experiments — Corpus v3 (Shortcut-Free Multi-Domain Curriculum)
+pretty_name: Positive NN Experiments — Corpus v3 (Synthetic Multi-Domain Curriculum)
 ---
 
-# Corpus v3 · Shortcut-Free Multi-Stage Curriculum
+# Corpus v3 · Synthetic Multi-Stage Curriculum
 
 Self-contained, deterministic (`seed=30301`), 4-stage × 7-source benchmark corpus designed for strictly nonnegative, completely positive (CP), semi-nonnegative, and unconstrained causal Transformer language models.
 
@@ -34,11 +34,14 @@ Self-contained, deterministic (`seed=30301`), 4-stage × 7-source benchmark corp
 | `val` | 4,099 | 161,308 | 40,279 | 40,319 | 40,333 | 40,377 |
 | `test` | 4,144 | 161,270 | 40,258 | 40,353 | 40,262 | 40,397 |
 
-## Automated Shortcut Audit
+## Split and shortcut checks
+
+The prompt check covers nonempty questions. Prose can repeat across splits. The exact text check counts every matching record in the later split. See the [audit and revised evaluation](../EARLIER_REVIEW.md) before comparing scores.
 
 | Check | Result | Target |
 |---|---:|---:|
 | Prompt overlap (train/val, train/test, val/test) | `{'train_val': 0, 'train_test': 0, 'val_test': 0}` | 0 |
+| Exact text matches (train/val, train/test, val/test) | `{'train_val': 66, 'train_test': 77, 'val_test': 0}` | report |
 | Binding train roles | `{'requester': 9694, 'declarative': 9694}` | ~50/50 |
 | Binding first-entity heuristic complete families | `0/196` | 0 |
 | Belief surface-invariance violations | `0` | 0 |

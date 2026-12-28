@@ -2,29 +2,30 @@
 
 **Date:** 2026-12-24  
 **Hardware:** Google Colab `NVIDIA L4` (`23,034 MiB`, `2.73 CU/hr`, session `pnn_l4`, **stopped cleanly after Wave 10G** — `0` active assignments, `0.00/hr`, final balance `930.59 CU`, **`9.09 CU` total Track 10 spend** from `939.68 CU`)  
-**Strictness Guarantee:** All 14 Track 10 runs pass `assert_effective_nonneg` and AST zero-subtraction / zero-log audits across Python modules **and** all 3 `@triton.jit` forward kernels (`boltz_cmr_op`, `boltz_mlp_act_op`, `exp_ratio_attn_op`). Zero subtraction, zero division-by-negative, zero `log` inside every forward graph.  
-**Evaluation Integrity:** Zero-leakage `corpus_v3` sealed `test` split (`train=108,876`, `test=4,144`, `zero_leakage=True`); all calibration batches, seen-token masks, gating neuron scores, and steering prototypes are fit exclusively on `train`.
+The reported sign and source-code checks cover the tested modules and kernels. They do not establish every property of the compiled forward graph.
+
+> **Correction.** The historical 152.82× score is a ratio of loss changes with a denominator floor. Drone QA stayed at **72/80** after gating 64 units. The test set informed dose and steering selection, 77 test texts also appeared in training, and the 80 arithmetic items contained only 35 distinct prompts, all from stage 1. Treat these scores as exploratory. The [review with per-seed data](EARLIER_REVIEW.md) explains the checks. The tables retain the original measurements.
 
 ---
 
 ## 1. Executive Summary
 
-Track 10 executed **both** user-requested research threads in parallel on `NVIDIA L4`:
-- **Thread 1 — Hybrid `CleanRail`:** Lower unipolar monosemantic memory-bank layers + upper sparse-bipolar binding layers (`4U+4SB` for `8L`, `6U+6SB` for `12L`).
-- **Thread 2 — Scaled `CleanRail Sparse-Bipolar`:** Pure sparse-bipolar (`down_density=0.08`, `mlp_gamma=7.5`, `b_inh_min=0.25`) scaled to `w192_8L` (`7.58M`), `w128_12L` (`5.06M`), and **`w192_12L` (`10,976,769` params — first `>10M` strictly nonnegative model)**.
+Track 10 compared two architectures on NVIDIA L4.
+- **Hybrid CleanRail** used lower unipolar and upper sparse-bipolar layers (`4U+4SB` for `8L`, `6U+6SB` for `12L`).
+- **Thread 2 — Scaled `CleanRail Sparse-Bipolar`:** Pure sparse-bipolar (`down_density=0.08`, `mlp_gamma=7.5`, `b_inh_min=0.25`) scaled to `w192_8L` (`7.58M`), `w128_12L` (`5.06M`), and **`w192_12L` (`10,976,769` params)**.
 
-**Headline Sealed `test`-Split Milestones (All 100% Strictly Nonnegative, `zero_leakage=True`):**
+**Selected historical test results**
 
-| Milestone | Track 10 Sealed `test` Winner | Params | Sealed `test` Score | Prior Best Baseline (Sealed `test`) |
+| Metric | Track 10 model | Params | Test result | Historical comparison |
 |---|---|---|---|---|
-| **North Star: `80/80` Binding + `>150×` Modularity in ONE Strict Model** | `t10_cleanrail_hybrid_w192_8L_boost12000` (`4U+4SB`) | `6.99M` | **`b=80/80`, `gate=152.82×@64`**, `math=38/80`, `ppl=4.170` | `t9_cleanrail_bi_w128_8L_boost11000`: `54/55`, `56.98×@64`, `math=26/80`; `semi_w256_12L_boost7000`: `80/80`, `111.06×@1024`, `math=0/80` |
-| **Strict Binding + All-Time Belief Champion** | `t10_cleanrail_sbipolar_w192_8L_boost10000` (`8SB`) | `7.58M` | **`b=80/80`, `bel=20/48`**, `gate=71.92×@64`, `ppl=4.258` | `signed_w256_12L_s101`: `80/80`, `bel=18/48`; `semi_w256_12L_boost7000`: `80/80`, `bel=14/48` |
-| **All-Time Arithmetic Champion** | `t10_cleanrail_hybrid_w128_12L_boost15000` (`6U+6SB`) | `4.66M` | **`math=50/80` (`62.5%`)**, `gate=144.09×@128`, `ppl=4.104` | `t9_cleanrail_uni/bi`: `26/80`; `signed_w256_12L_s101`: `17/80` |
-| **Track 10 Modularity Champion** | `t10_cleanrail_hybrid_w192_8L_boost8000` (`4U+4SB`) | `6.99M` | **`gate=174.17×@128`** (`coll=-0.002`, `qa=0.950`, `cqa=0.938`) | `t9_cleanrail_uni_w192_8L_boost7000`: `264.37×@256` (but `b=0/1`, `math=10/80`) |
-| **Strict Causal Steering Champion** | `t10_cleanrail_sbipolar_w128_12L_boost10500` (`12SB`) | `5.06M` | **`steer=84.4%` excess / `81.1%` raw** | `signed_w256_12L_s101`: `80.4%/76.2%`; `semi_w256_12L_boost7000`: `85.6%/77.3%` |
-| **Flagship `>10M` Strict Model (`ppl`, `rank`, `math`, `steer`)** | `t10_cleanrail_sbipolar_w192_12L` (`boost10500` / `boost15000`) | **`10.98M`** | `boost10500`: **`ppl=4.071`**, `math=33/80`, `dr=0.4577`; `boost15000`: **`rk=34.17`**, `math=42/80`, `steer=80.5%/79.5%`, `gate=49.97×@64` | `t9_cleanrail_uni_w192_8L_boost7000` (`6.40M`): `ppl=3.994`, `rk=29.67`, `math=10/80` |
+| Binding and gating | `t10_cleanrail_hybrid_w192_8L_boost12000` (`4U+4SB`) | `6.99M` | **`b=80/80`, `gate=152.82×@64`**, `math=38/80`, `ppl=4.170` | `t9_cleanrail_bi_w128_8L_boost11000`: `54/55`, `56.98×@64`, `math=26/80`; `semi_w256_12L_boost7000`: `80/80`, `111.06×@1024`, `math=0/80` |
+| Binding and belief | `t10_cleanrail_sbipolar_w192_8L_boost10000` (`8SB`) | `7.58M` | **`b=80/80`, `bel=20/48`**, `gate=71.92×@64`, `ppl=4.258` | `signed_w256_12L_s101`: `80/80`, `bel=18/48`; `semi_w256_12L_boost7000`: `80/80`, `bel=14/48` |
+| Arithmetic | `t10_cleanrail_hybrid_w128_12L_boost15000` (`6U+6SB`) | `4.66M` | **`math=50/80` (`62.5%`)**, `gate=144.09×@128`, `ppl=4.104` | `t9_cleanrail_uni/bi`: `26/80`; `signed_w256_12L_s101`: `17/80` |
+| Gating ratio | `t10_cleanrail_hybrid_w192_8L_boost8000` (`4U+4SB`) | `6.99M` | **`gate=174.17×@128`** (`coll=-0.002`, `qa=0.950`, `cqa=0.938`) | `t9_cleanrail_uni_w192_8L_boost7000`: `264.37×@256` (but `b=0/1`, `math=10/80`) |
+| Steering | `t10_cleanrail_sbipolar_w128_12L_boost10500` (`12SB`) | `5.06M` | **`steer=84.4%` excess / `81.1%` raw** | `signed_w256_12L_s101`: `80.4%/76.2%`; `semi_w256_12L_boost7000`: `85.6%/77.3%` |
+| 10.98M model | `t10_cleanrail_sbipolar_w192_12L` (`boost10500` / `boost15000`) | **`10.98M`** | `boost10500`: **`ppl=4.071`**, `math=33/80`, `dr=0.4577`; `boost15000`: **`rk=34.17`**, `math=42/80`, `steer=80.5%/79.5%`, `gate=49.97×@64` | `t9_cleanrail_uni_w192_8L_boost7000` (`6.40M`): `ppl=3.994`, `rk=29.67`, `math=10/80` |
 
-Track 10 **simultaneously** beat the unrestricted `signed_w256_12L_s101` baseline on **belief** (`20/48` vs `18/48`), **arithmetic** (`50/80` vs `17/80`, nearly `3×`), **domain-gating modularity** (`174.17×` / `152.82×` vs `2.69×`), **causal steering** (`84.4%/81.1%` vs `80.4%/76.2%`), and **perplexity** (`4.032–4.071` vs `4.807`) — while staying 100% strictly nonnegative and AST-verified zero-subtraction / zero-log.
+Different checkpoints produced the highest observed scores on different metrics. The `b12/b34` notation gives separate counts of complete binding families for stages 1–2 and 3–4, each out of 80. Thus `54/55` denotes 54 of 80 and 55 of 80. The belief column uses 48 families. The arithmetic column counts individual items.
 
 ---
 
@@ -75,11 +76,11 @@ All metrics below are extracted verbatim from `positive_lab/runs/track4/{scale,g
 
 ---
 
-## 4. Zero-Leakage Sealed `test`-Split Grand Exam (10 Track 10 Models vs Track 9 / Semi / Signed)
+## 4. Historical test results for ten Track 10 models and comparison runs
 
-All results below are from `positive_lab/runs/track10/sealed_test/summary.json` (`10` models, `zero_leakage=True`) and `positive_lab/runs/track9/sealed_test/summary.json` (`14` models, `zero_leakage=True`).
+Sources include [Track 10](positive_lab/runs/track10/sealed_test/summary.json) and [Track 9](positive_lab/runs/track9/sealed_test/summary.json). The archived flag `zero_leakage=True` was hard-coded. The original audit covered nonempty prompts and missed repeated prose.
 
-### Track 10 Sealed `test` (10 Models, 100% Strict)
+### Track 10
 
 | Model | Params | `ppl` | `seen` | `rk` | `drNLL` | `dCE` | `eff` | `b12/b34` | `bel` | `math` | Best Gate (`ratio@k`) | Steer (`ex`/`raw`) | `top10` Layers |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
@@ -94,7 +95,7 @@ All results below are from `positive_lab/runs/track10/sealed_test/summary.json` 
 | `t10_cleanrail_sbipolar_w192_12L_boost10500` | `10,976,769` | `4.071` | `2.242` | `31.70` | **`0.4577`** | `2.3792` | `8.49` | `0/0` | `8/48` | `33/80` | `28.23×@32` | `64.2%`/`70.8%` | `{0:2, 1:1, 3:1, 5:1, 8:1, 9:1, 11:3}` |
 | `t10_cleanrail_sbipolar_w192_12L_boost15000` | `10,976,769` | `4.444` | `2.400` | **`34.17`** | `0.4664` | `2.4480` | `6.24` | `0/0` | `4/48` | `42/80` | `49.97×@64` | `80.5%`/`79.5%` | `{0:1, 5:2, 7:3, 9:1, 11:3}` |
 
-### Key Track 9 / Semi / Signed Sealed `test` Baselines (for Head-to-Head Comparison)
+### Track 9, Semi and signed baselines
 
 | Baseline Model | Class | Params | `ppl` | `rk` | `drNLL` | `dCE` | `eff` | `b12/b34` | `bel` | `math` | Best Gate (`ratio@k`) | Steer (`ex`/`raw`) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -108,9 +109,9 @@ All results below are from `positive_lab/runs/track10/sealed_test/summary.json` 
 
 ---
 
-## 4b. 3-Seed Sealed `test` Replication (`s101`, `s202`, `s303`)
+## 4b. Three training seeds on the same test split
 
-Both Track 10 `8L` champions were replicated across two additional independent seeds (`s202`, `s303`) on `Tesla T4` (`pnn_gpu_t11`) and evaluated on the exact same zero-leakage sealed `test` split (`positive_lab/runs/track10/sealed_test_multiseed/summary.json`, combined with `s101` from `runs/track10/sealed_test/summary.json`). Summary statistics report **sample `mean ± std` (`ddof=1`)**.
+Two 8-layer configurations were repeated with seeds 202 and 303 on Tesla T4. The [additional runs](positive_lab/runs/track10/sealed_test_multiseed/summary.json) are combined with seed 101 below. The spread is the sample standard deviation across training seeds (`ddof=1`).
 
 ### Individual Seeds (`s101` / `s202` / `s303`)
 
@@ -140,25 +141,21 @@ Both Track 10 `8L` champions were replicated across two additional independent s
 | `steer_excess` / `raw` | `75.1% ± 0.7%` / `74.4% ± 1.1%` | `77.9% ± 4.7%` / `75.0% ± 0.2%` |
 | `top10` Localization | **`10/10` in `L0–L1` on `3/3` seeds (`100%`)** | Scattered to `L3–L7` on `3/3` seeds |
 
-**Key 3-Seed Findings:**
-1. **Rock-solid `2×` architectural modularity gap:** Hybrid (`137.30 ± 13.69×`) beats pure Sparse-Bipolar (`68.78 ± 5.15×`) by **`2.00×`** across all 3 seeds with tight variance and near-zero collateral damage (`|coll| <= 0.0007` across all 6 runs), while localizing **30/30** top-10 drone-selective neurons strictly into lower unipolar layers `L0–L1`.
-2. **Exact `qa_ce < 0.14` binding phase transition (`6/6` seeds):** Every run that crossed `qa_ce < 0.14` (`4/4`: `hybrid s101/s303`, `sbipolar s101/s202`) achieved **`59–80/80`** binding (`80/80` on both Hybrid successes); both runs plateauing above `0.20` (`hybrid s202` `0.2019`, `sbipolar s303` `0.2120`) stayed at `0–1/80`.
-3. **High variance in secondary reasoning heads:** `math` (`5–38/80`) and `belief` (`0–20/48`) vary widely by seed at `10k–12k` steps; both `80/80` Hybrid seeds achieved joint `80/80 + >126×` gating (`152.82×` and `126.94×`).
+**What repeated across seeds**
+1. Gating 64 units increased mean drone loss by 1.373 for Hybrid and 0.688 for Sparse-Bipolar. The 0.01 denominator floor applies to all six reported ratios. The average control loss change had magnitude ≤0.0007. The hybrid runs used 12,000 steps and 6.99M parameters, versus 10,000 steps and 7.58M parameters for Sparse-Bipolar. These differences confound the architectural comparison.
+2. Four runs with `qa_ce` ≤0.1252 solved 59–80 families per binding group. The two runs at or above 0.2019 solved 0–1. No run in this comparison falls between 0.1252 and 0.2019, so the six observations cannot identify a threshold at 0.14.
+3. The hybrid solved all sampled binding families in two seeds and none in seed 202. Arithmetic ranged from 5 to 38 of 80 items across both arms, and belief ranged from 0 to 20 of 48 families.
 
 ---
 
-## 5. Mechanistic Analysis
+## 5. Mechanistic hypotheses and follow-up tests
 
-1. **Emergent Modular Division of Labor (`L0–L1` Unipolar Bank vs Upper Sparse-Bipolar Layers):**  
-   Across **every single** Hybrid run (`7/7` validation checkpoints, `5/5` sealed `test` runs), **90–100% of the top-10 drone-selective neurons self-localized into `L0–L1`** (`{0:4, 1:6}`, `{0:8, 1:2}`, `{0:6, 1:4}`), maintaining low `eff` (`5.30–7.35`) and `79.5–196.7×` modularity — while the upper sparse-bipolar blocks independently carried variable binding (`80/80`) and arithmetic (`38–50/80`). In contrast, pure `Sparse-Bipolar` runs scatter selective neurons across upper layers (`L3, L5, L7, L9, L11`), halving/thirding modularity relative to Hybrid (`28–72×` sealed `test`), though sparsity still roughly doubles dense Track 9 Bipolar modularity (`36.23×` val → `86.56×` `sbipolar_w192_8L` val; `56.98×` → `71.92×` sealed `test`) and boosts causal steering (`84.4%/81.1%`).
-2. **Sharp `q_ce` Binding Phase Transition (`8L` vs `12L`):**  
-   Binding jumps discontinuously from `0–7/80` to **`80/80`** once `q_ce` drops below `~0.14`:
+All 30 top-ten ranked units in the three 8-layer hybrid runs came from layers 0–1. The sparse-bipolar lists also include layers 3–7. This localization is consistent with early domain specialization. To test whether upper layers support binding independently, compare layer-matched random masks and targeted masks on both domain QA and complete binding families.
+Two checkpoint comparisons illustrate the association between QA loss and binding.
    - `hybrid_w192_8L`: `q_ce=0.2379` (`6/7`) → **`q_ce=0.0969` (`80/80`)**.
    - `sbipolar_w192_8L`: `q_ce=0.3411` (`0/1`) → **`q_ce=0.1047` (`80/80`)**.
-   - By contrast, **all three** `12L` lineages plateaued at `q_ce=0.199–0.225` even at `15,000` steps — mastering **arithmetic first** (`math=33–50/80` on sealed `test`), expanding rank (`rk=34.17`), and reaching peak steering (`84.4%/81.1%`), without crossing the `q_ce` binding threshold. Crossing that threshold at `12L` likely needs stronger QA weighting, longer cosine schedules, or curriculum gating on binding families.
-3. **Complementary Thread 1 vs Thread 2 Strengths:**  
-   - **Hybrid (`4U+4SB` / `6U+6SB`)** wins **modularity** (`152.8–174.2×` sealed `test`), **arithmetic** (`38–50/80`), **`dCE`** (`2.7841`), and **joint North Star** (`80/80 + 152.82×`).
-   - **Pure Sparse-Bipolar (`8SB` / `12SB`)** wins **belief revision** (`20/48` with `80/80` binding on `sbipolar_w192_8L_boost10000`), **causal steering** (`84.4%/81.1%` on `sbipolar_w128_12L_boost10500`), **effective rank** (`34.17` on `10.98M`), and lowest `w192_12L` boosted perplexity (`4.071`).
+
+The 12-layer runs reached QA losses around 0.2 and low binding counts. A test for a discontinuity would require more checkpoints around the gap, matched training schedules, multiple seeds and a separate set of families for confirmation.
 
 ---
 
@@ -167,7 +164,7 @@ Both Track 10 `8L` champions were replicated across two additional independent s
 ### Compute Budget
 - Session `pnn_l4` (`NVIDIA L4`, `2.73 CU/hr`) started from `939.68 CU` after Track 9 T4 shutdown.
 - Wave-level spend checkpoints: `935.83 CU` (after Waves 10A–10D) → `934.01 CU` (Wave 10E, `1.82 CU`) → `932.64 CU` (Wave 10F, `1.37 CU`) → `931.28 CU` (Wave 10F-2, `1.36 CU`) → **`930.59 CU` final** (Wave 10G + shutdown, `0.69 CU`).
-- **Total Track 10 spend: `9.09 CU`** for 14 GPU runs (up to `10.98M`), 28 gating/steering evals, Triton parity/benchmarking, and the 10-model sealed `test` exam. Verified `Active assignments: 0`, `Usage rate: 0.00/hr`, no active sessions.
+- **Total Track 10 spend: `9.09 CU`** for 14 GPU runs (up to `10.98M`), 28 gating/steering evals, Triton parity/benchmarking, and the 10-model `test` exam. Verified `Active assignments: 0`, `Usage rate: 0.00/hr`, no active sessions.
 
 ### Track 10 Git Commits (`main`)
 - `dad4045` — Hybrid/Sparse-Bipolar CleanRail architectures + fused zero-sub Triton kernels
@@ -181,9 +178,9 @@ Both Track 10 `8L` champions were replicated across two additional independent s
 - `deb2dd1` — Wave 10F-2 (`hybrid_w128_12L_boost15000`, `sbipolar_w192_12L_boost15000`)
 
 ### Honest Limitations
-- **`cognitive_core 0/80`** across all Track 10 models is an inherited `corpus_v3` tokenizer/prompt artifact (also `0/80` on prior tracks), not an architectural failure.
-- **No single checkpoint simultaneously holds all five crowns:** `hybrid_w192_8L_boost12000` achieves `80/80 + 152.82× + 38/80` math but only `1/48` belief; `sbipolar_w192_8L_boost10000` achieves `80/80 + 20/48` belief but `5/80` math and `71.92×` modularity. A future **Hybrid `w192_12L` (`6U+6SB`)** with tuned belief/binding weighting is the clearest next test to unify `80/80 + >150× + 50/80 math + 20/48 belief`.
-- **Excess steering ceiling:** `sbipolar_w128_12L_boost10500` (`84.4%/81.1%`) beat `signed_w256_12L_s101` (`80.4%/76.2%`) and beat `semi_w256_12L_boost7000` on raw steering (`81.1%` vs `77.3%`), while trailing `semi` slightly on excess steering (`84.4%` vs `85.6%`).
-- **`12L` binding threshold:** Pushing `12L` to `15,000` steps stopped at `q_ce≈0.199` (`bind=0–1/80`); crossing `<0.14` at depth `12` remains open.
-- **Multi-seed coverage:** Both `8L` champions (`hybrid_w192_8L_boost12000` and `sbipolar_w192_8L_boost10000`) are now replicated across **3 seeds (`s101`, `s202`, `s303`)** on sealed `test` (Section 4b), confirming `137.30 ± 13.69×` vs `68.78 ± 5.15×` gating and the sharp `qa_ce < 0.14` binding phase transition (`2/3` seeds clearing threshold for each arm). The `12L` Track 10 arms remain single-seed (`s101`).
+- The models scored zero of 80 on the cognitive-core family probe. Check token boundaries, answer decoding and a known-answer reference before assigning a cause.
+- Hybrid at 12,000 steps scored 38/80 arithmetic and 1/48 belief on seed 101. Sparse-Bipolar at 10,000 steps scored 5/80 arithmetic and 20/48 belief. These rankings vary across seeds.
+- **Steering comparison:** `sbipolar_w128_12L_boost10500` (`84.4%/81.1%`) beat `signed_w256_12L_s101` (`80.4%/76.2%`) and beat `semi_w256_12L_boost7000` on raw steering (`81.1%` vs `77.3%`), while trailing `semi` slightly on excess steering (`84.4%` vs `85.6%`).
+- At 15,000 steps, 12-layer binding remained at 0–1 families per group. The 12-layer models were evaluated on seed 101 only.
+- Choosing the highest test score across doses and steering strengths can inflate estimates. Freeze these choices on validation before evaluating a fresh held-out set.
 - **HF weight sync:** As in Track 9, `.pt` checkpoints remain local/Colab-derived and only non-LFS docs/summaries are synced to Hugging Face (`sanjuhs/positive-nn-experiments-checkpoints`).

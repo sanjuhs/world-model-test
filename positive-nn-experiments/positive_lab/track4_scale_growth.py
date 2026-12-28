@@ -20,6 +20,7 @@ from torch.nn import functional as F
 from tokenizers import Tokenizer
 
 from curriculum import corpus_v3 as c3
+from . import v3_sampling as sampling
 from . import track2_architectures as t2a
 from . import track2_train as t2t
 from . import track3_curriculum as t3
@@ -29,7 +30,7 @@ from .progression import RUNS, write_json
 from .track1_binding import ODD_HEADS
 from .track1c_crack import TiedTrack1LM
 
-OUT = RUNS / 'track4' / 'scale'
+OUT = RUNS / 'track4' / 'balanced_scale'
 ARMS = (
     't4_semi_w128_6L',
     't4_semi_w128_grow_ls',
@@ -491,8 +492,7 @@ def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -
     net.eval()
     dev = model_device(net)
     seen_mask = seen_mask.to(dev)
-    drone_qa = sorted([x for x in val_recs if x[0]['source'] == 'domain_drone' and x[0]['prompt']],
-                      key=lambda x: x[0]['family_id'])[:80]
+    drone_qa, _ = sampling.domain_qa(val_recs)
     out = {}
     for L in range(2, len(net.layers) + 1, 2):
         tot_ce = seen_ce = drone_ce = 0.0
@@ -553,6 +553,7 @@ def evaluate_early_exits(net, val_recs, seen_mask: torch.Tensor, strict: bool) -
             seen_tok_ppl=round(math.exp(seen_ce / max(1, seen_n)), 3),
             domain_drone_nll=round(drone_ce / max(1, drone_n), 4),
             domain_drone_qa=round(hits / max(1, len(drone_qa)), 4),
+            drone_qa_selection=sampling.counts(drone_qa),
         )
     return out
 
@@ -609,7 +610,7 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
 
     tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
-    val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
+    val_recs, selection = sampling.prepare_evaluation(train_recs, c3.load_stage_records('val'))
     seen_tok_ids = {tid for _, ids in train_recs for tid in ids}
     seen_mask = torch.zeros(c3.VOCAB, dtype=torch.bool)
     for tid in seen_tok_ids:
@@ -731,7 +732,7 @@ def run_scale_arm(arm: str, seed: int = 101, steps: int = 1200, qa_weight: float
         meta=meta, steps=steps, batch_size=t3.BATCH, smoothing=smoothing_val, qa_weight=qa_weight,
         peak_lr=peak_lr, tokens_seen=toks_seen, elapsed_seconds=elapsed,
         unlock_events=ctrl.unlock_events, growth_events=growth_events,
-        history=history, eval=eval_res, early_exits=exits, torch=str(torch.__version__),
+        history=history, selection=selection, eval=eval_res, early_exits=exits, torch=str(torch.__version__),
     )
     save_checkpoint(pt_path, meta, net)
     write_json(res_path, out_obj)

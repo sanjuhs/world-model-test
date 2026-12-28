@@ -18,6 +18,7 @@ import torch
 from torch.nn import functional as F
 
 from curriculum import corpus_v3 as c3
+from . import v3_sampling as sampling
 from . import track2_architectures as t2a
 from . import track2_train as t2t
 from .gpu_utils import configure_runtime, model_device, resolve_device
@@ -25,7 +26,7 @@ from .network import rms, unit
 from .progression import RUNS, write_json
 from .track1c_crack import TiedTrack1LM
 
-OUT = RUNS / 'track4' / 'gating'
+OUT = RUNS / 'track4' / 'balanced_gating'
 
 
 def encode_with_mlp_mask(net, ids: torch.Tensor, mlp_masks: list[torch.Tensor] | None = None):
@@ -284,18 +285,8 @@ def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3,
     net.eval()
 
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
-    val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
-    keep_srcs = ('domain_drone', 'stories', 'domain_culinary', 'domain_astronomy', 'binding', 'belief')
-    by_src = defaultdict(list)
-    for item in val_recs:
-        if item[0]['source'] in keep_srcs:
-            by_src[item[0]['source']].append(item)
-    # Use deterministic stratified val slice (160 recs per source -> fast & low variance).
-    eval_recs = []
-    for s in keep_srcs:
-        eval_recs.extend(sorted(by_src[s], key=lambda x: x[0]['family_id'])[:160])
-    drone_qa = sorted([x for x in by_src['domain_drone'] if x[0]['prompt']], key=lambda x: x[0]['family_id'])[:80]
-    ctrl_qa = sorted([x for x in by_src['domain_culinary'] + by_src['domain_astronomy'] if x[0]['prompt']], key=lambda x: x[0]['family_id'])[:80]
+    val_recs, selection = sampling.prepare_evaluation(train_recs, c3.load_stage_records('val'))
+    eval_recs, drone_qa, ctrl_qa, selection['gating'] = sampling.gating_samples(val_recs)
 
     ranked, active, widths = score_drone_neurons(net, train_recs)
     base = evaluate_mask(net, eval_recs, drone_qa, ctrl_qa, None)
@@ -346,6 +337,7 @@ def run_gating(ckpt: Path, name: str, doses: list[int], random_seeds: int = 3,
 
     out_obj = dict(
         name=name,
+        selection=selection,
         ckpt=str(ckpt),
         meta=meta,
         total_neurons=sum(widths),

@@ -1,4 +1,4 @@
-"""Integrity and shortcut-freedom unit tests for corpus_v3."""
+"""Integrity and shortcut audit unit tests for corpus_v3."""
 from __future__ import annotations
 
 import json
@@ -19,6 +19,11 @@ class CorpusV3Tests(unittest.TestCase):
     def test_vocab_and_audit_invariants(self) -> None:
         self.assertEqual(self.tok.get_vocab_size(), c3.VOCAB)
         self.assertEqual(self.audit['prompt_overlap'], {'train_val': 0, 'train_test': 0, 'val_test': 0})
+        train_text = {r['text'] for r, _ in c3.load_stage_records('train')}
+        for split in ('val', 'test'):
+            matches = [r for r, _ in c3.load_stage_records(split) if r['text'] in train_text]
+            self.assertEqual(self.audit['exact_text_matches']['train_' + split], len(matches))
+            self.assertFalse(any(r['prompt'] for r in matches))
         self.assertEqual(self.audit['binding_first_entity_whole_families'], 0)
         self.assertEqual(self.audit['belief_surface_violations'], 0)
         self.assertEqual(self.audit['belief_majority_whole_families'], 0)

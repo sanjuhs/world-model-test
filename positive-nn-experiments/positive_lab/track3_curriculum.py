@@ -21,12 +21,13 @@ from torch.nn import functional as F
 from tokenizers import Tokenizer
 
 from curriculum import corpus_v3 as c3
+from . import v3_sampling as sampling
 from . import track2_architectures as t2a
 from . import track2_train as t2t
 from .gpu_utils import configure_runtime, model_device, resolve_device, save_checkpoint
 from .progression import RUNS, write_json
 
-OUT = RUNS / 'track3'
+OUT = RUNS / 'track3' / 'balanced'
 BATCH = 48
 STEPS = 2400
 WARMUP = 180
@@ -49,7 +50,7 @@ STAGE_TARGETS: dict[int, tuple[float, float, float, float]] = {
 
 
 class CorpusV3FamilyPool:
-    """Zero-leakage stage-indexed pool preserving complete counterfactual families."""
+    """Stage-indexed training pool preserving complete counterfactual families."""
 
     def __init__(self, train_recs: list[tuple[dict, list[int]]]):
         self.flat = list(train_recs)
@@ -309,12 +310,7 @@ def _greedy_exact_records(net, recs: list[tuple[dict, list[int]]]) -> list[bool]
 
 
 def _family_probe(net, recs: list[tuple[dict, list[int]]], max_families: int = 80) -> dict:
-    fams = defaultdict(list)
-    for rec, ids in recs:
-        if rec['prompt']:
-            fams[rec['family_id']].append((rec, ids))
-    fam_items = sorted(fams.items())[:max_families]
-    flat = [(r, ids) for _, fl in fam_items for r, ids in fl]
+    flat = sampling.sample([item for item in recs if item[0]['prompt']], max_families=max_families)
     hits = _greedy_exact_records(net, flat)
     by_fam = defaultdict(list)
     for (r, _), ok in zip(flat, hits):
@@ -323,6 +319,7 @@ def _family_probe(net, recs: list[tuple[dict, list[int]]], max_families: int = 8
     exact = sum(sum(v) for v in by_fam.values())
     tot = sum(len(v) for v in by_fam.values())
     return dict(
+        selection=sampling.counts(flat),
         families=len(by_fam),
         whole_families=whole,
         whole_rate=round(whole / max(1, len(by_fam)), 4),
@@ -333,10 +330,11 @@ def _family_probe(net, recs: list[tuple[dict, list[int]]], max_families: int = 8
 
 
 def _record_probe(net, recs: list[tuple[dict, list[int]]], max_recs: int = 80) -> dict:
-    picked = sorted(recs, key=lambda x: x[0]['family_id'])[:max_recs]
+    picked = sampling.sample(recs, max_records=max_recs)
     hits = _greedy_exact_records(net, picked)
     exact = sum(hits)
-    return dict(prompts=len(hits), exact=exact, exact_rate=round(exact / max(1, len(hits)), 4))
+    return dict(selection=sampling.counts(picked), prompts=len(hits), exact=exact,
+                exact_rate=round(exact / max(1, len(hits)), 4))
 
 
 @torch.inference_mode()
@@ -387,7 +385,7 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
 
     tok = Tokenizer.from_file(str(c3.DATA / 'tokenizer.json'))
     train_recs = c3.load_stage_records('train', (1, 2, 3, 4))
-    val_recs = c3.load_stage_records('val', (1, 2, 3, 4))
+    val_recs, selection = sampling.prepare_evaluation(train_recs, c3.load_stage_records('val'))
     seen_tok_ids = {tid for _, ids in train_recs for tid in ids}
     pool = CorpusV3FamilyPool(train_recs)
     flat_recs = list(pool.flat)
@@ -499,6 +497,7 @@ def run_experiment(arm: str, schedule: str, seed: int = 101, steps: int = STEPS,
         unlock_events=ctrl.unlock_events,
         elapsed_seconds=elapsed,
         history=history,
+        selection=selection,
         eval=eval_res,
         torch=str(torch.__version__),
     )
