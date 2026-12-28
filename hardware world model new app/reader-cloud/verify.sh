@@ -31,3 +31,5 @@ sh reduction/verify.sh
 
 sh arithmetic/verify.sh
 sh direct/verify.sh
+(cd idle-reader && python3 -B -m unittest -v test_idle test_system_rx)
+sh predictive/verify.sh

@@ -1,6 +1,6 @@
 # Evidence behind the changing estimates
 
-[Current estimates](arithmetic/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
+[Current estimates](predictive/README.md) · [Source and verification](verify.sh) · [Overview](README.md)
 
 The table follows one design, a storage-only W4 disc feeding a 48-group reusable player with 1,536 data wires. It assumes an aggressive storage, link and computation budget plus 85% conditional draft acceptance. Each row represents a different set of costs or a different implementation. The values cannot be interpreted as measured gains on the same hardware.
 
@@ -35,3 +35,7 @@ The next evidence needed includes a jointly routed network with an implemented c
 ## Direct decode without proposals
 
 [The one-position design](direct/README.md) adds a 24-word serializer, an activation controller with finite descriptors and a scheduled carry between groups. At 196 cycles and 8B the 256-wire version misses 10 tokens/s. With 384 data wires the input estimate is 0.883–0.898 W paced to ten. The 8B random case crosses 1 W at 6 mW per clock phase endpoint or a 4,096-token starting prefix. The 14B design still misses 1 W. This comparison has a separate cost basis from the high-rate three-position verifier.
+
+## Clocked idle and the predictive player
+
+At 152.56 tokens/s, holding idle RX registers [saves 35.3 mW](idle-reader/README.md) on the original 55 nm player at eight sinks per gate. The separate [ASAP7 simulation](predictive/README.md) remaps the bridge, arithmetic, folding and serializer. Its random activity estimate is 2.108 W with 55 nm reader and storage costs. With the aggressive reader and storage targets it is 1.441 W. At 48 groups the logic comes close to the 0.20 pJ/MAC active target but requires 1.579 mW/group while clocked idle. The revised 1.047 W result is above the system limit. A [load check](predictive/load_check.csv) confirms dynamic output units to within 0.87 nW.
