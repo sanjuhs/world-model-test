@@ -6,6 +6,8 @@
 
 **Updated dense 8B target.** With 48 groups of 32 data wires, the [revised simulation](restart.md) projects **112.7 tokens/s at 0.8905 W** under aggressive mixed-node goals. It now counts a missing draft step and whole groups of frames. Of 4,096 synthetic replies, 4,072 reached 100 tokens/s below 1 W. At 64 groups the estimate is **146.2 tokens/s at 1.120 W**. These goals assume a 28 nm storage-only disc and reusable 7 or 12 nm player. Those nodes, acceptance on a trained model and physical power remain unverified.
 
+**Local activation delivery.** A [nine-engine RTL replay](activation/README.md) cut local activation reads threefold using a 96-bit history register. In the 48-group case, budgeting 0.15 pJ/bit for local reads and 0.10 pJ/bit for writes raises 0.8905 W to **0.954 W** with sharing or **1.072 W** without it. The access prices are assumptions.
+
 **What breaks the target?** Using simulated 55 nm front-end costs and a small ROM reference with the same optimistic compute raises the 48-group result to **1.246–1.287 W** even with clock gating. [52 clock restart runs](phase/restart.csv) show that a persistent 1% supply shift still fails the timing screen. [Sharing one cache read](cache-study/README.md) cut counted prefix traffic threefold while preserving the synthetic attention outputs to within 4.77 × 10⁻⁷.
 
 [Earlier memory and clock sensitivities](margins.md) · [Continuous results](continuous.csv) · [Reported corrections and reply-level tests](sustained.md) · [Revised 55 nm schedule](retimed.csv)
