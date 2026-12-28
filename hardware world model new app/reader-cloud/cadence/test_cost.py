@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from cost import D,ETA,evaluate,terminals,pick,rows,sweep,examples,ASIC,scalar,NET
+from cost import D,ETA,evaluate,terminals,pick,rows,sweep,examples,ASIC,scalar,NET,replay,profile,sleep
 from frontier import experiments
 from cluster import estimate
 
@@ -54,12 +54,37 @@ class Integration(unittest.TestCase):
             self.assertTrue(np.all(np.abs(e-e0)<.6*extra+1e-7))
             self.assertTrue(np.all(e>=e0-1e-7))
 
+    def test_digital_whole_pass(self):
+        # Recover the energy from the full accounting after removing all analog
+        # and phase charges. Independently count payload from padded weights.
+        for m,g in ((8,48),(8,56),(14,96)):
+            for p in (138,196):
+                row=pick(D/'passes.csv',model_B=m,groups=g,period=p,layout='ordered',guard=32)
+                for mode in ('quantized','random'):
+                    for rx in ('both','base'):
+                        t,e,n,c=evaluate(row,mode,rx=rx,return_trials=True)
+                        _,a,d,*_=replay(m,g,.85,16,'serial',1)
+                        key=dict(tx='tx',rx=rx,tx_fF=2,rx_fF=30,period=p)
+                        paced=pick(ASIC/'reader/pairs.csv',mode=mode,**key)
+                        quiet=pick(ASIC/'reader/pairs.csv',mode='quiet',**key)
+                        bits=int(row['padded_weights'])*4.25
+                        leak=sum(scalar(pick(ASIC/'reader/power.csv',build=b,load_fF=f,mode='quiet',
+                            corner='TT',period=138),'leakage_mW') for b,f in (('tx',2),(rx,30)))
+                        dynamic=n*bits*scalar(paced,'incremental_pJ_bit')/1e9
+                        mixed=profile(mode)
+                        parked,_,saved=sleep()
+                        awake=scalar(quiet)+mixed['analog_idle_mW']+mixed['strobe_mW']+1.2
+                        stopped=leak+.45+parked+1.2-saved
+                        total=g*((t-a-d)*awake+(a+d)*stopped)/1000+dynamic
+                        np.testing.assert_allclose(c['interface'],total,rtol=2e-9,atol=1e-7)
+
     def test_controls(self):
         for p in (138,196):
             inc,q,leak=terminals('random',p)
             r=pick(ASIC/'reader/pairs.csv',tx='tx',tx_fF=2,rx='both',rx_fF=30,mode='random',period=p)
-            self.assertAlmostEqual(q+inc/(p*6e-6),scalar(r),7)
+            self.assertAlmostEqual(q+inc/(p*6e-9),scalar(r),7)
             self.assertLess(leak,q)
+            self.assertAlmostEqual(inc*1e9/(3*136*128),scalar(r,'incremental_pJ_bit'),8)
         r=pick(D/'passes.csv',model_B=8,groups=56,layout='ordered',guard=32,period=138)
         fast=evaluate(r)
         self.assertAlmostEqual(fast['tps'],152.95022,4)

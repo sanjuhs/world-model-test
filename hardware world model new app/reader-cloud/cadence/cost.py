@@ -32,8 +32,9 @@ def terminals(mode,P,rx='both'):
         return r
     def pair(a,p,k='total_mW'):
         return sum(scalar(read(top,f,a,p),k) for top,f in [('tx',2),(rx,30)])
-    q=pair('quiet',138)
-    inc=np.interp(P,[138,196],[(pair(mode,p)-q)*p*6e-6 for p in (138,196)])
+    q=float(np.interp(P,[138,196],[pair('quiet',p) for p in (138,196)]))
+    # mW x ns = pJ. Each group issues trios of three frames in P slow slots.
+    inc=np.interp(P,[138,196],[(pair(mode,p)-pair('quiet',p))*p*6e-9 for p in (138,196)])
     return inc,q,pair('quiet',138,'leakage_mW')
 
 @lru_cache(None)
@@ -96,7 +97,7 @@ def evaluate(r,mode='random',front='predictive',control='local',sink='parallel',
         inc,quiet,leak=terminals(mode,P,rx)
         c['ROM']=n*stored*REFERENCE_ROM
         c['data']=n*raw*a['data_pJ']
-        c['interface']=fleet(on+quiet,t-gaps)+fleet(off+leak,gaps)+g*n*inc
+        c['interface']=fleet(on+quiet,t-gaps)+fleet(off+leak,gaps)+chunks*n*inc
     # For the 7 nm logic adjust only the bridge activity per trio between
     # its two recorded periods. Engine, fold and packer use per-event fees.
     logic=price(mode)

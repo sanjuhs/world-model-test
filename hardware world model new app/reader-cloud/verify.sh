@@ -39,3 +39,6 @@ python3 -B predictive/reader/test_reader.py
 sh acceptance/verify.sh
 sh cadence/verify.sh
 python3 -B cadence/test_cost.py
+python3 -B storage-service/test_service.py
+python3 -B storage-service/rail/test_rail.py
+python3 -B distribution/verify.py
