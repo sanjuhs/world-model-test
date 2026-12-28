@@ -4,6 +4,8 @@
 
 [![Open silver tabletop player with the model disc being exchanged](renders/tabletop-open-disc-swap.png)](renders/tabletop-open-disc-swap.png)
 
+**[14B at 100–150 tokens/s](reader-14b/README.md)** · Compare a flash cartridge that loads once with a mask-ROM disc that streams weights. See the [28 nm and 7 nm area estimates](reader-14b/area.csv) and [simulated token rates](reader-14b/schedule.csv).
+
 **[Shared clocks, lower voltage and 150+ tokens/s](reader-optimization/README.md)** · The 32-lane reader comes close to one watt including modeled inference at 10 tokens/s. The [faster design](reader-optimization/fast.md) loads weights into reusable player memory once. [Compare the simulations](reader-optimization/comparison.png).
 
 **[55 nm reader prototype and bench plan](reader-prototype/README.md)** · The routed reader and transistor simulations put the 512-lane reader alone at 1.16–1.32 W for two traffic patterns if every eight lanes have their own clock. [See the power breakdown](reader-prototype/power.png) and [hardware cost estimate](reader-prototype/bench.md).
