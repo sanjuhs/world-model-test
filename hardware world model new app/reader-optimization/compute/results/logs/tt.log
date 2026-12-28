@@ -1,0 +1,154 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+Found 3 unannotated drivers.
+ clkload0/Y
+ clkload1/Y
+ clkload2/Y
+Found 0 partially unannotated drivers.
+worst slack max 0.129281
+worst slack min 0.039709
+tns max 0.000000
+tns min 0.000000
+Startpoint: first (input port clocked by compute)
+Endpoint: _3746_ (rising edge-triggered flip-flop clocked by compute)
+Path Group: compute
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock compute (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.25000    0.25000 v input external delay
+     1    0.00230    0.05000    0.00000    0.25000 v first (in)
+                     0.05002    0.00001    0.25001 v _3746_/D (DFFQX1H7R)
+                                           0.25001   data arrival time
+
+                                0.00000    0.00000   clock compute (rise edge)
+                                0.17412    0.17412   clock network delay (propagated)
+                                0.02000    0.19412   clock uncertainty
+                                0.00000    0.19412   clock reconvergence pessimism
+                                           0.19412 ^ _3746_/CK (DFFQX1H7R)
+                                0.01618    0.21030   library hold time
+                                           0.21030   data required time
+-----------------------------------------------------------------------------------------
+                                           0.21030   data required time
+                                          -0.25001   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.03971   slack (MET)
+
+
+Startpoint: _3746_ (rising edge-triggered flip-flop clocked by compute)
+Endpoint: _3715_ (rising edge-triggered flip-flop clocked by compute)
+Path Group: compute
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock compute (rise edge)
+                                0.17412    0.17412   clock network delay (propagated)
+                     0.10322    0.00000    0.17412 ^ _3746_/CK (DFFQX1H7R)
+    14    0.04538    0.47562    0.38880    0.56292 ^ _3746_/Q (DFFQX1H7R)
+                     0.47563    0.00137    0.56429 ^ _1843_/A (INVX2H7R)
+    20    0.04634    0.33344    0.31514    0.87943 v _1843_/Y (INVX2H7R)
+                     0.33344    0.00105    0.88049 v _3558_/B (AND4X0P5H7R)
+     4    0.00629    0.09046    0.16446    1.04495 v _3558_/Y (AND4X0P5H7R)
+                     0.09046    0.00002    1.04496 v _3560_/B0 (AOA211X0P5H7R)
+     3    0.00623    0.08597    0.13088    1.17584 v _3560_/Y (AOA211X0P5H7R)
+                     0.08597    0.00006    1.17590 v _3565_/A0 (AOA211X0P5H7R)
+     2    0.00519    0.07458    0.12567    1.30157 v _3565_/Y (AOA211X0P5H7R)
+                     0.07458    0.00005    1.30162 v _3567_/A1 (OAOI211X0P5H7R)
+     3    0.00662    0.36574    0.24400    1.54562 ^ _3567_/Y (OAOI211X0P5H7R)
+                     0.36574    0.00006    1.54568 ^ _3568_/A1 (AO211X0P5H7R)
+     3    0.00661    0.12293    0.17497    1.72065 ^ _3568_/Y (AO211X0P5H7R)
+                     0.12293    0.00006    1.72071 ^ _3570_/A2 (AOI31X0P5H7R)
+     3    0.00502    0.18477    0.14480    1.86551 v _3570_/Y (AOI31X0P5H7R)
+                     0.18477    0.00003    1.86554 v _3575_/A1 (AOAI211X0P5H7R)
+     4    0.00905    0.32270    0.24878    2.11433 ^ _3575_/Y (AOAI211X0P5H7R)
+                     0.32270    0.00013    2.11445 ^ _3577_/A1 (AOAI211X0P5H7R)
+     3    0.00794    0.27506    0.24165    2.35610 v _3577_/Y (AOAI211X0P5H7R)
+                     0.27506    0.00010    2.35620 v _3578_/A1 (OAI211X0P7H7R)
+     3    0.00563    0.22420    0.19902    2.55522 ^ _3578_/Y (OAI211X0P7H7R)
+                     0.22420    0.00004    2.55526 ^ _3580_/A1 (AOAI211X0P5H7R)
+     3    0.00653    0.23437    0.19746    2.75272 v _3580_/Y (AOAI211X0P5H7R)
+                     0.23437    0.00007    2.75279 v _3582_/A1 (AOI211X0P5H7R)
+     2    0.00390    0.23993    0.20193    2.95472 ^ _3582_/Y (AOI211X0P5H7R)
+                     0.23993    0.00003    2.95475 ^ _3584_/A2 (OAI31X0P5H7R)
+     3    0.00495    0.15408    0.13720    3.09194 v _3584_/Y (OAI31X0P5H7R)
+                     0.15408    0.00004    3.09198 v _3589_/A0 (AOAI211X0P5H7R)
+     4    0.00638    0.24662    0.19044    3.28242 ^ _3589_/Y (AOAI211X0P5H7R)
+                     0.24662    0.00005    3.28247 ^ _3591_/A1 (AOAI211X0P5H7R)
+     3    0.00589    0.21756    0.19017    3.47263 v _3591_/Y (AOAI211X0P5H7R)
+                     0.21756    0.00005    3.47268 v _3595_/A0 (AOAI211X0P5H7R)
+     3    0.00464    0.19230    0.17408    3.64676 ^ _3595_/Y (AOAI211X0P5H7R)
+                     0.19230    0.00002    3.64678 ^ _3684_/A1 (AOAI211X0P5H7R)
+     1    0.00359    0.14617    0.13844    3.78522 v _3684_/Y (AOAI211X0P5H7R)
+                     0.14617    0.00002    3.78525 v _3689_/A (XNOR2X0P5H7R)
+     1    0.00279    0.06036    0.12017    3.90541 ^ _3689_/Y (XNOR2X0P5H7R)
+                     0.06036    0.00002    3.90543 ^ _3691_/A1 (AOI21X0P5H7R)
+     1    0.00192    0.12092    0.05665    3.96208 v _3691_/Y (AOI21X0P5H7R)
+                     0.12092    0.00001    3.96209 v _3715_/D (DFFQX1H7R)
+                                           3.96209   data arrival time
+
+                                4.00000    4.00000   clock compute (rise edge)
+                                0.16591    4.16591   clock network delay (propagated)
+                               -0.05000    4.11591   clock uncertainty
+                                0.00774    4.12364   clock reconvergence pessimism
+                                           4.12364 ^ _3715_/CK (DFFQX1H7R)
+                               -0.03227    4.09137   library setup time
+                                           4.09137   data required time
+-----------------------------------------------------------------------------------------
+                                           4.09137   data required time
+                                          -3.96209   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.12928   slack (MET)
+
+
+Design area 4111 um^2 33% utilization.
+ACTIVITY random
+Annotated 6781 pin activities.
+vcd          6781
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           2.02145820e-04 4.65291196e-05 2.36597373e-08 2.48698605e-04  21.9%
+Combinational        3.04899382e-04 4.93351428e-04 2.29694336e-07 7.98480469e-04  70.3%
+Clock                2.28050812e-05 6.60910373e-05 3.81678067e-09 8.88999421e-05   7.8%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                5.29850309e-04 6.05971611e-04 2.57170740e-07 1.13607908e-03 100.0%
+                              46.6%          53.3%           0.0%
+ACTIVITY correlated
+Annotated 6781 pin activities.
+vcd          6781
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           2.00898998e-04 4.48972423e-05 2.36311131e-08 2.45819858e-04  23.3%
+Combinational        2.79249856e-04 4.42370976e-04 2.29270597e-07 7.21850141e-04  68.3%
+Clock                2.28050812e-05 6.60910373e-05 3.81678067e-09 8.88999421e-05   8.4%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                5.02954004e-04 5.53359278e-04 2.56718550e-07 1.05656998e-03 100.0%
+                              47.6%          52.4%           0.0%
+ACTIVITY idle
+Annotated 6781 pin activities.
+vcd          6781
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           1.49141095e-04 0.00000000e+00 2.03417478e-08 1.49161438e-04  62.6%
+Combinational        0.00000000e+00 0.00000000e+00 2.17200025e-07 2.17200025e-07   0.1%
+Clock                2.28050812e-05 6.60910373e-05 3.81678067e-09 8.88999421e-05  37.3%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                1.71946158e-04 6.60910373e-05 2.41358606e-07 2.38278561e-04 100.0%
+                              72.2%          27.7%           0.1%

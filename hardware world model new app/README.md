@@ -4,6 +4,8 @@
 
 [![Open silver tabletop player with the model disc being exchanged](renders/tabletop-open-disc-swap.png)](renders/tabletop-open-disc-swap.png)
 
+**[Shared clocks, lower voltage and 150+ tokens/s](reader-optimization/README.md)** · The 32-lane reader comes close to one watt including modeled inference at 10 tokens/s. The [faster design](reader-optimization/fast.md) loads weights into reusable player memory once. [Compare the simulations](reader-optimization/comparison.png).
+
 **[55 nm reader prototype and bench plan](reader-prototype/README.md)** · The routed reader and transistor simulations put the 512-lane reader alone at 1.16–1.32 W for two traffic patterns if every eight lanes have their own clock. [See the power breakdown](reader-prototype/power.png) and [hardware cost estimate](reader-prototype/bench.md).
 
 **[Initial system simulations and reproducible experiments](experiments/README.md)** · In the modeled 8B case the storage-only design reaches 10.51 tokens/s. The [eight-lane study](experiments/slice.md) estimates how much of the power budget the removable contact path could consume. Both studies use assumed hardware parameters.

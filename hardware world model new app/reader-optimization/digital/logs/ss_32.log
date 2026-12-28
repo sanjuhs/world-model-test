@@ -1,0 +1,639 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Found 28 unannotated drivers.
+Found 0 partially unannotated drivers.
+worst slack max -0.818148
+worst slack min -0.031709
+tns max -75.004944
+tns min -0.068536
+Startpoint: _1068_ (rising edge-triggered flip-flop clocked by launch)
+Endpoint: _1063_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.22778    0.22778   clock network delay (propagated)
+   0.00000    0.22778 ^ _1068_/CK (DFFQX3H7R)
+   0.52894    0.75671 v _1068_/Q (DFFQX3H7R)
+   0.24530    1.00201 v load_slew12/Y (BUFX12H7R)
+   0.22290    1.22491 ^ _0777_/Y (AOI222X0P5H7R)
+   0.57782    1.80273 v _0779_/Y (AOI31X0P5H7R)
+   0.00027    1.80300 v _1063_/D (DFFQX3H7R)
+              1.80300   data arrival time
+
+   1.00000    1.00000   clock launch (rise edge)
+   0.20445    1.20445   clock network delay (propagated)
+  -0.05000    1.15445   clock uncertainty
+   0.00197    1.15642   clock reconvergence pessimism
+              1.15642 ^ _1063_/CK (DFFQX3H7R)
+  -0.17156    0.98486   library setup time
+              0.98486   data required time
+---------------------------------------------------------------
+              0.98486   data required time
+             -1.80300   data arrival time
+---------------------------------------------------------------
+             -0.81815   slack (VIOLATED)
+
+
+Startpoint: _1068_ (rising edge-triggered flip-flop clocked by launch)
+Endpoint: _1039_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.22778    0.22778   clock network delay (propagated)
+   0.00000    0.22778 ^ _1068_/CK (DFFQX3H7R)
+   0.52894    0.75671 v _1068_/Q (DFFQX3H7R)
+   0.24530    1.00201 v load_slew12/Y (BUFX12H7R)
+   0.30590    1.30791 ^ _0889_/Y (AOI222X0P5H7R)
+   0.50552    1.81344 v _0891_/Y (AOI31X2H7R)
+   0.00052    1.81396 v _1039_/D (DFFQX1H7R)
+              1.81396   data arrival time
+
+   1.00000    1.00000   clock launch (rise edge)
+   0.22717    1.22717   clock network delay (propagated)
+  -0.05000    1.17717   clock uncertainty
+   0.00197    1.17913   clock reconvergence pessimism
+              1.17913 ^ _1039_/CK (DFFQX1H7R)
+  -0.17811    1.00102   library setup time
+              1.00102   data required time
+---------------------------------------------------------------
+              1.00102   data required time
+             -1.81396   data arrival time
+---------------------------------------------------------------
+             -0.81294   slack (VIOLATED)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _1020_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.20000    0.20000 v input external delay
+   0.00000    0.20000 v rst_n (in)
+   0.86893    1.06893 v hold530/Y (DLY4X2H7R)
+   0.29821    1.36714 v _0926_/Y (AND2X0P5H7R)
+   0.11822    1.48537 v _1008_/Y (OA211X3H7R)
+   0.00002    1.48538 v _1020_/D (DFFQX1H7R)
+              1.48538   data arrival time
+
+   1.00000    1.00000   clock capture (rise edge)
+   0.18966    1.18966   clock network delay (propagated)
+  -0.05000    1.13966   clock uncertainty
+   0.00000    1.13966   clock reconvergence pessimism
+              1.13966 ^ _1020_/CK (DFFQX1H7R)
+  -0.03350    1.10615   library setup time
+              1.10615   data required time
+---------------------------------------------------------------
+              1.10615   data required time
+             -1.48538   data arrival time
+---------------------------------------------------------------
+             -0.37923   slack (VIOLATED)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _1377_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.20000    0.20000 v input external delay
+   0.00000    0.20000 v rst_n (in)
+   0.86893    1.06893 v hold530/Y (DLY4X2H7R)
+   0.60440    1.67333 v _0951_/Y (AND2X0P5H7R)
+   0.00123    1.67456 v _1377_/D (DFFQX1H7R)
+              1.67456   data arrival time
+
+   1.00000    1.00000   clock capture (rise edge)
+   0.52032    1.52032   clock network delay (propagated)
+  -0.05000    1.47032   clock uncertainty
+   0.00000    1.47032   clock reconvergence pessimism
+              1.47032 ^ _1377_/CK (DFFQX1H7R)
+  -0.16975    1.30058   library setup time
+              1.30058   data required time
+---------------------------------------------------------------
+              1.30058   data required time
+             -1.67456   data arrival time
+---------------------------------------------------------------
+             -0.37398   slack (VIOLATED)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _1026_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v rst_n (in)
+   0.10218    0.20218 v _0923_/Y (AND2X0P5H7R)
+   0.00001    0.20219 v _1026_/D (DFFQX1H7R)
+              0.20219   data arrival time
+
+   0.00000    0.00000   clock capture (rise edge)
+   0.18859    0.18859   clock network delay (propagated)
+   0.02000    0.20859   clock uncertainty
+   0.00000    0.20859   clock reconvergence pessimism
+              0.20859 ^ _1026_/CK (DFFQX1H7R)
+   0.02531    0.23390   library hold time
+              0.23390   data required time
+---------------------------------------------------------------
+              0.23390   data required time
+             -0.20219   data arrival time
+---------------------------------------------------------------
+             -0.03171   slack (VIOLATED)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _1031_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v rst_n (in)
+   0.06744    0.16744 ^ _1006_/Y (OAI21X0P5H7R)
+   0.06516    0.23260 v _1007_/Y (AOI21X0P5H7R)
+   0.00001    0.23261 v _1031_/D (DFFQX1H7R)
+              0.23261   data arrival time
+
+   0.00000    0.00000   clock capture (rise edge)
+   0.20117    0.20117   clock network delay (propagated)
+   0.02000    0.22117   clock uncertainty
+   0.00000    0.22117   clock reconvergence pessimism
+              0.22117 ^ _1031_/CK (DFFQX1H7R)
+   0.03321    0.25438   library hold time
+              0.25438   data required time
+---------------------------------------------------------------
+              0.25438   data required time
+             -0.23261   data arrival time
+---------------------------------------------------------------
+             -0.02178   slack (VIOLATED)
+
+
+Startpoint: in_data[78] (input port clocked by launch)
+Endpoint: _1153_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v in_data[78] (in)
+   0.32609    0.42609 v hold353/Y (DLY4X2H7R)
+   0.09509    0.52119 v _0687_/Y (AND2X0P5H7R)
+   0.33233    0.85352 v hold354/Y (DLY4X2H7R)
+   0.00001    0.85353 v _1153_/D (DFFQX1H7R)
+              0.85353   data arrival time
+
+   0.00000    0.00000   clock launch (rise edge)
+   0.75263    0.75263   clock network delay (propagated)
+   0.02000    0.77263   clock uncertainty
+   0.00000    0.77263   clock reconvergence pessimism
+              0.77263 ^ _1153_/CK (DFFQX1H7R)
+   0.01170    0.78433   library hold time
+              0.78433   data required time
+---------------------------------------------------------------
+              0.78433   data required time
+             -0.85353   data arrival time
+---------------------------------------------------------------
+              0.06920   slack (MET)
+
+
+Startpoint: in_data[246] (input port clocked by launch)
+Endpoint: _1321_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v in_data[246] (in)
+   0.34553    0.44553 v hold253/Y (DLY4X2H7R)
+   0.10508    0.55061 v _0519_/Y (AND2X0P5H7R)
+   0.32176    0.87236 v hold254/Y (DLY4X2H7R)
+   0.00000    0.87237 v _1321_/D (DFFQX1H7R)
+              0.87237   data arrival time
+
+   0.00000    0.00000   clock launch (rise edge)
+   0.75307    0.75307   clock network delay (propagated)
+   0.02000    0.77307   clock uncertainty
+   0.00000    0.77307   clock reconvergence pessimism
+              0.77307 ^ _1321_/CK (DFFQX1H7R)
+   0.01659    0.78966   library hold time
+              0.78966   data required time
+---------------------------------------------------------------
+              0.78966   data required time
+             -0.87237   data arrival time
+---------------------------------------------------------------
+              0.08270   slack (MET)
+
+
+max slew
+
+Pin                                       Limit       Slew      Slack
+---------------------------------------------------------------------
+_0654_/A                                0.79566    0.96935   -0.17369 (VIOLATED)
+_0633_/A                                0.79566    0.96935   -0.17369 (VIOLATED)
+_0656_/A                                0.79566    0.96934   -0.17369 (VIOLATED)
+_0657_/A                                0.79566    0.96934   -0.17368 (VIOLATED)
+_0616_/A                                0.79566    0.96934   -0.17368 (VIOLATED)
+_0636_/A                                0.79566    0.96933   -0.17367 (VIOLATED)
+_0597_/A                                0.79566    0.96929   -0.17364 (VIOLATED)
+_0635_/A                                0.79566    0.96926   -0.17360 (VIOLATED)
+_0631_/A                                0.79566    0.96926   -0.17360 (VIOLATED)
+_0617_/A                                0.79566    0.96921   -0.17355 (VIOLATED)
+_0620_/A                                0.79566    0.96921   -0.17355 (VIOLATED)
+_0615_/A                                0.79566    0.96921   -0.17355 (VIOLATED)
+_0569_/A                                0.79566    0.96921   -0.17355 (VIOLATED)
+_0568_/A                                0.79566    0.96920   -0.17355 (VIOLATED)
+_0591_/A                                0.79566    0.96920   -0.17354 (VIOLATED)
+_0570_/A                                0.79566    0.96920   -0.17354 (VIOLATED)
+_0590_/A                                0.79566    0.96920   -0.17354 (VIOLATED)
+_0573_/A                                0.79566    0.96920   -0.17354 (VIOLATED)
+_0580_/A                                0.79566    0.96919   -0.17353 (VIOLATED)
+_0581_/A                                0.79566    0.96918   -0.17352 (VIOLATED)
+_0614_/A                                0.79566    0.96918   -0.17352 (VIOLATED)
+_0577_/A                                0.79566    0.96918   -0.17352 (VIOLATED)
+_0619_/A                                0.79566    0.96918   -0.17352 (VIOLATED)
+_0599_/A                                0.79566    0.96917   -0.17351 (VIOLATED)
+_0592_/A                                0.79566    0.96917   -0.17351 (VIOLATED)
+_0593_/A                                0.79566    0.96917   -0.17351 (VIOLATED)
+_0596_/A                                0.79566    0.96917   -0.17351 (VIOLATED)
+_0595_/A                                0.79566    0.96916   -0.17350 (VIOLATED)
+_0594_/A                                0.79566    0.96914   -0.17348 (VIOLATED)
+_0605_/A                                0.79566    0.96908   -0.17342 (VIOLATED)
+_0603_/A                                0.79566    0.96901   -0.17335 (VIOLATED)
+_0659_/A                                0.79566    0.96900   -0.17334 (VIOLATED)
+_0662_/A                                0.79566    0.96900   -0.17334 (VIOLATED)
+_0630_/A                                0.79566    0.96899   -0.17333 (VIOLATED)
+_0660_/A                                0.79566    0.96899   -0.17333 (VIOLATED)
+_0661_/A                                0.79566    0.96899   -0.17333 (VIOLATED)
+_0658_/A                                0.79566    0.96899   -0.17333 (VIOLATED)
+_0618_/A                                0.79566    0.96899   -0.17333 (VIOLATED)
+_0643_/A                                0.79566    0.96895   -0.17329 (VIOLATED)
+_0645_/A                                0.79566    0.96895   -0.17329 (VIOLATED)
+_0655_/A                                0.79566    0.96894   -0.17328 (VIOLATED)
+_0649_/A                                0.79566    0.96894   -0.17328 (VIOLATED)
+_0641_/A                                0.79566    0.96894   -0.17328 (VIOLATED)
+_0638_/A                                0.79566    0.96893   -0.17327 (VIOLATED)
+_0642_/A                                0.79566    0.96893   -0.17327 (VIOLATED)
+_0634_/A                                0.79566    0.96891   -0.17325 (VIOLATED)
+_0646_/A                                0.79566    0.96891   -0.17325 (VIOLATED)
+_0648_/A                                0.79566    0.96891   -0.17325 (VIOLATED)
+_0650_/A                                0.79566    0.96891   -0.17325 (VIOLATED)
+_0639_/A                                0.79566    0.96890   -0.17325 (VIOLATED)
+_0640_/A                                0.79566    0.96890   -0.17324 (VIOLATED)
+_0750_/A                                0.79566    0.96888   -0.17322 (VIOLATED)
+_0602_/A                                0.79566    0.96888   -0.17322 (VIOLATED)
+_0637_/A                                0.79566    0.96887   -0.17321 (VIOLATED)
+_0753_/A                                0.79566    0.96886   -0.17321 (VIOLATED)
+_0754_/A                                0.79566    0.96883   -0.17317 (VIOLATED)
+_0632_/A                                0.79566    0.96883   -0.17317 (VIOLATED)
+_0621_/A                                0.79566    0.96883   -0.17317 (VIOLATED)
+_0626_/A                                0.79566    0.96882   -0.17316 (VIOLATED)
+_0752_/A                                0.79566    0.96882   -0.17316 (VIOLATED)
+_0751_/A                                0.79566    0.96881   -0.17315 (VIOLATED)
+_0598_/A                                0.79566    0.96880   -0.17314 (VIOLATED)
+_0653_/A                                0.79566    0.96880   -0.17314 (VIOLATED)
+_0651_/A                                0.79566    0.96880   -0.17314 (VIOLATED)
+_0664_/A                                0.79566    0.96880   -0.17314 (VIOLATED)
+_0665_/A                                0.79566    0.96880   -0.17314 (VIOLATED)
+_0644_/A                                0.79566    0.96878   -0.17312 (VIOLATED)
+_0627_/A                                0.79566    0.96877   -0.17311 (VIOLATED)
+_0629_/A                                0.79566    0.96877   -0.17311 (VIOLATED)
+_0623_/A                                0.79566    0.96876   -0.17310 (VIOLATED)
+_0624_/A                                0.79566    0.96874   -0.17308 (VIOLATED)
+_0601_/A                                0.79566    0.96873   -0.17307 (VIOLATED)
+_0625_/A                                0.79566    0.96872   -0.17306 (VIOLATED)
+_0600_/A                                0.79566    0.96865   -0.17299 (VIOLATED)
+_0622_/A                                0.79566    0.96865   -0.17299 (VIOLATED)
+_0610_/A                                0.79566    0.96857   -0.17291 (VIOLATED)
+_0604_/A                                0.79566    0.96849   -0.17283 (VIOLATED)
+_0606_/A                                0.79566    0.96833   -0.17267 (VIOLATED)
+_0609_/A                                0.79566    0.96817   -0.17251 (VIOLATED)
+_0608_/A                                0.79566    0.96817   -0.17251 (VIOLATED)
+_0647_/A                                0.79566    0.96774   -0.17208 (VIOLATED)
+_0652_/A                                0.79566    0.96773   -0.17208 (VIOLATED)
+_0771_/B                                0.79566    0.96773   -0.17207 (VIOLATED)
+_0772_/A                                0.79566    0.96772   -0.17206 (VIOLATED)
+_0628_/A                                0.79566    0.96771   -0.17205 (VIOLATED)
+_0613_/A                                0.79566    0.96770   -0.17204 (VIOLATED)
+_0611_/A                                0.79566    0.96769   -0.17203 (VIOLATED)
+_0612_/A                                0.79566    0.96767   -0.17201 (VIOLATED)
+_0607_/A                                0.79566    0.96767   -0.17201 (VIOLATED)
+_0588_/A                                0.79566    0.96730   -0.17164 (VIOLATED)
+_0589_/A                                0.79566    0.96693   -0.17127 (VIOLATED)
+_0587_/A                                0.79566    0.96693   -0.17127 (VIOLATED)
+_0582_/A                                0.79566    0.96676   -0.17110 (VIOLATED)
+_0585_/A                                0.79566    0.96676   -0.17110 (VIOLATED)
+_0586_/A                                0.79566    0.96676   -0.17110 (VIOLATED)
+_0584_/A                                0.79566    0.96675   -0.17110 (VIOLATED)
+_0748_/A                                0.79566    0.96675   -0.17109 (VIOLATED)
+_0583_/A                                0.79566    0.96674   -0.17108 (VIOLATED)
+_0666_/A                                0.79566    0.96654   -0.17088 (VIOLATED)
+_0749_/A                                0.79566    0.96654   -0.17088 (VIOLATED)
+_0747_/A                                0.79566    0.96654   -0.17088 (VIOLATED)
+_0564_/A                                0.79566    0.96613   -0.17047 (VIOLATED)
+_0563_/A                                0.79566    0.96571   -0.17005 (VIOLATED)
+_0559_/A                                0.79566    0.96571   -0.17005 (VIOLATED)
+_0746_/A                                0.79566    0.96550   -0.16984 (VIOLATED)
+_0745_/A                                0.79566    0.96529   -0.16963 (VIOLATED)
+_0743_/A                                0.79566    0.96508   -0.16942 (VIOLATED)
+_0744_/A                                0.79566    0.96508   -0.16942 (VIOLATED)
+_0952_/B                                0.79566    0.96501   -0.16936 (VIOLATED)
+_0927_/B                                0.79566    0.96501   -0.16936 (VIOLATED)
+_1009_/A                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0920_/A                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0921_/A                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0926_/B                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0932_/AN                               0.79566    0.96501   -0.16935 (VIOLATED)
+_0987_/B0                               0.79566    0.96501   -0.16935 (VIOLATED)
+_0925_/A                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0951_/B                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0924_/A                                0.79566    0.96501   -0.16935 (VIOLATED)
+_0663_/A                                0.79566    0.96499   -0.16933 (VIOLATED)
+hold530/Y                               0.79566    0.96499   -0.16933 (VIOLATED)
+_0541_/A                                0.79566    0.96486   -0.16920 (VIOLATED)
+_0540_/A                                0.79566    0.96465   -0.16899 (VIOLATED)
+_0535_/A                                0.79566    0.96465   -0.16899 (VIOLATED)
+_0539_/A                                0.79566    0.96464   -0.16898 (VIOLATED)
+_0740_/A                                0.79566    0.96453   -0.16888 (VIOLATED)
+_0734_/A                                0.79566    0.96453   -0.16887 (VIOLATED)
+_0736_/A                                0.79566    0.96453   -0.16887 (VIOLATED)
+_0524_/A                                0.79566    0.96452   -0.16886 (VIOLATED)
+_0519_/A                                0.79566    0.96452   -0.16886 (VIOLATED)
+_0523_/A                                0.79566    0.96451   -0.16885 (VIOLATED)
+_0522_/A                                0.79566    0.96450   -0.16884 (VIOLATED)
+_0525_/A                                0.79566    0.96450   -0.16884 (VIOLATED)
+_0533_/A                                0.79566    0.96447   -0.16881 (VIOLATED)
+_0542_/A                                0.79566    0.96447   -0.16881 (VIOLATED)
+_0549_/A                                0.79566    0.96447   -0.16881 (VIOLATED)
+_0545_/A                                0.79566    0.96444   -0.16878 (VIOLATED)
+_0550_/A                                0.79566    0.96444   -0.16878 (VIOLATED)
+_0543_/A                                0.79566    0.96444   -0.16878 (VIOLATED)
+_0521_/A                                0.79566    0.96444   -0.16878 (VIOLATED)
+_0562_/A                                0.79566    0.96444   -0.16878 (VIOLATED)
+_0534_/A                                0.79566    0.96442   -0.16877 (VIOLATED)
+_0537_/A                                0.79566    0.96442   -0.16876 (VIOLATED)
+_0536_/A                                0.79566    0.96442   -0.16876 (VIOLATED)
+_0547_/A                                0.79566    0.96441   -0.16875 (VIOLATED)
+_0548_/A                                0.79566    0.96441   -0.16875 (VIOLATED)
+_0554_/A                                0.79566    0.96438   -0.16872 (VIOLATED)
+_0546_/A                                0.79566    0.96437   -0.16872 (VIOLATED)
+_0544_/A                                0.79566    0.96429   -0.16863 (VIOLATED)
+_0558_/A                                0.79566    0.96429   -0.16863 (VIOLATED)
+_0552_/A                                0.79566    0.96425   -0.16859 (VIOLATED)
+_0553_/A                                0.79566    0.96425   -0.16859 (VIOLATED)
+_0516_/A                                0.79566    0.96419   -0.16853 (VIOLATED)
+_0742_/A                                0.79566    0.96419   -0.16853 (VIOLATED)
+_0557_/A                                0.79566    0.96416   -0.16850 (VIOLATED)
+_0576_/A                                0.79566    0.96412   -0.16846 (VIOLATED)
+_0575_/A                                0.79566    0.96412   -0.16846 (VIOLATED)
+_0579_/A                                0.79566    0.96412   -0.16846 (VIOLATED)
+_0574_/A                                0.79566    0.96412   -0.16846 (VIOLATED)
+_0578_/A                                0.79566    0.96412   -0.16846 (VIOLATED)
+_0571_/A                                0.79566    0.96411   -0.16845 (VIOLATED)
+_0566_/A                                0.79566    0.96405   -0.16840 (VIOLATED)
+_0567_/A                                0.79566    0.96405   -0.16839 (VIOLATED)
+_0565_/A                                0.79566    0.96394   -0.16828 (VIOLATED)
+_0572_/A                                0.79566    0.96394   -0.16828 (VIOLATED)
+_0561_/A                                0.79566    0.96387   -0.16821 (VIOLATED)
+_0560_/A                                0.79566    0.96380   -0.16814 (VIOLATED)
+_0551_/A                                0.79566    0.96373   -0.16807 (VIOLATED)
+_0555_/A                                0.79566    0.96373   -0.16807 (VIOLATED)
+_0556_/A                                0.79566    0.96373   -0.16807 (VIOLATED)
+_0530_/A                                0.79566    0.96373   -0.16807 (VIOLATED)
+_0538_/A                                0.79566    0.96365   -0.16799 (VIOLATED)
+_0527_/A                                0.79566    0.96351   -0.16786 (VIOLATED)
+_0531_/A                                0.79566    0.96351   -0.16786 (VIOLATED)
+_0532_/A                                0.79566    0.96351   -0.16785 (VIOLATED)
+_0529_/A                                0.79566    0.96351   -0.16785 (VIOLATED)
+_0526_/A                                0.79566    0.96350   -0.16784 (VIOLATED)
+_0528_/A                                0.79566    0.96318   -0.16752 (VIOLATED)
+_0514_/A                                0.79566    0.96287   -0.16721 (VIOLATED)
+_0929_/A                                0.79566    0.96286   -0.16721 (VIOLATED)
+_0735_/A                                0.79566    0.96255   -0.16690 (VIOLATED)
+_0739_/A                                0.79566    0.96255   -0.16689 (VIOLATED)
+_0513_/A                                0.79566    0.96255   -0.16689 (VIOLATED)
+_0730_/A                                0.79566    0.96222   -0.16656 (VIOLATED)
+_0724_/A                                0.79566    0.96201   -0.16635 (VIOLATED)
+_0721_/A                                0.79566    0.96201   -0.16635 (VIOLATED)
+_0720_/A                                0.79566    0.96201   -0.16635 (VIOLATED)
+_0741_/A                                0.79566    0.96200   -0.16634 (VIOLATED)
+_0520_/A                                0.79566    0.96200   -0.16634 (VIOLATED)
+_0722_/A                                0.79566    0.96198   -0.16633 (VIOLATED)
+_0723_/A                                0.79566    0.96198   -0.16633 (VIOLATED)
+_0518_/A                                0.79566    0.96198   -0.16632 (VIOLATED)
+_0733_/A                                0.79566    0.96198   -0.16632 (VIOLATED)
+_0764_/A                                0.79566    0.96198   -0.16632 (VIOLATED)
+_0763_/A                                0.79566    0.96198   -0.16632 (VIOLATED)
+_0738_/A                                0.79566    0.96197   -0.16631 (VIOLATED)
+_0729_/A                                0.79566    0.96196   -0.16631 (VIOLATED)
+_0762_/A                                0.79566    0.96196   -0.16631 (VIOLATED)
+_0678_/A                                0.79566    0.96195   -0.16630 (VIOLATED)
+_0737_/A                                0.79566    0.96195   -0.16630 (VIOLATED)
+_0682_/A                                0.79566    0.96195   -0.16629 (VIOLATED)
+_0719_/A                                0.79566    0.96194   -0.16628 (VIOLATED)
+_0759_/A                                0.79566    0.96194   -0.16628 (VIOLATED)
+_0718_/A                                0.79566    0.96194   -0.16628 (VIOLATED)
+_0511_/B                                0.79566    0.96192   -0.16626 (VIOLATED)
+_0732_/A                                0.79566    0.96192   -0.16626 (VIOLATED)
+_0727_/A                                0.79566    0.96192   -0.16626 (VIOLATED)
+_0758_/A                                0.79566    0.96191   -0.16625 (VIOLATED)
+_0726_/A                                0.79566    0.96191   -0.16625 (VIOLATED)
+_0731_/A                                0.79566    0.96190   -0.16625 (VIOLATED)
+_0728_/A                                0.79566    0.96190   -0.16624 (VIOLATED)
+_0725_/A                                0.79566    0.96190   -0.16624 (VIOLATED)
+_0761_/A                                0.79566    0.96189   -0.16623 (VIOLATED)
+_0709_/A                                0.79566    0.96189   -0.16623 (VIOLATED)
+_0715_/A                                0.79566    0.96189   -0.16623 (VIOLATED)
+_0716_/A                                0.79566    0.96189   -0.16623 (VIOLATED)
+_0706_/A                                0.79566    0.96189   -0.16623 (VIOLATED)
+_0705_/A                                0.79566    0.96188   -0.16622 (VIOLATED)
+_0704_/A                                0.79566    0.96188   -0.16622 (VIOLATED)
+_0760_/A                                0.79566    0.96187   -0.16621 (VIOLATED)
+_0717_/A                                0.79566    0.96177   -0.16611 (VIOLATED)
+_0702_/A                                0.79566    0.96172   -0.16606 (VIOLATED)
+_0708_/A                                0.79566    0.96172   -0.16606 (VIOLATED)
+_0714_/A                                0.79566    0.96172   -0.16606 (VIOLATED)
+_0712_/A                                0.79566    0.96171   -0.16605 (VIOLATED)
+_0695_/A                                0.79566    0.96171   -0.16605 (VIOLATED)
+_0698_/A                                0.79566    0.96171   -0.16605 (VIOLATED)
+_0690_/A                                0.79566    0.96170   -0.16604 (VIOLATED)
+_0713_/A                                0.79566    0.96170   -0.16604 (VIOLATED)
+_0710_/A                                0.79566    0.96169   -0.16603 (VIOLATED)
+_0686_/A                                0.79566    0.96169   -0.16603 (VIOLATED)
+_0687_/A                                0.79566    0.96169   -0.16603 (VIOLATED)
+_0701_/A                                0.79566    0.96169   -0.16603 (VIOLATED)
+_0696_/A                                0.79566    0.96169   -0.16603 (VIOLATED)
+_0694_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0688_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0699_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0703_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0711_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0692_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0697_/A                                0.79566    0.96168   -0.16602 (VIOLATED)
+_0691_/A                                0.79566    0.96166   -0.16601 (VIOLATED)
+_0707_/A                                0.79566    0.96165   -0.16599 (VIOLATED)
+_0700_/A                                0.79566    0.96162   -0.16596 (VIOLATED)
+_0689_/A                                0.79566    0.96162   -0.16596 (VIOLATED)
+_0693_/A                                0.79566    0.96154   -0.16589 (VIOLATED)
+_0683_/A                                0.79566    0.96144   -0.16579 (VIOLATED)
+_0685_/A                                0.79566    0.96135   -0.16569 (VIOLATED)
+_0679_/A                                0.79566    0.96124   -0.16558 (VIOLATED)
+_0755_/A                                0.79566    0.96123   -0.16557 (VIOLATED)
+_0677_/A                                0.79566    0.96114   -0.16548 (VIOLATED)
+_0675_/A                                0.79566    0.96103   -0.16537 (VIOLATED)
+_0671_/A                                0.79566    0.96103   -0.16537 (VIOLATED)
+_0676_/A                                0.79566    0.96093   -0.16527 (VIOLATED)
+_0672_/A                                0.79566    0.96093   -0.16527 (VIOLATED)
+_0673_/A                                0.79566    0.96093   -0.16527 (VIOLATED)
+_0757_/A                                0.79566    0.96090   -0.16524 (VIOLATED)
+_0680_/A                                0.79566    0.96081   -0.16515 (VIOLATED)
+_0681_/A                                0.79566    0.96081   -0.16515 (VIOLATED)
+_0684_/A                                0.79566    0.96081   -0.16515 (VIOLATED)
+_0756_/A                                0.79566    0.96069   -0.16503 (VIOLATED)
+_0674_/A                                0.79566    0.96057   -0.16491 (VIOLATED)
+_0670_/A                                0.79566    0.96011   -0.16446 (VIOLATED)
+_0669_/A                                0.79566    0.95922   -0.16356 (VIOLATED)
+_0667_/A                                0.79566    0.95922   -0.16356 (VIOLATED)
+_0515_/A                                0.79566    0.95889   -0.16323 (VIOLATED)
+_0512_/A                                0.79566    0.95889   -0.16323 (VIOLATED)
+_0517_/A                                0.79566    0.95889   -0.16323 (VIOLATED)
+_0769_/B                                0.79566    0.95888   -0.16322 (VIOLATED)
+_0767_/B                                0.79566    0.95887   -0.16321 (VIOLATED)
+_0770_/B                                0.79566    0.95887   -0.16321 (VIOLATED)
+_0967_/B                                0.79566    0.95886   -0.16320 (VIOLATED)
+_0768_/B                                0.79566    0.95886   -0.16320 (VIOLATED)
+_0766_/B                                0.79566    0.95884   -0.16319 (VIOLATED)
+_0773_/B                                0.79566    0.95881   -0.16315 (VIOLATED)
+_0668_/A                                0.79566    0.95878   -0.16312 (VIOLATED)
+_0774_/B                                0.79566    0.95832   -0.16266 (VIOLATED)
+_0947_/B                                0.79566    0.95741   -0.16175 (VIOLATED)
+_0949_/B                                0.79566    0.95696   -0.16130 (VIOLATED)
+_0948_/B                                0.79566    0.95651   -0.16085 (VIOLATED)
+_0946_/B                                0.79566    0.95519   -0.15953 (VIOLATED)
+_0945_/B                                0.79566    0.95477   -0.15911 (VIOLATED)
+_0943_/B                                0.79566    0.95477   -0.15911 (VIOLATED)
+_0950_/B                                0.79566    0.95476   -0.15910 (VIOLATED)
+_0944_/B                                0.79566    0.95476   -0.15910 (VIOLATED)
+_0942_/B                                0.79566    0.95348   -0.15782 (VIOLATED)
+_0941_/B                                0.79566    0.95306   -0.15740 (VIOLATED)
+_0939_/B                                0.79566    0.95105   -0.15539 (VIOLATED)
+_0938_/B                                0.79566    0.95067   -0.15501 (VIOLATED)
+_0940_/B                                0.79566    0.94955   -0.15389 (VIOLATED)
+_0937_/B                                0.79566    0.94954   -0.15389 (VIOLATED)
+_0928_/B                                0.79566    0.94762   -0.15196 (VIOLATED)
+_0963_/B                                0.79566    0.94639   -0.15073 (VIOLATED)
+_0957_/B                                0.79566    0.94611   -0.15045 (VIOLATED)
+_0933_/B                                0.79566    0.94611   -0.15045 (VIOLATED)
+_0964_/B                                0.79566    0.94558   -0.14992 (VIOLATED)
+_0959_/B                                0.79566    0.94558   -0.14992 (VIOLATED)
+_0958_/B                                0.79566    0.94558   -0.14992 (VIOLATED)
+_0962_/B                                0.79566    0.94558   -0.14992 (VIOLATED)
+_0954_/B                                0.79566    0.94557   -0.14991 (VIOLATED)
+_0955_/B                                0.79566    0.94557   -0.14991 (VIOLATED)
+_0934_/B                                0.79566    0.94394   -0.14828 (VIOLATED)
+_0935_/B                                0.79566    0.94363   -0.14797 (VIOLATED)
+_0960_/B                                0.79566    0.94343   -0.14777 (VIOLATED)
+_0953_/B                                0.79566    0.94342   -0.14776 (VIOLATED)
+_0956_/B                                0.79566    0.94342   -0.14776 (VIOLATED)
+hold527/Y                               0.79566    0.94342   -0.14776 (VIOLATED)
+_0936_/Y                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1360_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1392_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1424_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1456_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1488_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1520_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1552_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_1584_/D                                0.79566    0.84459   -0.04893 (VIOLATED)
+_0965_/Y                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1332_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1364_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1396_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1428_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1460_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1492_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1524_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1556_/D                                0.79566    0.79743   -0.00177 (VIOLATED)
+_1569_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1409_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1537_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1505_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1441_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1377_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1473_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_1345_/D                                0.79566    0.79643   -0.00077 (VIOLATED)
+_0951_/Y                                0.79566    0.79643   -0.00077 (VIOLATED)
+
+max capacitance
+
+Pin                                       Limit        Cap      Slack
+---------------------------------------------------------------------
+hold527/Y                               0.36684    0.49963   -0.13279 (VIOLATED)
+hold530/Y                               0.03755    0.05056   -0.01301 (VIOLATED)
+_0936_/Y                                0.02358    0.02801   -0.00443 (VIOLATED)
+_0965_/Y                                0.02358    0.02643   -0.00284 (VIOLATED)
+_0951_/Y                                0.02358    0.02634   -0.00276 (VIOLATED)
+_0952_/Y                                0.02358    0.02597   -0.00239 (VIOLATED)
+_0963_/Y                                0.02358    0.02547   -0.00188 (VIOLATED)
+_0964_/Y                                0.02358    0.02504   -0.00146 (VIOLATED)
+_1020_/Q                                0.04149    0.04217   -0.00068 (VIOLATED)
+_0779_/Y                                0.01031    0.01074   -0.00043 (VIOLATED)
+
+ACTIVITY random
+Annotated 5527 pin activities.
+vcd          5527
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           5.10803843e-03 3.07697919e-04 3.89281558e-06 5.41962916e-03  58.2%
+Combinational        1.92719381e-04 4.38672549e-04 3.20390109e-06 6.34595868e-04   6.8%
+Clock                1.10585440e-03 2.15528649e-03 5.75189802e-07 3.26171611e-03  35.0%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                6.40661316e-03 2.90165679e-03 7.67188521e-06 9.31594241e-03 100.0%
+                              68.8%          31.1%           0.1%
+ACTIVITY quantized
+Annotated 5527 pin activities.
+vcd          5527
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           4.98684496e-03 2.46874755e-04 3.89958586e-06 5.23761939e-03  58.0%
+Combinational        1.56924507e-04 3.63199302e-04 3.20843969e-06 5.23332274e-04   5.8%
+Clock                1.10585440e-03 2.15528649e-03 5.75189802e-07 3.26171611e-03  36.2%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                6.24962291e-03 2.76535936e-03 7.68320660e-06 9.02266614e-03 100.0%
+                              69.3%          30.6%           0.1%

@@ -1,0 +1,283 @@
+OpenROAD dcf36133a369abc8f3c5e5738cd4d82e4903c0e0
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Found 26 unannotated drivers.
+Found 0 partially unannotated drivers.
+worst slack max 0.030125
+worst slack min 0.031682
+tns max 0.000000
+tns min 0.000000
+Startpoint: _715_ (rising edge-triggered flip-flop clocked by launch)
+Endpoint: _587_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.37900    0.37900   clock network delay (propagated)
+   0.00000    0.37900 ^ _715_/CK (DFFQX1H7R)
+   0.10365    0.48265 v _715_/Q (DFFQX1H7R)
+   0.20447    0.68712 ^ _420_/Y (AOI222X0P5H7R)
+   0.24516    0.93228 v _421_/Y (AOI31X2H7R)
+   0.00055    0.93283 v _587_/D (DFFQX1H7R)
+              0.93283   data arrival time
+
+   1.00000    1.00000   clock launch (rise edge)
+   0.09201    1.09201   clock network delay (propagated)
+  -0.05000    1.04201   clock uncertainty
+   0.00097    1.04299   clock reconvergence pessimism
+              1.04299 ^ _587_/CK (DFFQX1H7R)
+  -0.08004    0.96295   library setup time
+              0.96295   data required time
+---------------------------------------------------------------
+              0.96295   data required time
+             -0.93283   data arrival time
+---------------------------------------------------------------
+              0.03013   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by launch)
+Endpoint: _698_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v rst_n (in)
+   0.09146    0.19146 v _307_/Y (AND2X0P5H7R)
+   0.23384    0.42530 v hold258/Y (DLY4X2H7R)
+   0.00011    0.42541 v _698_/D (DFFQX1H7R)
+              0.42541   data arrival time
+
+   0.00000    0.00000   clock launch (rise edge)
+   0.37844    0.37844   clock network delay (propagated)
+   0.02000    0.39844   clock uncertainty
+   0.00000    0.39844   clock reconvergence pessimism
+              0.39844 ^ _698_/CK (DFFQX1H7R)
+  -0.00472    0.39372   library hold time
+              0.39372   data required time
+---------------------------------------------------------------
+              0.39372   data required time
+             -0.42541   data arrival time
+---------------------------------------------------------------
+              0.03168   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _554_ (rising clock gating-check end-point clocked by capture)
+Path Group: capture
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 ^ input external delay
+   0.00000    0.10000 ^ rst_n (in)
+   0.09073    0.19073 v _533_/Y (OAI2BB1X0P5H7R)
+   0.00006    0.19079 v _554_/E (ICGX3H7R)
+              0.19079   data arrival time
+
+   0.00000    0.00000   clock capture (rise edge)
+   0.12521    0.12521   clock network delay (propagated)
+   0.02000    0.14521   clock uncertainty
+   0.00000    0.14521   clock reconvergence pessimism
+              0.14521 ^ _554_/CK (ICGX3H7R)
+   0.00284    0.14805   library hold time
+              0.14805   data required time
+---------------------------------------------------------------
+              0.14805   data required time
+             -0.19079   data arrival time
+---------------------------------------------------------------
+              0.04275   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by capture)
+Endpoint: _559_ (rising clock gating-check end-point clocked by capture)
+Path Group: capture
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 ^ input external delay
+   0.00000    0.10000 ^ rst_n (in)
+   0.09414    0.19414 v _518_/Y (OAI2BB1X0P5H7R)
+   0.00007    0.19421 v _559_/E (ICGX3H7R)
+              0.19421   data arrival time
+
+   0.00000    0.00000   clock capture (rise edge)
+   0.12518    0.12518   clock network delay (propagated)
+   0.02000    0.14518   clock uncertainty
+   0.00000    0.14518   clock reconvergence pessimism
+              0.14518 ^ _559_/CK (ICGX3H7R)
+   0.00195    0.14713   library hold time
+              0.14713   data required time
+---------------------------------------------------------------
+              0.14713   data required time
+             -0.19421   data arrival time
+---------------------------------------------------------------
+              0.04708   slack (MET)
+
+
+Startpoint: _599_ (rising edge-triggered flip-flop clocked by launch)
+Endpoint: _573_ (rising edge-triggered flip-flop clocked by launch)
+Path Group: launch
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.37899    0.37899   clock network delay (propagated)
+   0.00000    0.37899 ^ _599_/CK (DFFQX1H7R)
+   0.11269    0.49168 v _599_/Q (DFFQX1H7R)
+   0.10672    0.59840 v _485_/Y (AO22X0P5H7R)
+   0.18635    0.78474 ^ _486_/Y (AOI221X0P5H7R)
+   0.14530    0.93004 v _487_/Y (AOI31X4H7R)
+   0.00027    0.93031 v _573_/D (DFFQX1H7R)
+              0.93031   data arrival time
+
+   1.00000    1.00000   clock launch (rise edge)
+   0.09201    1.09201   clock network delay (propagated)
+  -0.05000    1.04201   clock uncertainty
+   0.00097    1.04299   clock reconvergence pessimism
+              1.04299 ^ _573_/CK (DFFQX1H7R)
+  -0.05731    0.98567   library setup time
+              0.98567   data required time
+---------------------------------------------------------------
+              0.98567   data required time
+             -0.93031   data arrival time
+---------------------------------------------------------------
+              0.05536   slack (MET)
+
+
+Startpoint: rx_data[6] (input port clocked by capture)
+Endpoint: _560_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.60000    0.60000 v input external delay
+   0.00000    0.60000 v rx_data[6] (in)
+   0.10461    0.70461 ^ _541_/Y (NOR4X4H7R)
+   0.07977    0.78438 v _543_/Y (NAND3X3H7R)
+   0.11737    0.90176 ^ _545_/Y (NOR4X6H7R)
+   0.07662    0.97838 v _546_/Y (AOI211X1P4H7R)
+   0.00002    0.97840 v _560_/D (DFFQX1H7R)
+              0.97840   data arrival time
+
+   1.00000    1.00000   clock capture (rise edge)
+   0.11594    1.11594   clock network delay (propagated)
+  -0.05000    1.06594   clock uncertainty
+   0.00000    1.06594   clock reconvergence pessimism
+              1.06594 ^ _560_/CK (DFFQX1H7R)
+  -0.02930    1.03664   library setup time
+              1.03664   data required time
+---------------------------------------------------------------
+              1.03664   data required time
+             -0.97840   data arrival time
+---------------------------------------------------------------
+              0.05825   slack (MET)
+
+
+Startpoint: rx_data[6] (input port clocked by capture)
+Endpoint: _571_ (rising edge-triggered flip-flop clocked by capture)
+Path Group: capture
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock capture (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.60000    0.60000 v input external delay
+   0.00000    0.60000 v rx_data[6] (in)
+   0.10461    0.70461 ^ _541_/Y (NOR4X4H7R)
+   0.07977    0.78438 v _543_/Y (NAND3X3H7R)
+   0.11737    0.90176 ^ _545_/Y (NOR4X6H7R)
+   0.07966    0.98141 ^ _549_/Y (AOI2XB1X1P4H7R)
+   0.00000    0.98142 ^ _571_/D (DFFQX1H7R)
+              0.98142   data arrival time
+
+   1.00000    1.00000   clock capture (rise edge)
+   0.11595    1.11595   clock network delay (propagated)
+  -0.05000    1.06595   clock uncertainty
+   0.00000    1.06595   clock reconvergence pessimism
+              1.06595 ^ _571_/CK (DFFQX1H7R)
+  -0.02308    1.04286   library setup time
+              1.04286   data required time
+---------------------------------------------------------------
+              1.04286   data required time
+             -0.98142   data arrival time
+---------------------------------------------------------------
+              0.06145   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by launch)
+Endpoint: _551_ (rising clock gating-check end-point clocked by launch)
+Path Group: launch
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock launch (rise edge)
+   0.00000    0.00000   clock network delay (propagated)
+   0.10000    0.10000 v input external delay
+   0.00000    0.10000 v rst_n (in)
+   0.10739    0.20739 ^ _531_/Y (OAI2BB1X0P5H7R)
+   0.00017    0.20756 ^ _551_/E (ICGX3H7R)
+              0.20756   data arrival time
+
+   0.00000    0.00000   clock launch (rise edge)
+   0.11303    0.11303   clock network delay (propagated)
+   0.02000    0.13303   clock uncertainty
+   0.00000    0.13303   clock reconvergence pessimism
+              0.13303 ^ _551_/CK (ICGX3H7R)
+  -0.02937    0.10366   library hold time
+              0.10366   data required time
+---------------------------------------------------------------
+              0.10366   data required time
+             -0.20756   data arrival time
+---------------------------------------------------------------
+              0.10391   slack (MET)
+
+
+ACTIVITY random
+Annotated 2935 pin activities.
+vcd          2935
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           3.63355060e-03 1.66336555e-04 1.26843233e-07 3.80001403e-03  55.6%
+Combinational        1.20948593e-04 2.22398579e-04 6.37603677e-08 3.43410939e-04   5.0%
+Clock                1.19342806e-03 1.50298874e-03 4.30909388e-08 2.69645988e-03  39.4%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                4.94793057e-03 1.89172314e-03 2.33694877e-07 6.83988724e-03 100.0%
+                              72.3%          27.7%           0.0%
+ACTIVITY quantized
+Annotated 2935 pin activities.
+vcd          2935
+unannotated     0
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           3.55190830e-03 1.44900812e-04 1.25817067e-07 3.69693479e-03  55.4%
+Combinational        9.78590251e-05 1.79343726e-04 6.36167314e-08 2.77266372e-04   4.2%
+Clock                1.19342806e-03 1.50298874e-03 4.30909388e-08 2.69645988e-03  40.4%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                4.84320102e-03 1.82723382e-03 2.32525210e-07 6.67066732e-03 100.0%
+                              72.6%          27.4%           0.0%
