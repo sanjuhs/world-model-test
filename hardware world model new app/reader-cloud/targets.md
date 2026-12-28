@@ -2,6 +2,8 @@
 
 [Study](README.md) · [Model](split.py) · [Energy objectives](goals.csv) · [All configurations](split.csv) · [Draft sweep](speculation.csv) · [Fixed-wire cases](boundary.csv)
 
+**Read this as an optimistic first screen.** The [full response tests](sustained.md) charge draft memory and execution, additional arithmetic, context growth and control. Use those for the current dense estimate.
+
 ## Keep the expensive functions in the player
 
 A storage-only cartridge has mask ROM, addressing, sense amplifiers, timing, drive and sleep control. Its model is fixed during manufacture. The reusable player holds the receiver, arithmetic, activation memory, KV cache and any drafter. Changing the player process has no automatic effect on cartridge energy or the capacitance between them.
@@ -61,13 +63,13 @@ Each profile sizes its own group count. Required watts are computed even for an 
 | None | 0.975 W | 150.82 tok/s |
 | Second proposal accepted 65% | 1.031 W | 140.85 tok/s |
 | Both accepted 70% | 1.114 W | 128.39 tok/s |
-| Three full prefix reads | 1.114 W | 131.63 tok/s |
+| Three full prefix reads | 1.114 W | 131.62 tok/s |
 | 8,192-token prefix | 1.340 W | 105.93 tok/s |
 | Draft time doubles | 0.975 W | 142.47 tok/s |
 | Draft energy triples | 1.027 W | 145.23 tok/s |
-| Use 55 nm typical full-duty movement costs | 1.360 W | 104.14 tok/s |
+| Use 55 nm typical full-duty movement costs | 1.616 W | 52.44 tok/s |
 
-The last row substitutes only the small-ROM event plus raw array, frame and checker energy. Other costs, including clocks, remain at the tight goals. Full-duty figures include clocked activity inside those blocks. Dedicated phase generation and forwarding are external to them. This is a sensitivity, with no integrated timing guarantee. Only 22.5 mW rail headroom and 93 µs of pass time separate the nominal case from failure.
+The last row uses the 55 nm macro event and activity increments above clocked idle. The assumed group fee is replaced by the simulated idle array, idle digital endpoints and checker, the forwarded clock and 4 mW of combined phase control per group. The other targets, including compute with handoff, stay fixed. This is a sensitivity with no integrated timing guarantee. Only 22.5 mW rail headroom and 93 µs of pass time separate the nominal case from failure.
 
 ## Why the sparse case is a different design
 

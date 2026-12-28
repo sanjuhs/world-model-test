@@ -1,4 +1,4 @@
-"""Verify the five hosted runs offline, optionally checking original ZIP bytes."""
+"""Verify the six hosted runs offline, optionally checking original ZIP bytes."""
 import argparse
 import csv
 import gzip
@@ -74,7 +74,11 @@ def check_results():
             ['sha256'],['pass_proxy'],{'sleep_uW':1e-7})
     for line in body('joint/digests.log').decode().splitlines():
         sha,name=line.split('  ',1)
-        check(hashlib.sha256(body('../'+name)).hexdigest()==sha,name+' differs from hosted replay')
+        original='joint/baseline/'+name+'.gz' if name in ['system.csv','split.csv','speculation.csv'] else '../'+name
+        check(hashlib.sha256(body(original)).hexdigest()==sha,name+' differs from hosted replay')
+    for line in body('audit/digests.log').decode().splitlines():
+        sha,name=line.split('  ',1)
+        check(hashlib.sha256(body('../'+name)).hexdigest()==sha,name+' differs from audit replay')
     return array
 
 
@@ -94,6 +98,9 @@ def verify_archive(row, data, array):
                     check(one==array[one['name']],filename+' differs from merged table')
                     observed.add(one['name'])
             check(observed==expected,artifact+' assignments')
+        elif artifact=='audit':
+            for path in ('model.log','reset.log','digests.log','replay.log'):
+                check(z.read(path)==body('audit/'+path),artifact+' '+path)
         elif artifact=='joint':
             for path in ('device.log','inverse.log','digests.log','test.log',
                          'overlap/results.csv','overlap/stress.csv','overlap/width.csv'):
@@ -119,8 +126,8 @@ def main():
     choice.add_argument('--download',action='store_true',help='Fetch original ZIPs with authenticated gh')
     args=parser.parse_args()
     receipts=rows('receipts.csv')
-    expected={'array-'+str(i) for i in range(14)}|{'replay','guard','stripe','joint'}
-    check(len(receipts)==18 and {r['artifact'] for r in receipts}==expected,'job inventory')
+    expected={'array-'+str(i) for i in range(14)}|{'replay','guard','stripe','joint','audit'}
+    check(len(receipts)==19 and {r['artifact'] for r in receipts}==expected,'job inventory')
     for r in receipts:
         check(r['result']=='success' and re.fullmatch('[0-9a-f]{64}',r['zip_sha256']), 'job receipt')
     for line in (HERE/'retained.sha256').read_text().splitlines():
@@ -134,7 +141,7 @@ def main():
             else:
                 data=subprocess.check_output(['gh','api',f"repos/{REPO}/actions/artifacts/{r['artifact_id']}/zip"])
             verify_archive(r,data,array)
-        print('Verified all 18 original ZIPs and matched their retained results')
+        print('Verified all 19 original ZIPs and matched their retained results')
     print('Verified archived files, IDs, simulation comparisons and test counts')
 
 
