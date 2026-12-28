@@ -4,6 +4,8 @@
 
 **A single local read can serve all three striped engines if the previous word stays available.** Directly broadcasting the newest word would have delivered 516 wrong 96-bit inputs in the first random test. The buffered path returned all 2,304 expected scaled results for that test. This is a functional result with an ideal source. SRAM access time, physical fanout and energy still require validation.
 
+**Physical follow-up.** The [55 nm selector experiment](physical/README.md) adds a separate steering and idle estimate. At 48 groups with a 0.15 pJ/bit memory-only read, projected input rises to 0.987 W. The actual RAM and end-to-end timing remain open.
+
 ## Why this cost matters
 
 The [original activation budget](../challenge.py) pays for one read of each input vector and delivery to every group. The [stream engine](../stream/stream.v) uses four new 8-bit inputs for 32 MACs on each weight beat. A 4,096-MAC frame therefore consumes 128 × 32 activation bits. With three verification positions, 8B needs 24 Gbit per pass at the engine inputs before padding. The modeled multicast delivers only 20.546 Mbit × 48 groups, or 0.986 Gbit. The difference is repeated local access to the same vector. It need not cross the removable seam.

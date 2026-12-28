@@ -16,3 +16,4 @@ sh bridge-eco/verify.sh
 sh bridge-eco/reset.sh
 sh activation/verify.sh
 (cd activation && python3 -m unittest -v test_price)
+(cd activation/physical && python3 -m unittest -v test_physical)

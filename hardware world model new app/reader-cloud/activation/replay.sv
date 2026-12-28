@@ -72,12 +72,38 @@ module replay;
     initial begin
         if(!$value$plusargs("mode=%s",mode)) $fatal(1,"missing mode");
         if(!$value$plusargs("phase=%d",phase)) $fatal(1,"missing phase");
+`ifdef METER
+        if(mode=="quiet") begin
+            act[0]=0;
+            repeat(12) @(negedge clk);
+            #100; rst_n=1;
+            repeat(24) @(negedge slow_clk);
+            $dumpfile("quiet.vcd");
+            $dumpvars(0,feeder);
+            repeat(548) @(negedge slow_clk);
+            if (words!=0 || error!==0 || take!==0) $fatal(1,"idle");
+            $display("METER quiet cycles=548 reads=0");
+            $finish;
+        end
+`endif
         $readmemh({mode,".rom"},rom);
         $readmemh("shared.act",act);
         $readmemh({mode,".expected"},expected);
         for(j=0;j<3;j=j+1) fetched[j]=0;
         repeat(12+phase) @(negedge clk);
         #100; rst_n=1; go=1;
+`ifdef METER
+        if ($test$plusargs("meter")) begin
+            @(negedge slow_clk);
+            while(read_en!==1'b1) @(negedge slow_clk);
+            $dumpfile({mode,".vcd"});
+            $dumpvars(0,feeder);
+            repeat(548) @(negedge slow_clk);
+            if(words!=512 || error!==0) $fatal(1,"incorrect count in window");
+            $display("METER %s cycles=548 reads=%0d",mode,words);
+            $finish;
+        end
+`endif
         repeat(3350) @(negedge clk);
         if (ptr!=1632 || words!=512 || conflicts==0 || stale==0) $fatal(1,"bad count");
         for(j=0;j<3;j=j+1) if(fetched[j]!=512) $fatal(1,"lost activation");
