@@ -62,6 +62,29 @@ Check the actual counts and hashes against the [archived manifest](positive_lab/
 - Compare `--arm t11_signed_relu_50m` with `--arm t11_semi_swiglu_50m` under identical settings. The trainer draws all sequences for an optimizer step before splitting the batch. Logs include validation history, skipped steps and gate saturation. With `--save-every N`, the trainer writes periodic weights and a rolling `<run>.resume.pt`. Restart with the same configuration, runtime, source files and manifest using `--resume-from PATH`. Historical weights lack optimizer state.
 - Compare models on identical validation windows with the same context length and total window count. The evaluator records offsets, baseline window losses, ranked units, per-window loss changes, precision and checksums. Legacy checkpoints cannot prove their original corpus identity. Use `--split val` to choose a dose. A held-out evaluation requires a single positive dose, for example `--split test --doses 512` if 512 was fixed in advance. The test path rejects sweeps and exploratory SAE/RMU. A split label alone cannot establish that a test was used only once.
 
+### Resuming on a different CUDA GPU
+
+Set `--save-every` when starting training. Copy the rolling `.resume.pt` to persistent storage before releasing the VM. The default interval is zero, which disables restart files. A final or numbered weights file lacks the optimizer and sampler state required to resume.
+
+For example, start a run on a T4 with the following command.
+
+```bash
+python -m positive_lab.track11_train --device cuda --arm t11_semi_swiglu_50m \
+  --corpus-dir curriculum/real_corpus/med250 --steps 1200 --save-every 100 --out-dir runs/t4
+```
+
+On the new GPU, restore the corpus and snapshot, then repeat the same training options. Use a fresh output directory to preserve the original snapshot.
+
+```bash
+python -m positive_lab.track11_train --device cuda --arm t11_semi_swiglu_50m \
+  --corpus-dir curriculum/real_corpus/med250 --steps 1200 --save-every 100 --out-dir runs/l4 \
+  --resume-from runs/t4/t11_semi_swiglu_50m_s101.resume.pt --allow-gpu-change
+```
+
+Keep the original total step count, batch size, gradient accumulation, seed, model, corpus, Python major/minor version and PyTorch build. Use the same source files on both machines. For runs started before this feature, the [compatibility file](positive_lab/track11_resume_compat.json) permits one specific upgrade from the trainer in `89757fb` during a GPU change. Copy that file along with the package. Ordinary `--resume-from` still requires an exact match.
+
+Training continues at the next step with the saved weights, optimizer, curriculum, sampler and RNG states. With automatic mixed precision, moving from FP16 to BF16 disables gradient scaling. The reverse move starts a fresh scaler. FP16 to FP16 retains the old scale. **Numerical results can diverge after a move.** The trainer warns and records each move in `progress.gpu_changes` in restart files and `meta.gpu_changes` in weights and result JSON. Throughput is cumulative across GPUs.
+
 ## Key Reports & Interactive Dashboards
 
 - [Paired validation and replication plan](track11_review/README.md) · [Earlier audits and synthetic sampling](EARLIER_REVIEW.md)
